@@ -39,7 +39,7 @@
   SY.ending = S => { const e = E.find(x => x[3](S)); return { id: e[0], t: e[1], d: e[2] }; };
 
   SY.ACH = {
-    hsg: ['Giải học sinh giỏi quốc gia', 'National olympiad prize'], thukhoa: ['Tốt nghiệp loại xuất sắc', 'Graduated with highest honours'], tiensi: ['Bảo vệ luận án tiến sĩ', 'Earned a doctorate'],
+    hsg: ['Giải học sinh giỏi quốc gia', 'National olympiad prize'], thukhoa: ['Tốt nghiệp loại xuất sắc', 'Graduated with highest honours'], tiensi: ['Bảo vệ luận án tiến sĩ', 'Earned a doctorate'], hocbong: ['Học bổng 100% học phí', 'A 100% tuition scholarship'],
     xuatngu: ['Hoàn thành nghĩa vụ quân sự', 'Completed military service'], congchuc: ['Đỗ công chức', 'Passed the civil service exam'], lanhdao: ['Giữ chức vụ lãnh đạo', 'Held a leadership post'], caocap: ['Cán bộ cấp cao', 'Reached the top tier of government'],
     daibieu: ['Trúng cử đại biểu', 'Elected as a deputy'], tuong: ['Lên hàm tướng', 'Promoted to general'], quanly: ['Lên quản lý', 'Became a manager'], doanhnhan: ['Công ty vượt 30 tỷ doanh thu', 'Company revenue above 30bn'],
     noitiep: ['Nối tiếp một đời', 'Carried on the family'], nha: ['Mua được nhà', 'Bought a home'], docdac: ['Trúng giải đặc biệt', 'Won the lottery top prize'], ket_hon: ['Làm đám cưới', 'Held a wedding'], lambome: ['Lên chức bố mẹ', 'Became a parent'], ongba: ['Lên chức ông bà', 'Became a grandparent'], codong: ['Danh mục chứng khoán trên 10 tỷ', 'Share portfolio above 10bn'], chuoi: ['Mở năm chi nhánh', 'Opened five branches'], lensan: ['Đưa công ty lên sàn', 'Took a company public'], luonghuu: ['Cầm sổ hưu', 'Drew a pension']

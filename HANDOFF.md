@@ -14,7 +14,7 @@ Working title: *Sơ Yếu Lý Lịch* (the CV form every Vietnamese job seeker f
 | Part | State |
 |---|---|
 | Research (`research/`) | Done, with gaps listed in section 6 |
-| Data build (`scripts/build_data.py` to `game/data/`) | Done: 70 universities, 606 majors, 157 employers, 70 jobs, 34 provinces with all 3,321 communes, 77 gifted schools, 46 public high schools, 27 colleges, 30 exam questions, 116 sourced facts |
+| Data build (`scripts/build_data.py` to `game/data/`) | Done: 72 universities, 628 majors, 157 employers, 70 jobs, 34 provinces with all 3,321 communes, 77 gifted schools, 46 public high schools, 27 colleges, 30 exam questions, 116 sourced facts |
 | `law.js` payslip, pension, unemployment benefit | Done and tested |
 | `core, life, school, work, family, state .js` | First draft. They parse and load, but **a life has never been run from start to finish**. Expect bugs |
 | `SY.index`, `SY.milestones`, all events | **Missing** |
@@ -34,6 +34,7 @@ Working title: *Sơ Yếu Lý Lịch* (the CV form every Vietnamese job seeker f
 | `events/rich.js` | 8 questions for families with `S.fam.q` 6 to 8. `S.fam.q` runs from 1 to 8, named in `SY.CLASS` (core.js): 1 to 5 are the official income fifths, 6 to 8 are estimates from top income shares. Any list indexed by `S.fam.q` needs 8 entries |
 | `scripts/stamp.js` | Run by the deploy workflow on its own copy of `game/`: adds `?v=<fingerprint>` to every script, style and data address, so a browser never mixes old and new files. Do not run it on `game/` and commit the result. `SY.mend(S)` in `heir.js` repairs saves that were hurt by such a mix |
 | pay data | In `research/jobs.json`, `no_ad_discount` lists the levels that skip the 0.78 job-ad factor (`SY.adK`), because the figure comes from what workers say they earn. `estimate_bands` holds the game's own estimate for a level with no survey. Internship pay per major is the fact `intern_pay` in `research/extra.json`, read as `SY.ECO.intern` |
+| `events/study.js` | VinUni, Fulbright, RMIT and BUV: `SY.hol(u)` (config from `holistic` in `research/extra.json`), `SY.applyHol` queues the interview `m_phongvan` in front of `m_nguyenvong`, the offer sits in `S.edu.hol[id]` for that year. `u.sch` is the share of tuition not paid; VinUni's list price is in the data and the 35% comes from `base` (`SY.schOf`). Also merit scholarships (`SY.merit`), the STEM scholarship of Decree 179/2026 (`stem` in extra.json, `m.st` group and `m.sb` higher rate set by the build, `SY.stemBack` on every way of dropping out) and graduate study (`m_sauhoc`, `pg.ft` blocks work). Points and cuts are game estimates, set by simulation so that 100% stays rare |
 | `state.js` | Civil service exam, ranks, leadership ladder with condition checklist, public teachers and doctors, officers, elections |
 | to write | `index.js`, `events/*.js`, `acts.js`, `ui.js`, `index.html` |
 

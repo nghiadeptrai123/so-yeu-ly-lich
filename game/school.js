@@ -117,6 +117,9 @@
   /* trạng thái của một ngành đối với thí sinh */
   function chanceOf(S, u, m) {
     if (S.fl.hsg && (HSG[S.fl.hsg.s] || []).includes(m.f) && u.ty === 'public') return { how: 'direct', ok: true };
+    if (SY.hol(u)) {                                 // trường tự xét hồ sơ và phỏng vấn: phải nộp hồ sơ trước
+      const o = SY.holApp(S, u); return !o ? { how: 'apply', ok: null } : o.ok && u.maj[o.m] === m ? { how: 'offer', ok: true, sch: o.sch, live: o.live } : { how: 'no', ok: false, bad: !o.ok };
+    }
     if (m.c30 === null || m.c30 === undefined) {
       const p = 1 / (1 + Math.exp(-((S.st.iq - (u.hard || 74)) / 7 + (S.fl.ielts ? (S.fl.ielts - 6.5) * 0.9 : -1.2) + (S.fl.act || 0) * 0.35)));
       return { how: 'file', p, ok: null };
@@ -133,29 +136,34 @@
       const u = D.uni[w.u], m = u.maj[w.m];
       if (m.f === 'education' && ++teach > REG.maxTeach) continue;
       const c = chanceOf(S, u, m);
-      const ok = c.how === 'file' ? chance(S, c.p) : c.ok;
+      const ok = c.how === 'file' ? chance(S, c.p) : !!c.ok;
       res.push({ u: w.u, m: w.m, ok: !!ok, how: c.how, tot: c.b ? c.b.tot : null, cb: c.b ? c.b.c : null });
-      if (ok && !hit) hit = { u: w.u, m: w.m };
+      if (ok && !hit) hit = { u: w.u, m: w.m, sch: c.sch, live: c.live };
     }
     S.edu.wish = { list: res, hit };
-    if (hit) enrol(S, hit.u, hit.m);
+    if (hit) enrol(S, hit.u, hit.m, hit.sch, hit.live);
     else {
       S.st.joy = clamp(S.st.joy - 12);
       log(S, X('Bạn trượt cả {n} nguyện vọng.', 'None of your {n} wishes comes through.', { n: res.length }), 'edu');
     }
     return S.edu.wish;
   }
+  /* học phí niêm yết; phần trường hỗ trợ và học bổng tính riêng ở u.sch */
   const tuit = m => m.t ? Math.round((m.t[0] + m.t[1]) / 2) : null;
-  function enrol(S, ui, mi, sch) {
+  function enrol(S, ui, mi, sch, live) {
     const D = SY.D, u = D.uni[ui], m = u.maj[mi], g = SY.G(S);
     const free = u.ty === 'armed', teach = m.f === 'education' && u.ty === 'public';
     S.edu.uni = { u: ui, m: mi, y: 0, len: Math.ceil(m.y || 4), gs: [], sch: sch || 0, free: free || teach, stip: teach ? 3.63e6 * 10 : free ? 2.4e6 * 12 : 0, pt: 0 };
+    if (live) S.edu.uni.live = 1;
+    if (!free && SY.stemOk(S, m)) S.edu.uni.stem = SY.stemPay(m, 'dh');
     S.edu.lv = 'uni';
     if (u.prov !== undefined && u.prov !== null && u.prov !== S.me.p) { S.me.p = u.prov; S.fl.moved = 1; }
     g.fx({ joy: 10, rep: 2 });
     const e = S.edu.exam, w = S.edu.wish && S.edu.wish.list.find(x => x.u === ui && x.m === mi);
     log(S, X('Bạn trúng tuyển ngành {m}, {u}.', 'You are admitted to {m} at {u}.', { m: [m.vi, m.en], u: [u.vi, u.en] }), 'edu',
-      { k: 'admit', u: ui, m: mi, tot: w ? w.tot : null, cb: w ? w.cb : null, how: w ? w.how : 'file' });
+      { k: 'admit', u: ui, m: mi, tot: w ? w.tot : null, cb: w ? w.cb : null, how: w ? w.how : 'file', sch: sch || 0 });
+    if (S.edu.uni.stem) log(S, X('Ngành của bạn thuộc diện học bổng STEM: {v} một tháng, mười tháng một năm.', 'Your major comes with the STEM scholarship: {v} a month, ten months a year.', { v: M(S.edu.uni.stem) }), 'edu');
+    if (sch >= 1) g.ach('hocbong');
     /* gia đình lo được bao nhiêu? */
     const need = uniCost(S), cap = famCap(S);
     if (need - cap > 8e6 && !S.edu.uni.free) SY.enqueue(S, 'm_vay', { need, cap });
@@ -166,9 +174,12 @@
     const b = p.big ? ECO.stuBudget[0] : p.city ? ECO.stuBudget[1] : ECO.stuBudget[2];
     return Math.round(b * 12 * (S.me.p === S.me.bp && SY.G(S).parent() ? 0.4 : 1) * (S.fl.ktx ? 0.82 : 1));
   }
+  /* phần học phí không phải đóng: học bổng, hoặc mức trường hỗ trợ mọi sinh viên */
+  const schOf = u => Math.max(u.sch || 0, (SY.hol(SY.D.uni[u.u]) || { base: 0 }).base);
+  SY.schOf = schOf;
   function uniCost(S) {
     const u = S.edu.uni, m = SY.D.uni[u.u].maj[u.m];
-    return (u.free ? 0 : Math.round((tuit(m) || 25e6) * (1 - u.sch))) + stuLiving(S) - (u.stip || 0);
+    return (u.free ? 0 : Math.round((tuit(m) || 25e6) * (1 - schOf(u)))) + (u.live ? 0 : stuLiving(S)) - (u.stip || 0) - SY.stemYear(u);
   }
   Object.assign(SY, { sitExam, bestCombo, chanceOf, submitWishes, enrol, uniCost, famCap, tuit, priority });
 
@@ -176,10 +187,12 @@
     return gpa >= 3.6 ? ['Xuất sắc', 'Excellent (highest honours)'] : gpa >= 3.2 ? ['Giỏi', 'Very good'] : gpa >= 2.5 ? ['Khá', 'Good'] : ['Trung bình', 'Average'];
   }
   SY.rankOf = rankOf;
+  Object.assign(SY, { uniYear, pgYear });
   SY.gpa = u => u.gs.length ? u.gs.reduce((a, b) => a + b, 0) / u.gs.length : 0;
 
   function uniYear(S, g) {
     const u = S.edu.uni, U = SY.D.uni[u.u], m = U.maj[u.m];
+    const costs = uniCost(S), stem = SY.stemYear(u);
     u.y++;
     const hard = m.c30 ? clamp((m.c30 - 21) / 8, 0, 1) * 0.3 : 0.15;
     let gp = 2.72 + (S.st.iq - 62) / 30 * 0.8 - hard + [-0.4, 0, 0.3][S.eff] - u.pt * 0.1 + rn(S) * 0.17;
@@ -187,10 +200,10 @@
     u.gs.push(gp);
     S.st.iq = clamp(S.st.iq + [-0.3, 0.3, 0.8][S.eff] + rn(S) * 0.4);
     S.eng = (S.eng || 0) + (S.eff === 2 ? 0.3 : 0.12);
-    const cost = uniCost(S), fam = Math.min(cost, famCap(S)), hourly = LAW.minHour[SY.prov(S).zone - 1];
+    const cost = costs, fam = Math.max(0, Math.min(cost, famCap(S))), hourly = LAW.minHour[SY.prov(S).zone - 1];
     const pt = u.pt ? Math.round(hourly * 1.1 * [0, 12, 22][u.pt] * 46) : 0;
     let bal = fam + pt - cost, borrowed = 0;
-    S.tot.edu += u.free ? 0 : Math.round((tuit(m) || 25e6) * (1 - u.sch));
+    S.tot.edu += u.free ? 0 : Math.round((tuit(m) || 25e6) * (1 - schOf(u)));
     if (bal < 0) {
       if (S.cash > 0) { const t = Math.min(S.cash, -bal); S.cash -= t; bal += t; }
       if (bal < 0 && u.loan) { const cap = u.loan === 'stem' ? (tuit(m) || 25e6) + 60e6 : 40e6; borrowed = Math.min(-bal, cap); const ex = S.loans.find(l => l.k === u.loan); if (ex) { ex.bal += borrowed; ex.yrs = Math.max(ex.yrs, u.len); } else SY.borrow(S, u.loan, borrowed, u.len); bal += borrowed; }
@@ -199,9 +212,14 @@
     const parts = { y: u.y, g: num(gp, 2), c: M(cost) };
     log(S, borrowed > 1e6 ? X('Hết năm {y} đại học: GPA {g}/4. Cả năm tốn {c}, bạn vay {b}.', 'University year {y} done: GPA {g}/4. The year costs {c} and you borrow {b}.', Object.assign(parts, { b: M(borrowed) }))
       : X('Hết năm {y} đại học: GPA {g}/4. Cả năm tốn {c}.', 'University year {y} done: GPA {g}/4. The year costs {c}.', parts), 'edu');
+    if (stem) u.stemGot = (u.stemGot || 0) + stem;
+    if (u.stem && !u.gone && SY.gpa(u) < SY.D.stem.gpa) { u.gone = 1; log(S, ['GPA tích lũy dưới loại khá, học bổng STEM tạm dừng tới khi bạn kéo điểm lên.', 'Your overall GPA drops below "good", so the STEM scholarship stops until you raise it.'], 'edu'); } else if (u.gone && SY.gpa(u) >= SY.D.stem.gpa) u.gone = 0;
+    const mer = SY.merit(S, gp);
+    if (mer) { const v = Math.round((tuit(m) || 25e6) * mer); S.cash += v; u.mer = (u.mer || 0) + 1; g.fx({ joy: 5, rep: 1 }); log(S, X('Bạn vào nhóm 10% đầu ngành, nhận học bổng khuyến khích học tập {v}, bằng {k} lần học phí.', 'You are in the top 10% of your major and receive a merit scholarship of {v}, {k} times your tuition.', { v: M(v), k: num(mer) }), 'edu'); }
+    SY.holYear(S, g);
     if (gp < 1.2) {
       u.warn = (u.warn || 0) + 1;
-      if (u.warn >= 2) { S.edu.uni = null; S.edu.lv = 'done'; g.fx({ joy: -18, rep: -4 }); log(S, X('Bị cảnh báo học vụ hai lần liên tiếp, bạn bị buộc thôi học.', 'After two academic warnings in a row you are dismissed.'), 'edu'); return; }
+      if (u.warn >= 2) { SY.stemBack(S); S.edu.uni = null; S.edu.lv = 'done'; g.fx({ joy: -18, rep: -4 }); log(S, X('Bị cảnh báo học vụ hai lần liên tiếp, bạn bị buộc thôi học.', 'After two academic warnings in a row you are dismissed.'), 'edu'); return; }
       log(S, ['Bạn nhận cảnh báo học vụ.', 'You receive an academic warning.'], 'edu');
     } else u.warn = 0;
     if (u.short >= 2 && !u.loan && !u.free) { u.short = 0; SY.enqueue(S, 'm_thieutien'); }
@@ -209,7 +227,7 @@
   }
   function graduate(S, g) {
     const u = S.edu.uni, U = SY.D.uni[u.u], m = U.maj[u.m], gp = Math.round(SY.gpa(u) * 100) / 100;
-    if (gp < 2) { u.len++; if (u.len > (m.y || 4) + 3) { S.edu.uni = null; S.edu.lv = 'done'; log(S, ['Hết thời gian đào tạo tối đa, bạn rời trường không có bằng.', 'You run out of allowed time and leave without a degree.'], 'edu'); g.fx({ joy: -14 }); } else log(S, ['GPA dưới 2,0 nên bạn chưa được xét tốt nghiệp, phải học thêm một năm.', 'Below a 2.0 GPA you cannot graduate, so you stay another year.'], 'edu'); return; }
+    if (gp < 2) { u.len++; if (u.len > (m.y || 4) + 3) { SY.stemBack(S); S.edu.uni = null; S.edu.lv = 'done'; log(S, ['Hết thời gian đào tạo tối đa, bạn rời trường không có bằng.', 'You run out of allowed time and leave without a degree.'], 'edu'); g.fx({ joy: -14 }); } else log(S, ['GPA dưới 2,0 nên bạn chưa được xét tốt nghiệp, phải học thêm một năm.', 'Below a 2.0 GPA you cannot graduate, so you stay another year.'], 'edu'); return; }
     const xl = rankOf(gp);
     S.edu.deg.push({ lv: 'dh', u: u.u, m: u.m, f: m.f, gpa: gp, xl, a: S.age, pr: SY.prestige(U, m) });
     S.edu.uni = null; S.edu.lv = 'done'; S.gradAge = S.age; S.fl.ktx = 0;
@@ -240,8 +258,10 @@
   }
   function pgYear(S, g) {
     const p = S.edu.pg; p.y++;
-    g.pay(p.t || 30e6);
-    S.st.iq = clamp(S.st.iq + 1.2); S.tot.edu += p.t || 30e6;
+    const fee = p.t === undefined ? 30e6 : p.t, st = SY.pgStipend(S, p);
+    if (fee) g.pay(fee);
+    S.st.iq = clamp(S.st.iq + 1.2); S.tot.edu += fee;
+    if (st) log(S, X('Năm {y} {k}: học bổng cả năm {v}.', 'Year {y} of your {k} degree: {v} in scholarship for the year.', { y: p.y, k: p.lv === 'ts' ? ['tiến sĩ', 'doctoral'] : ['thạc sĩ', "master's"], v: M(st) }), 'edu');
     if (p.y >= p.len) {
       const d = S.edu.deg.find(x => x.lv === 'dh') || {};
       const ok = p.lv !== 'ts' || chance(S, clamp(0.25 + (S.st.iq - 60) / 50 + (S.eff - 1) * 0.15, 0.1, 0.95));
@@ -252,6 +272,7 @@
       g.fx({ joy: 9, rep: p.lv === 'ts' ? 9 : 4 });
       log(S, X('Bạn bảo vệ thành công luận {k}. Từ nay trên danh thiếp có thêm chữ {t}.', 'You defend your {k}. Your card now says {t}.', { k: p.lv === 'ts' ? ['án tiến sĩ', 'doctoral thesis'] : ['văn thạc sĩ', "master's thesis"], t: p.lv === 'ts' ? ['TS.', 'Dr.'] : ['ThS.', 'MSc'] }), 'edu');
       if (p.lv === 'ts') g.ach('tiensi');
+      if (p.ft && !S.job) SY.enqueue(S, 'm_ratruong');
     }
   }
   SY.topDeg = S => { const o = { tc: 1, cd: 2, dh: 3, ths: 4, ts: 5 }; return S.edu.deg.slice().sort((a, b) => o[b.lv] - o[a.lv])[0] || null; };

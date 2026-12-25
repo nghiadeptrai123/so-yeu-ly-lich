@@ -153,7 +153,7 @@
     c: [
       { l: ['Vay vốn sinh viên', 'Take a student loan'], s: ['Lãi 6,6% một năm', '6.6% a year'], f: S => { if (S.edu.uni) S.edu.uni.loan = 'stu'; return ['Bạn làm hồ sơ vay vốn sinh viên.', 'You apply for a student loan.']; } },
       { l: ['Tăng giờ làm thêm', 'Take more shifts'], f: (S, g) => { if (S.edu.uni) S.edu.uni.pt = Math.min(2, S.edu.uni.pt + 1); g.fx({ joy: -3 }); return ['Bạn xin thêm ca. Quản lý mừng ra mặt.', 'You ask for more shifts. The manager is delighted.']; } },
-      { l: ['Bỏ học', 'Drop out'], f: (S, g) => { S.edu.uni = null; S.edu.lv = 'done'; g.fx({ joy: -12, rep: -3 }); return ['Bạn trả phòng, mang chồng giáo trình ra tiệm sách cũ.', 'You give up your room and take the textbooks to a second-hand shop.']; } }
+      { l: ['Bỏ học', 'Drop out'], f: (S, g) => { SY.stemBack(S); S.edu.uni = null; S.edu.lv = 'done'; g.fx({ joy: -12, rep: -3 }); return ['Bạn trả phòng, mang chồng giáo trình ra tiệm sách cũ.', 'You give up your room and take the textbooks to a second-hand shop.']; } }
     ] });
 
   /* ---------- after graduation ---------- */
@@ -169,7 +169,7 @@
     c: [
       { l: ['Rải hồ sơ, nhận việc phù hợp đầu tiên', 'Apply widely and take the first good fit'], f: S => SY.autoJob(S) },
       { l: ['Tự chọn trên bảng tuyển dụng', 'Choose from the job board myself'], s: ['Mở mục Học và việc', 'Open School and work'], f: () => ['Bạn mở bảng tuyển dụng, pha một ấm trà đặc.', 'You open the job board and make strong tea.'] },
-      { l: ['Học tiếp thạc sĩ', "Go straight to a master's"], s: ['1,5 đến 2 năm, khoảng 40 triệu một năm', '1.5 to 2 years, about 40m a year'], if: S => SY.hasDeg(S, 'dh') && !SY.hasDeg(S, 'ths'), f: S => { const d = S.edu.deg.find(x => x.lv === 'dh'); S.edu.pg = { lv: 'ths', y: 0, len: 2, t: 40e6, f: d.f, u: d.u }; return ['Bạn nhập học thạc sĩ, tiếp tục được giảm giá vé xe buýt.', "You start a master's and keep your bus discount."]; } },
+      { l: ['Học tiếp thạc sĩ', "Go straight to a master's"], s: ['2 năm, có đường học bổng', '2 years, with scholarship routes'], if: S => SY.hasDeg(S, 'dh') && !SY.hasDeg(S, 'ths') && !S.edu.pg, f: S => { S.q.unshift({ id: 'm_sauhoc', p: { lv: 'ths' } }); return null; } },
       { l: ['Nghỉ một thời gian', 'Take some time off'], f: (S, g) => { g.fx({ joy: 7 }); g.bond('father', -3); return ['Bạn nghỉ vài tháng để "tìm bản thân". Bản thân chủ yếu nằm trên giường.', 'You take a few months to find yourself. You are mostly in bed.']; } }
     ] });
   E({ id: 'm_lucluong', cat: 'gov', t: ['Phân công công tác', 'Your first posting'], d: (S, g, p) => p.k === 'police' ? ['Bạn tốt nghiệp trường công an. Đơn vị hỏi nguyện vọng nơi công tác.', 'You graduate from the police academy. The unit asks where you would like to serve.'] : ['Bạn tốt nghiệp trường quân đội. Đơn vị hỏi nguyện vọng nơi công tác.', 'You graduate from the military academy. The unit asks where you would like to serve.'],

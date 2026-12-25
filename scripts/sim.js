@@ -15,6 +15,7 @@ function wishes(S, R) {
   if (R() < [0.38, 0.3, 0.22, 0.14, 0.06, 0.04, 0.04, 0.04][S.fam.q - 1]) return [];   // goes to work or college instead of applying
   const D = SY.D, ok = [];
   for (const r of D.rows) { const c = SY.chanceOf(S, D.uni[r.u], D.uni[r.u].maj[r.m]); if (c.how === 'direct' || (c.how === 'score' && c.gap > -1.2)) ok.push([r, c.how === 'direct' ? 9 : c.gap]); }
+  for (const [u, x] of D.uni.entries()) { const o = SY.hol(x) && SY.holApp(S, x); if (o && o.ok && R() < 0.4 + o.sch / 2) return [{ u, m: o.m }]; }
   const near = ok.filter(x => x[1] > -1.2 && x[1] < 3);
   const l = []; const pool = near.length > 6 ? near : ok;
   for (let i = 0; i < 9 && pool.length; i++) l.push(pool.splice(Math.floor(R() * pool.length), 1)[0]);
@@ -24,6 +25,7 @@ function play(seed, mode, opt) {
   let s = (seed * 7919 + 13) >>> 0; const R = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
   const S = opt && opt.S || SY.create(Object.assign({ seed }, opt)), stat = { ev: {}, ch: {} };
   let guard = 0;
+  let applied = -1;
   const pickI = n => Math.floor(R() * n);
   const drain = () => {
     let k = 0;
@@ -33,6 +35,7 @@ function play(seed, mode, opt) {
       checkText(v.title, v.id + '.t'); checkText(v.text, v.id + '.d'); stat.ev[v.id] = (stat.ev[v.id] || 0) + 1;
       if (v.ui === 'subjects') { const e = SY.ELECT.slice().sort((a, b) => SY.guess(S, b) - SY.guess(S, a)); const p = mode === 'random' ? [pickI(10), pickI(10)] : [0, 1 + pickI(3)]; if (p[0] === p[1]) p[1] = (p[0] + 1) % 10; const E = mode === 'random' ? SY.ELECT : R() < 0.55 ? ['anh', ...e.filter(x => x !== 'anh')] : e; SY.setSubjects(S, E[p[0]], E[p[1]]); continue; }
       if (v.ui === 'exam') { SY.closeExam(S); continue; }
+      if (v.ui === 'wishes' && applied !== S.age) { applied = S.age; for (const [u, x] of SY.D.uni.entries()) if (SY.hol(x) && R() < 0.35) SY.applyHol(S, u, pickI(x.maj.length)); if (S.q[0].id !== 'm_nguyenvong') continue; }
       if (v.ui === 'wishes') { SY.doWishes(S, R() < 0.12 ? [] : wishes(S, R)); continue; }
       if (v.ui === 'quiz') { SY.endCivil(S, mode === 'civil' ? 4 : pickI(6)); continue; }
       checkText(v.law, v.id + '.law');

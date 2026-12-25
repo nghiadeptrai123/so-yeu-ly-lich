@@ -1991,6 +1991,351 @@
      "note": ""
     }
    ]
+  },
+  {
+   "id": "FUV",
+   "name_vi": "Trường Đại học Fulbright Việt Nam",
+   "name_en": "Fulbright University Vietnam",
+   "short": "Fulbright",
+   "type": "private",
+   "province": "TP. Hồ Chí Minh",
+   "cutoff_source": null,
+   "tuition_source": "https://fulbright.edu.vn/tuition-and-aid-tuition/",
+   "tuition_note": "467,600,000 VND a year for 2026-2027 (tentative), the same for every major; read as a search summary of the official page, which refuses automated reading. Majors from the 2024 admission booklet.",
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Khoa học máy tính",
+     "name_en": "Computer Science",
+     "field": "it",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      467600000,
+      467600000
+     ]
+    },
+    {
+     "code": null,
+     "name_vi": "Toán ứng dụng",
+     "name_en": "Applied Mathematics",
+     "field": "science",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      467600000,
+      467600000
+     ]
+    },
+    {
+     "code": null,
+     "name_vi": "Khoa học tích hợp",
+     "name_en": "Integrated Sciences",
+     "field": "science",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      467600000,
+      467600000
+     ]
+    },
+    {
+     "code": null,
+     "name_vi": "Kỹ thuật vì nhân sinh",
+     "name_en": "Human-Centered Engineering",
+     "field": "engineering",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      467600000,
+      467600000
+     ]
+    },
+    {
+     "code": null,
+     "name_vi": "Kinh tế học",
+     "name_en": "Economics",
+     "field": "business",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      467600000,
+      467600000
+     ]
+    },
+    {
+     "code": null,
+     "name_vi": "Tâm lý học",
+     "name_en": "Psychology",
+     "field": "social",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      467600000,
+      467600000
+     ]
+    },
+    {
+     "code": null,
+     "name_vi": "Nghiên cứu xã hội",
+     "name_en": "Social Studies",
+     "field": "social",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      467600000,
+      467600000
+     ]
+    },
+    {
+     "code": null,
+     "name_vi": "Lịch sử",
+     "name_en": "History",
+     "field": "social",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      467600000,
+      467600000
+     ]
+    },
+    {
+     "code": null,
+     "name_vi": "Văn học",
+     "name_en": "Literature",
+     "field": "social",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      467600000,
+      467600000
+     ]
+    },
+    {
+     "code": null,
+     "name_vi": "Việt Nam học",
+     "name_en": "Vietnam Studies",
+     "field": "social",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      467600000,
+      467600000
+     ]
+    },
+    {
+     "code": null,
+     "name_vi": "Nghiên cứu nghệ thuật và truyền thông",
+     "name_en": "Arts and Media Studies",
+     "field": "media",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      467600000,
+      467600000
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BUV",
+   "name_vi": "Trường Đại học Anh Quốc Việt Nam",
+   "name_en": "British University Vietnam",
+   "short": "BUV",
+   "type": "private",
+   "province": "Hưng Yên",
+   "cutoff_source": null,
+   "tuition_source": "https://cellphones.com.vn/sforum/hoc-phi-buv",
+   "tuition_note": "Secondhand: 2026 programme totals of 816,753,000 (BUV degree, 4 years), 1,235,952,000 (dual degree, 4 years) and 1,357,354,000 (University of London degree, 3 years), divided by the years. Which programme carries which degree is inferred from the 2027 price groups on the same page, so every figure is marked as an estimate. BUV's own pages refuse automated reading.",
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Khoa học máy tính (song bằng)",
+     "name_en": "Computer Science (dual degree)",
+     "field": "it",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      308988000,
+      308988000
+     ],
+     "tuition_estimate": true
+    },
+    {
+     "code": null,
+     "name_vi": "Khoa học trí tuệ nhân tạo và Khoa học dữ liệu",
+     "name_en": "AI and Data Science",
+     "field": "it",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      204188250,
+      204188250
+     ],
+     "tuition_estimate": true
+    },
+    {
+     "code": null,
+     "name_vi": "Khoa học dữ liệu và Phân tích kinh doanh",
+     "name_en": "Data Science and Business Analytics",
+     "field": "it",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 3,
+     "tuition_vnd_per_year": [
+      452451333,
+      452451333
+     ],
+     "tuition_estimate": true
+    },
+    {
+     "code": null,
+     "name_vi": "Kinh doanh và Quản lý",
+     "name_en": "Business and Management",
+     "field": "business",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 3,
+     "tuition_vnd_per_year": [
+      452451333,
+      452451333
+     ],
+     "tuition_estimate": true
+    },
+    {
+     "code": null,
+     "name_vi": "Tài chính",
+     "name_en": "Finance",
+     "field": "finance",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 3,
+     "tuition_vnd_per_year": [
+      452451333,
+      452451333
+     ],
+     "tuition_estimate": true
+    },
+    {
+     "code": null,
+     "name_vi": "Kế toán và Tài chính",
+     "name_en": "Accounting and Finance",
+     "field": "finance",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 3,
+     "tuition_vnd_per_year": [
+      452451333,
+      452451333
+     ],
+     "tuition_estimate": true
+    },
+    {
+     "code": null,
+     "name_vi": "Quản trị kinh doanh quốc tế",
+     "name_en": "International Business Management",
+     "field": "business",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      204188250,
+      204188250
+     ],
+     "tuition_estimate": true
+    },
+    {
+     "code": null,
+     "name_vi": "Marketing",
+     "name_en": "Marketing",
+     "field": "business",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      204188250,
+      204188250
+     ],
+     "tuition_estimate": true
+    },
+    {
+     "code": null,
+     "name_vi": "Truyền thông chuyên nghiệp",
+     "name_en": "Professional Communication",
+     "field": "media",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      204188250,
+      204188250
+     ],
+     "tuition_estimate": true
+    },
+    {
+     "code": null,
+     "name_vi": "Thiết kế đồ họa",
+     "name_en": "Graphic Design",
+     "field": "arts",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      204188250,
+      204188250
+     ],
+     "tuition_estimate": true
+    },
+    {
+     "code": null,
+     "name_vi": "Quản trị du lịch và khách sạn quốc tế",
+     "name_en": "International Tourism and Hospitality Management",
+     "field": "tourism",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      204188250,
+      204188250
+     ],
+     "tuition_estimate": true
+    }
+   ]
   }
  ],
  "tuition_fixes": [

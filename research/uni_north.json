@@ -5790,7 +5790,7 @@
    "province": "Hà Nội",
    "cutoff_source": null,
    "tuition_source": "https://admissions.vinuni.edu.vn/tuition-fee/undergraduate/",
-   "tuition_note": "AY 2026-2027 list price 815.85M VND/year (Nursing 349.65M). Every admitted student automatically gets a 35% subsidy for the whole program, so min = price after subsidy, max = list price. No fixed cutoff: admission is by holistic review.",
+   "tuition_note": "AY 2026-2027 list price 815.85M VND/year (Nursing 349.65M). Every admitted student automatically gets a 35% subsidy for the whole program, so a student pays 65% of the list price (530.3M; Nursing 227.3M). The figures below are list prices: the game takes off the 35% (extra.json, holistic). No fixed cutoff: admission is by holistic review.",
    "majors": [
     {
      "code": null,
@@ -5802,7 +5802,7 @@
      "scale": null,
      "years": 6,
      "tuition_vnd_per_year": [
-      530302500,
+      815850000,
       815850000
      ],
      "note": "No fixed cutoff: holistic review."
@@ -5817,7 +5817,7 @@
      "scale": null,
      "years": 4,
      "tuition_vnd_per_year": [
-      227272500,
+      349650000,
       349650000
      ],
      "note": "No fixed cutoff: holistic review."
@@ -5832,7 +5832,7 @@
      "scale": null,
      "years": 4,
      "tuition_vnd_per_year": [
-      530302500,
+      815850000,
       815850000
      ],
      "note": "No fixed cutoff: holistic review."
@@ -5847,7 +5847,7 @@
      "scale": null,
      "years": 4,
      "tuition_vnd_per_year": [
-      530302500,
+      815850000,
       815850000
      ],
      "note": "No fixed cutoff: holistic review. Program name not itemised on the pages read."
@@ -5862,7 +5862,7 @@
      "scale": null,
      "years": 4,
      "tuition_vnd_per_year": [
-      530302500,
+      815850000,
       815850000
      ],
      "note": "No fixed cutoff: holistic review. Program name not itemised on the pages read."
@@ -5877,7 +5877,7 @@
      "scale": null,
      "years": 4,
      "tuition_vnd_per_year": [
-      530302500,
+      815850000,
       815850000
      ],
      "note": "No fixed cutoff: holistic review."
@@ -5892,7 +5892,7 @@
      "scale": null,
      "years": 4,
      "tuition_vnd_per_year": [
-      530302500,
+      815850000,
       815850000
      ],
      "note": "No fixed cutoff: holistic review."
@@ -5907,7 +5907,7 @@
      "scale": null,
      "years": 4,
      "tuition_vnd_per_year": [
-      530302500,
+      815850000,
       815850000
      ],
      "note": "No fixed cutoff: holistic review."
@@ -5922,7 +5922,7 @@
      "scale": null,
      "years": 4,
      "tuition_vnd_per_year": [
-      530302500,
+      815850000,
       815850000
      ],
      "note": "No fixed cutoff: holistic review."

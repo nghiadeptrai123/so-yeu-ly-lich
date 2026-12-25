@@ -37,6 +37,19 @@ def P(s):
     n=pn(s)
     if n not in ix: raise SystemExit('prov? '+repr(s))
     return ix[n]
+# Decree 179/2026: which of the 15 groups a major belongs to. By MOET code when there is one, otherwise by name (estimate)
+STF=('it','electronics','engineering','science','construction')
+STN=[(r'^Công nghệ kỹ thuật|quản lý (dự án )?xây dựng|kinh tế xây dựng|xây dựng và quản lý|thông tin quản lý|thực phẩm|tích hợp$|nhân sinh|môi trường$|kinh tế và kinh doanh',None),(r'bán dẫn|vi mạch|vi điện tử','75202'),(r'công nghệ sinh học|sinh học ứng dụng|kỹ thuật sinh học','74202'),(r'^sinh học$','74201'),(r'^(?!công nghệ thông tin).*trí tuệ nhân tạo','74801'),(r'toán|khoa học dữ liệu|thống kê','74601'),(r'vật lý học|\bh[oó][áa] học','74401'),(r'khí tượng','74402'),
+ (r'an toàn thông tin|công nghệ thông tin','74802'),(r'máy tính|trí tuệ nhân tạo|phần mềm|hệ thống thông tin','74801'),(r'hạt nhân','75204'),(r'cơ khí|cơ điện tử|hàng không|ô tô|tàu thủy|chế tạo máy','75201'),(r'điện|điều khiển|viễn thông|y sinh','75202'),(r'xây dựng|cơ sở hạ tầng','75802')]
+def stem(o):
+    v=o['vi']; semi=1 if re.search('bán dẫn|vi mạch|vi điện tử',v,re.I) else 0; c=str(o['c'] or ''); g=None
+    if o['f'] not in STF: return None
+    if re.match(r'7\d{6}',c): g=c[:5]
+    else:
+        for rx,k in STN:
+            if re.search(rx,v,re.I): g=k; break
+    if g not in extra['stem']['cut']: return None
+    return g,1 if semi or g[:3] in('742','744','746') else 0
 # universities
 unis=[];seen=set();fix={x['id']:x for x in L('uni_more.json')['tuition_fixes']}
 YR=dict(medicine=6,pharmacy=5,engineering=4,electronics=4,construction=4.5,architecture=5)
@@ -57,7 +70,9 @@ for f in ['uni_north','uni_south','uni_more']:
                 b=TE.get(m['field'],28e6)*(1.6 if u['type']=='private' else 1); t=[b,b]; est=1
             sc=m.get('scale') or 30; cut=m['cutoff2026']; c30=None if cut is None else round(min(29.95,cut/sc*30),2)
             o=dict(c=m.get('code'),vi=m['name_vi'],en=m['name_en'],f=m['field'],cb=m.get('combos') or [],cut=cut,sc=sc,c30=c30,y=m.get('years') or YR.get(m['field'],4),t=[int(t[0]),int(t[1])])
-            if est: o['te']=1
+            if est or m.get('tuition_estimate'): o['te']=1
+            g=stem(o)
+            if g and u['type']!='armed': o['st'],o['sb']=g
             k=re.search(r'Cutoff by combo:\s*(.*)',m.get('note') or '')
             if k:
                 by={}
@@ -76,8 +91,6 @@ for f in ['uni_north','uni_south','uni_more']:
             if u['type']=='armed': o['f']='police' if u['id'] in('CSH','ANH') else 'military'
             maj.append(o)
         x=dict(id=u['id'],vi=nm,en=u['name_en'],sh=u.get('short') or u['id'],ty=u['type'],prov=P(u['province']),src=u.get('cutoff_source'),tsrc=u.get('tuition_source'),maj=maj)
-        if u['id']=='VIN': x['hard']=80
-        if u['id']=='RMU': x['hard']=60
         unis.append(x)
 # occupations
 LV=['fresher','junior','middle','senior','manager']
@@ -169,7 +182,7 @@ for c in sch['colleges']:
 F={}
 for d,t in((law,'law'),(st,'state'),(st2,'state'),(law2,'law'),(soc,'stat'),(sch,'school'),(extra,'law')):
     for f in d['facts']: F[f['id']]=dict(f,_t=f.get('t',t))
-WANT='intern_pay pit_brackets pit_deductions pit_lottery pit_family_exemption pit_real_estate_sale pit_only_home_exemption pit_shares pit_savings_interest base_salary regional_minimum_wage minimum_wage_2027 si_rates_private si_caps si_rates_civil_servant pension_formula retirement_age unemployment_benefit maternity_leave maternity_benefit paternity_leave childbirth_cash one_off_withdrawal social_pension hi_coverage hkd_threshold hkd_pit_rates hkd_vat_rates household_vat_base cit_rates cit_micro_exemption marriage_age children_number_free divorce_rules child_support military_age military_length military_deferral military_evasion ielts_fee lottery_south noxh_resale ev_registration military_discharge military_allowance drink_driving vape_ban driving_licence id_card social_housing_income social_housing_loan_policy_bank reg_tax_motorbike reg_tax_car export_korea_eps export_korea_eps_conditions export_japan export_taiwan export_germany_nursing penal_code_switch bribe_taking bribe_giving_threshold fraud_threshold tax_evasion_threshold theft_from_mar_2027 gambling gov_structure_2026 province_departments commune_structure central_cities recruit_conditions_art19 priority_points exam_round1 exam_round2 exam_ranking no_probation excellent_graduates salary_formula step_years over_frame public_duty_allowance_commune public_duty_allowance_other_levels leader_term leader_general_conditions title_standards post_rank_match commune_allowances allowance_province allowance_ministry_vu state_leader_salary ubnd_election ubnd_approval ministers_appointment pm_election senior_rank_no_fixed_years party_age_education party_admission_2026 election_ages na_election_2026_outsiders election_consultations election_votes_needed gift_rules asset_declaration no_private_business discipline_forms_2025 teacher_pay_scale_2026 teacher_allowance_by_level health_pay_scale medical_allowance_ordinary_ward officer_rank_pay army_promotion_years army_age_limits police_age_limits voluntary_si dependant_income_limit social_housing_home_rule reg_tax_house soldier_rank_allowance lecturer_pay_scale_2026 medical_allowance_2026 discipline_pay_step_delay life_expectancy sex_ratio_birth income_quintiles income_top income_provinces admission_rules stem_loan apartment_price deposit_rate mortgage_floating vnindex gold direct_hsg_quoc_gia medical_practice_months medical_licence_exam phd_rule master_rule grade10_hanoi_2026 grade10_hcm_2026 voc_free_trung_cap tutoring_rule interest_cap young_workers refuse_danger mlm_rule overtime_pay overtime_limits house_price_hanoi house_price_hcmc house_price_street flat_price_hcmc_districts flat_price_hanoi_rings flat_price_danang hkd_one_per_person pharmacy_owner clinic_lead karaoke_licence karaoke_excise listing_rules hose_merge inherit_ranks inherit_two_thirds inherit_refuse inherit_debts inherit_joint_property pit_inheritance_gift'.split()
+WANT='stem_scholarship stem_scholarship_cut merit_scholarship vinuni_scholarship vinuni_graduate rmit_scholarship fulbright_scholarship buv_scholarship sat_fee intern_pay pit_brackets pit_deductions pit_lottery pit_family_exemption pit_real_estate_sale pit_only_home_exemption pit_shares pit_savings_interest base_salary regional_minimum_wage minimum_wage_2027 si_rates_private si_caps si_rates_civil_servant pension_formula retirement_age unemployment_benefit maternity_leave maternity_benefit paternity_leave childbirth_cash one_off_withdrawal social_pension hi_coverage hkd_threshold hkd_pit_rates hkd_vat_rates household_vat_base cit_rates cit_micro_exemption marriage_age children_number_free divorce_rules child_support military_age military_length military_deferral military_evasion ielts_fee lottery_south noxh_resale ev_registration military_discharge military_allowance drink_driving vape_ban driving_licence id_card social_housing_income social_housing_loan_policy_bank reg_tax_motorbike reg_tax_car export_korea_eps export_korea_eps_conditions export_japan export_taiwan export_germany_nursing penal_code_switch bribe_taking bribe_giving_threshold fraud_threshold tax_evasion_threshold theft_from_mar_2027 gambling gov_structure_2026 province_departments commune_structure central_cities recruit_conditions_art19 priority_points exam_round1 exam_round2 exam_ranking no_probation excellent_graduates salary_formula step_years over_frame public_duty_allowance_commune public_duty_allowance_other_levels leader_term leader_general_conditions title_standards post_rank_match commune_allowances allowance_province allowance_ministry_vu state_leader_salary ubnd_election ubnd_approval ministers_appointment pm_election senior_rank_no_fixed_years party_age_education party_admission_2026 election_ages na_election_2026_outsiders election_consultations election_votes_needed gift_rules asset_declaration no_private_business discipline_forms_2025 teacher_pay_scale_2026 teacher_allowance_by_level health_pay_scale medical_allowance_ordinary_ward officer_rank_pay army_promotion_years army_age_limits police_age_limits voluntary_si dependant_income_limit social_housing_home_rule reg_tax_house soldier_rank_allowance lecturer_pay_scale_2026 medical_allowance_2026 discipline_pay_step_delay life_expectancy sex_ratio_birth income_quintiles income_top income_provinces admission_rules stem_loan apartment_price deposit_rate mortgage_floating vnindex gold direct_hsg_quoc_gia medical_practice_months medical_licence_exam phd_rule master_rule grade10_hanoi_2026 grade10_hcm_2026 voc_free_trung_cap tutoring_rule interest_cap young_workers refuse_danger mlm_rule overtime_pay overtime_limits house_price_hanoi house_price_hcmc house_price_street flat_price_hcmc_districts flat_price_hanoi_rings flat_price_danang hkd_one_per_person pharmacy_owner clinic_lead karaoke_licence karaoke_excise listing_rules hose_merge inherit_ranks inherit_two_thirds inherit_refuse inherit_debts inherit_joint_property pit_inheritance_gift'.split()
 src=[]
 for w in WANT:
     if w not in F: print('missing fact',w); continue
@@ -183,7 +196,7 @@ SF={f['id']:f['value'] for f in soc['facts']}; nat=SF['income_quintiles']['natio
 tv=F['income_top']['value']; tail=math.log(tv['top1']/tv['top10'])/math.log(0.1); share=lambda p: tv['top10']*(p/10)**tail
 band=lambda a,b: round((share(a)-(share(b) if b else 0))/(a-b)*nat['average'],-6)
 eco=dict(intern=F['intern_pay']['value'],q=[nat['q%d'%i] for i in range(1,6)]+[band(5,1),band(1,0.1),band(0.1,0)],natInc=nat['average'],depNom=SF['deposit_rate']['counter_12m_mean']/100,homeNom=SF['mortgage_floating']['pct_year'][0]/100)
-dump('misc.json',[dict(names=names),dict(mort=mort),dict(exam=ex),dict(state=state),dict(eco=eco)])
+dump('misc.json',[dict(names=names),dict(mort=mort),dict(exam=ex),dict(state=state),dict(eco=eco),dict(hol={k:v for k,v in extra['holistic'].items() if k[0]!='_'}),dict(stem={k:v for k,v in extra['stem'].items() if k[0]!='_'})])
 print(len(unis),sum(len(u['maj']) for u in unis),len(occ),len(emp),len(src),len(gif),len(high),len(col))
 for o in occ:
     if o['id'] in('software','it_support','ui_ux_designer','factory_worker','ai_data','pilot','doctor','garment_worker','hr'): print(o['id'],{k:[a/1e6 for a in v] for k,v in o['pay'].items()},o.get('est'))
