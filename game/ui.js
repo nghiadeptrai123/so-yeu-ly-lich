@@ -114,8 +114,12 @@
 
   /* ---------- actions ---------- */
   const on = UI.on;
-  function begin(o) { UI.S = SY.create(o); UI.pan = UI.res = null; UI.allYears = false; UI.scr = {}; UI.w = null; lastMain = ''; UI.save(); UI.draw(); }
-  const settle = () => { const S = UI.S; if (S && !S.alive) { bury(S); UI.pan = null; } UI.save(); UI.draw(); if (S && S.alive) { const l = document.querySelector('.feed .yr:last-child'); if (l) { const y = l.getBoundingClientRect().top + window.scrollY - document.querySelector('.top').offsetHeight - 4; window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } } };
+  /* which random questions came up in which life, so that a new life starts with ones the player has not met lately */
+  const evs = () => Object.assign({ n: 0, e: {} }, store.get('ev') || {});
+  function noted(S) { const v = evs(); let ch = 0; for (const id in S.seen) { const e = SY.EV[id]; if (e && !e.milestone && v.e[id] !== v.n) { v.e[id] = v.n; ch = 1; } } if (ch) store.set('ev', v); }
+  function fresh() { const v = evs(), old = {}; v.n++; for (const id in v.e) if (v.n - v.e[id] <= 3) old[id] = v.n - v.e[id]; store.set('ev', v); return old; }
+  function begin(o) { UI.S = SY.create(Object.assign({ old: fresh() }, o)); UI.pan = UI.res = null; UI.allYears = false; UI.scr = {}; UI.w = null; lastMain = ''; UI.save(); UI.draw(); }
+  const settle = () => { const S = UI.S; if (S) noted(S); if (S && !S.alive) { bury(S); UI.pan = null; } UI.save(); UI.draw(); if (S && S.alive) { const l = document.querySelector('.feed .yr:last-child'); if (l) { const y = l.getBoundingClientRect().top + window.scrollY - document.querySelector('.top').offsetHeight - 4; window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } } };
   Object.assign(on, {
     rand: () => begin({}), cont: () => { UI.S = store.get('save'); UI.draw(); },
     fsex: v => { UI.form.sex = v; UI.draw(); }, fq: v => { UI.form.q = +v; UI.draw(); },

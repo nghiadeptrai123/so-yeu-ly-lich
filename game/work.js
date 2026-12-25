@@ -46,6 +46,21 @@
   const PAYK = 0.78; SY.PAYK = PAYK;
   /* hệ số lương theo địa phương so với Hà Nội và TP.HCM, nơi lấy số liệu tuyển dụng (ước tính) */
   SY.payK = P => P.big ? 1 : P.city ? 0.82 : 0.7;
+  /* một tin tuyển: nghề o ở doanh nghiệp e (null là cơ sở địa phương) */
+  function offer(S, o, e) {
+    const D = SY.D, deg = SY.topDeg(S);
+    const loc = e === null ? S.me.p : D.emp[e].prov;
+    const P = D.prov[loc];
+    const lv = Math.min(lvOf(S.xp[o.id] || 0), (S.top || {})[o.id] === undefined ? 1 : S.top[o.id]), rg = range(o, lv); if (!rg) return null;
+    const [lo, hi] = rg.r, k = e === null ? 0.95 : { fdi: 1.05, private: 1, soe: 0.97 }[D.emp[e].k] || 1;
+    const pr = deg && deg.pr !== undefined && lv <= 1 ? 0.94 + deg.pr * 0.14 : 1;
+    const rp = e === null ? 1 : D.emp[e].rp || 1, est = (o.est || []).includes(rg.lv) || (e !== null && !!D.emp[e].gk) || rp !== 1;
+    let gross = (lo + (hi - lo) * (0.05 + rnd(S) * 0.55)) * PAYK * k * pr * rp * (SY.payK(P));
+    gross = Math.max(LAW.minWage[P.zone - 1] * (['none', 'thpt'].includes(o.ed) ? 1.02 : 1.12), gross);
+    gross = Math.round(gross / 1e5) * 1e5;
+    const diff = (gross / PAYK / pr / k / rp - lo) / Math.max(1, hi - lo);
+    return { o: D.occ.indexOf(o), e, prov: loc, lv: rg.lv, gross, est, rp, diff: clamp(diff, 0, 1), k: e === null ? 'private' : D.emp[e].k };
+  }
   /* Bảng tuyển dụng của năm */
   SY.makeBoard = function (S) {
     if (!SY.canWork(S)) return [];
@@ -65,18 +80,8 @@
       const o = wpick(S, occs, wt); if (!o) break;
       const emps = D.empBy[o.id] || [];
       const e = emps.length ? wpick(S, emps, i => { const x = D.emp[i]; if (x.k === 'unit' || (MEDIC.includes(o.id) && !SY.medEmp(x))) return 0; const here = x.prov === S.me.p, home = x.prov === S.me.bp; return (here ? 5 : home ? 3 : D.prov[x.prov] && D.prov[x.prov].big ? 1.6 : 0.6) * (out.some(b => b.e === i) ? 0.1 : 1); }) : null;
-      const loc = e === null ? S.me.p : D.emp[e].prov;
-      const P = D.prov[loc];
-      const lv = Math.min(lvOf(S.xp[o.id] || 0), (S.top || {})[o.id] === undefined ? 1 : S.top[o.id]), rg = range(o, lv); if (!rg) { guard += 3; continue; }
-      const [lo, hi] = rg.r, k = e === null ? 0.95 : { fdi: 1.05, private: 1, soe: 0.97 }[D.emp[e].k] || 1;
-      const pr = deg && deg.pr !== undefined && lv <= 1 ? 0.94 + deg.pr * 0.14 : 1;
-      const rp = e === null ? 1 : D.emp[e].rp || 1, est = (o.est || []).includes(rg.lv) || (e !== null && !!D.emp[e].gk) || rp !== 1;
-      let gross = (lo + (hi - lo) * (0.05 + rnd(S) * 0.55)) * PAYK * k * pr * rp * (SY.payK(P));
-      gross = Math.max(LAW.minWage[P.zone - 1] * (['none', 'thpt'].includes(o.ed) ? 1.02 : 1.12), gross);
-      gross = Math.round(gross / 1e5) * 1e5;
-      const diff = (gross / PAYK / pr / k / rp - lo) / Math.max(1, hi - lo);
-      used[o.id] = (used[o.id] || 0) + 1;
-      out.push({ o: D.occ.indexOf(o), e, prov: loc, lv: rg.lv, gross, est, rp, diff: clamp(diff, 0, 1), k: e === null ? 'private' : D.emp[e].k });
+      const x = offer(S, o, e); if (!x) { guard += 3; continue; }
+      used[o.id] = (used[o.id] || 0) + 1; out.push(x);
     }
     S.board = { y: S.age, l: out.sort((a, b) => b.gross - a.gross) };
     return S.board.l;
@@ -96,6 +101,17 @@
     if (o.id === 'pilot') return clamp(p * 0.05, 0.005, 0.04);
     if (o.id === 'flight_attendant') p -= 0.35;
     return clamp(p, 0.05, 0.96);
+  };
+  /* hỏi thẳng một công ty: mỗi năm một nơi, có vị trí hợp thì thêm vào đầu bảng */
+  SY.askable = S => SY.D.emp.map((e, i) => i).filter(i => SY.D.emp[i].k !== 'unit' && SY.D.emp[i].occ.length);
+  SY.askEmp = function (S, i) {
+    const D = SY.D, E = D.emp[i]; if (!E || E.k === 'unit' || !SY.canWork(S) || S.yr.ask) return null;
+    const l = SY.makeBoard(S), oc = E.occ.map(id => D.occ.find(o => o.id === id)).filter(o => o && !o.off && qualifies(S, o) && !(MEDIC.includes(o.id) && !SY.medEmp(E)));
+    S.yr.ask = 1;
+    const deg = SY.topDeg(S), o = oc.length ? wpick(S, oc, o => (S.xp[o.id] ? 8 : 1) * (deg && o.f.includes(deg.f) ? 6 : 1)) : null, x = o && offer(S, o, i);
+    if (!x) return { ok: false, t: X('{e} chưa có vị trí nào hợp với bằng cấp và kinh nghiệm của bạn.', '{e} has nothing that fits your qualifications and experience yet.', { e: SY.empName({ e: i }) }) };
+    x.ask = 1; l.unshift(x);
+    return { ok: true, t: X('{e} đang cần người làm {o}. Tin tuyển nằm ở đầu bảng.', '{e} is looking for someone: {o}. The opening is at the top of the board.', { e: SY.empName({ e: i }), o: [o.vi, o.en] }) };
   };
   SY.applyJob = function (S, i) {
     const b = SY.makeBoard(S)[i]; if (!b || b.done || S.q.length) return null;

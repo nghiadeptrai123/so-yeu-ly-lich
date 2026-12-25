@@ -93,7 +93,7 @@
       xp: {}, hist: [], posts: [],
       si: { y: 0, sum: 0, un: 0, unBase: 0 },
       rel: [], fl: {}, seen: {}, last: {}, yr: {}, log: [], q: [], board: null,
-      tot: { gross: 0, tax: 0, ins: 0, pens: 0, edu: 0 }, ach: [] };
+      tot: { gross: 0, tax: 0, ins: 0, pens: 0, edu: 0 }, ach: [], old: opt.old || {} };
     S.seed = S.r;
     const sex = opt.sex || (chance(S, SY.BOY) ? 'M' : 'F');
     const prov = opt.prov !== undefined && opt.prov !== null ? opt.prov : D.prov.indexOf(wpick(S, D.prov, p => p.pop));

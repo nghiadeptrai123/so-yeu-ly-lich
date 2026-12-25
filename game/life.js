@@ -92,7 +92,7 @@
     const v = f => typeof f === 'function' ? f(S, g, p) : f;
     if (ev.ui) return { ui: ev.ui, id: q.id, p, title: v(ev.t), text: v(ev.d) };
     const cs = v(ev.c).filter(c => !c.if || c.if(S, g, p));
-    return { id: q.id, p, cat: ev.cat, title: v(ev.t), text: v(ev.d), law: v(ev.law), choices: cs.map(c => ({ label: v(c.l), sub: v(c.s), off: c.off ? c.off(S, g, p) : false })), _c: cs };
+    return { id: q.id, p, cat: ev.cat, title: v(ev.t), text: v(ev.d), law: v(ev.law), choices: cs.map(c => ({ label: (l => /\{/.test(l[0] + l[1]) ? SY.X(l[0], l[1], p) : l)(v(c.l)), sub: v(c.s), off: c.off ? c.off(S, g, p) : false })), _c: cs };
   }
   function choose(S, i) {
     const v = view(S);
@@ -307,6 +307,8 @@
     if (ev.max && (S.seen[ev.id] || 0) >= ev.max) return false;
     return !ev.when || !!ev.when(S, g);
   }
+  /* câu chưa gặp được ưu tiên: đã gặp trong đời này thì hiếm khi quay lại, S.old ghi câu đó đã gặp cách đây mấy đời, càng gần càng ít khi gặp lại */
+  const evw = (S, g, e) => (typeof e.w === 'function' ? e.w(S, g) : e.w || 1) * (S.seen[e.id] ? 0.04 : 1) * (S.old && S.old[e.id] ? [1, 0.04, 0.12, 0.35][S.old[e.id]] || 1 : 1);
   function randomEvents(S) {
     const g = G(S);
     /* sự kiện đã hẹn trước */
@@ -322,11 +324,11 @@
     n = Math.min(n, room);
     for (let i = 0; i < n; i++) {
       const left = act.filter(e => !S.q.some(q => q.id === e.id));
-      const ev = wpick(S, left, e => (typeof e.w === 'function' ? e.w(S, g) : e.w || 1));
+      const ev = wpick(S, left, e => evw(S, g, e));
       if (ev) enqueue(S, ev.id);
     }
     if (pas.length && chance(S, 0.5)) {
-      const ev = wpick(S, pas, e => (typeof e.w === 'function' ? e.w(S, g) : e.w || 1));
+      const ev = wpick(S, pas, e => evw(S, g, e));
       if (ev) {
         S.seen[ev.id] = (S.seen[ev.id] || 0) + 1; S.last[ev.id] = S.age;
         const t = ev.f(S, g, ev.p ? ev.p(S, g) : {});

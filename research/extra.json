@@ -376,5 +376,8 @@
   },
   "street_k": 1.7,
   "land_k": 0.8
- }
+ },
+ "employers": [
+  {"name": "Walt Disney Việt Nam", "name_en": "Walt Disney Vietnam", "kind": "fdi", "sector": "giải trí, hàng tiêu dùng", "hq_province": "TP. Hồ Chí Minh", "occupations": ["marketing", "ecommerce", "production_supervisor"], "note": "Disney Careers lists a Ho Chi Minh City opening (Quality Assurance Analyst, Consumer Products, dated 11 Nov 2026) and earlier a retail and commercial marketing internship. The mapping to game occupations is a design choice.", "source_url": "https://www.disneycareers.com/en/location/ho-chi-minh-city-ho-chi-minh-vietnam-jobs/391/1562822-1580578-1566083/4"}
+ ]
 }

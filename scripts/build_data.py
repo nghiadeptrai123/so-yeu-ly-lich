@@ -112,7 +112,7 @@ for o in jobs['occupations']:
     if i in('delivery_driver','farmer','fisher'): x['gig']=1
     occ.append(x)
 ids={o['id'] for o in occ}
-TOP=r"Samsung|Intel|LG |Viettel|Vietcombank|Techcombank|Unilever|Nestl|Deloitte|PwC|KPMG|EY |Shopee|Grab|HSBC|Petrovietnam|AstraZeneca|Huawei|L'Oréal|Coherent|FPT|VNG|Vinamilk|Four Seasons|UOB|Fulbright|OPSWAT|MoMo|Bosch|Toyota"
+TOP=r"Samsung|Intel|LG |Viettel|Vietcombank|Techcombank|Unilever|Nestl|Deloitte|PwC|KPMG|EY |Shopee|Grab|HSBC|Petrovietnam|AstraZeneca|Huawei|L'Oréal|Coherent|FPT|VNG|Vinamilk|Four Seasons|UOB|Fulbright|OPSWAT|MoMo|Bosch|Toyota|Disney"
 HI=r'Vin|BIDV|VPBank|ACB|MB\)|Hòa Phát|EVN|VNPT|Petrolimex|ACV|Vietnam Airlines|Vietjet|Masan|Coca|Pepsi|Carlsberg|Mondelez|AIA|Manulife|Danone|Beiersdorf|Tân Cảng|Agribank|Coteccons|THACO|Honda|Canon|HDBank|TPBank|SSI|Foxconn|Fushan|Wistron|LITEON|FedEx|DEEP|KMS|NashTech|MobiFone|CMC|AEON|PNJ|G-Group|Green SM'
 emp=[]
 def add(n,en,k,sec,hq,oc,src,gk):
@@ -135,6 +135,8 @@ MORE=[('Samsung Electronics Việt Nam','fdi','điện tử','Bắc Ninh',FAC+['
 ('MobiFone','soe','viễn thông',H,['software','devops_security','electronics','sales','customer_service','accountant']),('Vietnam Post','soe','bưu chính',H,['delivery_driver','warehouse_staff','logistics','customer_service','accountant','truck_driver']),
 ('Đài Truyền hình Việt Nam (VTV)','unit','truyền hình',H,['journalist','graphic_designer']),('Đài Tiếng nói Việt Nam (VOV)','unit','phát thanh',H,['journalist'])]
 for n,k,sec,hq,oc in MORE: add(n,n,k,sec,hq,oc,None,1)
+# new employers go after this line: saves store an employer by its number
+for e in extra['employers']: add(e['name'],e['name_en'],e['kind'],e['sector'],e['hq_province'],e['occupations'],e['source_url'],0)
 # misc
 names=dict(sur=soc['names']['surnames'],M=soc['names']['male'],F=soc['names']['female'])
 mort={k:[[r['age_from'],r['age_to'] or 110,r['q']] for r in soc['mortality'][v]] for k,v in(('M','male'),('F','female'))}

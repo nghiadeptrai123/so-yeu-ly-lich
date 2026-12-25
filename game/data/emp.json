@@ -155,5 +155,6 @@
 {"n":"MobiFone","en":"MobiFone","k":"soe","sec":"viễn thông","prov":0,"occ":["software","devops_security","electronics","sales","customer_service","accountant"],"rp":1.1,"src":null,"gk":1},
 {"n":"Vietnam Post","en":"Vietnam Post","k":"soe","sec":"bưu chính","prov":0,"occ":["delivery_driver","warehouse_staff","logistics","customer_service","accountant","truck_driver"],"rp":1.0,"src":null,"gk":1},
 {"n":"Đài Truyền hình Việt Nam (VTV)","en":"Đài Truyền hình Việt Nam (VTV)","k":"unit","sec":"truyền hình","prov":0,"occ":["journalist","graphic_designer"],"rp":1.0,"src":null,"gk":1},
-{"n":"Đài Tiếng nói Việt Nam (VOV)","en":"Đài Tiếng nói Việt Nam (VOV)","k":"unit","sec":"phát thanh","prov":0,"occ":["journalist"],"rp":1.0,"src":null,"gk":1}
+{"n":"Đài Tiếng nói Việt Nam (VOV)","en":"Đài Tiếng nói Việt Nam (VOV)","k":"unit","sec":"phát thanh","prov":0,"occ":["journalist"],"rp":1.0,"src":null,"gk":1},
+{"n":"Walt Disney Việt Nam","en":"Walt Disney Vietnam","k":"fdi","sec":"giải trí, hàng tiêu dùng","prov":27,"occ":["marketing","ecommerce","production_supervisor"],"rp":1.22,"src":"https://www.disneycareers.com/en/location/ho-chi-minh-city-ho-chi-minh-vietnam-jobs/391/1562822-1580578-1566083/4","gk":0}
 ]

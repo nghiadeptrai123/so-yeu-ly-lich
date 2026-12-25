@@ -22,12 +22,12 @@
     c(['Giữ nguyên, tắt ứng dụng', 'Hold and close the app'], { joy: -3, iq: 1 }, ['Bạn xóa ứng dụng khỏi màn hình chính. Cây ngoài hiên được tưới đều hơn.', 'You take the app off your home screen. The plants on the porch get watered more often.']),
     c(['Bán hết', 'Sell everything'], { joy: 2 }, null, { f: S => X('Bạn bán hết, cầm về {v}. Đêm đó ngủ được, sáng ra lại mở bảng giá.', 'You sell it all for {v}. You sleep that night, then check prices in the morning.', { v: M(sellAll(S, 1)) }) }),
     c(['Mua thêm quỹ chỉ số bằng nửa tiền mặt', 'Put half your cash in the index fund'], { joy: -2 }, null, { off: S => S.cash < 1e7, f: S => { const v = Math.floor(S.cash / 2); SY.invest(S, 'stock', v); return X('Bạn mua thêm {v} khi ai cũng bán. Chưa biết là gan hay liều.', 'You buy {v} more while everyone sells. Brave or foolish, time will tell.', { v: M(v) }); } })],
-    { when: S => free(S) && !!S.mk && S.mk.stock < -0.2 && own(S) > 3e7, w: 9, max: 3, cd: 6, p: S => ({ p: Math.round(-S.mk.stock * 100), v: M(own(S)) }) });
+    { when: S => free(S) && !!S.mk && S.mk.stock < -0.2 && own(S) > 3e7, w: 9, max: 2, cd: 15, p: S => ({ p: Math.round(-S.mk.stock * 100), v: M(own(S)) }) });
   E('k_bung', 'money', [19, 85], ['Ai cũng là chuyên gia', 'Everyone is an expert'], ['Thị trường tăng {p}% trong một năm. Đồng nghiệp, tài xế và cả bác bảo vệ đều khoe danh mục.', 'The market is up {p}% in a year. Colleagues, drivers and the security guard all show off their portfolios.'], [
     c(['Chốt lời một nửa', 'Sell half and bank the gain'], { joy: 5 }, null, { off: S => own(S) < 1e6, f: S => X('Bạn bán một nửa, thu về {v}. Nửa còn lại để dành cho cảm giác hồi hộp.', 'You sell half for {v}. The other half is for the thrill.', { v: M(sellAll(S, 0.5)) }) }),
     c(['Dồn hết tiền mặt vào quỹ chỉ số', 'Put all your cash in the index fund'], { joy: 3 }, null, { x: 1, off: S => S.cash < 1e7, f: S => { const v = S.cash; SY.invest(S, 'stock', v); return X('Bạn dồn {v} vào. Bác bảo vệ gật gù khen có tầm nhìn.', 'You put in {v}. The security guard nods at your vision.', { v: M(v) }); } }),
     c(['Không đổi gì', 'Change nothing'], { joy: 1 }, ['Bạn uống hết cốc trà đá và về làm việc tiếp.', 'You finish your iced tea and go back to work.'])],
-    { when: S => free(S) && !!S.mk && S.mk.stock > 0.3 && S.cash + own(S) > 3e7, w: 7, max: 3, cd: 6, p: S => ({ p: Math.round(S.mk.stock * 100) }) });
+    { when: S => free(S) && !!S.mk && S.mk.stock > 0.3 && S.cash + own(S) > 3e7, w: 7, max: 2, cd: 15, p: S => ({ p: Math.round(S.mk.stock * 100) }) });
 
   /* ---------- running a business ---------- */
   E('b_donlon', 'work', [22, 68], ['Đơn hàng quá lớn', 'An order too big'], ['Một khách muốn đặt gấp ba lượng bình thường của {biz}, giao trong một tháng.', 'A customer wants three times what your {biz} normally delivers, within a month.'], [
