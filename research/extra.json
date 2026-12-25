@@ -159,6 +159,69 @@
    "doc": "MOSO, quý II/2026",
    "source_url": "https://moso.vn/nha-rieng-nha-pho-tphcm-giam-gia-co-hoi-mua-hay-gia-ao-szj6fc",
    "confidence": "medium"
+  },
+  {
+   "id": "hkd_one_per_person",
+   "t": "law",
+   "text_vi": "Mỗi cá nhân chỉ được đăng ký một hộ kinh doanh trên toàn quốc, nhưng được góp vốn, mua cổ phần trong doanh nghiệp với tư cách cá nhân. Một hộ có thể có nhiều địa điểm kinh doanh.",
+   "text_en": "Each person may register only one household business nationwide but may also hold shares in companies. One household business may have several locations.",
+   "doc": "Nghị định 168/2025/NĐ-CP, Điều 83",
+   "source_url": "https://legalzone.vn/wp-content/uploads/legal-sources/import-export-origin/nghi-dinh-168-2025-nd-cp-dang-ky-doanh-nghiep-phan-2.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "pharmacy_owner",
+   "t": "law",
+   "text_vi": "Người phụ trách chuyên môn của nhà thuốc phải có bằng dược sĩ đại học và 2 năm thực hành.",
+   "text_en": "The person in charge of a pharmacy must hold a university pharmacy degree and have 2 years of practice.",
+   "doc": "Luật Dược, Điều 18, văn bản hợp nhất 208/VBHN-VPQH",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/208-vbhn-vpqh.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "clinic_lead",
+   "t": "law",
+   "text_vi": "Người chịu trách nhiệm chuyên môn của phòng khám phải hành nghề toàn thời gian tại đó và đã hành nghề ít nhất 36 tháng.",
+   "text_en": "The practitioner in charge of a clinic must work there full time and have at least 36 months of practice.",
+   "doc": "Nghị định 96/2023/NĐ-CP",
+   "source_url": "https://baolamdong.vn/dieu-kien-mo-phong-kham-tu-nhan-423917.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "karaoke_licence",
+   "t": "law",
+   "text_vi": "Kinh doanh karaoke vẫn thuộc danh mục 142 ngành, nghề kinh doanh có điều kiện từ 1/7/2026.",
+   "text_en": "Karaoke is still on the list of 142 conditional business lines from 1 July 2026.",
+   "doc": "Nghị quyết 66.17/2026/NQ-CP",
+   "source_url": "https://luatvietan.vn/danh-muc-nganh-nghe-kinh-doanh-co-dieu-kien.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "karaoke_excise",
+   "t": "law",
+   "text_vi": "Dịch vụ karaoke chịu thuế tiêu thụ đặc biệt 30%.",
+   "text_en": "Karaoke services pay 30% excise tax.",
+   "doc": "Luật Thuế tiêu thụ đặc biệt 66/2025/QH15",
+   "source_url": "https://luatminhkhue.vn/van-ban/luat-thue-tieu-thu-dac-biet-nam-2025.aspx",
+   "confidence": "medium"
+  },
+  {
+   "id": "listing_rules",
+   "t": "law",
+   "text_vi": "Muốn niêm yết, công ty cổ phần cần vốn điều lệ đã góp từ 30 tỷ đồng, có lãi hai năm liền trước, lợi nhuận trên vốn chủ sở hữu năm gần nhất từ 5%, không có lỗ lũy kế và ít nhất 15% cổ phiếu do cổ đông nhỏ nắm giữ.",
+   "text_en": "To list, a joint stock company needs paid-in capital of at least 30bn VND, two profitable years in a row, a return on equity of at least 5% in the latest year, no accumulated losses, and at least 15% of shares held by small investors.",
+   "doc": "Nghị định 155/2020/NĐ-CP, sửa đổi bởi Nghị định 245/2025/NĐ-CP",
+   "source_url": "https://www.dnse.com.vn/hoc/dieu-kien-de-niem-yet-tren-cac-san-chung-khoan",
+   "confidence": "medium"
+  },
+  {
+   "id": "hose_merge",
+   "t": "law",
+   "text_vi": "Từ 28/12/2026, toàn bộ cổ phiếu niêm yết trên sàn Hà Nội chuyển về Sở Giao dịch Chứng khoán TP.HCM, dùng chung biên độ 7% một phiên.",
+   "text_en": "From 28 December 2026 all shares listed in Hanoi move to the Ho Chi Minh City exchange, with one daily price limit of 7%.",
+   "doc": "Thông tư 139/2025 của Bộ Tài chính; Báo Pháp luật Việt Nam, 23/12/2026",
+   "source_url": "https://doanhnhan.baophapluat.vn/gan-300-co-phieu-hnx-chuyen-sang-hose-tu-ngay-28-12-bien-do-giam-con-7-va-dung-tinh-hnx-index.html",
+   "confidence": "high"
   }
  ],
  "cutoff_spot_check": {

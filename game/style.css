@@ -110,3 +110,12 @@ a { color: var(--ink); }
 .kv dt.tot { margin-right: -14px; }
 .idle { margin: 14px 0 8px 32px; padding: 14px; background: var(--card); border: 1px solid var(--edge); border-radius: 14px; } .idle p { margin: 0 0 10px; }
 .form h1 { padding-bottom: 10px; }
+
+/* ---- exchange ---- */
+.spark { width: 64px; height: 26px; flex: none; } .spark path, .chart .ln { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; } .spark path { stroke-width: 1.5; }
+.px { flex: none; min-width: 74px; text-align: right; font-size: 14px; } .px b { display: block; font-size: 15px; }
+.chart .plot { position: relative; height: 130px; touch-action: pan-y; cursor: crosshair; } .chart .plot svg { display: block; width: 100%; height: 100%; overflow: visible; } .chart .gl { stroke: var(--edge); stroke-width: 1; vector-effect: non-scaling-stroke; fill: none; }
+.chart .yl, .chart .xl { display: flex; justify-content: space-between; font-size: 13px; color: var(--mut); font-variant-numeric: tabular-nums; } .chart .seg { margin-bottom: 8px; }
+.chart .cx { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--mut); } .chart .dt { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--card); }
+.chart .tip { position: absolute; top: -6px; padding: 3px 8px; border-radius: 8px; background: var(--card); border: 1px solid var(--edge); font-size: 13px; white-space: nowrap; pointer-events: none; }
+.chart [hidden] { display: none; } .chart summary { min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; } .chart details .kv { max-height: 220px; overflow-y: auto; }

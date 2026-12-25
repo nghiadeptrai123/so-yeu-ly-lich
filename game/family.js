@@ -77,7 +77,7 @@
     const half = v => Math.round(v / 2);
     if (sp.reg !== false) {
       S.cash = S.cash > 0 ? half(S.cash) : S.cash;
-      for (const k of ['dep', 'stock', 'gold']) S.inv[k] = half(S.inv[k]);
+      for (const k of ['dep', 'stock', 'gold']) S.inv[k] = half(S.inv[k]); SY.halveShares(S);
       const hs = S.assets.filter(SY.isProp);
       if (hs.length) { const debt = S.loans.filter(l => l.k === 'home' || l.k === 'noxh').reduce((s, l) => s + l.bal, 0); S.cash += half(hs.reduce((s, h) => s + h.v, 0) - debt); S.assets = S.assets.filter(a => !SY.isProp(a)); S.loans = S.loans.filter(l => l.k !== 'home' && l.k !== 'noxh'); }
     }

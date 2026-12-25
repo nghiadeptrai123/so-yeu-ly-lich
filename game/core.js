@@ -48,6 +48,9 @@
   const full = v => (v < 0 ? '-' : '') + group(v, '.') + ' ₫';
   const num = (v, d = 1) => { const x = trim(Number(v).toFixed(d)); return [x.replace('.', ','), x]; };
 
+  /* số nguyên có dấu ngăn hàng nghìn */
+  SY.grp = n => { const s = String(Math.round(n)); return [s.replace(/\B(?=(\d{3})+$)/g, '.'), s.replace(/\B(?=(\d{3})+$)/g, ',')]; };
+
   /* ---------- people ---------- */
   const FALLBACK = {
     sur: [['Nguyễn', 38], ['Trần', 11], ['Lê', 9.5], ['Phạm', 7], ['Hoàng', 5], ['Phan', 4.5], ['Vũ', 3.9], ['Đặng', 2.1], ['Bùi', 2], ['Đỗ', 1.4], ['Hồ', 1.3], ['Ngô', 1.3], ['Dương', 1], ['Lý', 0.5]],

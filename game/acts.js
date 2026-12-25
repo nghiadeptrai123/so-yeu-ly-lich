@@ -186,7 +186,7 @@
   };
 
   /* ---------- investing ---------- */
-  SY.INV = { dep: ['Tiết kiệm ngân hàng', 'Bank deposit'], stock: ['Cổ phiếu', 'Shares'], gold: ['Vàng', 'Gold'] };
+  SY.INV = { dep: ['Tiết kiệm ngân hàng', 'Bank deposit'], stock: ['Quỹ chỉ số', 'Index fund'], gold: ['Vàng', 'Gold'] };
   /* amt > 0: chuyển tiền mặt vào; amt < 0: rút ra. Bán cổ phiếu nộp 0,1% giá bán; lãi tiền gửi được miễn thuế */
   SY.invest = function (S, k, amt) {
     amt = Math.round(amt); if (!SY.INV[k] || S.age < 18 || !amt) return null;
@@ -213,13 +213,5 @@
     S.yr['ab_' + c] = 1;
     if (!chance(S, o.p)) { S.st.joy = clamp(S.st.joy - 3); const t = X('Bạn trượt đợt tuyển đi {n}.', 'You are not selected for {n}.', { n: o.D.t }); log(S, t, 'work'); return { t }; }
     SY.goAbroad(S, c); return { ok: true, t: S.log[S.log.length - 1].i.slice(-1)[0].t };
-  };
-  SY.bizList = function (S, kind) {
-    const L = kind === 'hkd' ? SY.BIZ : SY.CO, k = SY.costK(S.me.p), why = [];
-    if (S.age < 18) why.push(['Cần đủ 18 tuổi', 'You must be 18']);
-    if (S.biz) why.push(['Bạn đang có cơ sở kinh doanh', 'You already run a business']);
-    if (S.job && ['civil', 'army', 'police'].includes(S.job.k)) why.push(['Công chức, sĩ quan không được thành lập, quản lý doanh nghiệp', 'Civil servants and officers may not set up or run a business']);
-    if (S.edu.uni || S.edu.voc || S.mil || S.abroad || S.jail) why.push(['Không làm được lúc này', 'Not possible right now']);
-    return L.map((t, i) => { const cap = Math.round(t.cap * (0.7 + 0.3 * k) / 1e6) * 1e6, w = why.slice(); if (S.cash + S.inv.dep < cap * 0.4) w.push(X('Cần ít nhất {v} vốn tự có', 'Needs at least {v} of your own money', { v: M(cap * 0.4) })); return { i, t, cap, why: w }; });
   };
 })(globalThis.SY = globalThis.SY || {});

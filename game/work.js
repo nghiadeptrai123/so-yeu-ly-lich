@@ -150,6 +150,9 @@
 
   SY.workYear = function (S) {
     const g = SY.G(S);
+    /* công chức, sĩ quan không được điều hành doanh nghiệp */
+    if (S.job && ['civil', 'army', 'police'].includes(S.job.k) && SY.allBiz(S).some(b => !b.off)) SY.leaveBiz(S);
+    SY.bizYears(S, g);
     /* bảo hiểm xã hội tự nguyện: 22% mức thu nhập tự chọn, Nhà nước hỗ trợ 20% mức đóng tối thiểu, tối đa 10 năm */
     if (S.fl.vsi && !S.job && !S.biz && !S.ret && !S.mil) {
       const v = Math.round((S.fl.vsi * LAW.voluntary - ((S.fl.vsiY || 0) < 10 ? LAW.voluntaryMin * LAW.voluntary * LAW.voluntaryAid : 0)) * 12);
@@ -166,7 +169,6 @@
       const v = LAW.socialPension * 12; S.cash += v; S.tot.pens += v;
       if (!S.fl.social) { S.fl.social = S.age; log(S, X('Đủ 75 tuổi và không có lương hưu, bạn được nhận trợ cấp hưu trí xã hội {v} một tháng.', 'At 75 with no pension, you start to receive the social pension of {v} a month.', { v: M(LAW.socialPension) }), 'money'); }
     }
-    if (S.biz) bizYear(S, g);
     const j = S.job; if (!j) { if (S.dole) S.dole = null; return; }
     /* lương của năm vừa qua */
     const P = SY.payOf(S), y = law.payYear(P.p, P.bonus);
@@ -250,86 +252,6 @@
     g.fx({ joy: 5 });
   };
 
-  /* ---------- business ---------- */
-  const BIZ = [
-    { id: 'pho', t: ['Quán phở', 'Phở shop'], cap: 180e6, turn: 6.2, mar: 0.24, vat: 0.03, pit: 0.015, fail: 0.13 },
-    { id: 'cafe', t: ['Quán cà phê', 'Coffee shop'], cap: 320e6, turn: 3.0, mar: 0.26, vat: 0.03, pit: 0.015, fail: 0.2 },
-    { id: 'taphoa', t: ['Tạp hóa', 'Corner shop'], cap: 220e6, turn: 7.0, mar: 0.12, vat: 0.01, pit: 0.005, fail: 0.09 },
-    { id: 'online', t: ['Shop thời trang trên sàn', 'Online fashion shop'], cap: 90e6, turn: 9.0, mar: 0.13, vat: 0.01, pit: 0.005, fail: 0.24 },
-    { id: 'toc', t: ['Tiệm tóc', 'Hair salon'], cap: 150e6, turn: 3.4, mar: 0.38, vat: 0.05, pit: 0.02, fail: 0.14 },
-    { id: 'homestay', t: ['Homestay', 'Homestay'], cap: 900e6, turn: 0.75, mar: 0.42, vat: 0.05, pit: 0.02, fail: 0.12 },
-    { id: 'suaxe', t: ['Tiệm sửa xe máy', 'Motorbike repair shop'], cap: 140e6, turn: 3.6, mar: 0.33, vat: 0.05, pit: 0.02, fail: 0.08 },
-    { id: 'farm', t: ['Trại nuôi trồng', 'Farm'], cap: 250e6, turn: 2.2, mar: 0.28, vat: 0, pit: 0, fail: 0.12, farm: true }
-  ];
-  const CO = [
-    { id: 'phanmem', t: ['Công ty phần mềm', 'Software company'], cap: 500e6, turn: 3.2, mar: 0.18, fail: 0.24, f: ['it', 'electronics'] },
-    { id: 'xaydung', t: ['Công ty xây dựng', 'Construction company'], cap: 1500e6, turn: 3.6, mar: 0.09, fail: 0.18, f: ['construction', 'architecture', 'engineering'] },
-    { id: 'xuatkhau', t: ['Công ty xuất nhập khẩu', 'Trading company'], cap: 1000e6, turn: 7.5, mar: 0.05, fail: 0.18, f: ['business', 'logistics', 'finance'] },
-    { id: 'trungtam', t: ['Trung tâm ngoại ngữ', 'Language centre'], cap: 700e6, turn: 2.2, mar: 0.2, fail: 0.17, f: ['language', 'education'] },
-    { id: 'truyenthong', t: ['Công ty truyền thông', 'Media agency'], cap: 350e6, turn: 3.8, mar: 0.14, fail: 0.23, f: ['media', 'arts'] },
-    { id: 'thucpham', t: ['Công ty chế biến thực phẩm', 'Food company'], cap: 2000e6, turn: 3.0, mar: 0.1, fail: 0.15, f: ['agri', 'science', 'engineering'] }
-  ];
-  Object.assign(SY, { BIZ, CO });
-  /* Thuế hộ kinh doanh từ 2026: tới 1 tỷ doanh thu/năm không phải nộp GTGT và TNCN.
-     Trên ngưỡng: GTGT theo tỷ lệ trên doanh thu; TNCN theo tỷ lệ trên phần vượt 1 tỷ, hoặc 15-17-20% trên lãi, lấy cách có lợi hơn nếu doanh thu tới 3 tỷ. */
-  SY.hkdTax = function (rev, profit, t) {
-    const free = 1e9;
-    if (rev <= free || t.farm) return { vat: 0, pit: 0, total: 0 };
-    const vat = Math.round(rev * t.vat);
-    const byProfit = Math.max(0, profit) * (rev <= 3e9 ? 0.15 : rev <= 50e9 ? 0.17 : 0.20);
-    const byRev = (rev - free) * t.pit;
-    const pit = Math.round(rev <= 3e9 ? Math.min(byProfit, byRev) : byProfit);
-    return { vat, pit, total: vat + pit };
-  };
-  SY.citTax = (rev, profit) => profit <= 0 || rev <= 1e9 ? 0 : Math.round(profit * (rev <= 3e9 ? 0.15 : rev <= 50e9 ? 0.17 : 0.20));
-
-  SY.openBiz = function (S, kind, i) {
-    const t = (kind === 'hkd' ? BIZ : CO)[i], g = SY.G(S), k = SY.costK(S.me.p);
-    const cap = Math.round(t.cap * (0.7 + 0.3 * k) / 1e6) * 1e6;
-    if (!g.can(cap)) { const lack = cap - S.cash - S.inv.dep; SY.borrow(S, 'biz', lack, 5); S.cash += lack; }
-    g.pay(cap); S.d = null;
-    if (S.job) SY.leaveJob(S, 'switch');
-    S.biz = { k: kind, i, cap, val: Math.round(cap * 0.8), y: 0, q: clamp(48 + rn(S) * 12 + (S.st.iq - 55) * 0.2 + (kind === 'cty' && S.edu.deg.some(d => t.f.includes(d.f)) ? 8 : 0)), g: 1, perf: 55 };
-    S.hist.push({ k: kind, b: i, a: S.age, z: null });
-    log(S, X(kind === 'hkd' ? 'Bạn đăng ký hộ kinh doanh và mở {t} với {c} vốn.' : 'Bạn thành lập {t} với {c} vốn.', kind === 'hkd' ? 'You register a household business and open a {t} with {c}.' : 'You set up a {t} with {c}.', { t: [t.t[0].toLowerCase(), t.t[1].toLowerCase()], c: M(cap) }), 'work');
-    g.fx({ joy: 5 }); S.d = null;
-  };
-  function bizYear(S, g) {
-    const b = S.biz, t = (b.k === 'hkd' ? BIZ : CO)[b.i];
-    b.y++;
-    b.q = clamp(b.q + rn(S) * 7 + [-5, 0, 3][S.eff] + (S.st.rep - 50) * 0.04);
-    b.g = clamp(b.g * (1 + (b.q - 47) / 230 + rn(S) * 0.08), 0.35, b.k === 'hkd' ? 4.5 : 60);
-    const rev = Math.round(b.cap * t.turn * b.g * (0.8 + b.q / 250) / 1e6) * 1e6;
-    const mar = t.mar * (0.35 + b.q / 77) - (b.y === 1 ? 0.06 : 0);
-    const profit = Math.round(rev * mar);
-    let tax, note;
-    if (b.k === 'hkd') { const x = SY.hkdTax(rev, profit, t); tax = x.total; } else tax = SY.citTax(rev, profit);
-    /* chủ hộ có đăng ký kinh doanh và chủ công ty đóng BHXH bắt buộc theo mức tự chọn */
-    const base = Math.min(LAW.ref * 20, Math.max(LAW.ref, b.k === 'cty' ? 10e6 : 6e6)), si = profit > 40e6 ? Math.round(base * (0.25 + 0.045) * 12) : 0;
-    if (si) SY.siAdd(S, base, 1, 0);
-    const net = profit - tax - si;
-    S.cash += net; S.tot.gross += Math.max(0, profit); S.tot.tax += tax; S.tot.ins += si;
-    b.last = { rev, profit, tax, si, net }; b.val = Math.round(Math.max(b.cap * 0.25, profit * 2.6));
-    S.xp['_biz'] = (S.xp['_biz'] || 0) + 1;
-    const nm = [t.t[0], t.t[1]];
-    log(S, X('{t}: doanh thu {r}, lãi {p}, thuế {x}.', '{t}: revenue {r}, profit {p}, tax {x}.', { t: nm, r: M(rev), p: M(profit), x: M(tax) }), 'work', { k: 'biz', b: b.last, h: b.k, t: b.i });
-    if (chance(S, t.fail * (b.q < 38 ? 2.6 : b.q < 50 ? 1.1 : 0.3) / (1 + b.y * 0.12))) {
-      const back = Math.round(b.cap * (0.08 + rnd(S) * 0.2)); S.cash += back; SY.closeBiz(S);
-      log(S, X('{t} thua lỗ kéo dài, bạn đóng cửa và chỉ thu lại được {b}.', 'After months of losses you close the {t} and recover only {b}.', { t: nm, b: M(back) }), 'work');
-      g.fx({ joy: -16, rep: -2 }); S.d = null; return;
-    }
-    if (b.k === 'cty' && rev > 30e9) g.ach('doanhnhan');
-    if (!S.ret) SY.retireCheck(S);
-  }
-  SY.closeBiz = function (S) { const h = S.hist[S.hist.length - 1]; if (h && h.z === null) h.z = S.age; S.biz = null; };
-  SY.sellBiz = function (S) {
-    const b = S.biz; if (!b) return null;
-    const v = b.val, tax = Math.round(b.k === 'hkd' ? 0 : Math.max(0, v - b.cap) * 0.2);
-    S.cash += v - tax; S.tot.tax += tax; SY.closeBiz(S);
-    log(S, X('Bạn sang nhượng cơ sở kinh doanh, thu về {v} sau thuế.', 'You sell the business and take {v} after tax.', { v: M(v - tax) }), 'work');
-    return v - tax;
-  };
-
   /* ---------- working abroad ---------- */
   SY.goAbroad = function (S, c) {
     const D = SY.ABROAD[c], g = SY.G(S);
@@ -369,7 +291,7 @@
   /* ---------- prison ---------- */
   SY.jail = function (S, yrs, why) {
     const g = SY.G(S); S.fl.record = S.age;
-    if (S.job) SY.leaveJob(S, 'jail'); if (S.biz) SY.closeBiz(S);
+    if (S.job) SY.leaveJob(S, 'jail'); SY.leaveBiz(S, 0.6);
     if (S.edu.uni) { S.edu.uni = null; S.edu.lv = 'done'; } S.edu.pg = null; if (S.party) S.party = null; S.dep = null;
     S.jail = { left: yrs }; g.fx({ joy: -30, rep: -25 });
     for (const r of S.rel) if (r.alive && ['spouse', 'partner', 'friend'].includes(r.role)) r.c = clamp(r.c - 15);

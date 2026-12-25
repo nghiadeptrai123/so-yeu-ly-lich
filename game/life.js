@@ -8,7 +8,8 @@
     q: [2.13e6, 3.84e6, 5.27e6, 6.97e6, 11.82e6],   // thu nhập đầu người/tháng theo nhóm ngũ phân vị
     natInc: 6.01e6, infl: 0.035,
     depNom: 0.0569, homeNom: 0.13, nhxhNom: 0.054, stuNom: 0.066, stemNom: 0.048, consNom: 0.18,
-    stock: [0.05, 0.26], gold: [0.03, 0.14],   // lợi suất thực, độ lệch chuẩn
+    stock: [0.012, 0.22],                     // chỉ số chứng khoán: xu hướng thực mỗi năm, độ lệch chuẩn
+    gold: [0.03, 0.14],                       // lợi suất thực, độ lệch chuẩn
     stuBudget: [6.0e6, 4.5e6, 3.5e6],
     live: [3.6e6, 6.2e6, 12.5e6]                // chi tiêu một người lớn/tháng: tằn tiện, vừa phải, thoải mái
   };
@@ -194,8 +195,8 @@
     const led = { inc: 0, out: 0, items: [] };
     /* lợi suất tài sản tài chính, giá thực */
     if (S.inv.dep > 0) S.inv.dep = Math.round(S.inv.dep * (1 + real(ECO.depNom)));
-    const rs = Math.max(-0.65, ECO.stock[0] + ECO.stock[1] * rn(S)), rg = Math.max(-0.4, ECO.gold[0] + ECO.gold[1] * rn(S));
-    S.mk = { stock: rs, gold: rg };
+    const rs = S.mk.stock, rg = Math.max(-0.4, ECO.gold[0] + ECO.gold[1] * rn(S));
+    S.mk.gold = rg; SY.portfolioYear(S);
     if (S.inv.stock > 0) {
       S.inv.stock = Math.round(S.inv.stock * (1 + rs));
       if (S.inv.stock > 2e7 && Math.abs(rs) > 0.3) log(S, rs > 0 ? X('Chứng khoán thăng hoa: danh mục của bạn tăng {p}% trong một năm.', 'A roaring market: your portfolio is up {p}% in a year.', { p: Math.round(rs * 100) }) : X('Chứng khoán lao dốc: danh mục của bạn mất {p}%.', 'The market tanks: your portfolio loses {p}%.', { p: Math.round(-rs * 100) }), 'money');
@@ -230,6 +231,7 @@
     /* thiếu tiền: rút tiết kiệm, bán vàng, cổ phiếu, rồi mới nợ */
     if (S.cash < 0) {
       for (const k of ['dep', 'gold', 'stock']) if (S.cash < 0 && S.inv[k] > 0) { const t = Math.min(S.inv[k], -S.cash); S.inv[k] -= t; S.cash += t; }
+      if (S.cash < 0) SY.liquidate(S);
     }
     if (S.cash < 0) {
       const lack = -S.cash;
@@ -252,7 +254,7 @@
       }
     } else if (S.fl.broke) S.fl.broke = Math.max(0, S.fl.broke - 1);
   }
-  SY.netWorth = S => S.cash + S.inv.dep + S.inv.stock + S.inv.gold + S.assets.reduce((s, a) => s + a.v, 0) + (S.biz ? S.biz.val || 0 : 0) - S.loans.reduce((s, l) => s + l.bal, 0);
+  SY.netWorth = S => S.cash + S.inv.dep + S.inv.stock + S.inv.gold + S.assets.reduce((s, a) => s + a.v, 0) + SY.exVal(S) + SY.allBiz(S).reduce((s, b) => s + (b.val || 0), 0) - S.loans.reduce((s, l) => s + l.bal, 0);
 
   /* ---------- health ---------- */
   const expHp = a => a < 30 ? 80 : Math.max(18, 80 - (a - 30) * 0.8);
@@ -341,6 +343,7 @@
     agePeople(S);
     if (S.age < 12 && !S.fl.noSib) SY.maybeSibling(S);
     SY.schoolYear(S);
+    SY.marketYear(S);
     SY.workYear(S);
     if (S.age >= 18) moneyYear(S); else SY.pocket(S);
     SY.familyYear(S);

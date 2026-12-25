@@ -211,10 +211,10 @@
     },
     law: ['Người bắt đầu đóng bảo hiểm sau 1/7/2025 chỉ được rút một lần khi đủ tuổi hưu mà chưa đủ 15 năm đóng, hoặc trong vài trường hợp đặc biệt.', 'People who joined after 1 July 2025 can withdraw in one go only if they reach retirement age with under 15 years paid in, or in a few special cases.'],
     c: [
-      { l: ['Nhận sổ hưu', 'Take the pension'], if: S => S.si.y >= 15, f: S => { if (S.biz) SY.closeBiz(S); SY.retire(S, 'pension'); return null; } },
-      { l: ['Rút bảo hiểm một lần', 'Withdraw in one go'], s: S => M(SY.pensionCalc(S).once), if: S => S.si.y > 0 && S.si.y < 15, f: S => { if (S.biz) SY.closeBiz(S); SY.retire(S, 'once'); return null; } },
+      { l: ['Nhận sổ hưu', 'Take the pension'], if: S => S.si.y >= 15, f: S => { SY.leaveBiz(S); SY.retire(S, 'pension'); return null; } },
+      { l: ['Rút bảo hiểm một lần', 'Withdraw in one go'], s: S => M(SY.pensionCalc(S).once), if: S => S.si.y > 0 && S.si.y < 15, f: S => { SY.leaveBiz(S); SY.retire(S, 'once'); return null; } },
       { l: ['Làm tiếp vài năm', 'Keep working a few years'], s: ['Vẫn đóng bảo hiểm', 'Insurance contributions continue'], if: (S, g, p) => !p.arms && !(S.job && ['civil', 'unit'].includes(S.job.k)) && !!(S.job || S.biz) && S.age < 72, f: S => { S.fl.workOn = S.age; return ['Bạn chưa muốn nghỉ. Sổ hưu cứ để trong ngăn kéo.', 'You are not ready to stop. The pension book can wait.']; } },
-      { l: ['Nghỉ, không có lương hưu', 'Stop without a pension'], s: ['Đủ 75 tuổi nhận trợ cấp hưu trí xã hội 540.000 đ một tháng', 'The 540,000 a month social pension starts at 75'], if: S => S.si.y < 15, f: S => { if (S.job) SY.leaveJob(S, 'retire'); if (S.biz) SY.closeBiz(S); S.ret = { pen: 0, a: S.age }; return ['Bạn nghỉ làm. Nguồn sống là tiền tiết kiệm và con cháu.', 'You stop working and live on savings and family.']; } }
+      { l: ['Nghỉ, không có lương hưu', 'Stop without a pension'], s: ['Đủ 75 tuổi nhận trợ cấp hưu trí xã hội 540.000 đ một tháng', 'The 540,000 a month social pension starts at 75'], if: S => S.si.y < 15, f: S => { if (S.job) SY.leaveJob(S, 'retire'); SY.leaveBiz(S); S.ret = { pen: 0, a: S.age }; return ['Bạn nghỉ làm. Nguồn sống là tiền tiết kiệm và con cháu.', 'You stop working and live on savings and family.']; } }
     ] });
 
   /* ---------- office ---------- */

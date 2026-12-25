@@ -50,6 +50,8 @@ function play(seed, mode, opt) {
   while (S.alive && guard++ < 130) {
     SY.ageUp(S); drain(); if (!S.alive) break;
     const g = SY.G(S);
+    /* the owner opens a business as soon as there is money for one */
+    if (mode === 'owner' && !S.biz && !S.ret && !S.jail && S.age >= 20 && S.age < 58) { const l = ['hkd', 'cty'].flatMap(k => SY.bizList(S, k).filter(x => !x.why.length).map(x => [k, x.i])); if (l.length && R() < 0.5) { const o = l[pickI(l.length)]; SY.openBiz(S, o[0], o[1]); } }
     /* looking for work */
     if (!S.job && !S.biz && !S.ret && SY.canWork(S) && S.age >= 18 && S.age < 62) {
       if (mode === 'civil') { for (let i = 0; i < SY.civilBoard(S).length && !S.job; i++) { SY.startCivil(S, i); drain(); } }
@@ -78,6 +80,18 @@ function play(seed, mode, opt) {
       if (R() < 0.5) { const l = SY.shop(S).filter(x => x.cash || x.credit); if (l.length && !(S.assets.length > 2)) { const x = l[pickI(l.length)]; if (!S.assets.some(a => a.k === x.k)) checkText((SY.buy(S, x.id, x.credit ? 'loan' : 'cash') || {}).t, 'buy'); } }
       const k = ['dep', 'dep', 'stock', 'gold'][pickI(4)]; SY.invest(S, k, Math.max(0, S.cash - 40e6));
     }
+    if (S.age >= 18 && S.cash > 30e6 && R() < 0.35) { const id = SY.STK[pickI(12)].id, r = SY.trade(S, id, SY.canBuy(S, id, 0.1 + R() * 0.4)); if (r) { checkText(r.t, 'trade'); stat.tr = (stat.tr || 0) + 1; } }
+    for (const id of Object.keys(S.ex ? S.ex.h : {})) if (R() < 0.12) checkText((SY.trade(S, id, -Math.ceil(S.ex.h[id][0] * (R() < 0.5 ? 0.5 : 1))) || {}).t, 'trade');
+    for (const b of SY.allBiz(S)) {
+      if (b.off) { if (R() < 0.1) checkText((SY.stake(S, b, R() < 0.7 ? -1 : 1) || {}).t, 'stake'); continue; }
+      if (mode === 'owner') { SY.setLever(b, 'kp', b.q > 45 ? 2 : 0); SY.setLever(b, 'st', 2); SY.setLever(b, 'mk', b.q > 55 ? 1 : 0); }
+      else if (R() < 0.3) { const k = ['pr', 'st', 'mk', 'kp'][pickI(4)]; SY.setLever(b, k, k === 'kp' && b.y > 2 ? 2 : pickI(3)); }
+      for (const a of SY.bizActs(S, b)) { checkText(a.l, a.id); checkText(a.s, a.id); checkText(a.off, a.id); if (!a.off && R() < 0.3) { checkText((SY.doBiz(S, b, a.id) || {}).t, a.id); stat['z_' + a.id] = 1; } }
+      const ck = SY.ipoChecks(b); ck.forEach(x => checkText(x.t, 'ipo')); if (!b.ls && ck.every(x => x.ok) && R() < 0.5) { const r = SY.ipo(S, b, R() < 0.5 ? 0.2 : 0.35); if (r) { checkText(r.t, 'ipo'); stat.ipo = S.age; } }
+      if (b.ls && R() < 0.1) checkText((SY.stake(S, b, R() < 0.6 ? -1 : 1) || {}).t, 'stake');
+      if (R() < 0.02) SY.sellBiz(S, b);
+    }
+    if (S.biz && S.age < 60 && SY.allBiz(S).length < 3 && R() < 0.1) for (const k of ['cty', 'hkd']) { const l = SY.bizList(S, k).filter(x => !x.why.length); if (l.length) { SY.openBiz(S, k, l[pickI(l.length)].i); stat.multi = 1; break; } }
     if (S.assets.length && R() < 0.03) checkText((SY.sell(S, pickI(S.assets.length)) || {}).t, 'sell');
     if (S.age >= 18 && R() < 0.05) S.life = 1 + pickI(3);
     if (S.age >= 6 && R() < 0.1) S.eff = pickI(3);
@@ -103,7 +117,7 @@ function record(i, mode) {
   const { S, stat } = r, w = S.edu.wish && S.edu.wish.hit;
   return { i, age: S.age, sex: S.me.sex, exam: !!S.edu.exam, pass: !!(S.edu.exam && S.edu.exam.pass), uni: !!w, hust: !!w && w.u === 0 && w.m === 1,
     deg: SY.hasDeg(S, 'dh'), civil: S.hist.some(h => h.k === 'civil'), rec: !!stat.record, dep: S.posts.some(p => p.k === 'dep_q'), wed: !!S.fl.weds, posts: S.posts.map(p => p.k),
-    pen: S.age > 63 ? (S.ret && S.ret.pen ? 1 : 0) : null, ev: stat.ev, ch: stat.ch, pays: (stat.pays || []).map(p => p[1]), iq15: stat.iq15, nw: stat.nw, kids: stat.kids, joy: stat.joy, hp: stat.hp45, size: stat.size, end: stat.end, ach: S.ach };
+    pen: S.age > 63 ? (S.ret && S.ret.pen ? 1 : 0) : null, ev: stat.ev, ch: stat.ch, pays: (stat.pays || []).map(p => p[1]), iq15: stat.iq15, nw: stat.nw, kids: stat.kids, joy: stat.joy, hp: stat.hp45, size: stat.size, end: stat.end, ach: S.ach, bz: S.hist.filter(h => h.k === 'hkd' || h.k === 'cty').length, tr: stat.tr || 0, ipo: stat.ipo, multi: stat.multi, up: stat.z_up, inv: stat.z_inv, br: stat.z_br, dead: S.age };
 }
 module.exports = { SY, play, checkText, record };
 
@@ -133,6 +147,7 @@ function report(all, N, mode, ms) {
   console.log('civil', n(r => r.civil), 'record', n(r => r.rec), 'NA deputies', n(r => r.dep), 'married', pc(n(r => r.wed), N), 'pension of 63+', (mean(got(r => r.pen)) * 100).toFixed(0) + '%');
   console.log('posts', JSON.stringify(posts));
   console.log('iq15', q(got(r => r.iq15), [.1, .5, .9]).map(Math.round), 'hp45', mean(got(r => r.hp)).toFixed(0), 'networth60 m', q(got(r => r.nw), [.1, .5, .9]).map(m), 'kids', mean(got(r => r.kids)).toFixed(2), 'joy60', mean(got(r => r.joy)).toFixed(0), 'save KB max', Math.round(Math.max(...got(r => r.size)) / 1024));
+  console.log('business owners', n(r => r.bz), 'several at once', n(r => r.multi), 'branches', n(r => r.br), 'became companies', n(r => r.up), 'raised money', n(r => r.inv), 'listed', n(r => r.ipo), 'share traders', n(r => r.tr));
   const ends = {}, ach = {}; L.forEach(r => { ends[r.end] = (ends[r.end] || 0) + 1; r.ach.forEach(a => { ach[a] = (ach[a] || 0) + 1; }); }); console.log('endings', JSON.stringify(ends), 'unseen', SY.ENDINGS.filter(e => !ends[e.id]).map(e => e.id).join(' ')); console.log('achievements', JSON.stringify(ach), 'unnamed', Object.keys(ach).filter(a => !SY.ACH[a]).join(' '));
   const ids = Object.keys(SY.EV); console.log('events', ids.length, 'with choices never seen:', ids.filter(k => !evs[k] && SY.EV[k].c).join(' '));
   if (process.argv.includes('-e')) console.log(Object.entries(evs).sort((a, b) => a[1] - b[1]).slice(0, 40).map(x => x.join(':')).join(' '));

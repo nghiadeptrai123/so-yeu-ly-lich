@@ -1,0 +1,230 @@
+/* Sơ Yếu Lý Lịch: businesses. Types, yearly results, choices of the owner, branches, investors, going public. Pure logic. */
+(function (SY) {
+  'use strict';
+  const { clamp, rnd, rn, chance, X, M, log, LAW } = SY;
+  /* vốn, vòng quay, biên lãi, tỷ lệ đóng cửa: ước tính. vat, pit theo nhóm ngành của hộ kinh doanh.
+     Thêm loại mới ở cuối danh sách: bản lưu cũ nhớ theo số thứ tự */
+  const BIZ = [
+    { id: 'pho', t: ['Quán phở', 'Phở shop'], cap: 180e6, turn: 6.2, mar: 0.24, vat: 0.03, pit: 0.015, fail: 0.13 },
+    { id: 'cafe', t: ['Quán cà phê', 'Coffee shop'], cap: 320e6, turn: 3.0, mar: 0.26, vat: 0.03, pit: 0.015, fail: 0.2 },
+    { id: 'taphoa', t: ['Tạp hóa', 'Corner shop'], cap: 220e6, turn: 7.0, mar: 0.12, vat: 0.01, pit: 0.005, fail: 0.09 },
+    { id: 'online', t: ['Shop thời trang trên sàn', 'Online fashion shop'], cap: 90e6, turn: 9.0, mar: 0.13, vat: 0.01, pit: 0.005, fail: 0.24 },
+    { id: 'toc', t: ['Tiệm tóc', 'Hair salon'], cap: 150e6, turn: 3.4, mar: 0.38, vat: 0.05, pit: 0.02, fail: 0.14 },
+    { id: 'homestay', t: ['Homestay', 'Homestay'], cap: 900e6, turn: 0.75, mar: 0.42, vat: 0.05, pit: 0.02, fail: 0.12 },
+    { id: 'suaxe', t: ['Tiệm sửa xe máy', 'Motorbike repair shop'], cap: 140e6, turn: 3.6, mar: 0.33, vat: 0.05, pit: 0.02, fail: 0.08 },
+    { id: 'farm', t: ['Trại nuôi trồng', 'Farm'], cap: 250e6, turn: 2.2, mar: 0.28, vat: 0, pit: 0, fail: 0.12, farm: true },
+    { id: 'trasua', t: ['Quán trà sữa', 'Bubble tea shop'], cap: 380e6, turn: 3.4, mar: 0.27, vat: 0.03, pit: 0.015, fail: 0.22 },
+    { id: 'giatla', t: ['Tiệm giặt là', 'Laundry'], cap: 210e6, turn: 2.6, mar: 0.36, vat: 0.05, pit: 0.02, fail: 0.09 },
+    { id: 'gym', t: ['Phòng gym', 'Gym'], cap: 1200e6, turn: 1.3, mar: 0.3, vat: 0.05, pit: 0.02, fail: 0.17 },
+    { id: 'karaoke', t: ['Quán karaoke', 'Karaoke bar'], cap: 1800e6, turn: 1.5, mar: 0.52, vat: 0.05, pit: 0.02, fail: 0.17, sct: 0.3,
+      note: ['Cần giấy phép karaoke. Chịu thêm thuế tiêu thụ đặc biệt 30%.', 'Needs a karaoke licence. Also pays 30% excise tax.'] },
+    { id: 'nhathuoc', t: ['Nhà thuốc', 'Pharmacy'], cap: 450e6, turn: 5.2, mar: 0.21, vat: 0.01, pit: 0.005, fail: 0.07, lic: { f: 'pharmacy', y: 2, u: 'ds', o: 'pharmacist', c: 180e6 },
+      note: ['Phải có dược sĩ đại học đã thực hành 2 năm phụ trách. Bạn không đủ thì thuê người, khoảng 180 triệu một năm.', 'A graduate pharmacist with 2 years of practice must be in charge. If that is not you, hiring one costs about 180m a year.'] }
+  ];
+  const CO = [
+    { id: 'phanmem', t: ['Công ty phần mềm', 'Software company'], cap: 500e6, turn: 3.2, mar: 0.18, fail: 0.24, f: ['it', 'electronics'] },
+    { id: 'xaydung', t: ['Công ty xây dựng', 'Construction company'], cap: 1500e6, turn: 3.6, mar: 0.09, fail: 0.18, f: ['construction', 'architecture', 'engineering'] },
+    { id: 'xuatkhau', t: ['Công ty xuất nhập khẩu', 'Trading company'], cap: 1000e6, turn: 7.5, mar: 0.05, fail: 0.18, f: ['business', 'logistics', 'finance'] },
+    { id: 'trungtam', t: ['Trung tâm ngoại ngữ', 'Language centre'], cap: 700e6, turn: 2.2, mar: 0.2, fail: 0.17, f: ['language', 'education'] },
+    { id: 'truyenthong', t: ['Công ty truyền thông', 'Media agency'], cap: 350e6, turn: 3.8, mar: 0.14, fail: 0.23, f: ['media', 'arts'] },
+    { id: 'thucpham', t: ['Công ty chế biến thực phẩm', 'Food company'], cap: 2000e6, turn: 3.0, mar: 0.1, fail: 0.15, f: ['agri', 'science', 'engineering'] },
+    { id: 'logistics', t: ['Công ty giao nhận', 'Logistics company'], cap: 1600e6, turn: 3.4, mar: 0.1, fail: 0.17, f: ['logistics', 'business'] },
+    { id: 'maymac', t: ['Xưởng may xuất khẩu', 'Garment factory'], cap: 3000e6, turn: 2.6, mar: 0.09, fail: 0.16, f: ['engineering', 'business'] },
+    { id: 'nhahang', t: ['Chuỗi nhà hàng', 'Restaurant chain'], cap: 2500e6, turn: 2.8, mar: 0.13, fail: 0.2, f: ['tourism', 'business'] },
+    { id: 'noithat', t: ['Xưởng đồ gỗ nội thất', 'Furniture workshop'], cap: 1200e6, turn: 2.8, mar: 0.12, fail: 0.14, f: ['architecture', 'engineering', 'arts'] },
+    { id: 'phongkham', t: ['Phòng khám chuyên khoa', 'Specialist clinic'], cap: 2500e6, turn: 1.7, mar: 0.27, fail: 0.1, f: ['medicine'], lic: { f: 'medicine', y: 3, u: 'bs', o: 'doctor', c: 600e6 },
+      note: ['Phải có bác sĩ đã hành nghề 36 tháng phụ trách. Bạn không đủ thì thuê người, khoảng 600 triệu một năm.', 'A doctor with 36 months of practice must be in charge. If that is not you, hiring one costs about 600m a year.'] }
+  ];
+  Object.assign(SY, { BIZ, CO, BIZMAX: 3 });
+  /* Thuế hộ kinh doanh từ 2026: tới 1 tỷ doanh thu/năm không phải nộp GTGT và TNCN.
+     Trên ngưỡng: GTGT theo tỷ lệ trên doanh thu; TNCN theo tỷ lệ trên phần vượt 1 tỷ, hoặc 15-17-20% trên lãi, lấy cách có lợi hơn nếu doanh thu tới 3 tỷ. */
+  SY.hkdTax = function (rev, profit, t) {
+    const free = 1e9;
+    if (rev <= free || t.farm) return { vat: 0, pit: 0, total: 0 };
+    const vat = Math.round(rev * t.vat);
+    const byProfit = Math.max(0, profit) * (rev <= 3e9 ? 0.15 : rev <= 50e9 ? 0.17 : 0.20);
+    const byRev = (rev - free) * t.pit;
+    const pit = Math.round(rev <= 3e9 ? Math.min(byProfit, byRev) : byProfit);
+    return { vat, pit, total: vat + pit };
+  };
+  SY.citTax = (rev, profit) => profit <= 0 || rev <= 1e9 ? 0 : Math.round(profit * (rev <= 3e9 ? 0.15 : rev <= 50e9 ? 0.17 : 0.20));
+  /* giá tính thuế tiêu thụ đặc biệt = giá bán / (1 + thuế suất) */
+  SY.sctTax = (rev, r) => r ? Math.round(rev / (1 + r) * r) : 0;
+
+  /* ---------- helpers ---------- */
+  const T = b => (b.k === 'hkd' ? BIZ : CO)[b.i];
+  const isCo = b => b.k === 'cty' || !!b.up;
+  const all = S => (S.biz ? [S.biz] : []).concat(S.more || []);
+  /* bản lưu cũ chưa có các trường mới */
+  const fix = b => { if (b.own === undefined) Object.assign(b, { own: 1, eq: b.cap, pr: 1, st: 1, mk: 0, kp: 0, br: 0, np: [], acc: 0 }); return b; };
+  const low = t => SY.low(t);
+  Object.assign(SY, { bizT: T, isCo, allBiz: S => all(S).map(fix) });
+  const LEV = {
+    pr: [['Giá bán', 'Prices'], [['Rẻ', 'Low'], ['Vừa', 'Normal'], ['Cao', 'High']], ['Bán rẻ thì đông khách hơn, lãi mỏng hơn.', 'Low prices bring more customers and thinner profit.']],
+    st: [['Nhân sự', 'Staff'], [['Tinh gọn', 'Lean'], ['Vừa đủ', 'Normal'], ['Đông đủ', 'Full']], ['Thêm người thì tốn lương, nhưng cơ sở khỏe lên theo năm.', 'More staff cost more, but the business gets healthier each year.']],
+    mk: [['Quảng cáo', 'Marketing'], [['Truyền miệng', 'Word of mouth'], ['Vừa phải', 'Some'], ['Rầm rộ', 'Heavy']], ['Tốn 10% hoặc 24% tiền lãi, đổi lấy tăng trưởng.', 'Costs 10% or 24% of profit in return for growth.']],
+    kp: [['Giữ lại lãi để tái đầu tư', 'Profit kept in the business'], [['0%', '0%'], ['30%', '30%'], ['70%', '70%']], ['Phần giữ lại làm cơ sở lớn nhanh hơn và cộng vào vốn.', 'What you keep in makes it grow faster and adds to its capital.']]
+  };
+  SY.BIZLEV = LEV;
+  SY.setLever = function (b, k, v) { if (!LEV[k] || !(v >= 0 && v <= 2)) return null; fix(b)[k] = v; return { ok: true }; };
+  /* chủ có đủ bằng và năm hành nghề để tự phụ trách chuyên môn không */
+  SY.ownLic = function (S, t) {
+    if (!t.lic) return true; const l = t.lic;
+    const y = S.hist.reduce((s, h) => s + (h.u === l.u || (h.o !== undefined && SY.D.occ[h.o] && SY.D.occ[h.o].id === l.o) ? (h.z === null || h.z === undefined ? S.age : h.z) - h.a : 0), 0);
+    return S.edu.deg.some(d => d.lv === 'dh' && d.f === l.f) && y >= l.y;
+  };
+
+  /* ---------- opening ---------- */
+  SY.bizList = function (S, kind) {
+    const L = kind === 'hkd' ? BIZ : CO, k = SY.costK(S.me.p), why = [], mine = SY.allBiz(S);
+    if (S.age < 18) why.push(['Cần đủ 18 tuổi', 'You must be 18']);
+    if (mine.length >= SY.BIZMAX) why.push(['Trò chơi cho giữ tối đa ba cơ sở', 'The game allows three businesses at most']);
+    if (mine.length && mine.some(b => !b.y)) why.push(['Hãy chạy cơ sở hiện có ít nhất một năm đã', 'Run the one you have for at least a year first']);
+    if (kind === 'hkd' && mine.some(b => !isCo(b))) why.push(['Mỗi người chỉ được đăng ký một hộ kinh doanh trên cả nước', 'Each person may register only one household business nationwide']);
+    if (S.job && ['civil', 'army', 'police'].includes(S.job.k)) why.push(['Công chức, sĩ quan không được thành lập, quản lý doanh nghiệp', 'Civil servants and officers may not set up or run a business']);
+    if (S.edu.uni || S.edu.voc || S.mil || S.abroad || S.jail) why.push(['Không làm được lúc này', 'Not possible right now']);
+    return L.map((t, i) => { const cap = Math.round(t.cap * (0.7 + 0.3 * k) / 1e6) * 1e6, w = why.slice(); if (S.cash + S.inv.dep < cap * 0.4) w.push(X('Cần ít nhất {v} vốn tự có', 'Needs at least {v} of your own money', { v: M(cap * 0.4) })); return { i, t, cap, why: w }; });
+  };
+  SY.openBiz = function (S, kind, i) {
+    const t = (kind === 'hkd' ? BIZ : CO)[i], g = SY.G(S), k = SY.costK(S.me.p), extra = !!S.biz;
+    const cap = Math.round(t.cap * (0.7 + 0.3 * k) / 1e6) * 1e6;
+    if (!g.can(cap)) { const lack = cap - S.cash - S.inv.dep; SY.borrow(S, 'biz', lack, 5); S.cash += lack; }
+    g.pay(cap); S.d = null;
+    if (S.job) SY.leaveJob(S, 'switch');
+    const b = fix({ k: kind, i, cap, val: Math.round(cap * 0.8), y: 0, q: clamp(48 + rn(S) * 12 + (S.st.iq - 55) * 0.2 + (kind === 'cty' && S.edu.deg.some(d => t.f.includes(d.f)) ? 8 : 0)), g: 1, perf: 55 });
+    S.hist.push({ k: kind, b: i, a: S.age, z: null }); b.h = S.hist.length - 1;
+    if (extra) (S.more = S.more || []).push(b); else S.biz = b;
+    log(S, X(kind === 'hkd' ? 'Bạn đăng ký hộ kinh doanh và mở {t} với {c} vốn.' : 'Bạn thành lập {t} với {c} vốn.', kind === 'hkd' ? 'You register a household business and open a {t} with {c}.' : 'You set up a {t} with {c}.', { t: low(t.t), c: M(cap) }), 'work');
+    g.fx({ joy: 5 }); S.d = null;
+    return b;
+  };
+
+  /* ---------- one year ---------- */
+  SY.bizYears = function (S, g) { for (const b of SY.allBiz(S)) bizYear(S, g, b); if (S.biz && !S.ret) SY.retireCheck(S); };
+  function bizYear(S, g, b) {
+    const t = T(b), co = isCo(b), nm = SY.bizName(b);
+    const lead = b === S.biz && !S.job && !S.abroad && !S.jail && !S.ret;     // chủ tự đứng ra; nếu không thì phải thuê quản lý
+    b.y++;
+    b.q = clamp(b.q + rn(S) * 7 + (lead ? [-5, 0, 3][S.eff] : 0) + (S.st.rep - 50) * 0.04 + [-2.2, 0, 2][b.st] + [0.6, 0, -1][b.pr] - (b.q > 70 ? (b.q - 70) * 0.12 : 0));
+    /* càng lớn càng khó lớn thêm */
+    b.g = clamp(b.g * (1 + (b.q - 47) / 230 + rn(S) * 0.08 + [0.025, 0, -0.03][b.pr] + [0, 0.025, 0.05][b.mk] + (b.last && b.last.kept > 0 ? [0, 0.05, 0.11][b.kp] : 0) - 0.11 * Math.log(Math.max(1, b.g))), 0.35, co ? 60 : 4.5 + 2 * b.br);
+    const rev = Math.round(b.cap * t.turn * b.g * (0.8 + b.q / 250) / 1e6) * 1e6;
+    const mar = t.mar * (0.35 + b.q / 77) * [0.84, 1, 1.14][b.pr] * [1.08, 1, 0.88][b.st] * [1, 0.9, 0.76][b.mk] * (lead ? 1 : 0.82) - (b.y === 1 ? 0.06 : 0);
+    const sct = SY.sctTax(rev, t.sct), hire = SY.ownLic(S, t) && lead ? 0 : t.lic ? t.lic.c : 0;
+    const profit = Math.round(rev * mar) - sct - hire;
+    const tax = co ? SY.citTax(rev, profit) : SY.hkdTax(rev, profit, t).total;
+    /* chủ hộ có đăng ký kinh doanh và chủ công ty đóng BHXH bắt buộc theo mức tự chọn; chỉ tính cho cơ sở chính */
+    const base = Math.min(LAW.ref * 20, Math.max(LAW.ref, co ? 10e6 : 6e6)), si = lead && profit > 40e6 ? Math.round(base * (0.25 + 0.045) * 12) : 0;
+    if (si) SY.siAdd(S, base, 1, 0);
+    const net = profit - tax - si, kept = net > 0 ? Math.round(net * [0, 0.3, 0.7][b.kp]) : 0;
+    /* có người cùng góp vốn thì chia theo tỷ lệ; cổ tức nộp 5% */
+    let mine = net > 0 ? Math.round((net - kept) * b.own) : b.ls ? 0 : net, dt = 0;
+    if (b.own < 1 && mine > 0) { dt = Math.round(mine * 0.05); mine -= dt; }
+    S.cash += mine; S.tot.gross += Math.max(0, Math.round(profit * b.own)); S.tot.tax += Math.round((tax + sct) * b.own) + dt; S.tot.ins += si;
+    b.eq += kept + (b.ls && net < 0 ? net : 0); b.acc += net; b.np = b.np.concat(profit - tax).slice(-2);
+    b.last = { rev, profit, tax, si, net, sct, hire, kept, mine, dt };
+    if (b.ls) price(S, b); else b.val = Math.round(Math.max(b.cap * 0.25, profit * 2.6) * b.own);
+    S.xp._biz = (S.xp._biz || 0) + (lead ? 1 : 0);
+    log(S, X('{t}: doanh thu {r}, lãi {p}, thuế {x}.', '{t}: revenue {r}, profit {p}, tax {x}.', { t: nm, r: M(rev), p: M(profit), x: M(tax + sct) }), 'work', { k: 'biz', b: b.last, h: co ? 'cty' : 'hkd', t: b.i });
+    if (chance(S, t.fail * (b.q < 38 ? 2.6 : b.q < 50 ? 1.1 : 0.3) * (b.ls ? 0.4 : 1) / (1 + b.y * 0.12))) {
+      const back = Math.round((b.ls ? b.val * 0.05 : b.cap * (0.08 + rnd(S) * 0.2) * b.own)); S.cash += back; SY.closeBiz(S, b);
+      log(S, b.ls ? X('{t} mất khả năng trả nợ và bị hủy niêm yết. Cổ phần của bạn chỉ còn {b}.', '{t} cannot pay its debts and is delisted. Your stake is worth only {b}.', { t: nm, b: M(back) })
+        : X('{t} thua lỗ kéo dài, bạn đóng cửa và chỉ thu lại được {b}.', 'After months of losses you close the {t} and recover only {b}.', { t: [nm[0], low(nm)[1]], b: M(back) }), 'work');
+      g.fx({ joy: -16, rep: -2 }); S.d = null; return;
+    }
+    if (co && rev > 30e9) g.ach('doanhnhan');
+  }
+  SY.bizName = b => b.up ? [T(b).t[0] + ' (công ty)', T(b).t[1] + ' (company)'] : [T(b).t[0], T(b).t[1]];
+
+  /* ---------- leaving a business ---------- */
+  SY.closeBiz = function (S, b) {
+    b = b || S.biz; if (!b) return;
+    const h = b.h !== undefined ? S.hist[b.h] : S.hist.slice().reverse().find(x => x.k === b.k && x.b === b.i && x.z === null); if (h && h.z === null) h.z = S.age;
+    S.more = (S.more || []).filter(x => x !== b);
+    if (S.biz === b) { S.biz = null; const i = S.ret ? -1 : S.more.findIndex(x => !x.off); if (i >= 0) S.biz = S.more.splice(i, 1)[0]; }
+  };
+  /* chuyển nhượng: công ty nộp 20% phần lãi vốn; công ty niêm yết bán thỏa thuận thấp hơn giá sàn 10% (ước tính), nộp 0,1% */
+  SY.saleBiz = function (b, f) {
+    fix(b); const v = Math.round(b.val * (f || 1) * (b.ls ? 0.9 : 1));
+    const tax = Math.round(b.ls ? v * LAW.stockRate : isCo(b) ? Math.max(0, v - b.eq * b.own) * 0.2 : 0);
+    return { v, tax, net: v - tax };
+  };
+  SY.sellBiz = function (S, b, f) {
+    b = b || S.biz; if (!b) return null;
+    const s = SY.saleBiz(b, f), nm = low(SY.bizName(b)); S.cash += s.net; S.tot.tax += s.tax; SY.closeBiz(S, b);
+    log(S, X('Bạn sang nhượng {n}, thu về {v} sau thuế.', 'You sell the {n} and take {v} after tax.', { n: nm, v: M(s.net) }), 'work');
+    return s.net;
+  };
+  /* nghỉ hưu, vào cơ quan nhà nước, đi tù: bán hết cơ sở đang điều hành; cổ phần công ty niêm yết thì giữ như một khoản đầu tư */
+  SY.leaveBiz = function (S, f) {
+    for (const b of SY.allBiz(S)) { if (b.off) continue; if (b.ls) { b.off = 1; const h = S.hist[b.h]; if (h && h.z === null) h.z = S.age; } else { b.off = 1; SY.sellBiz(S, b, f); } }
+    if (S.biz && S.biz.off) { (S.more = S.more || []).unshift(S.biz); S.biz = null; }
+  };
+
+  /* ---------- owner's actions, once a year each ---------- */
+  const done = (S, b, k) => !!S.yr['bz_' + k + (b.h === undefined ? 0 : b.h)], mark = (S, b, k) => { S.yr['bz_' + k + (b.h === undefined ? 0 : b.h)] = 1; };
+  const brK = b => Math.max(1, b.g / 4);
+  SY.bizActs = function (S, b) {
+    fix(b); if (b.off) return [];
+    const A = [], add = (id, l, s, off) => A.push({ id, l, s, off: off || null }), can = v => S.cash + S.inv.dep >= v, lack = v => can(v) ? null : X('Cần {v}', 'Needs {v}', { v: M(v) });
+    const c = Math.round(b.cap * 0.7 * brK(b) / 1e6) * 1e6, co = isCo(b), lim = co ? 12 : 4;
+    add('br', X('Mở thêm chi nhánh, {v}', 'Open a branch, {v}', { v: M(c) }), X('Đang có {n}. Tăng quy mô, nhưng quản lý loãng ra.', 'You have {n}. It adds size but stretches management.', { n: b.br }),
+      done(S, b, 'br') ? ['Mỗi năm một chi nhánh', 'One branch a year'] : b.br >= lim ? ['Đã đủ chi nhánh', 'No room for more branches'] : !b.y ? ['Hãy chạy một năm đã', 'Run it for a year first'] : b.q < 50 ? ['Sức khỏe cơ sở cần từ 50', 'Business health must be 50 or more'] : lack(c));
+    if (!co) add('up', ['Chuyển lên công ty, 20 triệu', 'Turn it into a company, 20m'], ['Nộp thuế thu nhập doanh nghiệp, được gọi vốn và lên sàn. Phí là ước tính.', 'Pays corporate tax, can raise money and go public. The fee is an estimate.'], !b.y ? ['Hãy chạy một năm đã', 'Run it for a year first'] : T(b).farm ? ['Trại nuôi trồng giữ dạng hộ', 'Farms stay as households'] : lack(20e6));
+    if (co && !b.ls) add('inv', ['Gọi vốn: bán 20% cho nhà đầu tư', 'Raise money: sell 20% to an investor'], X('Khả năng thành công {p}%. Tiền vào công ty, không vào túi bạn.', '{p}% chance. The money goes into the company, not your pocket.', { p: Math.round(raiseP(b) * 100) }),
+      done(S, b, 'inv') ? ['Đã gọi vốn năm nay', 'Already tried this year'] : b.y < 2 ? ['Cần hoạt động từ 2 năm', 'Needs 2 years of trading'] : b.own < 0.6 ? ['Bạn không nên bán thêm phần của mình', 'You have already sold enough of it'] : !b.last || b.last.profit <= 0 ? ['Công ty phải đang có lãi', 'The company must be making a profit'] : null);
+    return A;
+  };
+  const raiseP = b => clamp((b.q - 35) / 55, 0.1, 0.85);
+  SY.doBiz = function (S, b, id) {
+    const a = SY.bizActs(S, b).find(x => x.id === id); if (!a || a.off || S.q.length) return null;
+    const g = SY.G(S), nm = SY.bizName(b); let t; mark(S, b, id);
+    if (id === 'br') {
+      const c = Math.round(b.cap * 0.7 * brK(b) / 1e6) * 1e6; g.pay(c); b.g = Math.min(isCo(b) ? 60 : 4.5 + 2 * (b.br + 1), b.g + 0.5 * brK(b)); b.br++; b.eq += c; b.q = clamp(b.q - 4);
+      t = X('{n} mở thêm chi nhánh, tổng cộng {k} chi nhánh.', '{n} opens a branch and now has {k}.', { n: nm, k: b.br }); if (b.br >= 5) g.ach('chuoi');
+    } else if (id === 'up') { g.pay(20e6); b.up = 1; t = X('{n} chuyển từ hộ kinh doanh lên công ty.', '{n} turns from a household business into a company.', { n: T(b).t }); }
+    else {
+      if (!chance(S, raiseP(b))) t = ['Nhà đầu tư khen ý tưởng, ăn hết đĩa hoa quả rồi về.', 'The investors praise the idea, finish the fruit plate and leave.'];
+      else { const v = Math.round(b.val / b.own * 0.35 / 1e6) * 1e6; b.eq += v; b.g = Math.min(60, b.g * 1.22); b.own = Math.round(b.own * 80) / 100; b.val = Math.round(b.val * 0.8 * 1.3); t = X('{n} nhận {v} vốn mới. Bạn còn giữ {p}%.', '{n} takes in {v} of new money. You still hold {p}%.', { n: nm, v: M(v), p: Math.round(b.own * 100) }); }
+    }
+    S.d = null; log(S, t, 'work'); return { t };
+  };
+
+  /* ---------- going public ---------- */
+  /* Điều kiện niêm yết theo Nghị định 155/2020, sửa đổi bởi Nghị định 245/2025, rút gọn cho trò chơi */
+  SY.ipoChecks = function (b) {
+    fix(b); const l = b.last, after = l ? l.profit - l.tax : 0;
+    return [
+      { ok: isCo(b), t: ['Là công ty, không phải hộ kinh doanh', 'A company, not a household business'] },
+      { ok: b.eq >= 30e9, t: X('Vốn từ 30 tỷ, hiện có {v}', 'Capital of at least 30bn, now {v}', { v: M(b.eq) }) },
+      { ok: b.np.length === 2 && b.np.every(x => x > 0), t: ['Có lãi hai năm liền trước', 'Profitable in both of the last two years'] },
+      { ok: !!l && after / b.eq >= 0.05, t: X('Lợi nhuận trên vốn từ 5%, hiện là {p}%', 'Return on capital of at least 5%, now {p}%', { p: SY.num(Math.max(0, after) / b.eq * 100) }) },
+      { ok: b.acc >= 0, t: ['Không còn lỗ lũy kế', 'No accumulated losses'] }
+    ];
+  };
+  function price(S, b) {
+    const L = b.ls, l = b.last, r = S.mk ? Math.log(1 + S.mk.stock) : 0;
+    if (S.year > L.y) L.pe = clamp(L.pe * Math.exp(0.6 * r + 0.1 * rn(S)) * 0.8 + 11 * 0.2, 4, 30);
+    const cap = Math.max(b.eq * 0.4, (l.profit - l.tax) * L.pe, 1e9);
+    L.p = SY.tick(cap / L.n); L.h.push(L.p); b.val = Math.round(L.p * L.n * b.own);
+  }
+  /* bán ra công chúng một phần cổ phần của mình; tối thiểu 15% theo luật, trò chơi cho chọn 20% hoặc 35%. Phí tư vấn 3% là ước tính */
+  SY.ipo = function (S, b, part) {
+    if (!b || b.ls || b.off || ![0.2, 0.35].includes(part) || b.own - part * b.own < 0.2 || !SY.ipoChecks(b).every(c => c.ok) || S.q.length) return null;
+    const g = SY.G(S); b.ls = { y: S.year, n: Math.round(b.eq / 1e4), pe: 9 + rnd(S) * 5, h: [], code: 'SY' + String.fromCharCode(65 + b.i, 65 + (b.h || 0) % 26) };
+    price(S, b);
+    const v = Math.round(b.val * part), cost = Math.round(v * 0.03 + v * LAW.stockRate); S.cash += v - cost; S.tot.tax += Math.round(v * LAW.stockRate);
+    b.own = Math.round(b.own * (1 - part) * 1000) / 1000; b.val = Math.round(b.ls.p * b.ls.n * b.own); g.ach('lensan'); g.fx({ joy: 14, rep: 8 }); S.d = null;
+    const t = X('{n} lên sàn với mã {c}, giá {p} một cổ phiếu. Bạn thu về {v} và còn giữ {o}%.', '{n} goes public as {c} at {p} a share. You take in {v} and still hold {o}%.', { n: SY.bizName(b), c: b.ls.code, p: M(b.ls.p), v: M(v - cost), o: SY.num(b.own * 100) });
+    log(S, t, 'work'); return { t };
+  };
+  /* cổ đông sáng lập: không bán trong năm đầu; mỗi lần 5% công ty, giữ lại ít nhất 20% (thông số trò chơi) */
+  SY.stakeOff = (S, b, d) => !b.ls ? ['Chưa niêm yết', 'Not listed'] : d < 0 ? S.year <= b.ls.y ? ['Năm đầu lên sàn chưa được bán', 'No selling in the first year after listing'] : b.own - 0.05 < 0.2 ? ['Giữ lại ít nhất 20%', 'You must keep at least 20%'] : null
+    : b.own + 0.05 > 0.8 ? ['Công chúng phải nắm ít nhất 20%', 'The public must hold at least 20%'] : S.cash < b.ls.p * b.ls.n * 0.05 * (1 + SY.EXFEE) ? ['Không đủ tiền mặt', 'Not enough cash'] : null;
+  SY.stake = function (S, b, d) {
+    if (SY.stakeOff(S, b, d)) return null;
+    const v = Math.round(b.ls.p * b.ls.n * 0.05), f = Math.round(v * SY.EXFEE), tax = d < 0 ? Math.round(v * LAW.stockRate) : 0;
+    S.cash += d < 0 ? v - f - tax : -v - f; S.tot.tax += tax; b.own = Math.round((b.own + (d < 0 ? -0.05 : 0.05)) * 1000) / 1000; b.val = Math.round(b.ls.p * b.ls.n * b.own);
+    return { t: X(d < 0 ? 'Bạn bán 5% công ty, thu {v}. Còn giữ {o}%.' : 'Bạn mua lại 5% công ty, hết {v}. Đang giữ {o}%.', d < 0 ? 'You sell 5% of the company for {v} and keep {o}%.' : 'You buy back 5% of the company for {v} and hold {o}%.', { v: M(v), o: SY.num(b.own * 100) }) };
+  };
+})(globalThis.SY = globalThis.SY || {});

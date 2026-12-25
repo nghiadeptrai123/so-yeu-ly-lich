@@ -15,6 +15,7 @@
     ['dangdo', ['Trang vở còn trắng', 'A notebook half blank'], ['Nét chữ đẹp, chỉ tiếc là ít trang.', 'Lovely handwriting, too few pages.'], S => S.age < 35],
     ['docdac', ['Người trúng độc đắc', 'Jackpot winner'], ['Một phần triệu. Người bán vé số vẫn kể lại.', 'One in a million. The ticket seller still tells the story.'], S => ach(S, 'docdac')],
     ['daigia', ['Đại gia kín tiếng', 'Quietly loaded'], ['Đi xe số, trả tiền mặt, không ai biết gì tới ngày chia tài sản.', 'Rode an old motorbike and paid in cash. Nobody knew until the will.'], S => SY.netWorth(S) > 60e9],
+    ['chutich', ['Người đánh cồng', 'The one who rang the gong'], ['Đưa công ty lên sàn, vẫn ăn cơm bụi.', 'Took the company public and still ate at the street stall.'], S => ach(S, 'lensan')],
     ['doanhnhan', ['Chủ doanh nghiệp', 'Company founder'], ['Từng trả lương cho người khác trước khi trả cho mình.', 'Paid everyone else before paying yourself.'], S => ach(S, 'doanhnhan') || yrs(S, h => h.k === 'cty') >= 12],
     ['daibieu', ['Đại biểu của dân', "The people's deputy"], ['Vẫn giữ cuốn sổ ghi ý kiến cử tri, chữ nhỏ và dày.', 'Still keeps the notebook of voters\' complaints, in small dense writing.'], S => had(S, 'dep_q')],
     ['tiensi', ['Tiến sĩ của xóm', 'The street\'s own doctor of something'], ['Hàng xóm vẫn hỏi về bệnh đau lưng.', 'Neighbours still ask about their bad backs.'], S => ach(S, 'tiensi')],
@@ -41,7 +42,7 @@
     hsg: ['Giải học sinh giỏi quốc gia', 'National olympiad prize'], thukhoa: ['Tốt nghiệp loại xuất sắc', 'Graduated with highest honours'], tiensi: ['Bảo vệ luận án tiến sĩ', 'Earned a doctorate'],
     xuatngu: ['Hoàn thành nghĩa vụ quân sự', 'Completed military service'], congchuc: ['Đỗ công chức', 'Passed the civil service exam'], lanhdao: ['Giữ chức vụ lãnh đạo', 'Held a leadership post'], caocap: ['Cán bộ cấp cao', 'Reached the top tier of government'],
     daibieu: ['Trúng cử đại biểu', 'Elected as a deputy'], tuong: ['Lên hàm tướng', 'Promoted to general'], quanly: ['Lên quản lý', 'Became a manager'], doanhnhan: ['Công ty vượt 30 tỷ doanh thu', 'Company revenue above 30bn'],
-    nha: ['Mua được nhà', 'Bought a home'], docdac: ['Trúng giải đặc biệt', 'Won the lottery top prize'], ket_hon: ['Làm đám cưới', 'Held a wedding'], lambome: ['Lên chức bố mẹ', 'Became a parent'], ongba: ['Lên chức ông bà', 'Became a grandparent'], luonghuu: ['Cầm sổ hưu', 'Drew a pension']
+    nha: ['Mua được nhà', 'Bought a home'], docdac: ['Trúng giải đặc biệt', 'Won the lottery top prize'], ket_hon: ['Làm đám cưới', 'Held a wedding'], lambome: ['Lên chức bố mẹ', 'Became a parent'], ongba: ['Lên chức ông bà', 'Became a grandparent'], codong: ['Danh mục chứng khoán trên 10 tỷ', 'Share portfolio above 10bn'], chuoi: ['Mở năm chi nhánh', 'Opened five branches'], lensan: ['Đưa công ty lên sàn', 'Took a company public'], luonghuu: ['Cầm sổ hưu', 'Drew a pension']
   };
 
   /* ---------- describing where someone is in life ---------- */
@@ -62,7 +63,7 @@
     if (S.mil) return ['Đang làm nghĩa vụ quân sự', 'Doing military service'];
     if (S.abroad) return X('Đang làm việc ở {n}', 'Working in {n}', { n: SY.ABROAD[S.abroad.c].t });
     if (S.job) { const a = SY.jobTitle(S.job), b = SY.jobPlace(S.job); return [a[0] + ' · ' + b[0], a[1] + ' · ' + b[1]]; }
-    if (S.biz) { const t = (S.biz.k === 'hkd' ? SY.BIZ : SY.CO)[S.biz.i].t; return X('Chủ {t}', 'Owner, {t}', { t: SY.low(t) }); }
+    if (S.biz) { const t = SY.bizName(S.biz); return X('Chủ {t}', 'Owner, {t}', { t: SY.low(t) }); }
     if (e.uni) { const n = SY.uniName(e.uni); return [n.m[0] + ' · ' + n.u[0], n.m[1] + ' · ' + n.u[1]]; }
     if (e.voc) return [e.voc.n[0] + ' · ' + e.voc.sn[0], e.voc.n[1] + ' · ' + e.voc.sn[1]];
     if (S.age < 3) return ['Ở nhà với gia đình', 'At home with the family']; if (S.age < 6) return ['Học mầm non', 'At nursery school'];
