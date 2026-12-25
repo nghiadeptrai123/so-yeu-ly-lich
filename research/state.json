@@ -1,0 +1,2527 @@
+{
+ "facts": [
+  {
+   "id": "gov_structure_2026",
+   "topic": "state_structure",
+   "value": {
+    "ministries": 14,
+    "ministerial_level_agencies": 3,
+    "vote_date": "2026-04-07",
+    "votes_for": 488,
+    "votes_cast": 488
+   },
+   "text_vi": "Chính phủ nhiệm kỳ 2026-2031 có 14 bộ và 3 cơ quan ngang bộ theo biểu quyết của Quốc hội ngày 7/4/2026.",
+   "text_en": "The 2026-2031 Government has 14 ministries and 3 ministerial-level agencies, fixed by a National Assembly vote on 7 April 2026.",
+   "doc": "Nghị quyết của Quốc hội khóa XVI về cơ cấu tổ chức Chính phủ (chưa tìm được số hiệu)",
+   "article": "",
+   "effective": "",
+   "source_url": "https://hatinh.gov.vn/vi/bai-viet/chinh-phu-nhiem-ky-moi-co-14-bo-va-3-co-quan-ngang-bo",
+   "confidence": "high"
+  },
+  {
+   "id": "province_departments",
+   "topic": "state_structure",
+   "value": {
+    "uniform_bodies": 12,
+    "of_which_so": 10,
+    "max_so": 14,
+    "max_so_hanoi_hcmc": 15,
+    "conditional": [
+     "Sở Ngoại vụ",
+     "Sở Dân tộc và Tôn giáo",
+     "Sở Du lịch",
+     "Sở Quy hoạch - Kiến trúc"
+    ]
+   },
+   "text_vi": "Mỗi tỉnh có 12 cơ quan chuyên môn chung (10 sở, Thanh tra tỉnh và Văn phòng UBND) và tối đa 14 sở, riêng Hà Nội và TP.HCM tối đa 15.",
+   "text_en": "Every province runs 12 common bodies (10 departments, the provincial inspectorate and the People's Committee office) and may have at most 14 departments, or 15 in Hanoi and Ho Chi Minh City.",
+   "doc": "Nghị định 150/2025/NĐ-CP, sửa đổi bởi Nghị định 370/2025/NĐ-CP",
+   "article": "Điều 8, 9, 10",
+   "effective": "2025-06-16",
+   "source_url": "https://luatvietnam.vn/co-cau-to-chuc/van-ban-hop-nhat-3-vbhn-bnv-2026-to-chuc-co-quan-chuyen-mon-thuoc-ubnd-tinh-thanh-pho-425138-d5.html",
+   "confidence": "high"
+  },
+  {
+   "id": "department_deputies",
+   "topic": "state_structure",
+   "value": {
+    "avg_deputy_directors_per_so": 3,
+    "extra_deputies_hanoi_hcmc_max": 10,
+    "deputy_division_heads_by_staff": [
+     {
+      "staff": "under 10",
+      "max": 1
+     },
+     {
+      "staff": "10 to 14",
+      "max": 2
+     },
+     {
+      "staff": "15 or more",
+      "max": 3
+     }
+    ]
+   },
+   "text_vi": "Bình quân mỗi sở có 3 phó giám đốc; phòng thuộc sở có từ 1 đến 3 phó trưởng phòng tùy số công chức.",
+   "text_en": "A provincial department averages 3 deputy directors, and each of its divisions gets 1 to 3 deputy heads depending on headcount.",
+   "doc": "Nghị định 150/2025/NĐ-CP, sửa đổi bởi Nghị định 370/2025/NĐ-CP",
+   "article": "Điều 6",
+   "effective": "2026-01-01",
+   "source_url": "https://luatvietnam.vn/co-cau-to-chuc/van-ban-hop-nhat-3-vbhn-bnv-2026-to-chuc-co-quan-chuyen-mon-thuoc-ubnd-tinh-thanh-pho-425138-d5.html",
+   "confidence": "high"
+  },
+  {
+   "id": "commune_structure",
+   "topic": "state_structure",
+   "value": {
+    "avg_units_per_commune_max": 4.5,
+    "avg_units_hanoi_hcmc_max": 4.7,
+    "avg_deputy_heads_per_division": 2
+   },
+   "text_vi": "UBND cấp xã có văn phòng, phòng kinh tế, phòng văn hóa - xã hội và trung tâm phục vụ hành chính công, bình quân không quá 4,5 đầu mối mỗi xã.",
+   "text_en": "A commune-level People's Committee has an office, an economic division, a culture and social division and a public service centre, averaging no more than 4.5 units per commune.",
+   "doc": "Nghị định 150/2025/NĐ-CP, sửa đổi bởi Nghị định 370/2025/NĐ-CP",
+   "article": "Điều 13, 15, 16",
+   "effective": "2026-01-01",
+   "source_url": "https://luatvietnam.vn/co-cau-to-chuc/van-ban-hop-nhat-3-vbhn-bnv-2026-to-chuc-co-quan-chuyen-mon-thuoc-ubnd-tinh-thanh-pho-425138-d5.html",
+   "confidence": "high"
+  },
+  {
+   "id": "central_cities",
+   "topic": "state_structure",
+   "value": {
+    "count": 9,
+    "cities": [
+     "Hà Nội",
+     "TP. Hồ Chí Minh",
+     "Hải Phòng",
+     "Đà Nẵng",
+     "Cần Thơ",
+     "Huế",
+     "Đồng Nai",
+     "Quảng Ninh",
+     "Bắc Ninh"
+    ],
+    "remaining_provinces": 25,
+    "note": "25 = 34 provincial units minus 9 cities"
+   },
+   "text_vi": "Từ 20/9/2026 cả nước có 9 thành phố trực thuộc Trung ương trong 34 đơn vị cấp tỉnh.",
+   "text_en": "Nine of the 34 provincial units have been centrally-run cities since 20 September 2026.",
+   "doc": "Nghị quyết 30/2026/QH16 (Đồng Nai), 39/2026/QH16 (Bắc Ninh)",
+   "article": "",
+   "effective": "2026-09-20",
+   "source_url": "https://www.vietnamplus.vn/9-thanh-pho-truc-thuoc-trung-uong-tu-2092026-post1137232.vnp",
+   "confidence": "high"
+  },
+  {
+   "id": "city_dong_nai",
+   "topic": "state_structure",
+   "value": {
+    "resolution": "30/2026/QH16"
+   },
+   "text_vi": "Đồng Nai là thành phố trực thuộc Trung ương từ 30/4/2026.",
+   "text_en": "Đồng Nai became a centrally-run city on 30 April 2026.",
+   "doc": "Nghị quyết 30/2026/QH16",
+   "article": "",
+   "effective": "2026-04-30",
+   "source_url": "https://baodautu.vn/ban-hanh-nghi-quyet-thanh-lap-thanh-pho-dong-nai-co-hieu-luc-tu-3042026-d581197.html",
+   "confidence": "high"
+  },
+  {
+   "id": "city_quang_ninh",
+   "topic": "state_structure",
+   "value": {
+    "resolution": null,
+    "passed": "2026-08-24"
+   },
+   "text_vi": "Quảng Ninh là thành phố trực thuộc Trung ương từ 1/9/2026.",
+   "text_en": "Quảng Ninh became a centrally-run city on 1 September 2026.",
+   "doc": "Nghị quyết của Quốc hội ngày 24/8/2026 (chưa tìm được số hiệu)",
+   "article": "",
+   "effective": "2026-09-01",
+   "source_url": "https://moj.gov.vn/portal/tin-tuc/chi-tiet/quoc-hoi-thong-qua-nghi-quyet-ve-viec-thanh-lap-tp-quang-ninh-tp-bac-ninh-tkb05899c4.html",
+   "confidence": "high"
+  },
+  {
+   "id": "city_bac_ninh",
+   "topic": "state_structure",
+   "value": {
+    "resolution": "39/2026/QH16",
+    "passed": "2026-08-24"
+   },
+   "text_vi": "Bắc Ninh là thành phố trực thuộc Trung ương từ 20/9/2026.",
+   "text_en": "Bắc Ninh became a centrally-run city on 20 September 2026.",
+   "doc": "Nghị quyết 39/2026/QH16",
+   "article": "",
+   "effective": "2026-09-20",
+   "source_url": "https://baoquocte.vn/tu-hom-nay-20-9-viet-nam-co-9-thanh-pho-truc-thuoc-trung-uong-446221.html",
+   "confidence": "high"
+  },
+  {
+   "id": "recruit_extra_conditions",
+   "topic": "recruitment",
+   "value": {
+    "general_conditions": "Điều 19 Luật 80/2025/QH15",
+    "agency_extra_allowed": true,
+    "no_discrimination_by_training_type": true
+   },
+   "text_vi": "Ngoài điều kiện chung tại Điều 19 của Luật, cơ quan tuyển dụng được đặt thêm yêu cầu theo vị trí nhưng không được phân biệt loại hình đào tạo.",
+   "text_en": "On top of Article 19 of the Law, a hiring agency may add job-specific requirements but may not discriminate by type of degree programme.",
+   "doc": "Nghị định 170/2025/NĐ-CP, sửa đổi bởi Nghị định 300/2026/NĐ-CP (văn bản hợp nhất 10/VBHN-BNV)",
+   "article": "Điều 4",
+   "effective": "2025-07-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/10-vbhn-bnv.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "priority_points",
+   "topic": "recruitment",
+   "value": {
+    "7.5": [
+     "Anh hùng Lực lượng vũ trang, Anh hùng Lao động",
+     "thương binh và người hưởng chính sách như thương binh"
+    ],
+    "5": [
+     "người dân tộc thiểu số",
+     "sĩ quan quân đội, công an, người làm cơ yếu",
+     "con liệt sĩ, con thương binh, con anh hùng"
+    ],
+    "2.5": [
+     "người hoàn thành nghĩa vụ quân sự hoặc nghĩa vụ công an",
+     "một số nhóm khác tại Điều 6"
+    ],
+    "1.5": [
+     "cán bộ công đoàn trưởng thành từ cơ sở"
+    ],
+    "rule": "chỉ cộng mức cao nhất"
+   },
+   "text_vi": "Điểm ưu tiên khi thi công chức gồm bốn mức 7,5; 5; 2,5 và 1,5 điểm, mỗi người chỉ được cộng mức cao nhất.",
+   "text_en": "Civil-service candidates can earn 7.5, 5, 2.5 or 1.5 priority points, and only the highest applicable level counts.",
+   "doc": "Nghị định 170/2025/NĐ-CP, sửa đổi bởi Nghị định 300/2026/NĐ-CP (văn bản hợp nhất 10/VBHN-BNV)",
+   "article": "Điều 6",
+   "effective": "2026-08-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/10-vbhn-bnv.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "exam_round1",
+   "topic": "recruitment",
+   "value": {
+    "mode": "computer test",
+    "questions": 60,
+    "minutes": 60,
+    "pass_share": 0.5,
+    "applies_to": [
+     "chuyên viên",
+     "cán sự"
+    ],
+    "not_for": [
+     "nhân viên"
+    ]
+   },
+   "text_vi": "Vòng 1 thi trắc nghiệm trên máy 60 câu trong 60 phút, đúng từ 50% trở lên mới vào vòng 2.",
+   "text_en": "Round 1 is a 60-question, 60-minute computer test, and half the answers must be right to reach round 2.",
+   "doc": "Nghị định 170/2025/NĐ-CP, sửa đổi bởi Nghị định 300/2026/NĐ-CP (văn bản hợp nhất 10/VBHN-BNV)",
+   "article": "Điều 9",
+   "effective": "2025-07-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/10-vbhn-bnv.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "exam_round2",
+   "topic": "recruitment",
+   "value": {
+    "scale": 100,
+    "pass_min": 50,
+    "forms": [
+     {
+      "form": "written",
+      "minutes": 180
+     },
+     {
+      "form": "computer_test",
+      "questions": [
+       60,
+       120
+      ],
+      "minutes": [
+       90,
+       180
+      ]
+     },
+     {
+      "form": "written_plus_interview",
+      "weight_written": 0.7,
+      "weight_interview": 0.3,
+      "interview_minutes_max": 30,
+      "rule": "at least half marks in each part"
+     }
+    ]
+   },
+   "text_vi": "Vòng 2 chấm thang 100, cần ít nhất 50 điểm; nếu kết hợp viết và phỏng vấn thì tính theo tỷ lệ 70-30.",
+   "text_en": "Round 2 is marked out of 100 with a pass at 50; a combined format weights the written paper 70% and the interview 30%.",
+   "doc": "Nghị định 170/2025/NĐ-CP, sửa đổi bởi Nghị định 300/2026/NĐ-CP (văn bản hợp nhất 10/VBHN-BNV)",
+   "article": "Điều 9, 10",
+   "effective": "2025-07-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/10-vbhn-bnv.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "exam_foreign_language",
+   "topic": "recruitment",
+   "value": {
+    "type": "pass_fail",
+    "counts_in_score": false,
+    "timing": "before the professional exam",
+    "set_by": "recruiting authority"
+   },
+   "text_vi": "Ngoại ngữ do cơ quan tuyển dụng quyết định, chỉ xét đạt hay không đạt và không cộng vào điểm chuyên môn.",
+   "text_en": "A foreign-language requirement is set by the recruiter, is pass or fail only, and never adds to the professional score.",
+   "doc": "Nghị định 170/2025/NĐ-CP, sửa đổi bởi Nghị định 300/2026/NĐ-CP (văn bản hợp nhất 10/VBHN-BNV)",
+   "article": "Điều 9",
+   "effective": "2025-07-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/10-vbhn-bnv.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "exam_ranking",
+   "topic": "recruitment",
+   "value": {
+    "rank_by": "professional score + priority points",
+    "tie_break": [
+     "higher professional score",
+     "higher written score",
+     "decision of the head of the recruiting body"
+    ]
+   },
+   "text_vi": "Người trúng tuyển được lấy từ cao xuống thấp theo điểm chuyên môn cộng điểm ưu tiên trong chỉ tiêu của từng vị trí.",
+   "text_en": "Places go from the top down by professional score plus priority points, within each post's quota.",
+   "doc": "Nghị định 170/2025/NĐ-CP, sửa đổi bởi Nghị định 300/2026/NĐ-CP (văn bản hợp nhất 10/VBHN-BNV)",
+   "article": "Điều 10",
+   "effective": "2025-07-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/10-vbhn-bnv.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "no_probation",
+   "topic": "recruitment",
+   "value": {
+    "probation_exists": false,
+    "basis": "the consolidated decree has no probation chapter; Điều 70 moved people then on probation into their rank from 1/7/2025; Điều 71 repealed Nghị định 138/2020"
+   },
+   "text_vi": "Từ 1/7/2025 không còn chế độ tập sự công chức; người trúng tuyển được xếp thẳng vào ngạch.",
+   "text_en": "Civil-servant probation ended on 1 July 2025, so a successful candidate is placed straight into the rank.",
+   "doc": "Nghị định 170/2025/NĐ-CP, sửa đổi bởi Nghị định 300/2026/NĐ-CP (văn bản hợp nhất 10/VBHN-BNV)",
+   "article": "Điều 70, 71",
+   "effective": "2025-07-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/10-vbhn-bnv.signed.pdf",
+   "confidence": "medium"
+  },
+  {
+   "id": "entry_salary",
+   "topic": "recruitment",
+   "value": {
+    "default_step": 1,
+    "exception": "prior relevant work with compulsory social insurance can justify a higher step"
+   },
+   "text_vi": "Người mới tuyển hưởng bậc 1 của ngạch, trừ khi có kinh nghiệm phù hợp đã đóng bảo hiểm xã hội bắt buộc.",
+   "text_en": "New hires start at step 1 of their rank unless they have relevant earlier work covered by compulsory social insurance.",
+   "doc": "Nghị định 170/2025/NĐ-CP, sửa đổi bởi Nghị định 300/2026/NĐ-CP (văn bản hợp nhất 10/VBHN-BNV)",
+   "article": "Điều 20",
+   "effective": "2026-08-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/10-vbhn-bnv.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "salary_placement_circular_dec2026",
+   "topic": "recruitment",
+   "value": {
+    "applies_to_decisions_from": "2026-08-01",
+    "replaces": [
+     "Thông tư 01/2026/TT-BNV"
+    ],
+    "note": "hosted as file 32-bnv.signed.pdf; the number is blank in the text layer"
+   },
+   "text_vi": "Bộ Nội vụ có thông tư mới về xếp lương khi tuyển dụng, tiếp nhận và đổi vị trí, hiệu lực từ 1/12/2026.",
+   "text_en": "A new Home Affairs circular on salary placement at hiring, transfer and change of post has applied since 1 December 2026.",
+   "doc": "Thông tư của Bộ Nội vụ năm 2026 (nhiều khả năng là 32/2026/TT-BNV)",
+   "article": "",
+   "effective": "2026-12-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/32-bnv.signed.pdf",
+   "confidence": "medium"
+  },
+  {
+   "id": "direct_admission",
+   "topic": "recruitment",
+   "value": {
+    "no_exam": true,
+    "groups": [
+     "chuyên gia, nhà khoa học, luật gia, luật sư, doanh nhân tiêu biểu",
+     "viên chức",
+     "người trong quân đội, công an, cơ yếu không phải công chức",
+     "người quản lý doanh nghiệp nhà nước",
+     "người từng là công chức",
+     "người làm việc tại hội được giao biên chế",
+     "đội viên trí thức trẻ tình nguyện thí điểm 2013-2020"
+    ],
+    "min_years_most_groups": 5,
+    "no_fixed_years_for": [
+     "chuyên gia, nhà khoa học",
+     "người từng là công chức"
+    ]
+   },
+   "text_vi": "Có 7 nhóm được tiếp nhận vào công chức không qua thi, phần lớn cần ít nhất 5 năm công tác phù hợp có đóng bảo hiểm xã hội.",
+   "text_en": "Seven groups can enter the civil service without an exam, and most need at least 5 insured years of relevant work.",
+   "doc": "Nghị định 170/2025/NĐ-CP, sửa đổi bởi Nghị định 300/2026/NĐ-CP (văn bản hợp nhất 10/VBHN-BNV)",
+   "article": "Điều 13",
+   "effective": "2026-08-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/10-vbhn-bnv.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "excellent_graduates",
+   "topic": "recruitment",
+   "value": {
+    "method": "xét tuyển",
+    "extra_allowance_share_of_salary": 1.5,
+    "years": 5,
+    "status": "in force per an article read in a copy stored 2026-12-02"
+   },
+   "text_vi": "Sinh viên xuất sắc vào khu vực công được xét tuyển và hưởng thêm 150% lương trong 5 năm.",
+   "text_en": "Outstanding graduates can join the public sector by selection without the full exam and draw an extra 150% of salary for 5 years.",
+   "doc": "Nghị định 179/2024/NĐ-CP",
+   "article": "",
+   "effective": "",
+   "source_url": "https://lsvn.vn/cong-chuc-vien-chuc-tai-nang-co-the-duoc-huong-phu-cap-300-muc-luong-a176620.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "base_salary",
+   "topic": "salary",
+   "value": {
+    "vnd_per_month": 2530000,
+    "previous": 2340000
+   },
+   "text_vi": "Lương cơ sở là 2.530.000 đồng mỗi tháng từ 1/7/2026.",
+   "text_en": "The base salary has been 2,530,000 VND a month since 1 July 2026.",
+   "doc": "Nghị định 161/2026/NĐ-CP",
+   "article": "",
+   "effective": "2026-07-01",
+   "source_url": "https://luatvietnam.vn/can-bo-cong-chuc/bang-luong-can-bo-cong-chuc-vien-chuc-nam-2026-566-107608-article.html",
+   "confidence": "high"
+  },
+  {
+   "id": "salary_formula",
+   "topic": "salary",
+   "value": {
+    "formula": "coefficient x base salary",
+    "example_chuyen_vien_step1": 5920200
+   },
+   "text_vi": "Lương tháng bằng hệ số nhân lương cơ sở, nên chuyên viên bậc 1 nhận 5.920.200 đồng trước phụ cấp.",
+   "text_en": "Monthly pay is the coefficient times the base salary, so a step-1 chuyên viên gets 5,920,200 VND before allowances.",
+   "doc": "Nghị định 204/2004/NĐ-CP; Nghị định 161/2026/NĐ-CP",
+   "article": "",
+   "effective": "2026-07-01",
+   "source_url": "https://luatvietnam.vn/can-bo-cong-chuc/bang-luong-can-bo-cong-chuc-vien-chuc-nam-2026-566-107608-article.html",
+   "confidence": "high"
+  },
+  {
+   "id": "step_years",
+   "topic": "salary",
+   "value": {
+    "months": {
+     "A0-A3": 36,
+     "B": 24,
+     "C": 24,
+     "chuyên gia cao cấp": 60
+    }
+   },
+   "text_vi": "Công chức, viên chức nhóm A được nâng một bậc lương sau 3 năm, nhóm B và C sau 2 năm.",
+   "text_en": "Group A staff rise one pay step every 3 years, groups B and C every 2 years.",
+   "doc": "Nghị định 204/2004/NĐ-CP (văn bản hợp nhất 01/VBHN-BNV năm 2016)",
+   "article": "Điều 7",
+   "effective": "2004-10-01",
+   "source_url": "https://luatvietnam.vn/lao-dong/van-ban-hop-nhat-01-vbhn-bnv-bo-noi-vu-151352-d5.html",
+   "confidence": "high"
+  },
+  {
+   "id": "over_frame",
+   "topic": "salary",
+   "value": {
+    "group_A": {
+     "after_years_at_top": 3,
+     "first": 0.05,
+     "each_later_year": 0.01
+    },
+    "group_B_C": {
+     "after_years_at_top": 2,
+     "first": 0.05,
+     "each_later_year": 0.01
+    }
+   },
+   "text_vi": "Đứng ở bậc cuối đủ 3 năm (nhóm B, C là 2 năm) thì được cộng 5%, sau đó mỗi năm thêm 1%.",
+   "text_en": "After 3 years on the top step (2 for groups B and C) pay grows by 5%, then by 1% a year.",
+   "doc": "Nghị định 204/2004/NĐ-CP (văn bản hợp nhất 01/VBHN-BNV năm 2016)",
+   "article": "Điều 6",
+   "effective": "2004-10-01",
+   "source_url": "https://luatvietnam.vn/lao-dong/van-ban-hop-nhat-01-vbhn-bnv-bo-noi-vu-151352-d5.html",
+   "confidence": "high"
+  },
+  {
+   "id": "public_duty_allowance",
+   "topic": "salary",
+   "value": {
+    "share": 0.25,
+    "note": "figure supplied in the task brief; its decree was not opened"
+   },
+   "text_vi": "Phụ cấp công vụ bằng 25% lương.",
+   "text_en": "The public-duty allowance equals 25% of salary.",
+   "doc": "",
+   "article": "",
+   "effective": "",
+   "source_url": "",
+   "confidence": "low"
+  },
+  {
+   "id": "professional_groups",
+   "topic": "salary",
+   "value": {
+    "A3": [
+     "giảng viên cao cấp",
+     "bác sĩ cao cấp",
+     "dược sĩ cao cấp"
+    ],
+    "A2": [
+     "giảng viên chính",
+     "bác sĩ chính",
+     "điều dưỡng ở hạng cao hơn",
+     "giáo viên trung học cao cấp"
+    ],
+    "A1": [
+     "giảng viên",
+     "giáo viên trung học",
+     "bác sĩ",
+     "điều dưỡng (đại học)",
+     "dược sĩ"
+    ],
+    "A0": [
+     "giáo viên, điều dưỡng, hộ sinh trình độ cao đẳng"
+    ],
+    "B": [
+     "giáo viên tiểu học, mầm non",
+     "y sĩ",
+     "điều dưỡng, hộ sinh, dược sĩ trình độ trung cấp"
+    ],
+    "note": "table of the 2004 decree as consolidated in 2016; later circulars re-graded teachers"
+   },
+   "text_vi": "Giảng viên, bác sĩ và giáo viên trung học khởi điểm ở nhóm A1; hạng chính ở A2 và hạng cao cấp ở A3.",
+   "text_en": "Lecturers, doctors and secondary teachers start in group A1; the 'chính' grade sits in A2 and the 'cao cấp' grade in A3.",
+   "doc": "Nghị định 204/2004/NĐ-CP (văn bản hợp nhất 01/VBHN-BNV năm 2016)",
+   "article": "Bảng 3",
+   "effective": "2004-10-01",
+   "source_url": "https://luatvietnam.vn/lao-dong/van-ban-hop-nhat-01-vbhn-bnv-bo-noi-vu-151352-d5.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "teacher_salary_principle",
+   "topic": "salary",
+   "value": {
+    "rank": "highest in the administrative and public-service pay scale",
+    "coefficients_published": false
+   },
+   "text_vi": "Lương nhà giáo trường công được xếp cao nhất trong hệ thống thang bậc lương hành chính sự nghiệp.",
+   "text_en": "By law, public-school teachers sit at the top of the public pay scale, though no new coefficients were found.",
+   "doc": "Luật Nhà giáo 73/2025/QH15",
+   "article": "Điều 23",
+   "effective": "2026-01-01",
+   "source_url": "https://luatvietnam.vn/linh-vuc-khac/tong-hop-chinh-sach-giao-duc-noi-bat-nam-2026-883-117644-article.html",
+   "confidence": "high"
+  },
+  {
+   "id": "teacher_allowance",
+   "topic": "salary",
+   "value": {
+    "levels_pct": [
+     20,
+     25,
+     30,
+     35,
+     40,
+     45,
+     60,
+     70,
+     80
+    ],
+    "known_mapping": {
+     "20": "nhân viên hỗ trợ giáo dục",
+     "45": "giáo viên mầm non, tiểu học",
+     "60": "mầm non, tiểu học ở xã khu vực I, II vùng dân tộc thiểu số và miền núi, xã đảo, xã biên giới; trường năng khiếu; dân tộc bán trú",
+     "70": "lớp riêng có từ 70% người khuyết tật ở cơ sở giáo dục nghề nghiệp",
+     "80": "trường chuyên, dân tộc nội trú, dự bị đại học, trường cho người khuyết tật; vùng đặc biệt khó khăn"
+    },
+    "base": "(salary + position allowance + over-frame) x rate",
+    "counts_for_social_insurance": false,
+    "inclusive_classes_pct": {
+     "full_time": [
+      35,
+      65
+     ],
+     "part_time": [
+      5,
+      35
+     ]
+    }
+   },
+   "text_vi": "Phụ cấp ưu đãi nghề của nhà giáo có 9 mức từ 20% đến 80%; giáo viên mầm non và tiểu học ở vùng thường hưởng 45%.",
+   "text_en": "Teachers' occupational allowance has nine levels from 20% to 80%; preschool and primary teachers in ordinary areas get 45%.",
+   "doc": "Nghị định 182/2026/NĐ-CP",
+   "article": "Điều 3, 10",
+   "effective": "2026-07-07",
+   "source_url": "https://nhandan.vn/ocop/nha-giao-nhan-su-ho-tro-giao-duc-chinh-thuc-duoc-huong-phu-cap-uu-dai-theo-nghe-tu-20-den-80-post964313.html",
+   "confidence": "high"
+  },
+  {
+   "id": "doctor_start_step",
+   "topic": "salary",
+   "value": {
+    "start_step": 2,
+    "coefficient": 2.67,
+    "vnd": 6755100,
+    "covers": [
+     "bác sĩ y khoa",
+     "y học cổ truyền",
+     "răng hàm mặt",
+     "y học dự phòng",
+     "dược sĩ"
+    ]
+   },
+   "text_vi": "Bác sĩ và dược sĩ mới tuyển được xếp ngay bậc 2, hệ số 2,67, tương đương 6.755.100 đồng mỗi tháng.",
+   "text_en": "Newly hired doctors and pharmacists start at step 2, coefficient 2.67, which is 6,755,100 VND a month.",
+   "doc": "Nghị quyết 261/2025/QH15",
+   "article": "Điều 3",
+   "effective": "2026-01-01",
+   "source_url": "https://thuvienphapluat.vn/lao-dong-tien-luong/muc-luong-bac-si-moi-ra-truong-tu-nam-2026-la-bao-nhieu-56353.html",
+   "confidence": "high"
+  },
+  {
+   "id": "medical_allowance",
+   "topic": "salary",
+   "value": {
+    "100": [
+     "tâm thần, pháp y, pháp y tâm thần, hồi sức cấp cứu, giải phẫu bệnh",
+     "trạm y tế xã, y tế dự phòng ở vùng dân tộc thiểu số, miền núi, khó khăn, biên giới, hải đảo"
+    ],
+    "min_70": [
+     "trạm y tế xã, y tế dự phòng ở vùng còn lại"
+    ]
+   },
+   "text_vi": "Phụ cấp ưu đãi nghề là 100% với một số chuyên khoa và vùng khó khăn, tối thiểu 70% với trạm y tế xã và y tế dự phòng nơi khác.",
+   "text_en": "The medical allowance is 100% for certain specialties and hard areas, and at least 70% for commune health stations and preventive medicine elsewhere.",
+   "doc": "Nghị quyết 261/2025/QH15",
+   "article": "Điều 3",
+   "effective": "2026-01-01",
+   "source_url": "https://thuvienphapluat.vn/lao-dong-tien-luong/muc-luong-bac-si-moi-ra-truong-tu-nam-2026-la-bao-nhieu-56353.html",
+   "confidence": "high"
+  },
+  {
+   "id": "leader_term",
+   "topic": "leadership",
+   "value": {
+    "years": 5,
+    "max_terms": null,
+    "note": "no cap on reappointment unless Party rules or a special law set one"
+   },
+   "text_vi": "Mỗi lần bổ nhiệm chức vụ lãnh đạo có thời hạn 5 năm và không giới hạn số lần bổ nhiệm lại, trừ quy định khác.",
+   "text_en": "Each leadership appointment lasts 5 years, with no general cap on reappointments.",
+   "doc": "Nghị định 170/2025/NĐ-CP, sửa đổi bởi Nghị định 300/2026/NĐ-CP (văn bản hợp nhất 10/VBHN-BNV)",
+   "article": "Điều 28",
+   "effective": "2025-07-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/10-vbhn-bnv.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "leader_general_conditions",
+   "topic": "leadership",
+   "value": {
+    "min_months_in_post_below": 12,
+    "must_be_in_planning": true,
+    "rating_last_years": {
+     "years": 3,
+     "min": "hoàn thành tốt nhiệm vụ"
+    },
+    "age_must_cover_full_term": true,
+    "age_rule_exempt": "lateral or lower moves"
+   },
+   "text_vi": "Muốn lên chức phải trong quy hoạch, giữ chức liền dưới ít nhất 12 tháng, 3 năm gần nhất đạt từ hoàn thành tốt trở lên và còn đủ tuổi làm trọn 5 năm.",
+   "text_en": "Promotion requires being on the planning list, 12 months in the post below, 3 years rated good or better, and enough years left to serve a full term.",
+   "doc": "Nghị định 170/2025/NĐ-CP, sửa đổi bởi Nghị định 300/2026/NĐ-CP (văn bản hợp nhất 10/VBHN-BNV)",
+   "article": "Điều 29",
+   "effective": "2025-07-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/10-vbhn-bnv.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "leader_reappoint_near_retirement",
+   "topic": "leadership",
+   "value": {
+    "months_left_threshold": 24,
+    "result": "term extended to retirement"
+   },
+   "text_vi": "Khi hết nhiệm kỳ mà còn dưới 24 tháng đến tuổi nghỉ hưu thì được kéo dài chức vụ đến lúc nghỉ hưu.",
+   "text_en": "A leader whose term ends within 24 months of retirement simply stays on until retiring.",
+   "doc": "Nghị định 170/2025/NĐ-CP, sửa đổi bởi Nghị định 300/2026/NĐ-CP (văn bản hợp nhất 10/VBHN-BNV)",
+   "article": "Điều 36, 37",
+   "effective": "2025-07-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/10-vbhn-bnv.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "title_standards",
+   "topic": "leadership",
+   "value": {
+    "cao_cap": [
+     "Thứ trưởng",
+     "Vụ trưởng",
+     "Phó Vụ trưởng",
+     "Giám đốc Sở",
+     "Phó Giám đốc Sở"
+    ],
+    "trung_cap": [
+     "Trưởng phòng, Phó Trưởng phòng thuộc bộ",
+     "Trưởng phòng, Phó Trưởng phòng thuộc sở",
+     "Trưởng phòng, Phó Trưởng phòng cấp xã"
+    ],
+    "degree": "đại học trở lên",
+    "replaces": "Nghị định 29/2024/NĐ-CP"
+   },
+   "text_vi": "Từ phó vụ trưởng và phó giám đốc sở trở lên cần trình độ cao cấp lý luận chính trị, các chức danh cấp phòng cần trung cấp.",
+   "text_en": "Deputy department directors and above need advanced political theory, while division-level heads need the intermediate level.",
+   "doc": "Nghị định 334/2025/NĐ-CP",
+   "article": "Điều 5, 10-28",
+   "effective": "2025-12-21",
+   "source_url": "https://thuvienphapluat.vn/documents/law.aspx?id=I%3DpnMk16WTTm",
+   "confidence": "high"
+  },
+  {
+   "id": "political_theory_grace",
+   "topic": "leadership",
+   "value": {
+    "months": 36,
+    "after": "appointment can be revoked"
+   },
+   "text_vi": "Người đang giữ chức mà chưa đạt trình độ lý luận chính trị có 36 tháng để hoàn thiện, nếu không có thể bị thôi chức.",
+   "text_en": "Sitting leaders short of the political-theory level have 36 months to complete it or may lose the post.",
+   "doc": "Nghị định 334/2025/NĐ-CP",
+   "article": "Điều 30",
+   "effective": "2025-12-21",
+   "source_url": "https://thuvienphapluat.vn/documents/law.aspx?id=I%3DpnMk16WTTm",
+   "confidence": "high"
+  },
+  {
+   "id": "post_rank_match",
+   "topic": "leadership",
+   "value": {
+    "chuyên viên cao cấp": [
+     "Vụ trưởng",
+     "Giám đốc Sở"
+    ],
+    "chuyên viên chính": [
+     "Phó Vụ trưởng",
+     "Phó Giám đốc Sở",
+     "Chủ tịch UBND cấp xã"
+    ],
+    "deadline": "2027-07-01"
+   },
+   "text_vi": "Vụ trưởng và giám đốc sở được xếp ngạch chuyên viên cao cấp; phó vụ trưởng, phó giám đốc sở và chủ tịch UBND xã xếp ngạch chuyên viên chính.",
+   "text_en": "Ministry and provincial department directors map to the senior rank (chuyên viên cao cấp); their deputies and commune chairs map to the principal rank (chuyên viên chính).",
+   "doc": "Nghị định 170/2025/NĐ-CP, sửa đổi bởi Nghị định 300/2026/NĐ-CP (văn bản hợp nhất 10/VBHN-BNV)",
+   "article": "Điều 70",
+   "effective": "2025-07-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/10-vbhn-bnv.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "commune_allowances",
+   "topic": "leadership",
+   "value": {
+    "Chủ tịch UBND": {
+     "hanoi_hcmc": 0.7,
+     "other": 0.6
+    },
+    "Phó Chủ tịch UBND": {
+     "hanoi_hcmc": 0.6,
+     "other": 0.5
+    },
+    "Trưởng phòng": {
+     "hanoi_hcmc": 0.35,
+     "other": 0.25
+    },
+    "Phó Trưởng phòng": {
+     "hanoi_hcmc": 0.2,
+     "other": 0.15
+    }
+   },
+   "text_vi": "Phụ cấp chức vụ cấp xã là 0,60 với chủ tịch, 0,50 với phó chủ tịch, 0,25 với trưởng phòng và 0,15 với phó trưởng phòng; Hà Nội và TP.HCM cao hơn.",
+   "text_en": "Commune posts carry allowances of 0.60 (chair), 0.50 (vice chair), 0.25 (division head) and 0.15 (deputy), with higher rates in Hanoi and Ho Chi Minh City.",
+   "doc": "Nghị định 07/2026/NĐ-CP (sửa đổi Nghị định 204/2004/NĐ-CP)",
+   "article": "Điều 1",
+   "effective": "2026-01-01",
+   "source_url": "https://thuvienphapluat.vn/documents/law.aspx?id=M%3DpneU9USTTm",
+   "confidence": "high"
+  },
+  {
+   "id": "state_leader_salary",
+   "topic": "leadership",
+   "value": {
+    "Chủ tịch nước": [
+     13.0
+    ],
+    "Thủ tướng": [
+     12.5
+    ],
+    "Chủ tịch Quốc hội": [
+     12.5
+    ],
+    "Phó Thủ tướng": [
+     10.4,
+     11.0
+    ],
+    "Bộ trưởng": [
+     9.7,
+     10.3
+    ]
+   },
+   "text_vi": "Hệ số lương của Chủ tịch nước là 13,0, Thủ tướng 12,5 và bộ trưởng 9,7 hoặc 10,3.",
+   "text_en": "Salary coefficients are 13.0 for the State President, 12.5 for the Prime Minister and 9.7 or 10.3 for ministers.",
+   "doc": "Nghị quyết 730/2004/NQ-UBTVQH11, sửa đổi gần nhất bởi Nghị quyết 122/2026/UBTVQH15",
+   "article": "Bảng lương chức vụ, mục I, II",
+   "effective": "2026-04-02",
+   "source_url": "https://luatvietnam.vn/lao-dong/van-ban-hop-nhat-116-vbhn-vpqh-2026-phe-chuan-bang-luong-va-phu-cap-chuc-vu-lanh-dao-436354-d5.html",
+   "confidence": "high"
+  },
+  {
+   "id": "provincial_ministry_allowances",
+   "topic": "leadership",
+   "value": {
+    "Thứ trưởng": 1.3,
+    "Vụ trưởng": 1.0,
+    "Phó Vụ trưởng": 0.8,
+    "Giám đốc Sở": {
+     "hanoi_hcmc": 1.0,
+     "other": 0.9
+    },
+    "Phó Giám đốc Sở": {
+     "hanoi_hcmc": 0.8,
+     "other": 0.7
+    },
+    "Chủ tịch UBND tỉnh (ngoài Hà Nội, TP.HCM)": 1.25,
+    "note": "law-firm page; it prints 1.25 or 1.20 for provincial chairs outside Hanoi and HCMC, and 1.25 is kept because it matches the People's Council chair row in Nghị quyết 730/2004"
+   },
+   "text_vi": "Phụ cấp chức vụ là 1,30 với thứ trưởng, 1,00 với vụ trưởng và 0,90 với giám đốc sở ở phần lớn các tỉnh.",
+   "text_en": "Position allowances are 1.30 for a deputy minister, 1.00 for a ministry department director and 0.90 for a provincial department director in most provinces.",
+   "doc": "Nghị định 204/2004/NĐ-CP, sửa đổi bởi Nghị định 07/2026/NĐ-CP",
+   "article": "",
+   "effective": "2026-01-01",
+   "source_url": "https://luatminhkhue.vn/he-so-phu-cap-chuc-vu-lanh-dao.aspx",
+   "confidence": "medium"
+  },
+  {
+   "id": "ministers_approval",
+   "topic": "leadership",
+   "value": {
+    "approved_by": "Quốc hội"
+   },
+   "text_vi": "Quốc hội phê chuẩn việc bổ nhiệm phó thủ tướng, bộ trưởng và các thành viên khác của Chính phủ.",
+   "text_en": "The National Assembly approves the appointment of deputy prime ministers, ministers and other Government members.",
+   "doc": "",
+   "article": "",
+   "effective": "",
+   "source_url": "https://moc.gov.vn/vn/tin-tuc/1173/93236/phe-chuan-bo-nhiem-pho-thu-tuong-bo-truong-va-cac-thanh-vien-khac-cua-chinh-phu.aspx",
+   "confidence": "medium"
+  },
+  {
+   "id": "dismissal_grounds",
+   "topic": "leadership",
+   "value": {
+    "second_reprimand_in_term": true,
+    "low_confidence_votes_over": "2/3",
+    "not_completed_years_in_row": 2,
+    "needs_leadership_vote_over": 0.5
+   },
+   "text_vi": "Lãnh đạo có thể bị miễn nhiệm nếu bị khiển trách lần hai trong nhiệm kỳ, có trên 2/3 phiếu tín nhiệm thấp hoặc 2 năm liền không hoàn thành nhiệm vụ.",
+   "text_en": "A leader can be removed after a second reprimand in one term, more than two-thirds low-confidence votes, or two failed yearly ratings in a row.",
+   "doc": "Nghị định 170/2025/NĐ-CP, sửa đổi bởi Nghị định 300/2026/NĐ-CP (văn bản hợp nhất 10/VBHN-BNV)",
+   "article": "Điều 53",
+   "effective": "2025-07-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/10-vbhn-bnv.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "resignation_timeline",
+   "topic": "leadership",
+   "value": {
+    "agency_days": 10,
+    "authority_days": 10,
+    "authority_days_max": 15,
+    "unit": "working days"
+   },
+   "text_vi": "Đơn từ chức được cơ quan xem xét trong 10 ngày làm việc, cấp có thẩm quyền quyết định trong 10 đến 15 ngày làm việc tiếp theo.",
+   "text_en": "A resignation is discussed within 10 working days and decided in the next 10 to 15; the official keeps working until then.",
+   "doc": "Nghị định 170/2025/NĐ-CP, sửa đổi bởi Nghị định 300/2026/NĐ-CP (văn bản hợp nhất 10/VBHN-BNV)",
+   "article": "Điều 52",
+   "effective": "2026-08-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/10-vbhn-bnv.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "party_age_education",
+   "topic": "party",
+   "value": {
+    "min_age": 18,
+    "max_age": 60,
+    "over_60": "decided by the Party committee directly under the Central Committee",
+    "min_education": "tốt nghiệp trung học cơ sở"
+   },
+   "text_vi": "Người vào Đảng phải từ 18 đến 60 tuổi khi chi bộ xét kết nạp và tốt nghiệp trung học cơ sở trở lên.",
+   "text_en": "Party applicants must be 18 to 60 when the cell considers them and hold at least a lower-secondary diploma.",
+   "doc": "Quy định 208-QĐ/TW",
+   "article": "",
+   "effective": "2026-07-26",
+   "source_url": "https://nhandan.vn/quy-dinh-ve-thi-hanh-dieu-le-dang-post978340.html",
+   "confidence": "high"
+  },
+  {
+   "id": "party_admission_steps",
+   "topic": "party",
+   "value": {
+    "awareness_class": true,
+    "cell_vote_min": "2/3 of official members",
+    "committee_vote_min": "2/3",
+    "probation_months": 12,
+    "note": "article of 29/5/2026 based on Hướng dẫn 01-HD/TW, written before Quy định 208-QĐ/TW; a later Hướng dẫn 02-HD/TW appears in headlines and was not opened"
+   },
+   "text_vi": "Người xin vào Đảng phải học lớp nhận thức về Đảng, được ít nhất 2/3 đảng viên chính thức của chi bộ tán thành và làm đảng viên dự bị 12 tháng.",
+   "text_en": "An applicant takes the Party-awareness class, needs two-thirds of the cell's official members in favour, and then serves 12 months as a probationary member.",
+   "doc": "Hướng dẫn 01-HD/TW năm 2026; Điều lệ Đảng (Điều 5)",
+   "article": "",
+   "effective": "2026-05-19",
+   "source_url": "https://thuvienphapluat.vn/lao-dong-tien-luong/quy-trinh-ket-nap-dang-vien-moi-nam-2026-60596.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "election_ages",
+   "topic": "elections",
+   "value": {
+    "vote_age": 18,
+    "candidate_age": 21
+   },
+   "text_vi": "Công dân đủ 18 tuổi được bầu cử và đủ 21 tuổi được ứng cử vào Quốc hội, Hội đồng nhân dân.",
+   "text_en": "Citizens vote at 18 and may stand for the National Assembly or a People's Council at 21.",
+   "doc": "Hiến pháp (Điều 27); Luật Bầu cử đại biểu Quốc hội và đại biểu Hội đồng nhân dân (Điều 2)",
+   "article": "Điều 2",
+   "effective": "",
+   "source_url": "https://tanhoi.angiang.gov.vn/sites/default/files/2026/02/van-ban/hoi-dap-phan-1.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "election_last",
+   "topic": "elections",
+   "value": {
+    "date": "2026-03-15",
+    "assembly_term": "XVI",
+    "term": "2026-2031",
+    "term_years": 5
+   },
+   "text_vi": "Cuộc bầu cử gần nhất diễn ra ngày 15/3/2026 cho nhiệm kỳ 2026-2031.",
+   "text_en": "The latest general election was on 15 March 2026 for the 2026-2031 term.",
+   "doc": "",
+   "article": "",
+   "effective": "2026-03-15",
+   "source_url": "https://tanhoi.angiang.gov.vn/sites/default/files/2026/02/van-ban/hoi-dap-phan-1.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "bribery_354",
+   "topic": "anti_corruption",
+   "value": {
+    "min_vnd": 2000000,
+    "below_min_if": "repeat cases set out in the article",
+    "bands": [
+     {
+      "from_vnd": 2000000,
+      "below_vnd": 100000000,
+      "years": [
+       2,
+       7
+      ]
+     },
+     {
+      "from_vnd": 100000000,
+      "below_vnd": 500000000,
+      "years": [
+       7,
+       15
+      ]
+     },
+     {
+      "from_vnd": 500000000,
+      "below_vnd": 1000000000,
+      "years": [
+       15,
+       20
+      ]
+     },
+     {
+      "from_vnd": 1000000000,
+      "below_vnd": null,
+      "years": [
+       20,
+       20
+      ],
+      "or": "life"
+     }
+    ],
+    "death_penalty": false,
+    "extra": {
+     "post_ban_years": [
+      1,
+      5
+     ],
+     "fine_vnd": [
+      60000000,
+      200000000
+     ],
+     "confiscation": true
+    }
+   },
+   "text_vi": "Nhận hối lộ từ 2 triệu đồng đã bị xử lý hình sự; từ 1 tỷ đồng trở lên bị phạt 20 năm tù hoặc chung thân, không còn án tử hình.",
+   "text_en": "Taking a bribe is a crime from 2 million VND; at 1 billion VND or more the penalty is 20 years or life, and the death penalty is gone.",
+   "doc": "Bộ luật Hình sự 2015, sửa đổi bởi Luật 86/2025/QH15",
+   "article": "Điều 354",
+   "effective": "2025-07-01",
+   "source_url": "https://znews.vn/toi-nhan-hoi-lo-post1673164.html",
+   "confidence": "high"
+  },
+  {
+   "id": "life_sentence_relief",
+   "topic": "anti_corruption",
+   "value": {
+    "repay_share": 0.75,
+    "min_years_served": 12,
+    "offences": [
+     "tham ô tài sản",
+     "nhận hối lộ"
+    ],
+    "also_requires": "active cooperation or great merit; read the article for the exact link between conditions"
+   },
+   "text_vi": "Muốn được giảm án chung thân về tội tham ô hoặc nhận hối lộ, người phạm tội phải nộp lại ít nhất 3/4 tài sản, cùng điều kiện hợp tác tích cực hoặc lập công lớn.",
+   "text_en": "Cutting a life sentence for embezzlement or bribe-taking takes repayment of at least three-quarters of the assets, alongside cooperation or great merit.",
+   "doc": "Bộ luật Hình sự 2015, sửa đổi bởi Luật 86/2025/QH15",
+   "article": "Điều 63",
+   "effective": "2025-07-01",
+   "source_url": "https://thuvienphapluat.vn/documents/law.aspx?id=M%3DpZeU16YzTm",
+   "confidence": "medium"
+  },
+  {
+   "id": "no_private_business",
+   "topic": "anti_corruption",
+   "value": {
+    "may_not": [
+     "thành lập hoặc quản lý doanh nghiệp tư nhân, công ty TNHH, công ty cổ phần, công ty hợp danh, hợp tác xã",
+     "tư vấn về việc liên quan bí mật nhà nước hoặc việc mình giải quyết",
+     "bố trí người thân làm nhân sự, kế toán, thủ quỹ, thủ kho (với người đứng đầu, cấp phó)",
+     "góp vốn vào doanh nghiệp trong ngành mình trực tiếp quản lý (với người đứng đầu, cấp phó)"
+    ]
+   },
+   "text_vi": "Công chức không được thành lập hay điều hành doanh nghiệp, trừ khi luật khác cho phép.",
+   "text_en": "A civil servant may not set up or run a company unless another law allows it.",
+   "doc": "Luật Phòng, chống tham nhũng 36/2018/QH14, sửa đổi bởi Luật 132/2025/QH15",
+   "article": "Điều 20",
+   "effective": "2019-07-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/164-vbhn-vpqh.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "gift_rules",
+   "topic": "anti_corruption",
+   "value": {
+    "may_accept_from_work_related_parties": false,
+    "value_threshold_vnd": null,
+    "report_within_working_days": 5,
+    "proceeds": "state budget"
+   },
+   "text_vi": "Cán bộ không được nhận quà dưới mọi hình thức từ bên có liên quan đến công việc của mình; không từ chối được thì phải nộp lại và báo cáo trong 5 ngày làm việc.",
+   "text_en": "Officials may accept no gift from anyone connected to their work; one that cannot be refused must be handed in and reported within 5 working days.",
+   "doc": "Nghị định 59/2019/NĐ-CP, sửa đổi bởi Nghị định 134/2021/NĐ-CP và Nghị định 184/2026/NĐ-CP",
+   "article": "Điều 24-28; Điều 22 của Luật",
+   "effective": "2019-08-15",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/02-vbhn-ttcp.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "cooling_off",
+   "topic": "anti_corruption",
+   "value": {
+    "12_to_24_months": [
+     "Công Thương",
+     "Xây dựng",
+     "Tài chính",
+     "Nội vụ",
+     "Nông nghiệp và Môi trường",
+     "Tư pháp",
+     "Ngân hàng Nhà nước",
+     "Thanh tra Chính phủ",
+     "Văn phòng Chính phủ"
+    ],
+    "6_to_12_months": [
+     "Giáo dục và Đào tạo",
+     "Khoa học và Công nghệ",
+     "Văn hóa, Thể thao và Du lịch",
+     "Y tế",
+     "Dân tộc và Tôn giáo"
+    ],
+    "set_by_minister": [
+     "Công an",
+     "Quốc phòng",
+     "Ngoại giao"
+    ],
+    "own_projects": "until the programme or project ends"
+   },
+   "text_vi": "Sau khi thôi chức, cán bộ phải chờ 12 đến 24 tháng hoặc 6 đến 12 tháng tùy lĩnh vực mới được mở doanh nghiệp trong ngành từng quản lý.",
+   "text_en": "After leaving office an official must wait 12 to 24 months, or 6 to 12 in some fields, before running a business in the sector they managed.",
+   "doc": "Nghị định 59/2019/NĐ-CP, sửa đổi bởi Nghị định 134/2021/NĐ-CP và Nghị định 184/2026/NĐ-CP",
+   "article": "Điều 22, 23",
+   "effective": "2026-07-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/02-vbhn-ttcp.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "asset_declaration",
+   "topic": "anti_corruption",
+   "value": {
+    "who": [
+     "cán bộ, công chức",
+     "sĩ quan quân đội, công an",
+     "từ phó trưởng phòng trở lên ở đơn vị sự nghiệp công lập, doanh nghiệp nhà nước",
+     "người ứng cử đại biểu Quốc hội, HĐND"
+    ],
+    "item_threshold_vnd": 150000000,
+    "extra_declaration_if_change_vnd": 1000000000,
+    "always_declare": [
+     "quyền sử dụng đất, nhà ở, công trình",
+     "tài sản, tài khoản ở nước ngoài",
+     "tổng thu nhập giữa hai lần kê khai"
+    ],
+    "annual_for": [
+     "phó vụ trưởng trở lên ở bộ",
+     "giám đốc sở"
+    ],
+    "deadline": "31/12"
+   },
+   "text_vi": "Cán bộ phải kê khai nhà đất và từng tài sản từ 150 triệu đồng, và kê khai bổ sung khi biến động từ 1 tỷ đồng trong năm.",
+   "text_en": "Officials declare property plus any item worth 150 million VND or more, and file again when assets move by 1 billion VND in a year.",
+   "doc": "Luật Phòng, chống tham nhũng 36/2018/QH14, sửa đổi bởi Luật 132/2025/QH15",
+   "article": "Điều 34-36",
+   "effective": "2026-07-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/164-vbhn-vpqh.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "false_declaration",
+   "topic": "anti_corruption",
+   "value": {
+    "candidate": "removed from the list",
+    "appointee": "not appointed",
+    "others": "disciplined"
+   },
+   "text_vi": "Kê khai gian dối thì người ứng cử bị xóa tên, người dự kiến bổ nhiệm không được bổ nhiệm, người khác bị kỷ luật.",
+   "text_en": "Lying in a declaration costs a candidate the ballot place, an appointee the post, and anyone else a disciplinary penalty.",
+   "doc": "Luật Phòng, chống tham nhũng 36/2018/QH14, sửa đổi bởi Luật 132/2025/QH15",
+   "article": "Điều 51",
+   "effective": "2019-07-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/164-vbhn-vpqh.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "job_rotation",
+   "topic": "anti_corruption",
+   "value": {
+    "years": [
+     2,
+     5
+    ]
+   },
+   "text_vi": "Một số vị trí nhạy cảm phải đổi người định kỳ từ 2 đến 5 năm.",
+   "text_en": "Certain sensitive posts must change hands every 2 to 5 years.",
+   "doc": "Luật Phòng, chống tham nhũng 36/2018/QH14, sửa đổi bởi Luật 132/2025/QH15",
+   "article": "Điều 25",
+   "effective": "2019-07-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/164-vbhn-vpqh.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "discipline_forms",
+   "topic": "discipline",
+   "value": {
+    "civil_servant": [
+     "khiển trách",
+     "cảnh cáo",
+     "cách chức",
+     "buộc thôi việc"
+    ],
+    "abolished": [
+     "hạ bậc lương",
+     "giáng chức"
+    ],
+    "note": "headlines only (hatinh.gov.vn, luatvietnam.vn); decree text not opened"
+   },
+   "text_vi": "Từ 1/7/2025 công chức không còn bị hạ bậc lương hay giáng chức; các hình thức còn lại là khiển trách, cảnh cáo, cách chức và buộc thôi việc.",
+   "text_en": "Since 1 July 2025 pay-step cuts and demotion are gone, leaving reprimand, warning, removal from post and forced resignation.",
+   "doc": "Luật Cán bộ, công chức 80/2025/QH15; Nghị định 172/2025/NĐ-CP",
+   "article": "",
+   "effective": "2025-07-01",
+   "source_url": "https://hatinh.gov.vn/vi/bai-viet/bo-hinh-thuc-giang-chuc-ha-bac-luong-quy-dinh-ky-luat-cong-chuc-chat-che-hon-tu-172025",
+   "confidence": "low"
+  },
+  {
+   "id": "officer_rank_pay",
+   "topic": "armed_forces",
+   "value": {
+    "lowest": {
+     "rank": "Thiếu úy",
+     "coef": 4.2,
+     "vnd": 10626000
+    },
+    "highest": {
+     "rank": "Đại tướng",
+     "coef": 10.4,
+     "vnd": 26312000
+    }
+   },
+   "text_vi": "Hệ số lương sĩ quan chạy từ 4,20 (thiếu úy) đến 10,40 (đại tướng).",
+   "text_en": "Officer pay coefficients run from 4.20 for a second lieutenant to 10.40 for a full general.",
+   "doc": "Nghị định 204/2004/NĐ-CP (văn bản hợp nhất 01/VBHN-BNV năm 2016)",
+   "article": "Bảng 6",
+   "effective": "2004-10-01",
+   "source_url": "https://luatvietnam.vn/lao-dong/van-ban-hop-nhat-01-vbhn-bnv-bo-noi-vu-151352-d5.html",
+   "confidence": "high"
+  },
+  {
+   "id": "officer_promotion_years",
+   "topic": "armed_forces",
+   "value": {
+    "steps": [
+     2,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "order": "thiếu úy to đại tướng",
+    "general_ranks_are_minimums": true,
+    "max_age_first_general_rank": 57,
+    "study_time_counts": true,
+    "note": "article text as amended in 2014; later amendments to the officer law were not checked"
+   },
+   "text_vi": "Từ thiếu úy lên trung úy mất 2 năm, hai bậc tiếp theo 3 năm, từ đại úy trở lên 4 năm mỗi bậc.",
+   "text_en": "Second lieutenant to first lieutenant takes 2 years, the next two ranks 3 years each, and every rank from captain up 4 years.",
+   "doc": "Luật Sĩ quan Quân đội nhân dân Việt Nam 1999, sửa đổi 2014",
+   "article": "Điều 17",
+   "effective": "",
+   "source_url": "https://thuvienphapluat.vn/lao-dong-tien-luong/thoi-gian-xet-thang-quan-ham-si-quan-quan-doi-tu-thieu-ta-len-trung-ta-la-bao-nhieu-nam-25840.html",
+   "confidence": "medium"
+  }
+ ],
+ "tables": {
+  "salary_steps": {
+   "base_salary": 2530000,
+   "groups": {
+    "A3.1": {
+     "coef": [
+      6.2,
+      6.56,
+      6.92,
+      7.28,
+      7.64,
+      8.0
+     ],
+     "vnd": [
+      15686000,
+      16596800,
+      17507600,
+      18418400,
+      19329200,
+      20240000
+     ],
+     "ranks": [
+      "chuyên viên cao cấp"
+     ],
+     "months_per_step": 36
+    },
+    "A3.2": {
+     "coef": [
+      5.75,
+      6.11,
+      6.47,
+      6.83,
+      7.19,
+      7.55
+     ],
+     "vnd": [
+      14547500,
+      15458300,
+      16369100,
+      17279900,
+      18190700,
+      19101500
+     ],
+     "ranks": [],
+     "months_per_step": 36
+    },
+    "A2.1": {
+     "coef": [
+      4.4,
+      4.74,
+      5.08,
+      5.42,
+      5.76,
+      6.1,
+      6.44,
+      6.78
+     ],
+     "vnd": [
+      11132000,
+      11992200,
+      12852400,
+      13712600,
+      14572800,
+      15433000,
+      16293200,
+      17153400
+     ],
+     "ranks": [
+      "chuyên viên chính"
+     ],
+     "months_per_step": 36
+    },
+    "A2.2": {
+     "coef": [
+      4.0,
+      4.34,
+      4.68,
+      5.02,
+      5.36,
+      5.7,
+      6.04,
+      6.38
+     ],
+     "vnd": [
+      10120000,
+      10980200,
+      11840400,
+      12700600,
+      13560800,
+      14421000,
+      15281200,
+      16141400
+     ],
+     "ranks": [],
+     "months_per_step": 36
+    },
+    "A1": {
+     "coef": [
+      2.34,
+      2.67,
+      3.0,
+      3.33,
+      3.66,
+      3.99,
+      4.32,
+      4.65,
+      4.98
+     ],
+     "vnd": [
+      5920200,
+      6755100,
+      7590000,
+      8424900,
+      9259800,
+      10094700,
+      10929600,
+      11764500,
+      12599400
+     ],
+     "ranks": [
+      "chuyên viên"
+     ],
+     "months_per_step": 36
+    },
+    "A0": {
+     "coef": [
+      2.1,
+      2.41,
+      2.72,
+      3.03,
+      3.34,
+      3.65,
+      3.96,
+      4.27
+     ],
+     "vnd": [
+      5313000,
+      6097300,
+      6881600,
+      7665900,
+      8450200,
+      9234500,
+      10018800,
+      10803100
+     ],
+     "ranks": [
+      "cán sự"
+     ],
+     "months_per_step": 36,
+     "note": "source page showed 8 steps, see unresolved; link between cán sự and A0 is recalled, not opened"
+    },
+    "B": {
+     "coef": [
+      1.86,
+      2.06,
+      2.26,
+      2.46,
+      2.66,
+      2.86,
+      3.06,
+      3.26,
+      3.46,
+      3.66,
+      3.86,
+      4.06
+     ],
+     "vnd": [
+      4705800,
+      5211800,
+      5717800,
+      6223800,
+      6729800,
+      7235800,
+      7741800,
+      8247800,
+      8753800,
+      9259800,
+      9765800,
+      10271800
+     ],
+     "ranks": [
+      "nhân viên"
+     ],
+     "months_per_step": 24,
+     "note": "link between nhân viên and B is recalled, not opened"
+    },
+    "C": {
+     "coef": [
+      1.5,
+      1.68,
+      1.86,
+      2.04,
+      2.22,
+      2.4,
+      2.58,
+      2.76,
+      2.94,
+      3.12,
+      3.3,
+      3.48
+     ],
+     "vnd": [
+      3795000,
+      4250400,
+      4705800,
+      5161200,
+      5616600,
+      6072000,
+      6527400,
+      6982800,
+      7438200,
+      7893600,
+      8349000,
+      8804400
+     ],
+     "ranks": [],
+     "months_per_step": 24
+    },
+    "chuyên gia cao cấp": {
+     "coef": [
+      8.8,
+      9.4,
+      10.0
+     ],
+     "vnd": [
+      22264000,
+      23782000,
+      25300000
+     ],
+     "ranks": [
+      "chuyên gia cao cấp"
+     ],
+     "months_per_step": 60
+    }
+   },
+   "source_url": "https://luatvietnam.vn/can-bo-cong-chuc/bang-luong-can-bo-cong-chuc-vien-chuc-nam-2026-566-107608-article.html"
+  },
+  "leadership": [
+   {
+    "id": "pho_tp_xa",
+    "title_vi": "Phó Trưởng phòng cấp xã",
+    "title_en": "Deputy head, commune division",
+    "level": "commune",
+    "allowance": {
+     "hanoi_hcmc": 0.2,
+     "other": 0.15
+    },
+    "salary_coef": null,
+    "chosen_by": "Chủ tịch UBND cấp xã",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": "đại học trở lên",
+    "political_theory": "trung cấp",
+    "prior_post_any_of": [],
+    "or_years_in_field": 3,
+    "standard_article": "Điều 28",
+    "source_url": "https://thuvienphapluat.vn/documents/law.aspx?id=I%3DpnMk16WTTm",
+    "confidence": "high",
+    "note": ""
+   },
+   {
+    "id": "tp_xa",
+    "title_vi": "Trưởng phòng cấp xã",
+    "title_en": "Head, commune division",
+    "level": "commune",
+    "allowance": {
+     "hanoi_hcmc": 0.35,
+     "other": 0.25
+    },
+    "salary_coef": null,
+    "chosen_by": "Chủ tịch UBND cấp xã",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": "đại học trở lên",
+    "political_theory": "trung cấp",
+    "prior_post_any_of": [
+     "Phó Trưởng phòng cấp xã",
+     "Phó Trưởng phòng chi cục thuộc sở"
+    ],
+    "or_years_in_field": 4,
+    "standard_article": "Điều 27",
+    "source_url": "https://thuvienphapluat.vn/documents/law.aspx?id=I%3DpnMk16WTTm",
+    "confidence": "high",
+    "note": ""
+   },
+   {
+    "id": "pct_xa",
+    "title_vi": "Phó Chủ tịch UBND cấp xã",
+    "title_en": "Vice chair, commune People's Committee",
+    "level": "commune",
+    "allowance": {
+     "hanoi_hcmc": 0.6,
+     "other": 0.5
+    },
+    "salary_coef": null,
+    "chosen_by": "HĐND cấp xã bầu",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": null,
+    "political_theory": null,
+    "prior_post_any_of": [],
+    "or_years_in_field": null,
+    "standard_article": null,
+    "source_url": "https://thuvienphapluat.vn/documents/law.aspx?id=M%3DpneU9USTTm",
+    "confidence": "high",
+    "note": "Nghị định 334/2025 sets no standard for this title"
+   },
+   {
+    "id": "ct_xa",
+    "title_vi": "Chủ tịch UBND cấp xã",
+    "title_en": "Chair, commune People's Committee",
+    "level": "commune",
+    "allowance": {
+     "hanoi_hcmc": 0.7,
+     "other": 0.6
+    },
+    "salary_coef": null,
+    "chosen_by": "HĐND cấp xã bầu",
+    "chosen_by_basis": "given in the task brief",
+    "degree": null,
+    "political_theory": null,
+    "prior_post_any_of": [],
+    "or_years_in_field": null,
+    "standard_article": null,
+    "source_url": "https://thuvienphapluat.vn/documents/law.aspx?id=M%3DpneU9USTTm",
+    "confidence": "high",
+    "note": "Nghị định 334/2025 sets no standard for this title"
+   },
+   {
+    "id": "pho_tp_so",
+    "title_vi": "Phó Trưởng phòng thuộc Sở",
+    "title_en": "Deputy division head, provincial department",
+    "level": "province",
+    "allowance": {
+     "hanoi_hcmc": null,
+     "other": null
+    },
+    "salary_coef": null,
+    "chosen_by": "Giám đốc Sở",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": "đại học trở lên",
+    "political_theory": "trung cấp",
+    "prior_post_any_of": [
+     "Trưởng phòng chi cục thuộc sở",
+     "Phó Trưởng phòng cấp xã"
+    ],
+    "or_years_in_field": null,
+    "standard_article": "Điều 24",
+    "source_url": "https://thuvienphapluat.vn/documents/law.aspx?id=I%3DpnMk16WTTm",
+    "confidence": "medium",
+    "note": "allowance unresolved"
+   },
+   {
+    "id": "tp_so",
+    "title_vi": "Trưởng phòng thuộc Sở",
+    "title_en": "Division head, provincial department",
+    "level": "province",
+    "allowance": {
+     "hanoi_hcmc": null,
+     "other": null
+    },
+    "salary_coef": null,
+    "chosen_by": "Giám đốc Sở",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": "đại học trở lên",
+    "political_theory": "trung cấp",
+    "prior_post_any_of": [
+     "Phó Trưởng phòng thuộc sở",
+     "Trưởng phòng cấp xã"
+    ],
+    "or_years_in_field": 5,
+    "standard_article": "Điều 23",
+    "source_url": "https://thuvienphapluat.vn/documents/law.aspx?id=I%3DpnMk16WTTm",
+    "confidence": "medium",
+    "note": "allowance unresolved"
+   },
+   {
+    "id": "pgd_so",
+    "title_vi": "Phó Giám đốc Sở",
+    "title_en": "Deputy director, provincial department",
+    "level": "province",
+    "allowance": {
+     "hanoi_hcmc": 0.8,
+     "other": 0.7
+    },
+    "salary_coef": null,
+    "chosen_by": "Chủ tịch UBND tỉnh",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": "đại học trở lên",
+    "political_theory": "cao cấp",
+    "prior_post_any_of": [
+     "Trưởng phòng thuộc sở",
+     "Ủy viên Ban Thường vụ đảng ủy cấp xã"
+    ],
+    "or_years_in_field": 7,
+    "standard_article": "Điều 22",
+    "source_url": "https://thuvienphapluat.vn/documents/law.aspx?id=I%3DpnMk16WTTm",
+    "confidence": "medium",
+    "note": "allowance from a law-firm page"
+   },
+   {
+    "id": "gd_so",
+    "title_vi": "Giám đốc Sở",
+    "title_en": "Director, provincial department",
+    "level": "province",
+    "allowance": {
+     "hanoi_hcmc": 1.0,
+     "other": 0.9
+    },
+    "salary_coef": null,
+    "chosen_by": "Chủ tịch UBND tỉnh",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": "đại học trở lên",
+    "political_theory": "cao cấp",
+    "prior_post_any_of": [
+     "Phó Giám đốc Sở",
+     "Bí thư đảng ủy cấp xã"
+    ],
+    "or_years_in_field": null,
+    "standard_article": "Điều 21",
+    "source_url": "https://thuvienphapluat.vn/documents/law.aspx?id=I%3DpnMk16WTTm",
+    "confidence": "medium",
+    "note": "allowance from a law-firm page"
+   },
+   {
+    "id": "pct_tinh",
+    "title_vi": "Phó Chủ tịch UBND tỉnh",
+    "title_en": "Vice chair, provincial People's Committee",
+    "level": "province",
+    "allowance": {
+     "hanoi_hcmc": null,
+     "other": null
+    },
+    "salary_coef": null,
+    "chosen_by": "HĐND tỉnh bầu",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": null,
+    "political_theory": null,
+    "prior_post_any_of": [],
+    "or_years_in_field": null,
+    "standard_article": null,
+    "source_url": "https://luatvietnam.vn/lao-dong/van-ban-hop-nhat-116-vbhn-vpqh-2026-phe-chuan-bang-luong-va-phu-cap-chuc-vu-lanh-dao-436354-d5.html",
+    "confidence": "low",
+    "note": "allowance unresolved"
+   },
+   {
+    "id": "ct_tinh",
+    "title_vi": "Chủ tịch UBND tỉnh",
+    "title_en": "Chair, provincial People's Committee",
+    "level": "province",
+    "allowance": {
+     "hanoi_hcmc": null,
+     "other": 1.25
+    },
+    "salary_coef": {
+     "hanoi_hcmc": [
+      9.7,
+      10.3
+     ]
+    },
+    "chosen_by": "HĐND tỉnh bầu",
+    "chosen_by_basis": "given in the task brief",
+    "degree": null,
+    "political_theory": null,
+    "prior_post_any_of": [],
+    "or_years_in_field": null,
+    "standard_article": null,
+    "source_url": "https://thuvienphapluat.vn/lao-dong-tien-luong/bang-he-so-phu-cap-chuc-vu-lanh-dao-moi-nhat-2026-61791.html",
+    "confidence": "medium",
+    "note": "in Hanoi and Ho Chi Minh City the post has its own salary coefficient"
+   },
+   {
+    "id": "pho_tp_bo",
+    "title_vi": "Phó Trưởng phòng thuộc Vụ",
+    "title_en": "Deputy division head, ministry",
+    "level": "central",
+    "allowance": {
+     "hanoi_hcmc": 0.4,
+     "other": 0.4
+    },
+    "salary_coef": null,
+    "chosen_by": "Bộ trưởng hoặc người được phân cấp",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": "đại học trở lên",
+    "political_theory": "trung cấp",
+    "prior_post_any_of": [
+     "Phó Trưởng phòng thuộc sở",
+     "Phó Trưởng phòng cấp xã"
+    ],
+    "or_years_in_field": 3,
+    "standard_article": "Điều 18",
+    "source_url": "https://thuvienphapluat.vn/documents/law.aspx?id=I%3DpnMk16WTTm",
+    "confidence": "medium",
+    "note": "allowance read for the ministry inspectorate row, assumed equal"
+   },
+   {
+    "id": "tp_bo",
+    "title_vi": "Trưởng phòng thuộc Vụ",
+    "title_en": "Division head, ministry",
+    "level": "central",
+    "allowance": {
+     "hanoi_hcmc": 0.6,
+     "other": 0.6
+    },
+    "salary_coef": null,
+    "chosen_by": "Bộ trưởng hoặc người được phân cấp",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": "đại học trở lên",
+    "political_theory": "trung cấp",
+    "prior_post_any_of": [
+     "Phó Trưởng phòng thuộc bộ",
+     "Phó Trưởng phòng thuộc sở"
+    ],
+    "or_years_in_field": 5,
+    "standard_article": "Điều 16",
+    "source_url": "https://thuvienphapluat.vn/documents/law.aspx?id=I%3DpnMk16WTTm",
+    "confidence": "medium",
+    "note": "allowance read for the ministry inspectorate row, assumed equal"
+   },
+   {
+    "id": "pvt",
+    "title_vi": "Phó Vụ trưởng",
+    "title_en": "Deputy director, ministry department",
+    "level": "central",
+    "allowance": {
+     "hanoi_hcmc": 0.8,
+     "other": 0.8
+    },
+    "salary_coef": null,
+    "chosen_by": "Bộ trưởng",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": "đại học trở lên",
+    "political_theory": "cao cấp",
+    "prior_post_any_of": [
+     "Trưởng phòng thuộc bộ hoặc sở",
+     "Phó Bí thư đảng ủy cấp xã"
+    ],
+    "or_years_in_field": 7,
+    "standard_article": "Điều 14",
+    "source_url": "https://thuvienphapluat.vn/documents/law.aspx?id=I%3DpnMk16WTTm",
+    "confidence": "medium",
+    "note": "allowance from a law-firm page"
+   },
+   {
+    "id": "vt",
+    "title_vi": "Vụ trưởng",
+    "title_en": "Director, ministry department",
+    "level": "central",
+    "allowance": {
+     "hanoi_hcmc": 1.0,
+     "other": 1.0
+    },
+    "salary_coef": null,
+    "chosen_by": "Bộ trưởng",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": "đại học trở lên",
+    "political_theory": "cao cấp",
+    "prior_post_any_of": [
+     "Phó Vụ trưởng",
+     "Phó Giám đốc Sở"
+    ],
+    "or_years_in_field": null,
+    "standard_article": "Điều 12",
+    "source_url": "https://thuvienphapluat.vn/documents/law.aspx?id=I%3DpnMk16WTTm",
+    "confidence": "medium",
+    "note": "allowance from a law-firm page"
+   },
+   {
+    "id": "thu_truong",
+    "title_vi": "Thứ trưởng",
+    "title_en": "Deputy minister",
+    "level": "central",
+    "allowance": {
+     "hanoi_hcmc": 1.3,
+     "other": 1.3
+    },
+    "salary_coef": null,
+    "chosen_by": "Thủ tướng",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": "đại học trở lên",
+    "political_theory": "cao cấp",
+    "prior_post_any_of": [
+     "Vụ trưởng",
+     "Ủy viên Ban Thường vụ Tỉnh ủy"
+    ],
+    "or_years_in_field": null,
+    "standard_article": "Điều 10",
+    "source_url": "https://thuvienphapluat.vn/documents/law.aspx?id=I%3DpnMk16WTTm",
+    "confidence": "medium",
+    "note": "allowance from a law-firm page"
+   },
+   {
+    "id": "bo_truong",
+    "title_vi": "Bộ trưởng",
+    "title_en": "Minister",
+    "level": "central",
+    "allowance": {
+     "hanoi_hcmc": null,
+     "other": null
+    },
+    "salary_coef": {
+     "all": [
+      9.7,
+      10.3
+     ]
+    },
+    "chosen_by": "Quốc hội phê chuẩn bổ nhiệm",
+    "chosen_by_basis": "headline read",
+    "degree": null,
+    "political_theory": null,
+    "prior_post_any_of": [],
+    "or_years_in_field": null,
+    "standard_article": null,
+    "source_url": "https://luatvietnam.vn/lao-dong/van-ban-hop-nhat-116-vbhn-vpqh-2026-phe-chuan-bang-luong-va-phu-cap-chuc-vu-lanh-dao-436354-d5.html",
+    "confidence": "high",
+    "note": ""
+   },
+   {
+    "id": "pho_thu_tuong",
+    "title_vi": "Phó Thủ tướng",
+    "title_en": "Deputy Prime Minister",
+    "level": "central",
+    "allowance": {
+     "hanoi_hcmc": null,
+     "other": null
+    },
+    "salary_coef": {
+     "all": [
+      10.4,
+      11.0
+     ]
+    },
+    "chosen_by": "Quốc hội phê chuẩn bổ nhiệm",
+    "chosen_by_basis": "headline read",
+    "degree": null,
+    "political_theory": null,
+    "prior_post_any_of": [],
+    "or_years_in_field": null,
+    "standard_article": null,
+    "source_url": "https://luatvietnam.vn/lao-dong/van-ban-hop-nhat-116-vbhn-vpqh-2026-phe-chuan-bang-luong-va-phu-cap-chuc-vu-lanh-dao-436354-d5.html",
+    "confidence": "high",
+    "note": ""
+   },
+   {
+    "id": "thu_tuong",
+    "title_vi": "Thủ tướng Chính phủ",
+    "title_en": "Prime Minister",
+    "level": "central",
+    "allowance": {
+     "hanoi_hcmc": null,
+     "other": null
+    },
+    "salary_coef": {
+     "all": [
+      12.5
+     ]
+    },
+    "chosen_by": "Quốc hội bầu",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": null,
+    "political_theory": null,
+    "prior_post_any_of": [],
+    "or_years_in_field": null,
+    "standard_article": null,
+    "source_url": "https://luatvietnam.vn/lao-dong/van-ban-hop-nhat-116-vbhn-vpqh-2026-phe-chuan-bang-luong-va-phu-cap-chuc-vu-lanh-dao-436354-d5.html",
+    "confidence": "high",
+    "note": ""
+   },
+   {
+    "id": "ct_quoc_hoi",
+    "title_vi": "Chủ tịch Quốc hội",
+    "title_en": "Chair of the National Assembly",
+    "level": "central",
+    "allowance": {
+     "hanoi_hcmc": null,
+     "other": null
+    },
+    "salary_coef": {
+     "all": [
+      12.5
+     ]
+    },
+    "chosen_by": "Quốc hội bầu",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": null,
+    "political_theory": null,
+    "prior_post_any_of": [],
+    "or_years_in_field": null,
+    "standard_article": null,
+    "source_url": "https://luatvietnam.vn/lao-dong/van-ban-hop-nhat-116-vbhn-vpqh-2026-phe-chuan-bang-luong-va-phu-cap-chuc-vu-lanh-dao-436354-d5.html",
+    "confidence": "high",
+    "note": ""
+   },
+   {
+    "id": "ct_nuoc",
+    "title_vi": "Chủ tịch nước",
+    "title_en": "State President",
+    "level": "central",
+    "allowance": {
+     "hanoi_hcmc": null,
+     "other": null
+    },
+    "salary_coef": {
+     "all": [
+      13.0
+     ]
+    },
+    "chosen_by": "Quốc hội bầu",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": null,
+    "political_theory": null,
+    "prior_post_any_of": [],
+    "or_years_in_field": null,
+    "standard_article": null,
+    "source_url": "https://luatvietnam.vn/lao-dong/van-ban-hop-nhat-116-vbhn-vpqh-2026-phe-chuan-bang-luong-va-phu-cap-chuc-vu-lanh-dao-436354-d5.html",
+    "confidence": "high",
+    "note": ""
+   },
+   {
+    "id": "hdnd_20",
+    "title_vi": "Chủ tịch HĐND cấp xã",
+    "title_en": "Chair, commune People's Council",
+    "level": "commune",
+    "allowance": {
+     "hanoi_hcmc": 0.7,
+     "other": 0.6
+    },
+    "salary_coef": null,
+    "chosen_by": "HĐND cùng cấp bầu",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": null,
+    "political_theory": null,
+    "prior_post_any_of": [],
+    "or_years_in_field": null,
+    "standard_article": null,
+    "source_url": "https://luatvietnam.vn/lao-dong/van-ban-hop-nhat-116-vbhn-vpqh-2026-phe-chuan-bang-luong-va-phu-cap-chuc-vu-lanh-dao-436354-d5.html",
+    "confidence": "high",
+    "note": ""
+   },
+   {
+    "id": "hdnd_21",
+    "title_vi": "Phó Chủ tịch HĐND cấp xã",
+    "title_en": "Vice chair, commune People's Council",
+    "level": "commune",
+    "allowance": {
+     "hanoi_hcmc": 0.6,
+     "other": 0.5
+    },
+    "salary_coef": null,
+    "chosen_by": "HĐND cùng cấp bầu",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": null,
+    "political_theory": null,
+    "prior_post_any_of": [],
+    "or_years_in_field": null,
+    "standard_article": null,
+    "source_url": "https://luatvietnam.vn/lao-dong/van-ban-hop-nhat-116-vbhn-vpqh-2026-phe-chuan-bang-luong-va-phu-cap-chuc-vu-lanh-dao-436354-d5.html",
+    "confidence": "high",
+    "note": ""
+   },
+   {
+    "id": "hdnd_22",
+    "title_vi": "Phó Chủ tịch HĐND tỉnh",
+    "title_en": "Vice chair, provincial People's Council",
+    "level": "province",
+    "allowance": {
+     "hanoi_hcmc": 1.2,
+     "other": 1.05
+    },
+    "salary_coef": null,
+    "chosen_by": "HĐND cùng cấp bầu",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": null,
+    "political_theory": null,
+    "prior_post_any_of": [],
+    "or_years_in_field": null,
+    "standard_article": null,
+    "source_url": "https://luatvietnam.vn/lao-dong/van-ban-hop-nhat-116-vbhn-vpqh-2026-phe-chuan-bang-luong-va-phu-cap-chuc-vu-lanh-dao-436354-d5.html",
+    "confidence": "high",
+    "note": ""
+   },
+   {
+    "id": "hdnd_23",
+    "title_vi": "Trưởng ban chuyên trách HĐND tỉnh",
+    "title_en": "Full-time committee head, provincial People's Council",
+    "level": "province",
+    "allowance": {
+     "hanoi_hcmc": 1.0,
+     "other": 0.9
+    },
+    "salary_coef": null,
+    "chosen_by": "HĐND cùng cấp bầu",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": null,
+    "political_theory": null,
+    "prior_post_any_of": [],
+    "or_years_in_field": null,
+    "standard_article": null,
+    "source_url": "https://luatvietnam.vn/lao-dong/van-ban-hop-nhat-116-vbhn-vpqh-2026-phe-chuan-bang-luong-va-phu-cap-chuc-vu-lanh-dao-436354-d5.html",
+    "confidence": "high",
+    "note": ""
+   },
+   {
+    "id": "ct_hdnd_tinh",
+    "title_vi": "Chủ tịch HĐND tỉnh",
+    "title_en": "Chair, provincial People's Council",
+    "level": "province",
+    "allowance": {
+     "hanoi_hcmc": null,
+     "other": 1.25
+    },
+    "salary_coef": {
+     "hanoi_hcmc": [
+      9.7,
+      10.3
+     ]
+    },
+    "chosen_by": "HĐND tỉnh bầu",
+    "chosen_by_basis": "recalled, not opened",
+    "degree": null,
+    "political_theory": null,
+    "prior_post_any_of": [],
+    "or_years_in_field": null,
+    "standard_article": null,
+    "source_url": "https://luatvietnam.vn/lao-dong/van-ban-hop-nhat-116-vbhn-vpqh-2026-phe-chuan-bang-luong-va-phu-cap-chuc-vu-lanh-dao-436354-d5.html",
+    "confidence": "high",
+    "note": ""
+   }
+  ],
+  "ministries": [
+   {
+    "name_vi": "Bộ Quốc phòng",
+    "name_en": "Ministry of National Defence",
+    "type": "ministry"
+   },
+   {
+    "name_vi": "Bộ Công an",
+    "name_en": "Ministry of Public Security",
+    "type": "ministry"
+   },
+   {
+    "name_vi": "Bộ Ngoại giao",
+    "name_en": "Ministry of Foreign Affairs",
+    "type": "ministry"
+   },
+   {
+    "name_vi": "Bộ Nội vụ",
+    "name_en": "Ministry of Home Affairs",
+    "type": "ministry"
+   },
+   {
+    "name_vi": "Bộ Tư pháp",
+    "name_en": "Ministry of Justice",
+    "type": "ministry"
+   },
+   {
+    "name_vi": "Bộ Tài chính",
+    "name_en": "Ministry of Finance",
+    "type": "ministry"
+   },
+   {
+    "name_vi": "Bộ Công Thương",
+    "name_en": "Ministry of Industry and Trade",
+    "type": "ministry"
+   },
+   {
+    "name_vi": "Bộ Nông nghiệp và Môi trường",
+    "name_en": "Ministry of Agriculture and Environment",
+    "type": "ministry"
+   },
+   {
+    "name_vi": "Bộ Xây dựng",
+    "name_en": "Ministry of Construction",
+    "type": "ministry"
+   },
+   {
+    "name_vi": "Bộ Văn hóa, Thể thao và Du lịch",
+    "name_en": "Ministry of Culture, Sports and Tourism",
+    "type": "ministry"
+   },
+   {
+    "name_vi": "Bộ Khoa học và Công nghệ",
+    "name_en": "Ministry of Science and Technology",
+    "type": "ministry"
+   },
+   {
+    "name_vi": "Bộ Giáo dục và Đào tạo",
+    "name_en": "Ministry of Education and Training",
+    "type": "ministry"
+   },
+   {
+    "name_vi": "Bộ Y tế",
+    "name_en": "Ministry of Health",
+    "type": "ministry"
+   },
+   {
+    "name_vi": "Bộ Dân tộc và Tôn giáo",
+    "name_en": "Ministry of Ethnic and Religious Affairs",
+    "type": "ministry"
+   },
+   {
+    "name_vi": "Ngân hàng Nhà nước Việt Nam",
+    "name_en": "State Bank of Vietnam",
+    "type": "ministerial_level_agency"
+   },
+   {
+    "name_vi": "Thanh tra Chính phủ",
+    "name_en": "Government Inspectorate",
+    "type": "ministerial_level_agency"
+   },
+   {
+    "name_vi": "Văn phòng Chính phủ",
+    "name_en": "Government Office",
+    "type": "ministerial_level_agency"
+   }
+  ],
+  "departments": [
+   {
+    "name_vi": "Sở Nội vụ",
+    "name_en": "Department of Home Affairs",
+    "type": "uniform",
+    "condition": null,
+    "article": "Điều 8"
+   },
+   {
+    "name_vi": "Sở Tư pháp",
+    "name_en": "Department of Justice",
+    "type": "uniform",
+    "condition": null,
+    "article": "Điều 8"
+   },
+   {
+    "name_vi": "Sở Tài chính",
+    "name_en": "Department of Finance",
+    "type": "uniform",
+    "condition": null,
+    "article": "Điều 8"
+   },
+   {
+    "name_vi": "Sở Công Thương",
+    "name_en": "Department of Industry and Trade",
+    "type": "uniform",
+    "condition": null,
+    "article": "Điều 8"
+   },
+   {
+    "name_vi": "Sở Nông nghiệp và Môi trường",
+    "name_en": "Department of Agriculture and Environment",
+    "type": "uniform",
+    "condition": null,
+    "article": "Điều 8"
+   },
+   {
+    "name_vi": "Sở Xây dựng",
+    "name_en": "Department of Construction",
+    "type": "uniform",
+    "condition": null,
+    "article": "Điều 8"
+   },
+   {
+    "name_vi": "Sở Khoa học và Công nghệ",
+    "name_en": "Department of Science and Technology",
+    "type": "uniform",
+    "condition": null,
+    "article": "Điều 8"
+   },
+   {
+    "name_vi": "Sở Văn hóa, Thể thao và Du lịch",
+    "name_en": "Department of Culture, Sports and Tourism",
+    "type": "uniform",
+    "condition": null,
+    "article": "Điều 8"
+   },
+   {
+    "name_vi": "Sở Giáo dục và Đào tạo",
+    "name_en": "Department of Education and Training",
+    "type": "uniform",
+    "condition": null,
+    "article": "Điều 8"
+   },
+   {
+    "name_vi": "Sở Y tế",
+    "name_en": "Department of Health",
+    "type": "uniform",
+    "condition": null,
+    "article": "Điều 8"
+   },
+   {
+    "name_vi": "Thanh tra tỉnh",
+    "name_en": "Provincial Inspectorate",
+    "type": "uniform",
+    "condition": null,
+    "article": "Điều 8"
+   },
+   {
+    "name_vi": "Văn phòng Ủy ban nhân dân",
+    "name_en": "Office of the People's Committee",
+    "type": "uniform",
+    "condition": null,
+    "article": "Điều 8"
+   },
+   {
+    "name_vi": "Sở Ngoại vụ",
+    "name_en": "Department of Foreign Affairs",
+    "type": "conditional",
+    "condition": "criteria such as an international land border gate or seaport",
+    "article": "Điều 9"
+   },
+   {
+    "name_vi": "Sở Dân tộc và Tôn giáo",
+    "name_en": "Department of Ethnic and Religious Affairs",
+    "type": "conditional",
+    "condition": "ethnic-minority population criteria; otherwise under Sở Nội vụ",
+    "article": "Điều 9"
+   },
+   {
+    "name_vi": "Sở Du lịch",
+    "name_en": "Department of Tourism",
+    "type": "conditional",
+    "condition": "tourism criteria; otherwise under Sở Văn hóa, Thể thao và Du lịch",
+    "article": "Điều 9"
+   },
+   {
+    "name_vi": "Sở Quy hoạch - Kiến trúc",
+    "name_en": "Department of Planning and Architecture",
+    "type": "conditional",
+    "condition": "only Hà Nội and TP. Hồ Chí Minh",
+    "article": "Điều 9"
+   }
+  ],
+  "commune_units": [
+   {
+    "name_vi": "Văn phòng Hội đồng nhân dân và Ủy ban nhân dân",
+    "name_en": "Office of the People's Council and People's Committee",
+    "applies_to": "all",
+    "article": "Điều 15"
+   },
+   {
+    "name_vi": "Phòng Kinh tế",
+    "name_en": "Economic Division",
+    "applies_to": "xã, đặc khu (trừ Phú Quốc)",
+    "article": "Điều 15"
+   },
+   {
+    "name_vi": "Phòng Kinh tế, Hạ tầng và Đô thị",
+    "name_en": "Economic, Infrastructure and Urban Division",
+    "applies_to": "phường, đặc khu Phú Quốc",
+    "article": "Điều 15"
+   },
+   {
+    "name_vi": "Phòng Văn hóa - Xã hội",
+    "name_en": "Culture and Social Affairs Division",
+    "applies_to": "all",
+    "article": "Điều 15"
+   },
+   {
+    "name_vi": "Trung tâm Phục vụ hành chính công",
+    "name_en": "Public Administration Service Centre",
+    "applies_to": "all, under Government rules",
+    "article": "Điều 16"
+   }
+  ],
+  "army_ranks": [
+   {
+    "order": 1,
+    "rank_vi": "Thiếu úy",
+    "rank_en": "Second Lieutenant",
+    "coef": 4.2,
+    "raise_1": null,
+    "raise_2": null,
+    "vnd": 10626000,
+    "years_to_next": 2,
+    "years_is_minimum": false
+   },
+   {
+    "order": 2,
+    "rank_vi": "Trung úy",
+    "rank_en": "First Lieutenant",
+    "coef": 4.6,
+    "raise_1": null,
+    "raise_2": null,
+    "vnd": 11638000,
+    "years_to_next": 3,
+    "years_is_minimum": false
+   },
+   {
+    "order": 3,
+    "rank_vi": "Thượng úy",
+    "rank_en": "Senior Lieutenant",
+    "coef": 5.0,
+    "raise_1": 5.35,
+    "raise_2": 5.7,
+    "vnd": 12650000,
+    "years_to_next": 3,
+    "years_is_minimum": false
+   },
+   {
+    "order": 4,
+    "rank_vi": "Đại úy",
+    "rank_en": "Captain",
+    "coef": 5.4,
+    "raise_1": 5.8,
+    "raise_2": 6.2,
+    "vnd": 13662000,
+    "years_to_next": 4,
+    "years_is_minimum": false
+   },
+   {
+    "order": 5,
+    "rank_vi": "Thiếu tá",
+    "rank_en": "Major",
+    "coef": 6.0,
+    "raise_1": 6.4,
+    "raise_2": 6.8,
+    "vnd": 15180000,
+    "years_to_next": 4,
+    "years_is_minimum": false
+   },
+   {
+    "order": 6,
+    "rank_vi": "Trung tá",
+    "rank_en": "Lieutenant Colonel",
+    "coef": 6.6,
+    "raise_1": 7.0,
+    "raise_2": 7.4,
+    "vnd": 16698000,
+    "years_to_next": 4,
+    "years_is_minimum": false
+   },
+   {
+    "order": 7,
+    "rank_vi": "Thượng tá",
+    "rank_en": "Senior Lieutenant Colonel",
+    "coef": 7.3,
+    "raise_1": 7.7,
+    "raise_2": 8.1,
+    "vnd": 18469000,
+    "years_to_next": 4,
+    "years_is_minimum": false
+   },
+   {
+    "order": 8,
+    "rank_vi": "Đại tá",
+    "rank_en": "Colonel",
+    "coef": 8.0,
+    "raise_1": 8.4,
+    "raise_2": 8.6,
+    "vnd": 20240000,
+    "years_to_next": 4,
+    "years_is_minimum": true
+   },
+   {
+    "order": 9,
+    "rank_vi": "Thiếu tướng",
+    "rank_en": "Major General",
+    "coef": 8.6,
+    "raise_1": 9.2,
+    "raise_2": null,
+    "vnd": 21758000,
+    "years_to_next": 4,
+    "years_is_minimum": true
+   },
+   {
+    "order": 10,
+    "rank_vi": "Trung tướng",
+    "rank_en": "Lieutenant General",
+    "coef": 9.2,
+    "raise_1": 9.8,
+    "raise_2": null,
+    "vnd": 23276000,
+    "years_to_next": 4,
+    "years_is_minimum": true
+   },
+   {
+    "order": 11,
+    "rank_vi": "Thượng tướng",
+    "rank_en": "Senior Lieutenant General",
+    "coef": 9.8,
+    "raise_1": 10.4,
+    "raise_2": null,
+    "vnd": 24794000,
+    "years_to_next": 4,
+    "years_is_minimum": true
+   },
+   {
+    "order": 12,
+    "rank_vi": "Đại tướng",
+    "rank_en": "General",
+    "coef": 10.4,
+    "raise_1": 11.0,
+    "raise_2": null,
+    "vnd": 26312000,
+    "years_to_next": null,
+    "years_is_minimum": false
+   }
+  ]
+ },
+ "unresolved": [
+  {
+   "item": "Resolution number for Quảng Ninh city; number and effective date of the Government-structure resolution",
+   "why": "sources opened give no number",
+   "recalled_unverified": null
+  },
+  {
+   "item": "Any central city approved after 24/8/2026",
+   "why": "two searches showed no later approval; that is absence of news, not proof",
+   "recalled_unverified": null
+  },
+  {
+   "item": "Full list of Article 19 recruitment conditions (Law 80/2025/QH15)",
+   "why": "law text not opened",
+   "recalled_unverified": "Vietnamese nationality, 18 or over, clear background, suitable degree, good conduct, health"
+  },
+  {
+   "item": "Position allowance: Phó Chủ tịch UBND tỉnh; Trưởng phòng and Phó Trưởng phòng thuộc Sở; ministry divisions (0.60/0.40 taken from the ministry inspectorate row)",
+   "why": "tables were images or missing on every page opened",
+   "recalled_unverified": "1.20/1.05; 0.60/0.50; 0.40/0.30 (Hanoi and HCMC / other)"
+  },
+  {
+   "item": "Who appoints or elects each post marked 'recalled, not opened' in tables.leadership; who confirms commune and provincial chairs",
+   "why": "local-government law not opened",
+   "recalled_unverified": null
+  },
+  {
+   "item": "Standards for commune chairs, and any half-term age rule for elected and Party posts",
+   "why": "Nghị định 334/2025 does not cover them; no Party rule opened",
+   "recalled_unverified": null
+  },
+  {
+   "item": "Teacher pay by grade in 2026, special salary coefficient, allowance rate for lower- and upper-secondary teachers and lecturers",
+   "why": "no page opened maps them",
+   "recalled_unverified": null
+  },
+  {
+   "item": "Government decree detailing Nghị quyết 261/2025/QH15 allowances; starting step for nurses",
+   "why": "not found",
+   "recalled_unverified": null
+  },
+  {
+   "item": "Whether the 2026 draft amending Nghị định 179/2024 (300% allowance for talented staff) was issued",
+   "why": "last source seen calls it a draft",
+   "recalled_unverified": null
+  },
+  {
+   "item": "Public-duty allowance 25%",
+   "why": "figure from the brief, decree not opened",
+   "recalled_unverified": "Nghị định 34/2012/NĐ-CP"
+  },
+  {
+   "item": "Number of Party introducers under Quy định 208-QĐ/TW, content of Hướng dẫn 02-HD/TW, and whether the 14th Congress changed the Charter",
+   "why": "pages opened do not say",
+   "recalled_unverified": "two official members, or one member plus the Youth Union or trade union"
+  },
+  {
+   "item": "Self-nomination, the Fatherland Front consultative conferences, number of Assembly seats, votes needed to win",
+   "why": "the joint resolution failed to open",
+   "recalled_unverified": "three consultative conferences; 500 seats"
+  },
+  {
+   "item": "Discipline forms: text of Nghị định 172/2025 and its draft amendment of July 2026",
+   "why": "headlines only",
+   "recalled_unverified": null
+  },
+  {
+   "item": "Officer promotion years after the 2014 amendment, police officers' years, and officer recruitment routes",
+   "why": "not opened",
+   "recalled_unverified": null
+  },
+  {
+   "item": "Scale A0 beyond step 8",
+   "why": "the page opened showed 8 steps",
+   "recalled_unverified": "10 steps, ending 4.58 and 4.89"
+  },
+  {
+   "item": "Scope of the November 2026 amendment to Nghị quyết 730/2004",
+   "why": "headlines describe court and procuracy posts only; text not opened",
+   "recalled_unverified": null
+  },
+  {
+   "item": "Official English names of ministries and departments",
+   "why": "usual forms used, not checked on each ministry's site",
+   "recalled_unverified": null
+  },
+  {
+   "item": "Money threshold for gifts",
+   "why": "none in the part of the decree read",
+   "recalled_unverified": null
+  }
+ ]
+}

@@ -1,0 +1,3579 @@
+{
+ "provinces": [
+  {
+   "name_vi": "Hà Nội",
+   "name_en": "Hanoi",
+   "population": 8807523,
+   "region": "Đồng bằng sông Hồng",
+   "central_city": true,
+   "city_since": "",
+   "wage_zone": 1,
+   "wage_zone_note": "Hoàn Kiếm: I",
+   "income_per_capita_month_vnd": 8374000,
+   "income_year": 2025,
+   "color_vi": "Phở và cốm làng Vòng; hồ Hoàn Kiếm, Hoàng thành Thăng Long.",
+   "color_en": "Pho and Vong village green rice; Hoan Kiem Lake and the Thang Long Citadel.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "https://thuonghieucongluan.com.vn/ha-noi-dan-dau-ca-nuoc-ve-thu-nhap-binh-quan-dau-nguoi-sau-sap-xep-don-vi-hanh-chinh-a327266.html",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": "https://www.vietnamplus.vn/9-thanh-pho-truc-thuoc-trung-uong-tu-2092026-post1137232.vnp"
+  },
+  {
+   "name_vi": "Hải Phòng",
+   "name_en": "Hai Phong",
+   "population": 4664124,
+   "region": "Đồng bằng sông Hồng",
+   "central_city": true,
+   "city_since": "",
+   "wage_zone": 1,
+   "wage_zone_note": "Hồng Bàng: I",
+   "income_per_capita_month_vnd": 7139000,
+   "income_year": 2025,
+   "color_vi": "Bánh đa cua và vải thiều Thanh Hà; quần đảo Cát Bà.",
+   "color_en": "Crab noodle soup and Thanh Ha lychees; the Cat Ba archipelago.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "https://thuonghieucongluan.com.vn/ha-noi-dan-dau-ca-nuoc-ve-thu-nhap-binh-quan-dau-nguoi-sau-sap-xep-don-vi-hanh-chinh-a327266.html",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": "https://www.vietnamplus.vn/9-thanh-pho-truc-thuoc-trung-uong-tu-2092026-post1137232.vnp"
+  },
+  {
+   "name_vi": "Quảng Ninh",
+   "name_en": "Quang Ninh",
+   "population": 1497447,
+   "region": "Đồng bằng sông Hồng",
+   "central_city": true,
+   "city_since": "2026-09-01",
+   "wage_zone": 1,
+   "wage_zone_note": "Hạ Long, Hồng Gai: I",
+   "income_per_capita_month_vnd": 6917000,
+   "income_year": 2025,
+   "color_vi": "Chả mực Hạ Long; vịnh Hạ Long và Yên Tử.",
+   "color_en": "Ha Long squid cakes; Ha Long Bay and Yen Tu.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "https://cafef.vn/tinh-nao-co-thu-nhap-binh-quan-dau-nguoi-cao-nhat-ca-nuoc-188260730155322866.chn",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": "https://github.com/thanglequoc/vietnamese-provinces-database"
+  },
+  {
+   "name_vi": "Bắc Ninh",
+   "name_en": "Bac Ninh",
+   "population": 3619433,
+   "region": "Đồng bằng sông Hồng",
+   "central_city": true,
+   "city_since": "2026-09-20",
+   "wage_zone": 2,
+   "wage_zone_note": "Kinh Bắc, Bắc Giang: II",
+   "income_per_capita_month_vnd": 6020000,
+   "income_year": 2025,
+   "color_vi": "Bánh phu thê Đình Bảng, vải thiều Lục Ngạn; làng tranh Đông Hồ.",
+   "color_en": "Dinh Bang phu the cake and Luc Ngan lychees; Dong Ho folk painting village.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "https://cafef.vn/tinh-nao-co-thu-nhap-binh-quan-dau-nguoi-cao-nhat-ca-nuoc-188260730155322866.chn",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": "https://www.vietnamplus.vn/9-thanh-pho-truc-thuoc-trung-uong-tu-2092026-post1137232.vnp"
+  },
+  {
+   "name_vi": "Hưng Yên",
+   "name_en": "Hung Yen",
+   "population": 3567943,
+   "region": "Đồng bằng sông Hồng",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 2,
+   "wage_zone_note": "Phố Hiến: II",
+   "income_per_capita_month_vnd": 6551000,
+   "income_year": 2025,
+   "color_vi": "Nhãn lồng và bánh cáy làng Nguyễn; phố Hiến, chùa Keo.",
+   "color_en": "Longans and banh cay sweets; old Pho Hien and Keo Pagoda.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "https://cafef.vn/tinh-nao-co-thu-nhap-binh-quan-dau-nguoi-cao-nhat-ca-nuoc-188260730155322866.chn",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Ninh Bình",
+   "name_en": "Ninh Binh",
+   "population": 4412264,
+   "region": "Đồng bằng sông Hồng",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 2,
+   "wage_zone_note": "Hoa Lư: II",
+   "income_per_capita_month_vnd": 6572000,
+   "income_year": 2025,
+   "color_vi": "Dê núi và phở Nam Định; quần thể Tràng An, cố đô Hoa Lư.",
+   "color_en": "Mountain goat and Nam Dinh pho; Trang An and the old capital Hoa Lu.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "https://cafef.vn/tinh-nao-co-thu-nhap-binh-quan-dau-nguoi-cao-nhat-ca-nuoc-188260730155322866.chn",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Cao Bằng",
+   "name_en": "Cao Bang",
+   "population": 573119,
+   "region": "Trung du và miền núi phía Bắc",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 3,
+   "wage_zone_note": "Thục Phán: III",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Hạt dẻ Trùng Khánh, lạp sườn; thác Bản Giốc.",
+   "color_en": "Trung Khanh chestnuts and smoked sausage; Ban Gioc waterfall.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Tuyên Quang",
+   "name_en": "Tuyen Quang",
+   "population": 1865270,
+   "region": "Trung du và miền núi phía Bắc",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 3,
+   "wage_zone_note": "Minh Xuân: III",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Cam sành Hàm Yên, chè Shan tuyết; cao nguyên đá Đồng Văn.",
+   "color_en": "Ham Yen oranges and Shan Tuyet tea; the Dong Van karst plateau.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Lào Cai",
+   "name_en": "Lao Cai",
+   "population": 1778785,
+   "region": "Trung du và miền núi phía Bắc",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 3,
+   "wage_zone_note": "Trung tâm hành chính Yên Bái: III; phường Lào Cai: II",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Thắng cố Bắc Hà, cốm Tú Lệ; Sa Pa và ruộng bậc thang Mù Cang Chải.",
+   "color_en": "Thang co stew and Tu Le green rice; Sa Pa and the Mu Cang Chai terraces.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Lai Châu",
+   "name_en": "Lai Chau",
+   "population": 512601,
+   "region": "Trung du và miền núi phía Bắc",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 3,
+   "wage_zone_note": "Tân Phong: III",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Pa pỉnh tộp, chè Tân Uyên; đèo Ô Quy Hồ.",
+   "color_en": "Folded grilled fish and Tan Uyen tea; O Quy Ho Pass.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Điện Biên",
+   "name_en": "Dien Bien",
+   "population": 673091,
+   "region": "Trung du và miền núi phía Bắc",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 3,
+   "wage_zone_note": "Điện Biên Phủ: III",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Gạo Điện Biên; di tích chiến trường Điện Biên Phủ.",
+   "color_en": "Dien Bien rice; the Dien Bien Phu battlefield site.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Sơn La",
+   "name_en": "Son La",
+   "population": 1404587,
+   "region": "Trung du và miền núi phía Bắc",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 3,
+   "wage_zone_note": "Tô Hiệu: III",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Chè Mộc Châu, pa pỉnh tộp; cao nguyên Mộc Châu.",
+   "color_en": "Moc Chau tea and folded grilled fish; the Moc Chau plateau.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Lạng Sơn",
+   "name_en": "Lang Son",
+   "population": 881384,
+   "region": "Trung du và miền núi phía Bắc",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 3,
+   "wage_zone_note": "Đông Kinh: III",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Vịt quay và na Chi Lăng; khu du lịch Mẫu Sơn.",
+   "color_en": "Roast duck and Chi Lang custard apples; Mau Son mountain.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Thái Nguyên",
+   "name_en": "Thai Nguyen",
+   "population": 1799489,
+   "region": "Trung du và miền núi phía Bắc",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 2,
+   "wage_zone_note": "Phan Đình Phùng: II",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Chè Tân Cương, miến dong Na Rì; hồ Ba Bể.",
+   "color_en": "Tan Cuong tea and Na Ri glass noodles; Ba Be Lake.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Phú Thọ",
+   "name_en": "Phu Tho",
+   "population": 4022638,
+   "region": "Trung du và miền núi phía Bắc",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 2,
+   "wage_zone_note": "Việt Trì: II",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Bưởi Đoan Hùng, thịt chua Thanh Sơn; đền Hùng, hồ Hòa Bình.",
+   "color_en": "Doan Hung pomelos and Thanh Son sour pork; the Hung Kings Temple and Hoa Binh Lake.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Thanh Hóa",
+   "name_en": "Thanh Hoa",
+   "population": 4324783,
+   "region": "Bắc Trung Bộ",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 2,
+   "wage_zone_note": "Hạc Thành: II",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Nem chua, chả tôm; thành nhà Hồ, Lam Kinh.",
+   "color_en": "Fermented pork rolls and shrimp patties; the Ho Citadel and Lam Kinh.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Nghệ An",
+   "name_en": "Nghe An",
+   "population": 3831694,
+   "region": "Bắc Trung Bộ",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 2,
+   "wage_zone_note": "Thành Vinh: II",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Nhút Thanh Chương, tương Nam Đàn; khu di tích Kim Liên, vườn quốc gia Pù Mát.",
+   "color_en": "Pickled jackfruit and Nam Dan soybean paste; Kim Lien site and Pu Mat National Park.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Hà Tĩnh",
+   "name_en": "Ha Tinh",
+   "population": 1622901,
+   "region": "Bắc Trung Bộ",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 3,
+   "wage_zone_note": "Thành Sen: III",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Kẹo cu đơ, bưởi Phúc Trạch; khu di tích Nguyễn Du.",
+   "color_en": "Cu do peanut candy and Phuc Trach pomelos; the Nguyen Du memorial site.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Quảng Trị",
+   "name_en": "Quang Tri",
+   "population": 1870845,
+   "region": "Bắc Trung Bộ",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 2,
+   "wage_zone_note": "Đồng Hới: II; Đông Hà: III",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Khoai deo, cà phê Khe Sanh; vườn quốc gia Phong Nha - Kẻ Bàng.",
+   "color_en": "Chewy dried sweet potato and Khe Sanh coffee; Phong Nha-Ke Bang National Park.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Huế",
+   "name_en": "Hue",
+   "population": 1432986,
+   "region": "Bắc Trung Bộ",
+   "central_city": true,
+   "city_since": "2025-01-01",
+   "wage_zone": 2,
+   "wage_zone_note": "Thuận Hóa: II",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Bún bò Huế, cơm hến; quần thể di tích cố đô.",
+   "color_en": "Bun bo Hue and clam rice; the former imperial capital complex.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": "https://www.vietnamplus.vn/9-thanh-pho-truc-thuoc-trung-uong-tu-2092026-post1137232.vnp"
+  },
+  {
+   "name_vi": "Đà Nẵng",
+   "name_en": "Da Nang",
+   "population": 3065628,
+   "region": "Duyên hải Nam Trung Bộ và Tây Nguyên",
+   "central_city": true,
+   "city_since": "",
+   "wage_zone": 2,
+   "wage_zone_note": "Hải Châu: II",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Mì Quảng, cao lầu; phố cổ Hội An, thánh địa Mỹ Sơn.",
+   "color_en": "Quang noodles and cao lau; Hoi An Ancient Town and My Son.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": "https://www.vietnamplus.vn/9-thanh-pho-truc-thuoc-trung-uong-tu-2092026-post1137232.vnp"
+  },
+  {
+   "name_vi": "Quảng Ngãi",
+   "name_en": "Quang Ngai",
+   "population": 2161755,
+   "region": "Duyên hải Nam Trung Bộ và Tây Nguyên",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 3,
+   "wage_zone_note": "Cẩm Thành: III",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Tỏi Lý Sơn, sâm Ngọc Linh; đảo Lý Sơn, Măng Đen.",
+   "color_en": "Ly Son garlic and Ngoc Linh ginseng; Ly Son island and Mang Den.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Gia Lai",
+   "name_en": "Gia Lai",
+   "population": 3583693,
+   "region": "Duyên hải Nam Trung Bộ và Tây Nguyên",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 3,
+   "wage_zone_note": "Quy Nhơn, Pleiku: III",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Phở khô, bánh ít lá gai; Biển Hồ, vườn quốc gia Kon Ka Kinh.",
+   "color_en": "Dry pho and banh it la gai; Bien Ho lake and Kon Ka Kinh National Park.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Đắk Lắk",
+   "name_en": "Dak Lak",
+   "population": 3346853,
+   "region": "Duyên hải Nam Trung Bộ và Tây Nguyên",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 3,
+   "wage_zone_note": "Buôn Ma Thuột: III",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Cà phê Buôn Ma Thuột, gà nướng Buôn Đôn; vườn quốc gia Yok Đôn.",
+   "color_en": "Buon Ma Thuot coffee and Buon Don grilled chicken; Yok Don National Park.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Khánh Hòa",
+   "name_en": "Khanh Hoa",
+   "population": 2243554,
+   "region": "Duyên hải Nam Trung Bộ và Tây Nguyên",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 2,
+   "wage_zone_note": "Nha Trang: II",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Yến sào, nho Ninh Thuận; vịnh Nha Trang, tháp Bà Pô Nagar.",
+   "color_en": "Edible bird's nest and Ninh Thuan grapes; Nha Trang Bay and the Po Nagar towers.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Lâm Đồng",
+   "name_en": "Lam Dong",
+   "population": 3872999,
+   "region": "Duyên hải Nam Trung Bộ và Tây Nguyên",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 2,
+   "wage_zone_note": "Xuân Hương - Đà Lạt: II",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Cà phê, thanh long Bình Thuận; Mũi Né, hồ Tà Đùng.",
+   "color_en": "Coffee and Binh Thuan dragon fruit; Mui Ne and Ta Dung Lake.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Đồng Nai",
+   "name_en": "Dong Nai",
+   "population": 4491408,
+   "region": "Đông Nam Bộ",
+   "central_city": true,
+   "city_since": "2026-04-30",
+   "wage_zone": 1,
+   "wage_zone_note": "Trấn Biên: I",
+   "income_per_capita_month_vnd": 7174000,
+   "income_year": 2025,
+   "color_vi": "Hạt điều Bình Phước, bưởi Tân Triều; vườn quốc gia Cát Tiên.",
+   "color_en": "Binh Phuoc cashews and Tan Trieu pomelos; Cat Tien National Park.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "https://thuonghieucongluan.com.vn/ha-noi-dan-dau-ca-nuoc-ve-thu-nhap-binh-quan-dau-nguoi-sau-sap-xep-don-vi-hanh-chinh-a327266.html",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": "https://github.com/thanglequoc/vietnamese-provinces-database"
+  },
+  {
+   "name_vi": "TP. Hồ Chí Minh",
+   "name_en": "Ho Chi Minh City",
+   "population": 14002598,
+   "region": "Đông Nam Bộ",
+   "central_city": true,
+   "city_since": "",
+   "wage_zone": 1,
+   "wage_zone_note": "Sài Gòn: I",
+   "income_per_capita_month_vnd": 8064000,
+   "income_year": 2025,
+   "color_vi": "Cơm tấm, măng cụt Lái Thiêu; Dinh Độc Lập, địa đạo Củ Chi.",
+   "color_en": "Broken rice and Lai Thieu mangosteens; Independence Palace and the Cu Chi tunnels.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "https://thuonghieucongluan.com.vn/ha-noi-dan-dau-ca-nuoc-ve-thu-nhap-binh-quan-dau-nguoi-sau-sap-xep-don-vi-hanh-chinh-a327266.html",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": "https://www.vietnamplus.vn/9-thanh-pho-truc-thuoc-trung-uong-tu-2092026-post1137232.vnp"
+  },
+  {
+   "name_vi": "Tây Ninh",
+   "name_en": "Tay Ninh",
+   "population": 3254170,
+   "region": "Đông Nam Bộ",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 1,
+   "wage_zone_note": "Long An: I; Tân Ninh: II",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Bánh tráng phơi sương, muối tôm; núi Bà Đen.",
+   "color_en": "Dew-softened rice paper and shrimp salt; Ba Den Mountain.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Đồng Tháp",
+   "name_en": "Dong Thap",
+   "population": 4370046,
+   "region": "Đồng bằng sông Cửu Long",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 2,
+   "wage_zone_note": "Mỹ Tho, Cao Lãnh: II",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Nem Lai Vung, hủ tiếu Mỹ Tho; vườn quốc gia Tràm Chim.",
+   "color_en": "Lai Vung fermented pork and My Tho noodle soup; Tram Chim National Park.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Vĩnh Long",
+   "name_en": "Vinh Long",
+   "population": 4257581,
+   "region": "Đồng bằng sông Cửu Long",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 2,
+   "wage_zone_note": "Long Châu: II",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Kẹo dừa Bến Tre, dừa sáp Cầu Kè; làng gốm Mang Thít.",
+   "color_en": "Ben Tre coconut candy and Cau Ke wax coconuts; Mang Thit pottery village.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "An Giang",
+   "name_en": "An Giang",
+   "population": 4952238,
+   "region": "Đồng bằng sông Cửu Long",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 2,
+   "wage_zone_note": "Rạch Giá, Long Xuyên: II",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Mắm Châu Đốc, nước mắm Phú Quốc; núi Sam, đảo Phú Quốc.",
+   "color_en": "Chau Doc fermented fish and Phu Quoc fish sauce; Sam Mountain and Phu Quoc.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  },
+  {
+   "name_vi": "Cần Thơ",
+   "name_en": "Can Tho",
+   "population": 4199824,
+   "region": "Đồng bằng sông Cửu Long",
+   "central_city": true,
+   "city_since": "",
+   "wage_zone": 2,
+   "wage_zone_note": "Ninh Kiều: II",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Bánh tét lá cẩm, bánh pía Sóc Trăng; chợ nổi Cái Răng.",
+   "color_en": "Purple banh tet and Soc Trang pia cake; Cai Rang floating market.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": "https://www.vietnamplus.vn/9-thanh-pho-truc-thuoc-trung-uong-tu-2092026-post1137232.vnp"
+  },
+  {
+   "name_vi": "Cà Mau",
+   "name_en": "Ca Mau",
+   "population": 2606672,
+   "region": "Đồng bằng sông Cửu Long",
+   "central_city": false,
+   "city_since": "",
+   "wage_zone": 2,
+   "wage_zone_note": "An Xuyên, Tân Thành: II",
+   "income_per_capita_month_vnd": null,
+   "income_year": null,
+   "color_vi": "Cua Cà Mau, muối Bạc Liêu; mũi Cà Mau, rừng U Minh Hạ.",
+   "color_en": "Ca Mau crab and Bac Lieu salt; Cape Ca Mau and U Minh Ha forest.",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/xep-hang-dan-so-34-tinh-thanh-viet-nam-moi-nhat-2026-the-nao-138084847.html",
+   "wage_zone_source_url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html",
+   "income_source_url": "",
+   "color_source_url": "https://github.com/TitanTurtle1901/Viet_Culture_Map",
+   "city_source_url": ""
+  }
+ ],
+ "mortality": {
+  "male": [
+   {
+    "age_from": 0,
+    "age_to": 1,
+    "q": 0.017656
+   },
+   {
+    "age_from": 1,
+    "age_to": 5,
+    "q": 0.005847
+   },
+   {
+    "age_from": 5,
+    "age_to": 10,
+    "q": 0.005914
+   },
+   {
+    "age_from": 10,
+    "age_to": 15,
+    "q": 0.004363
+   },
+   {
+    "age_from": 15,
+    "age_to": 20,
+    "q": 0.008402
+   },
+   {
+    "age_from": 20,
+    "age_to": 25,
+    "q": 0.012164
+   },
+   {
+    "age_from": 25,
+    "age_to": 30,
+    "q": 0.012545
+   },
+   {
+    "age_from": 30,
+    "age_to": 35,
+    "q": 0.013624
+   },
+   {
+    "age_from": 35,
+    "age_to": 40,
+    "q": 0.015128
+   },
+   {
+    "age_from": 40,
+    "age_to": 45,
+    "q": 0.018962
+   },
+   {
+    "age_from": 45,
+    "age_to": 50,
+    "q": 0.024804
+   },
+   {
+    "age_from": 50,
+    "age_to": 55,
+    "q": 0.038626
+   },
+   {
+    "age_from": 55,
+    "age_to": 60,
+    "q": 0.052068
+   },
+   {
+    "age_from": 60,
+    "age_to": 65,
+    "q": 0.081906
+   },
+   {
+    "age_from": 65,
+    "age_to": 70,
+    "q": 0.127349
+   },
+   {
+    "age_from": 70,
+    "age_to": 75,
+    "q": 0.196469
+   },
+   {
+    "age_from": 75,
+    "age_to": 80,
+    "q": 0.303693
+   },
+   {
+    "age_from": 80,
+    "age_to": 85,
+    "q": 0.449921
+   },
+   {
+    "age_from": 85,
+    "age_to": 90,
+    "q": 0.623886
+   },
+   {
+    "age_from": 90,
+    "age_to": 95,
+    "q": 0.785435
+   },
+   {
+    "age_from": 95,
+    "age_to": 100,
+    "q": 0.909258
+   },
+   {
+    "age_from": 100,
+    "age_to": null,
+    "q": 1.0
+   }
+  ],
+  "female": [
+   {
+    "age_from": 0,
+    "age_to": 1,
+    "q": 0.012197
+   },
+   {
+    "age_from": 1,
+    "age_to": 5,
+    "q": 0.004553
+   },
+   {
+    "age_from": 5,
+    "age_to": 10,
+    "q": 0.002043
+   },
+   {
+    "age_from": 10,
+    "age_to": 15,
+    "q": 0.001634
+   },
+   {
+    "age_from": 15,
+    "age_to": 20,
+    "q": 0.002529
+   },
+   {
+    "age_from": 20,
+    "age_to": 25,
+    "q": 0.003544
+   },
+   {
+    "age_from": 25,
+    "age_to": 30,
+    "q": 0.004206
+   },
+   {
+    "age_from": 30,
+    "age_to": 35,
+    "q": 0.004617
+   },
+   {
+    "age_from": 35,
+    "age_to": 40,
+    "q": 0.005462
+   },
+   {
+    "age_from": 40,
+    "age_to": 45,
+    "q": 0.007936
+   },
+   {
+    "age_from": 45,
+    "age_to": 50,
+    "q": 0.010324
+   },
+   {
+    "age_from": 50,
+    "age_to": 55,
+    "q": 0.01597
+   },
+   {
+    "age_from": 55,
+    "age_to": 60,
+    "q": 0.021626
+   },
+   {
+    "age_from": 60,
+    "age_to": 65,
+    "q": 0.035027
+   },
+   {
+    "age_from": 65,
+    "age_to": 70,
+    "q": 0.060115
+   },
+   {
+    "age_from": 70,
+    "age_to": 75,
+    "q": 0.103185
+   },
+   {
+    "age_from": 75,
+    "age_to": 80,
+    "q": 0.174519
+   },
+   {
+    "age_from": 80,
+    "age_to": 85,
+    "q": 0.290009
+   },
+   {
+    "age_from": 85,
+    "age_to": 90,
+    "q": 0.439116
+   },
+   {
+    "age_from": 90,
+    "age_to": 95,
+    "q": 0.610095
+   },
+   {
+    "age_from": 95,
+    "age_to": 100,
+    "q": 0.771754
+   },
+   {
+    "age_from": 100,
+    "age_to": null,
+    "q": 1.0
+   }
+  ],
+  "source_url": "https://github.com/PPgp/wpp2024",
+  "year": 2023,
+  "note": "nqx computed from UN WPP 2024 single-year death rates (e0 69.88 male, 79.26 female, matching the UN). NSO reports 72.3 and 77.3 for 2025 and lower infant mortality.",
+  "projection_2026": {
+   "male": [
+    {
+     "age_from": 0,
+     "age_to": 1,
+     "q": 0.016327
+    },
+    {
+     "age_from": 1,
+     "age_to": 5,
+     "q": 0.005463
+    },
+    {
+     "age_from": 5,
+     "age_to": 10,
+     "q": 0.005549
+    },
+    {
+     "age_from": 10,
+     "age_to": 15,
+     "q": 0.00414
+    },
+    {
+     "age_from": 15,
+     "age_to": 20,
+     "q": 0.008055
+    },
+    {
+     "age_from": 20,
+     "age_to": 25,
+     "q": 0.011733
+    },
+    {
+     "age_from": 25,
+     "age_to": 30,
+     "q": 0.012144
+    },
+    {
+     "age_from": 30,
+     "age_to": 35,
+     "q": 0.013207
+    },
+    {
+     "age_from": 35,
+     "age_to": 40,
+     "q": 0.014658
+    },
+    {
+     "age_from": 40,
+     "age_to": 45,
+     "q": 0.018349
+    },
+    {
+     "age_from": 45,
+     "age_to": 50,
+     "q": 0.023968
+    },
+    {
+     "age_from": 50,
+     "age_to": 55,
+     "q": 0.037285
+    },
+    {
+     "age_from": 55,
+     "age_to": 60,
+     "q": 0.050224
+    },
+    {
+     "age_from": 60,
+     "age_to": 65,
+     "q": 0.079044
+    },
+    {
+     "age_from": 65,
+     "age_to": 70,
+     "q": 0.12311
+    },
+    {
+     "age_from": 70,
+     "age_to": 75,
+     "q": 0.190528
+    },
+    {
+     "age_from": 75,
+     "age_to": 80,
+     "q": 0.295943
+    },
+    {
+     "age_from": 80,
+     "age_to": 85,
+     "q": 0.441113
+    },
+    {
+     "age_from": 85,
+     "age_to": 90,
+     "q": 0.615732
+    },
+    {
+     "age_from": 90,
+     "age_to": 95,
+     "q": 0.779681
+    },
+    {
+     "age_from": 95,
+     "age_to": 100,
+     "q": 0.906594
+    },
+    {
+     "age_from": 100,
+     "age_to": null,
+     "q": 1.0
+    }
+   ],
+   "female": [
+    {
+     "age_from": 0,
+     "age_to": 1,
+     "q": 0.011346
+    },
+    {
+     "age_from": 1,
+     "age_to": 5,
+     "q": 0.004276
+    },
+    {
+     "age_from": 5,
+     "age_to": 10,
+     "q": 0.001939
+    },
+    {
+     "age_from": 10,
+     "age_to": 15,
+     "q": 0.001567
+    },
+    {
+     "age_from": 15,
+     "age_to": 20,
+     "q": 0.002443
+    },
+    {
+     "age_from": 20,
+     "age_to": 25,
+     "q": 0.003441
+    },
+    {
+     "age_from": 25,
+     "age_to": 30,
+     "q": 0.004097
+    },
+    {
+     "age_from": 30,
+     "age_to": 35,
+     "q": 0.004502
+    },
+    {
+     "age_from": 35,
+     "age_to": 40,
+     "q": 0.005323
+    },
+    {
+     "age_from": 40,
+     "age_to": 45,
+     "q": 0.007725
+    },
+    {
+     "age_from": 45,
+     "age_to": 50,
+     "q": 0.010034
+    },
+    {
+     "age_from": 50,
+     "age_to": 55,
+     "q": 0.015499
+    },
+    {
+     "age_from": 55,
+     "age_to": 60,
+     "q": 0.020972
+    },
+    {
+     "age_from": 60,
+     "age_to": 65,
+     "q": 0.033968
+    },
+    {
+     "age_from": 65,
+     "age_to": 70,
+     "q": 0.058358
+    },
+    {
+     "age_from": 70,
+     "age_to": 75,
+     "q": 0.100395
+    },
+    {
+     "age_from": 75,
+     "age_to": 80,
+     "q": 0.1704
+    },
+    {
+     "age_from": 80,
+     "age_to": 85,
+     "q": 0.2845
+    },
+    {
+     "age_from": 85,
+     "age_to": 90,
+     "q": 0.433024
+    },
+    {
+     "age_from": 90,
+     "age_to": 95,
+     "q": 0.604712
+    },
+    {
+     "age_from": 95,
+     "age_to": 100,
+     "q": 0.76853
+    },
+    {
+     "age_from": 100,
+     "age_to": null,
+     "q": 1.0
+    }
+   ]
+  }
+ },
+ "facts": [
+  {
+   "id": "population",
+   "topic": "demography",
+   "value": {
+    "total": 102300000.0,
+    "male": 51000000.0,
+    "female": 51300000.0,
+    "urban_pct": 38.6
+   },
+   "text_vi": "Dân số trung bình năm 2025 là 102,3 triệu người, 38,6% sống ở thành thị.",
+   "text_en": "Average population in 2025 was 102.3 million, 38.6% urban.",
+   "source_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/thong-cao-bao-chi-ve-tinh-hinh-dan-so-lao-dong-viec-lam-quy-iv-va-nam-2025/",
+   "year": 2025,
+   "confidence": "high"
+  },
+  {
+   "id": "births",
+   "topic": "demography",
+   "value": {
+    "registered_within_365d": 1172300,
+    "registration_rate_pct": 83.9,
+    "implied_births": 1397259,
+    "cbr_per_1000_survey": 13.7
+   },
+   "text_vi": "Năm 2025 có 1.172.300 trẻ được đăng ký khai sinh trong 365 ngày, bằng 83,9% số trẻ sinh ra ước tính, tức khoảng 1,4 triệu trẻ (số suy ra).",
+   "text_en": "1,172,300 births were registered within 365 days in 2025, 83.9% of estimated births, implying about 1.4 million births (derived).",
+   "source_url": "https://www.nso.gov.vn/wp-content/uploads/2026/11/Thong-tin-tom-tat_ho-tich.pdf",
+   "year": 2025,
+   "confidence": "high"
+  },
+  {
+   "id": "sex_ratio_birth",
+   "topic": "demography",
+   "value": {
+    "survey": 109.0,
+    "registered": 110.1
+   },
+   "text_vi": "Tỷ số giới tính khi sinh 2025: 109,0 bé trai/100 bé gái theo điều tra, 110,1 theo hộ tịch.",
+   "text_en": "Sex ratio at birth 2025: 109.0 boys per 100 girls (survey), 110.1 (registered births).",
+   "source_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/thong-cao-bao-chi-ve-tinh-hinh-dan-so-lao-dong-viec-lam-quy-iv-va-nam-2025/",
+   "year": 2025,
+   "confidence": "high"
+  },
+  {
+   "id": "fertility",
+   "topic": "demography",
+   "value": {
+    "tfr_survey": 1.93,
+    "tfr_registered": 1.66,
+    "mean_age_mother": 28.7,
+    "peak_age": "25-29"
+   },
+   "text_vi": "Tổng tỷ suất sinh 2025: 1,93 theo điều tra dân số, 1,66 theo đăng ký khai sinh (có bỏ sót). Tuổi sinh con trung bình của mẹ 28,7.",
+   "text_en": "Total fertility rate 2025: 1.93 (survey) or 1.66 (birth registration, which is incomplete). Mean age of mothers at birth 28.7.",
+   "source_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/thong-cao-bao-chi-ve-tinh-hinh-dan-so-lao-dong-viec-lam-quy-iv-va-nam-2025/",
+   "year": 2025,
+   "confidence": "high"
+  },
+  {
+   "id": "life_expectancy",
+   "topic": "demography",
+   "value": {
+    "total": 74.7,
+    "male": 72.3,
+    "female": 77.3
+   },
+   "text_vi": "Tuổi thọ trung bình 2025: 74,7 tuổi; nam 72,3, nữ 77,3.",
+   "text_en": "Life expectancy 2025: 74.7 years; men 72.3, women 77.3.",
+   "source_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/thong-cao-bao-chi-ve-tinh-hinh-dan-so-lao-dong-viec-lam-quy-iv-va-nam-2025/",
+   "year": 2025,
+   "confidence": "high"
+  },
+  {
+   "id": "child_mortality",
+   "topic": "demography",
+   "value": {
+    "infant_per_1000": 11.2,
+    "under5_per_1000": 16.7
+   },
+   "text_vi": "Năm 2025, 11,2‰ trẻ mất trước 1 tuổi và 16,7‰ mất trước 5 tuổi.",
+   "text_en": "In 2025, 11.2 per 1,000 children died before age 1 and 16.7 before age 5.",
+   "source_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/thong-cao-bao-chi-ve-tinh-hinh-dan-so-lao-dong-viec-lam-quy-iv-va-nam-2025/",
+   "year": 2025,
+   "confidence": "high"
+  },
+  {
+   "id": "deaths",
+   "topic": "demography",
+   "value": {
+    "registered_within_365d": 566649,
+    "registration_rate_pct": 91.4,
+    "implied_deaths": 619966,
+    "cdr_per_1000": 6.1,
+    "mean_age_at_death": {
+     "all": 70.4,
+     "female": 76.3,
+     "male": 65.7
+    }
+   },
+   "text_vi": "Năm 2025 đăng ký 566.649 ca tử vong trong 365 ngày (91,4% số ước tính, tức khoảng 620.000).",
+   "text_en": "566,649 deaths were registered within 365 days in 2025 (91.4% of the estimate, so about 620,000).",
+   "source_url": "https://www.nso.gov.vn/wp-content/uploads/2026/11/Thong-tin-tom-tat_ho-tich.pdf",
+   "year": 2025,
+   "confidence": "high"
+  },
+  {
+   "id": "marriage",
+   "topic": "demography",
+   "value": {
+    "registrations": 759300,
+    "new": 636900,
+    "re_registrations": 122400,
+    "mean_age_first": {
+     "male": 31.7,
+     "female": 28.7
+    },
+    "mean_age_first_2021": {
+     "male": 29.3,
+     "female": 26.5
+    }
+   },
+   "text_vi": "Năm 2025 có 759,3 nghìn lượt đăng ký kết hôn; tuổi kết hôn lần đầu trung bình: nam 31,7, nữ 28,7 (số liệu hộ tịch).",
+   "text_en": "759,300 marriages were registered in 2025; mean age at first marriage was 31.7 for men and 28.7 for women (civil registration data).",
+   "source_url": "https://www.nso.gov.vn/wp-content/uploads/2026/11/Thong-tin-tom-tat_ho-tich.pdf",
+   "year": 2025,
+   "confidence": "medium"
+  },
+  {
+   "id": "income_quintiles",
+   "topic": "family",
+   "value": {
+    "unit": "VND/person/month",
+    "national": {
+     "average": 6005140,
+     "q1": 2129690,
+     "q2": 3836480,
+     "q3": 5266100,
+     "q4": 6973360,
+     "q5": 11822250
+    },
+    "urban": {
+     "average": 7354250,
+     "q1": 3109020,
+     "q2": 5024870,
+     "q3": 6469420,
+     "q4": 8179190,
+     "q5": 13998680
+    },
+    "rural": {
+     "average": 5158520,
+     "q1": 1804430,
+     "q2": 3296670,
+     "q3": 4522850,
+     "q4": 6065700,
+     "q5": 10103300
+    },
+    "red_river_delta": {
+     "average": 7337750,
+     "q1": 3092080,
+     "q2": 5152600,
+     "q3": 6573160,
+     "q4": 8150250,
+     "q5": 13728000
+    },
+    "northern_midlands_mountains": {
+     "average": 4150540,
+     "q1": 1179900,
+     "q2": 2224180,
+     "q3": 3500820,
+     "q4": 4957450,
+     "q5": 8894620
+    },
+    "north_central_coast": {
+     "average": 5062980,
+     "q1": 1968500,
+     "q2": 3431810,
+     "q3": 4515380,
+     "q4": 5814650,
+     "q5": 9582440
+    },
+    "central_highlands": {
+     "average": 4767510,
+     "q1": 1595340,
+     "q2": 2962490,
+     "q3": 4004070,
+     "q4": 5545610,
+     "q5": 9732950
+    },
+    "southeast": {
+     "average": 7706940,
+     "q1": 3733800,
+     "q2": 5532650,
+     "q3": 6907450,
+     "q4": 8503930,
+     "q5": 13868310
+    },
+    "mekong_delta": {
+     "average": 5275330,
+     "q1": 2243080,
+     "q2": 3468390,
+     "q3": 4470010,
+     "q4": 5788480,
+     "q5": 10410370
+    }
+   },
+   "text_vi": "Thu nhập bình quân 2025: 6,0 triệu đồng/người/tháng; nhóm nghèo nhất 2,13 triệu, nhóm giàu nhất 11,82 triệu (sơ bộ). Vùng trong bảng này theo cách chia cũ.",
+   "text_en": "Average income in 2025 was 6.0 million VND per person per month; poorest fifth 2.13 million, richest fifth 11.82 million (preliminary). This table uses the older region grouping.",
+   "source_url": "https://github.com/akitaonrails/worldreports/tree/HEAD/countries/vietnam/data/social/income_quintiles.csv",
+   "year": 2025,
+   "confidence": "high"
+  },
+  {
+   "id": "poverty",
+   "topic": "family",
+   "value": {
+    "national": 1.3,
+    "northern_midlands_mountains": 4.9,
+    "southeast": 0.1,
+    "older_region_series": {
+     "red_river_delta": 0.25,
+     "north_central_coast": 1.62,
+     "central_highlands": 3.51,
+     "mekong_delta": 1.18,
+     "northern_midlands_mountains": 4.58,
+     "southeast": 0.03
+    }
+   },
+   "text_vi": "Tỷ lệ nghèo đa chiều 2025: cả nước 1,3%; cao nhất ở Trung du và miền núi phía Bắc (4,9%), thấp nhất ở Đông Nam Bộ (0,1%).",
+   "text_en": "Multidimensional poverty in 2025: 1.3% nationally; highest in the Northern Midlands and Mountains (4.9%), lowest in the Southeast (0.1%).",
+   "source_url": "https://www.nso.gov.vn/wp-content/uploads/2026/07/Thong-cao-bao-chi-ksms2025.pdf",
+   "year": 2025,
+   "confidence": "high"
+  },
+  {
+   "id": "household",
+   "topic": "family",
+   "value": {
+    "size": 3.5,
+    "urban": 3.4,
+    "rural": 3.6,
+    "living_area_m2_per_person": 29.3,
+    "gini": 0.323,
+    "computer_pct": 27.4,
+    "internet_pct": 93.3
+   },
+   "text_vi": "Hộ gia đình trung bình có 3,5 người, 29,3 m² nhà ở mỗi người; 27,4% hộ có máy tính.",
+   "text_en": "The average household has 3.5 people and 29.3 m² of living space each; 27.4% own a computer.",
+   "source_url": "https://www.nso.gov.vn/wp-content/uploads/2026/07/Thong-cao-bao-chi-ksms2025.pdf",
+   "year": 2025,
+   "confidence": "high"
+  },
+  {
+   "id": "employment",
+   "topic": "family",
+   "value": {
+    "agriculture_pct": 25.7,
+    "industry_construction_pct": 33.5,
+    "services_pct": 40.8,
+    "informal_pct": 63.1,
+    "income_month_vnd": {
+     "all": 8400000.0,
+     "male": 9500000.0,
+     "female": 7200000.0,
+     "urban": 10100000.0,
+     "rural": 7300000.0
+    },
+    "unemployment_pct": 2.22,
+    "youth_unemployment_pct": 8.64,
+    "qualified_pct": 29.2
+   },
+   "text_vi": "Lao động có việc làm 2025: nông nghiệp 25,7%, công nghiệp và xây dựng 33,5%, dịch vụ 40,8%. Thu nhập bình quân 8,4 triệu đồng/tháng. Dùng thay cho nghề của bố mẹ.",
+   "text_en": "Employment in 2025: agriculture 25.7%, industry and construction 33.5%, services 40.8%. Average worker income 8.4 million VND a month. Used as a stand-in for parents' occupations.",
+   "source_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/thong-cao-bao-chi-ve-tinh-hinh-dan-so-lao-dong-viec-lam-quy-iv-va-nam-2025/",
+   "year": 2025,
+   "confidence": "high"
+  },
+  {
+   "id": "ethnicity",
+   "topic": "family",
+   "value": {
+    "counts": [
+     [
+      "Kinh",
+      82085826
+     ],
+     [
+      "Tày",
+      1845492
+     ],
+     [
+      "Thái",
+      1820950
+     ],
+     [
+      "Mường",
+      1452095
+     ],
+     [
+      "Mông",
+      1393547
+     ],
+     [
+      "Khmer",
+      1319652
+     ],
+     [
+      "Nùng",
+      1083298
+     ],
+     [
+      "Dao",
+      891151
+     ],
+     [
+      "Hoa",
+      749466
+     ],
+     [
+      "Gia Rai",
+      513930
+     ],
+     [
+      "Ê Đê",
+      398671
+     ]
+    ],
+    "percent": [
+     [
+      "Kinh",
+      85.32
+     ],
+     [
+      "Tày",
+      1.92
+     ],
+     [
+      "Thái",
+      1.89
+     ],
+     [
+      "Mường",
+      1.51
+     ],
+     [
+      "Mông",
+      1.45
+     ],
+     [
+      "Khmer",
+      1.37
+     ],
+     [
+      "Nùng",
+      1.13
+     ],
+     [
+      "Dao",
+      0.93
+     ],
+     [
+      "Hoa",
+      0.78
+     ],
+     [
+      "Gia Rai",
+      0.53
+     ],
+     [
+      "Ê Đê",
+      0.41
+     ]
+    ]
+   },
+   "text_vi": "Tổng điều tra 2019: người Kinh chiếm 85,3%; sáu dân tộc thiểu số có trên 1 triệu người là Tày, Thái, Mường, Mông, Khmer, Nùng.",
+   "text_en": "2019 census: Kinh make up 85.3%; six minority groups exceed one million people: Tày, Thái, Mường, Mông, Khmer and Nùng.",
+   "source_url": "https://github.com/SoramYO/MLN",
+   "year": 2019,
+   "confidence": "medium"
+  },
+  {
+   "id": "spending",
+   "topic": "costs",
+   "value": {
+    "national": 3000000.0,
+    "urban": 3800000.0,
+    "rural": 2500000.0,
+    "q1": 1500000.0,
+    "q5": 4500000.0,
+    "approx": true
+   },
+   "text_vi": "Chi tiêu 2024 gần 3 triệu đồng/người/tháng; thành thị gần 3,8 triệu, nông thôn khoảng 2,5 triệu.",
+   "text_en": "Spending in 2024 was nearly 3 million VND per person per month; nearly 3.8 million urban, about 2.5 million rural.",
+   "source_url": "https://www.nso.gov.vn/wp-content/uploads/2025/05/thong-cao-bao-chi-ksms2024.pdf",
+   "year": 2024,
+   "confidence": "high"
+  },
+  {
+   "id": "school_attendance",
+   "topic": "schooling",
+   "value": {
+    "primary": 95.7,
+    "lower_secondary": 91.6,
+    "upper_secondary": 80.0
+   },
+   "text_vi": "Tỷ lệ đi học đúng tuổi 2024: tiểu học 95,7%, THCS 91,6%, THPT 80,0%.",
+   "text_en": "On-age school attendance in 2024: primary 95.7%, lower secondary 91.6%, upper secondary 80.0%.",
+   "source_url": "https://www.nso.gov.vn/wp-content/uploads/2025/05/thong-cao-bao-chi-ksms2024.pdf",
+   "year": 2024,
+   "confidence": "high"
+  },
+  {
+   "id": "education_spending",
+   "topic": "costs",
+   "value": {
+    "per_student_year_vnd": 9500000.0,
+    "tuition_pct": 41.1,
+    "extra_classes_pct": 21.4,
+    "other_pct": 19.3
+   },
+   "text_vi": "Năm 2024 các hộ chi hơn 9,5 triệu đồng/năm cho mỗi người đi học, trong đó 21,4% là học thêm.",
+   "text_en": "Households spent over 9.5 million VND a year per student in 2024, 21.4% of it on extra classes.",
+   "source_url": "https://www.nso.gov.vn/wp-content/uploads/2025/05/thong-cao-bao-chi-ksms2024.pdf",
+   "year": 2024,
+   "confidence": "high"
+  },
+  {
+   "id": "grade10_hanoi",
+   "topic": "schooling",
+   "value": {
+    "finishing_lower_secondary": 147000,
+    "public_continuing_vocational": 88000,
+    "private": 59000,
+    "choices": 3
+   },
+   "text_vi": "Hà Nội 2026: khoảng 147.000 học sinh xong THCS; dự kiến 88.000 vào THPT công lập, GDTX, GDNN và 59.000 vào trường tư. Đăng ký tối đa 3 nguyện vọng.",
+   "text_en": "Hanoi 2026: about 147,000 pupils finish lower secondary; about 88,000 were expected in public, continuing or vocational schools and 59,000 in private ones. Up to 3 choices.",
+   "source_url": "https://baoquocte.vn/chi-tiet-tuyen-sinh-lop-10-tai-ha-noi-va-tp-ho-chi-minh-nam-2026-375457.html",
+   "year": 2026,
+   "confidence": "medium"
+  },
+  {
+   "id": "grade10_hanoi_ratio",
+   "topic": "schooling",
+   "value": {
+    "highest_ratio": 3.36,
+    "public_schools": 120
+   },
+   "text_vi": "Tỷ lệ chọi lớp 10 cao nhất Hà Nội năm 2026 là 1/3,36 (chỉ đọc tiêu đề bài báo).",
+   "text_en": "The highest grade 10 competition ratio in Hanoi in 2026 was 1 to 3.36 (read from the headline only).",
+   "source_url": "https://huongnghiep.hocmai.vn/ty-le-choi-lop-10-ha-noi-2026-cao-nhat-1-336-chi-tiet-120-truong-thpt-cong-lap",
+   "year": 2026,
+   "confidence": "medium"
+  },
+  {
+   "id": "grade10_hcmc",
+   "topic": "schooling",
+   "value": {
+    "target_public_pct_min": 70,
+    "not_admitted_max": 65000,
+    "not_admitted_at_target": 51000,
+    "choices": 3
+   },
+   "text_vi": "TP.HCM 2026: mục tiêu ít nhất 70% vào lớp 10 công lập, khi đó khoảng 51.000 em học nơi khác.",
+   "text_en": "Ho Chi Minh City 2026: target of at least 70% entering public grade 10, leaving about 51,000 pupils to go elsewhere.",
+   "source_url": "https://baoquocte.vn/chi-tiet-tuyen-sinh-lop-10-tai-ha-noi-va-tp-ho-chi-minh-nam-2026-375457.html",
+   "year": 2026,
+   "confidence": "medium"
+  },
+  {
+   "id": "university_applicants",
+   "topic": "schooling",
+   "value": {
+    "applicants": 874811,
+    "wishes": 7180000,
+    "confirmed_enrolment": 633000
+   },
+   "text_vi": "Năm 2026 có 874.811 thí sinh đăng ký xét tuyển với hơn 7,18 triệu nguyện vọng; hơn 633.000 em xác nhận nhập học (chỉ đọc tiêu đề các bài báo).",
+   "text_en": "In 2026, 874,811 candidates applied to university with over 7.18 million wishes; over 633,000 confirmed enrolment (read from headlines only).",
+   "source_url": "https://vov.vn/xa-hoi/hon-633000-thi-sinh-xac-nhan-nhap-hoc-13-chon-stem-post1326673.vov",
+   "year": 2026,
+   "confidence": "medium"
+  },
+  {
+   "id": "admission_rules",
+   "topic": "schooling",
+   "value": {
+    "circular": "06/2026/TT-BGDĐT",
+    "effective": "2026-02-15",
+    "max_wishes": 15,
+    "teacher_training_wishes": 5,
+    "max_methods": 5,
+    "transcript_allowed": true,
+    "transcript_min_exam_total_30": 15.0,
+    "bonus_cap_30": 3.0,
+    "priority_region": {
+     "KV1": 0.75,
+     "KV2_NT": 0.5,
+     "KV2": 0.25,
+     "KV3": 0
+    },
+    "priority_group": {
+     "UT1": 2.0,
+     "UT2": 1.0
+    },
+    "priority_formula_from_22_5": "(30 - total)/7.5 * priority",
+    "direct_admission": "National or international academic olympiad first, second or third prize, within 3 years"
+   },
+   "text_vi": "Tuyển sinh 2026: tối đa 15 nguyện vọng; vẫn được dùng học bạ nhưng cần tổng 3 môn thi từ 15/30; điểm cộng tối đa 3 điểm; giải nhất, nhì, ba HSG quốc gia được tuyển thẳng trong 3 năm.",
+   "text_en": "2026 admissions: up to 15 wishes; school records still usable but need an exam total of at least 15/30; bonus capped at 3 points; national olympiad first, second and third prizes give direct admission for 3 years.",
+   "source_url": "https://vbpl.moj.gov.vn/TW/Lists/vbpq/Attachments/187111/06_2026_TT-BGDDT_695596.doc",
+   "year": 2026,
+   "confidence": "high"
+  },
+  {
+   "id": "stem_loan",
+   "topic": "costs",
+   "value": {
+    "decision": "29/2025/QĐ-TTg",
+    "effective": "2025-08-28",
+    "tuition": "100% net of scholarships",
+    "living_max_month_vnd": 5000000.0,
+    "interest_pct_year": 4.8,
+    "overdue_multiplier": 1.3,
+    "first_year_condition": "THPT record \"khá\" or better, or grade 12 average of 8+ in Maths, Physics, Chemistry, Biology",
+    "later_years": "previous year average \"giỏi\" or better"
+   },
+   "text_vi": "Vay STEM: toàn bộ học phí còn phải đóng và tối đa 5 triệu đồng/tháng sinh hoạt phí, lãi 4,8%/năm.",
+   "text_en": "STEM loan: all remaining tuition plus up to 5 million VND a month for living costs, at 4.8% a year.",
+   "source_url": "https://luatvietnam.vn/tin-van-ban-moi/quy-dinh-vay-von-cho-hoc-sinh-sinh-vien-nganh-stem-186-103856-article.html",
+   "year": 2025,
+   "confidence": "high"
+  },
+  {
+   "id": "apartment_price",
+   "topic": "costs",
+   "value": {
+    "unit": "VND/m2",
+    "hanoi": {
+     "primary": 86000000.0,
+     "secondary": 60000000.0
+    },
+    "hcmc": {
+     "primary": 75000000.0,
+     "secondary": 60000000.0
+    }
+   },
+   "text_vi": "Quý III/2026 (CBRE): căn hộ mới Hà Nội khoảng 86 triệu đồng/m², TP.HCM 75 triệu; thứ cấp cả hai nơi khoảng 60 triệu.",
+   "text_en": "Q3 2026 (CBRE): new apartments about 86 million VND/m² in Hanoi and 75 million in HCMC; resale about 60 million in both.",
+   "source_url": "https://tienphong.vn/gia-binh-quan-can-ho-thu-cap-ha-noi-tphcm-giam-ve-60-trieum2-post1898829.tpo",
+   "year": 2026,
+   "confidence": "high"
+  },
+  {
+   "id": "landed_house_price",
+   "topic": "costs",
+   "value": {
+    "unit": "VND/m2 land",
+    "hanoi": {
+     "primary": 247000000.0,
+     "secondary": 183000000.0
+    },
+    "hcmc_old_area": {
+     "primary": 214000000.0,
+     "secondary": 159000000.0
+    }
+   },
+   "text_vi": "Quý III/2026: biệt thự, nhà liền kề thứ cấp khoảng 183 triệu đồng/m² đất ở Hà Nội, 159 triệu ở TP.HCM (địa giới cũ).",
+   "text_en": "Q3 2026: resale villas and townhouses about 183 million VND per m² of land in Hanoi, 159 million in HCMC (old boundary).",
+   "source_url": "https://tienphong.vn/gia-binh-quan-can-ho-thu-cap-ha-noi-tphcm-giam-ve-60-trieum2-post1898829.tpo",
+   "year": 2026,
+   "confidence": "high"
+  },
+  {
+   "id": "other_property_examples",
+   "topic": "costs",
+   "value": {
+    "unit": "million VND/m2",
+    "danang_apartment_project": [
+     65,
+     85
+    ],
+    "danang_land_nam_hoa_xuan": [
+     50,
+     60
+    ],
+    "dongnai_land_izumi": [
+     54,
+     84
+    ],
+    "khanhhoa_land_vinh_hoa": [
+     56,
+     60
+    ]
+   },
+   "text_vi": "Giá theo dự án quý III/2026: căn hộ Panoma Đà Nẵng 65 đến 85 triệu đồng/m². Không phải giá bình quân.",
+   "text_en": "Project-level prices, Q3 2026: Panoma apartments in Da Nang 65 to 85 million VND/m². These are not averages.",
+   "source_url": "https://doanhnhan.baophapluat.vn/bo-xay-dung-gia-bat-dong-san-quy-iii-giam-mat-bang-can-ho-van-o-muc-cao.html",
+   "year": 2026,
+   "confidence": "low"
+  },
+  {
+   "id": "mortgage_floating",
+   "topic": "costs",
+   "value": {
+    "pct_year": [
+     13,
+     15
+    ],
+    "scope": "some commercial banks"
+   },
+   "text_vi": "Cuối 2026, lãi vay mua nhà thả nổi ở một số ngân hàng lên 13 đến 15%/năm.",
+   "text_en": "In late 2026, floating home-loan rates at some banks reached 13 to 15% a year.",
+   "source_url": "https://tienphong.vn/gia-binh-quan-can-ho-thu-cap-ha-noi-tphcm-giam-ve-60-trieum2-post1898829.tpo",
+   "year": 2026,
+   "confidence": "medium"
+  },
+  {
+   "id": "deposit_rate",
+   "topic": "costs",
+   "value": {
+    "date": "2026-12-25",
+    "counter_12m_mean": 5.69,
+    "counter_banks": 29,
+    "online_12m_mean": 6.1,
+    "online_banks": 27,
+    "big4_counter_12m": 5.4
+   },
+   "text_vi": "Ngày 25/12/2026, lãi suất tiết kiệm 12 tháng tại quầy bình quân 5,69%/năm (29 ngân hàng); bốn ngân hàng lớn 5,4%.",
+   "text_en": "On 25 Dec 2026 the average 12-month counter deposit rate was 5.69% a year (29 banks); the big four paid 5.4%.",
+   "source_url": "https://github.com/lamvutran2003/lai-suat-ngan-hang",
+   "year": 2026,
+   "confidence": "high"
+  },
+  {
+   "id": "gold",
+   "topic": "costs",
+   "value": {
+    "date": "2026-12-24",
+    "unit": "VND/luong",
+    "sjc_buy": 131500000.0,
+    "sjc_sell": 135500000.0,
+    "ring_buy": 126000000.0,
+    "ring_sell": 130500000.0
+   },
+   "text_vi": "Ngày 24/12/2026 vàng miếng SJC 131,5 đến 135,5 triệu đồng/lượng.",
+   "text_en": "On 24 Dec 2026 SJC gold bars were 131.5 (buy) to 135.5 (sell) million VND per lượng.",
+   "source_url": "https://github.com/tinnhanh-top/tinnhanh-data",
+   "year": 2026,
+   "confidence": "high"
+  },
+  {
+   "id": "vnindex",
+   "topic": "costs",
+   "value": {
+    "close_2026_12_24": 1571.11,
+    "annual_return_pct": {
+     "2006": 144.48,
+     "2007": 23.31,
+     "2008": -65.95,
+     "2009": 56.77,
+     "2010": -2.04,
+     "2011": -27.47,
+     "2012": 17.69,
+     "2013": 21.97,
+     "2014": 8.12,
+     "2015": 6.12,
+     "2016": 14.82,
+     "2017": 48.03,
+     "2018": -9.32,
+     "2019": 7.67,
+     "2020": 14.87,
+     "2021": 35.73,
+     "2022": -32.78,
+     "2023": 12.2,
+     "2024": 12.11,
+     "2025": 40.87
+    },
+    "ytd_2026_pct": -11.96,
+    "cagr_10y_pct": 9.0,
+    "cagr_20y_pct": 3.76,
+    "note": "price index, no dividends"
+   },
+   "text_vi": "VN-Index đóng cửa 1.571,11 ngày 24/12/2026; tăng bình quân khoảng 9.0%/năm trong 10 năm và 3.76%/năm trong 20 năm, chưa tính cổ tức.",
+   "text_en": "VN-Index closed at 1,571.11 on 24 Dec 2026; about 9.0% a year over 10 years and 3.76% over 20, excluding dividends.",
+   "source_url": "https://github.com/akitaonrails/worldreports/tree/HEAD/countries/vietnam/data/markets/vnindex.csv",
+   "year": 2026,
+   "confidence": "high"
+  },
+  {
+   "id": "inflation",
+   "topic": "costs",
+   "value": {
+    "avg_11m_2026_pct": 4.44,
+    "yoy_nov_2026_pct": 3.14
+   },
+   "text_vi": "CPI bình quân 11 tháng 2026 tăng 4,44%.",
+   "text_en": "Average CPI inflation for the first 11 months of 2026 was 4.44%.",
+   "source_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+   "year": 2026,
+   "confidence": "high"
+  },
+  {
+   "id": "honda_vision",
+   "topic": "costs",
+   "value": {
+    "from_vnd": 31890000.0
+   },
+   "text_vi": "Honda Vision 2026 có giá từ 31,89 triệu đồng (chỉ đọc tiêu đề bài báo).",
+   "text_en": "The 2026 Honda Vision starts at 31.89 million VND (read from the headline only).",
+   "source_url": "https://doanhnhan.baophapluat.vn/honda-vision-2026-trinh-lang-phien-ban-the-thao-bac-den-chot-gia-tu-31-89-trieu-dong.html",
+   "year": 2026,
+   "confidence": "medium"
+  },
+  {
+   "id": "traffic_2026",
+   "topic": "events",
+   "value": {
+    "months": 11,
+    "accidents": 14235,
+    "deaths": 8680,
+    "injured": 8394
+   },
+   "text_vi": "11 tháng 2026: 14.235 vụ tai nạn giao thông, 8.680 người chết, 8.394 người bị thương.",
+   "text_en": "First 11 months of 2026: 14,235 traffic accidents, 8,680 deaths, 8,394 injured.",
+   "source_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+   "year": 2026,
+   "confidence": "high"
+  },
+  {
+   "id": "traffic_2025",
+   "topic": "events",
+   "value": {
+    "accidents": 18622,
+    "deaths": 10533,
+    "injured": 12294
+   },
+   "text_vi": "Năm 2025 (sơ bộ): 18.622 vụ tai nạn giao thông, 10.533 người chết, 12.294 người bị thương.",
+   "text_en": "2025 (preliminary): 18,622 traffic accidents, 10,533 deaths, 12,294 injured.",
+   "source_url": "https://github.com/akitaonrails/worldreports/tree/HEAD/countries/vietnam/data/security/traffic_fire.csv",
+   "year": 2025,
+   "confidence": "high"
+  },
+  {
+   "id": "disease_2026",
+   "topic": "events",
+   "value": {
+    "months": 11,
+    "dengue_cases": 160900,
+    "dengue_deaths": 28,
+    "hfmd_cases": 124000,
+    "hfmd_deaths": 12,
+    "rabies_deaths": 60
+   },
+   "text_vi": "Từ đầu 2026 đến tháng 11: hơn 160,9 nghìn ca sốt xuất huyết, 28 ca tử vong.",
+   "text_en": "January to November 2026: over 160,900 dengue cases and 28 deaths.",
+   "source_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+   "year": 2026,
+   "confidence": "high"
+  },
+  {
+   "id": "disasters_2026",
+   "topic": "events",
+   "value": {
+    "months": 11,
+    "dead_missing": 89,
+    "injured": 107,
+    "houses_damaged": 18500,
+    "damage_vnd": 6970700000000.0
+   },
+   "text_vi": "11 tháng 2026 thiên tai làm 89 người chết và mất tích, hơn 18,5 nghìn nhà hư hại.",
+   "text_en": "Natural disasters in the first 11 months of 2026 left 89 dead or missing and damaged over 18,500 homes.",
+   "source_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+   "year": 2026,
+   "confidence": "high"
+  },
+  {
+   "id": "fires",
+   "topic": "events",
+   "value": {
+    "y2026_11m": {
+     "count": 2708,
+     "deaths": 97,
+     "injured": 138
+    },
+    "y2025": {
+     "count": 3179,
+     "deaths": 108,
+     "injured": 138
+    }
+   },
+   "text_vi": "11 tháng 2026: 2.708 vụ cháy, nổ, 97 người chết.",
+   "text_en": "First 11 months of 2026: 2,708 fires and explosions, 97 deaths.",
+   "source_url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+   "year": 2026,
+   "confidence": "high"
+  },
+  {
+   "id": "causes_of_death",
+   "topic": "events",
+   "value": {
+    "total": 720006,
+    "noncommunicable_pct": 81.0,
+    "communicable_pct": 9.6,
+    "injuries_pct": 9.4,
+    "top": [
+     [
+      "Stroke",
+      19.2
+     ],
+     [
+      "Ischaemic heart disease",
+      9.6
+     ],
+     [
+      "COPD",
+      6.3
+     ],
+     [
+      "Alzheimer and other dementias",
+      6.1
+     ],
+     [
+      "Hypertensive heart disease",
+      3.6
+     ],
+     [
+      "Lower respiratory infections",
+      3.5
+     ],
+     [
+      "Cirrhosis",
+      3.4
+     ],
+     [
+      "Lung cancer",
+      3.0
+     ],
+     [
+      "Kidney diseases",
+      2.8
+     ],
+     [
+      "Falls",
+      2.7
+     ],
+     [
+      "Liver cancer",
+      2.5
+     ],
+     [
+      "Road injury",
+      1.8
+     ]
+    ]
+   },
+   "text_vi": "WHO ước tính 2023: đột quỵ gây 19,2% số ca tử vong, bệnh tim thiếu máu cục bộ 9,6%.",
+   "text_en": "WHO estimates for 2023: stroke caused 19.2% of deaths, ischaemic heart disease 9.6%.",
+   "source_url": "https://github.com/akitaonrails/worldreports/tree/HEAD/countries/vietnam/data/mortality/causes.csv",
+   "year": 2023,
+   "confidence": "medium"
+  },
+  {
+   "id": "drowning",
+   "topic": "events",
+   "value": {
+    "deaths_all_ages": 9778,
+    "note": "WHO modelled, not a child count"
+   },
+   "text_vi": "WHO ước tính 9.778 người chết đuối ở mọi lứa tuổi năm 2023; theo hộ tịch, tập trung ở trẻ dưới 15 tuổi và nam chiếm khoảng ba phần tư.",
+   "text_en": "WHO estimates 9,778 drowning deaths at all ages in 2023; registration data show them concentrated under age 15, about three-quarters male.",
+   "source_url": "https://github.com/akitaonrails/worldreports/tree/HEAD/countries/vietnam/data/mortality/causes.csv",
+   "year": 2023,
+   "confidence": "medium"
+  }
+ ],
+ "names": {
+  "surnames": [
+   [
+    "Nguyễn",
+    31.72
+   ],
+   [
+    "Trần",
+    10.29
+   ],
+   [
+    "Lê",
+    9.36
+   ],
+   [
+    "Phạm",
+    5.73
+   ],
+   [
+    "Võ",
+    3.65
+   ],
+   [
+    "Huỳnh",
+    3.22
+   ],
+   [
+    "Phan",
+    3.03
+   ],
+   [
+    "Bùi",
+    2.31
+   ],
+   [
+    "Đặng",
+    2.03
+   ],
+   [
+    "Trương",
+    2.02
+   ],
+   [
+    "Đỗ",
+    1.91
+   ],
+   [
+    "Ngô",
+    1.78
+   ],
+   [
+    "Hồ",
+    1.62
+   ],
+   [
+    "Hoàng",
+    1.53
+   ],
+   [
+    "Vũ",
+    1.43
+   ],
+   [
+    "Dương",
+    1.33
+   ],
+   [
+    "Đoàn",
+    1.07
+   ],
+   [
+    "Đinh",
+    1.02
+   ],
+   [
+    "Mai",
+    0.85
+   ],
+   [
+    "Đào",
+    0.79
+   ],
+   [
+    "Hà",
+    0.74
+   ],
+   [
+    "Cao",
+    0.72
+   ],
+   [
+    "Trịnh",
+    0.67
+   ],
+   [
+    "Lương",
+    0.63
+   ],
+   [
+    "Lâm",
+    0.58
+   ]
+  ],
+  "male": [
+   "Anh Tuấn",
+   "Tuấn Anh",
+   "Minh Hiếu",
+   "Thành Đạt",
+   "Trung Hiếu",
+   "Quang Huy",
+   "Minh Trí",
+   "Đăng Khoa",
+   "Quốc Huy",
+   "Hoàng Phúc",
+   "Hoàng Long",
+   "Anh Khoa",
+   "Đức Huy",
+   "Minh Tuấn",
+   "Thanh Tùng",
+   "Minh Quân",
+   "Thanh Phong",
+   "Minh Tiến",
+   "Minh Nhật",
+   "Tiến Đạt",
+   "Minh Quang",
+   "Quốc Khánh",
+   "Huy Hoàng",
+   "Hoài Nam",
+   "Tấn Phát",
+   "Quốc Bảo",
+   "Minh Hoàng",
+   "Minh Đức",
+   "Hải Đăng",
+   "Trọng Nhân",
+   "Hoàng Nam",
+   "Gia Huy",
+   "Công Minh",
+   "Quốc Việt",
+   "Tấn Đạt",
+   "Trọng Nghĩa",
+   "Quốc Đạt",
+   "Khánh Duy",
+   "Thành Trung",
+   "Gia Bảo"
+  ],
+  "female": [
+   "Yến Nhi",
+   "Anh Thư",
+   "Kim Ngân",
+   "Mỹ Duyên",
+   "Quỳnh Như",
+   "Phương Thảo",
+   "Mỹ Linh",
+   "Thu Hiền",
+   "Minh Thư",
+   "Thanh Trúc",
+   "Thùy Trang",
+   "Ngọc Hân",
+   "Huỳnh Như",
+   "Thanh Thảo",
+   "Thu Thảo",
+   "Hồng Nhung",
+   "Ngọc Ánh",
+   "Thủy Tiên",
+   "Như Ý",
+   "Thùy Dương",
+   "Thùy Linh",
+   "Thu Hà",
+   "Huyền Trang",
+   "Như Quỳnh",
+   "Tường Vy",
+   "Thanh Tuyền",
+   "Cẩm Tú",
+   "Tường Vi",
+   "Ngọc Trâm",
+   "Bích Trâm",
+   "Hải Yến",
+   "Thu Trang",
+   "Thùy Dung",
+   "Ngọc Huyền",
+   "Cẩm Tiên",
+   "Kim Thoa",
+   "Bích Ngọc",
+   "Thanh Ngân",
+   "Hồng Hạnh",
+   "Thúy Hằng"
+  ],
+  "given_male_counts": [
+   [
+    "Huy",
+    458
+   ],
+   [
+    "Tuấn",
+    313
+   ],
+   [
+    "Đạt",
+    309
+   ],
+   [
+    "Duy",
+    308
+   ],
+   [
+    "Hiếu",
+    307
+   ],
+   [
+    "Anh",
+    284
+   ],
+   [
+    "Minh",
+    269
+   ],
+   [
+    "Nam",
+    268
+   ],
+   [
+    "Long",
+    267
+   ],
+   [
+    "Bảo",
+    227
+   ],
+   [
+    "Phúc",
+    219
+   ],
+   [
+    "Hoàng",
+    219
+   ],
+   [
+    "Khoa",
+    205
+   ],
+   [
+    "Đức",
+    200
+   ],
+   [
+    "Tiến",
+    200
+   ],
+   [
+    "Trung",
+    198
+   ],
+   [
+    "Nhân",
+    197
+   ],
+   [
+    "Thành",
+    194
+   ],
+   [
+    "Sơn",
+    186
+   ],
+   [
+    "Khang",
+    185
+   ],
+   [
+    "Thắng",
+    185
+   ],
+   [
+    "Tài",
+    180
+   ],
+   [
+    "Thịnh",
+    171
+   ],
+   [
+    "Cường",
+    167
+   ],
+   [
+    "Quang",
+    165
+   ],
+   [
+    "Trường",
+    162
+   ],
+   [
+    "Nghĩa",
+    159
+   ],
+   [
+    "Vũ",
+    159
+   ],
+   [
+    "Hùng",
+    157
+   ],
+   [
+    "Hưng",
+    154
+   ],
+   [
+    "Tân",
+    146
+   ],
+   [
+    "Quân",
+    146
+   ],
+   [
+    "Khánh",
+    145
+   ],
+   [
+    "Phong",
+    143
+   ],
+   [
+    "Trí",
+    143
+   ],
+   [
+    "Nguyên",
+    143
+   ],
+   [
+    "Hải",
+    143
+   ],
+   [
+    "Toàn",
+    136
+   ],
+   [
+    "An",
+    134
+   ],
+   [
+    "Vinh",
+    133
+   ],
+   [
+    "Phát",
+    132
+   ],
+   [
+    "Dũng",
+    128
+   ],
+   [
+    "Tú",
+    126
+   ],
+   [
+    "Sang",
+    124
+   ],
+   [
+    "Lộc",
+    124
+   ],
+   [
+    "Linh",
+    121
+   ],
+   [
+    "Phương",
+    116
+   ],
+   [
+    "Tâm",
+    115
+   ],
+   [
+    "Tùng",
+    114
+   ],
+   [
+    "Dương",
+    108
+   ]
+  ],
+  "given_female_counts": [
+   [
+    "Linh",
+    342
+   ],
+   [
+    "Thảo",
+    338
+   ],
+   [
+    "Nhi",
+    319
+   ],
+   [
+    "Trang",
+    319
+   ],
+   [
+    "Anh",
+    307
+   ],
+   [
+    "Ngân",
+    280
+   ],
+   [
+    "Ngọc",
+    229
+   ],
+   [
+    "Như",
+    223
+   ],
+   [
+    "Thư",
+    216
+   ],
+   [
+    "Vy",
+    206
+   ],
+   [
+    "Duyên",
+    203
+   ],
+   [
+    "Hương",
+    181
+   ],
+   [
+    "Phương",
+    177
+   ],
+   [
+    "Hằng",
+    172
+   ],
+   [
+    "Trinh",
+    167
+   ],
+   [
+    "Yến",
+    166
+   ],
+   [
+    "Hiền",
+    164
+   ],
+   [
+    "Trâm",
+    164
+   ],
+   [
+    "Huyền",
+    163
+   ],
+   [
+    "Hà",
+    155
+   ],
+   [
+    "Tiên",
+    146
+   ],
+   [
+    "Quỳnh",
+    144
+   ],
+   [
+    "Nhung",
+    142
+   ],
+   [
+    "Uyên",
+    140
+   ],
+   [
+    "Vân",
+    139
+   ],
+   [
+    "Dung",
+    134
+   ],
+   [
+    "My",
+    127
+   ],
+   [
+    "Quyên",
+    126
+   ],
+   [
+    "Mai",
+    125
+   ],
+   [
+    "Trân",
+    115
+   ],
+   [
+    "Hạnh",
+    111
+   ],
+   [
+    "Hân",
+    111
+   ],
+   [
+    "Trúc",
+    110
+   ],
+   [
+    "Tuyền",
+    107
+   ],
+   [
+    "Oanh",
+    107
+   ],
+   [
+    "Vi",
+    100
+   ],
+   [
+    "Thanh",
+    98
+   ],
+   [
+    "Nga",
+    97
+   ],
+   [
+    "Ly",
+    95
+   ],
+   [
+    "Thủy",
+    90
+   ],
+   [
+    "Nguyên",
+    89
+   ],
+   [
+    "Hồng",
+    89
+   ],
+   [
+    "Thúy",
+    86
+   ],
+   [
+    "Hoa",
+    84
+   ],
+   [
+    "Diễm",
+    82
+   ],
+   [
+    "Giang",
+    82
+   ],
+   [
+    "Ánh",
+    82
+   ],
+   [
+    "Tâm",
+    81
+   ],
+   [
+    "Lan",
+    77
+   ],
+   [
+    "Chi",
+    75
+   ]
+  ],
+  "middle_van_male_pct": 10.2,
+  "middle_thi_female_pct": 63.5,
+  "source_url": "https://github.com/JkUndead/UIT-ViNames-Dataset",
+  "note": "Shares in a sample of 26,848 names published in 2020 by a Ho Chi Minh City university. Leans southern (Võ and Huỳnh over Vũ and Hoàng) and is not a national census. Birth years are not given."
+ },
+ "exam2026": {
+  "format": "Toán and Ngữ văn compulsory plus 2 electives",
+  "candidates_with_scores": 1208862,
+  "subjects": [
+   {
+    "name": "Toán",
+    "mean": 5.652,
+    "sd": 1.893,
+    "n": 1192437,
+    "median": 5.5,
+    "tens": 4208,
+    "below5_pct": 37.98,
+    "percentiles": {
+     "p5": 2.7,
+     "p10": 3.2,
+     "p25": 4.25,
+     "p50": 5.5,
+     "p75": 7.25,
+     "p90": 8.25,
+     "p95": 8.75,
+     "p99": 9.5
+    },
+    "hist_half_points": [
+     3,
+     222,
+     2225,
+     9647,
+     26666,
+     49243,
+     69369,
+     84506,
+     98822,
+     112135,
+     113476,
+     102864,
+     88635,
+     82610,
+     81889,
+     83711,
+     75349,
+     60445,
+     36753,
+     13867
+    ]
+   },
+   {
+    "name": "Ngữ văn",
+    "mean": 6.497,
+    "sd": 1.324,
+    "n": 1197219,
+    "median": 6.75,
+    "tens": 0,
+    "below5_pct": 11.08,
+    "percentiles": {
+     "p5": 4.0,
+     "p10": 4.75,
+     "p25": 5.75,
+     "p50": 6.75,
+     "p75": 7.5,
+     "p90": 8.0,
+     "p95": 8.25,
+     "p99": 8.75
+    },
+    "hist_half_points": [
+     6,
+     90,
+     736,
+     2366,
+     4605,
+     7972,
+     13662,
+     21939,
+     35815,
+     45486,
+     92700,
+     111005,
+     148727,
+     184219,
+     194664,
+     170838,
+     108882,
+     46435,
+     6900,
+     172
+    ]
+   },
+   {
+    "name": "Ngoại ngữ (chủ yếu Tiếng Anh)",
+    "mean": 5.093,
+    "sd": 1.695,
+    "n": 344227,
+    "median": 5.0,
+    "tens": 361,
+    "below5_pct": 49.95,
+    "percentiles": {
+     "p5": 2.75,
+     "p10": 3.0,
+     "p25": 3.75,
+     "p50": 5.0,
+     "p75": 6.25,
+     "p90": 7.5,
+     "p95": 8.25,
+     "p99": 9.25
+    },
+    "hist_half_points": [
+     0,
+     11,
+     211,
+     1520,
+     6608,
+     16855,
+     29306,
+     37822,
+     40482,
+     39132,
+     36051,
+     31640,
+     26976,
+     21616,
+     17180,
+     13419,
+     10244,
+     7445,
+     4988,
+     2721
+    ]
+   },
+   {
+    "name": "Vật lí",
+    "mean": 5.559,
+    "sd": 1.746,
+    "n": 385928,
+    "median": 5.5,
+    "tens": 189,
+    "below5_pct": 39.37,
+    "percentiles": {
+     "p5": 2.85,
+     "p10": 3.25,
+     "p25": 4.1,
+     "p50": 5.5,
+     "p75": 7.0,
+     "p90": 8.0,
+     "p95": 8.5,
+     "p99": 9.25
+    },
+    "hist_half_points": [
+     0,
+     6,
+     155,
+     1301,
+     5979,
+     15266,
+     25523,
+     32557,
+     35445,
+     35703,
+     34700,
+     33781,
+     32875,
+     32042,
+     30962,
+     27816,
+     21259,
+     12751,
+     5707,
+     2100
+    ]
+   },
+   {
+    "name": "Hóa học",
+    "mean": 6.284,
+    "sd": 1.639,
+    "n": 250803,
+    "median": 6.5,
+    "tens": 412,
+    "below5_pct": 21.98,
+    "percentiles": {
+     "p5": 3.35,
+     "p10": 4.0,
+     "p25": 5.1,
+     "p50": 6.5,
+     "p75": 7.5,
+     "p90": 8.25,
+     "p95": 8.75,
+     "p99": 9.5
+    },
+    "hist_half_points": [
+     1,
+     9,
+     83,
+     518,
+     1721,
+     3993,
+     7042,
+     10307,
+     13840,
+     17615,
+     20746,
+     23133,
+     24957,
+     26799,
+     28166,
+     27101,
+     22002,
+     13334,
+     6566,
+     2870
+    ]
+   },
+   {
+    "name": "Sinh học",
+    "mean": 5.837,
+    "sd": 1.623,
+    "n": 68923,
+    "median": 5.75,
+    "tens": 129,
+    "below5_pct": 31.43,
+    "percentiles": {
+     "p5": 3.35,
+     "p10": 3.75,
+     "p25": 4.6,
+     "p50": 5.75,
+     "p75": 7.0,
+     "p90": 8.25,
+     "p95": 8.75,
+     "p99": 9.5
+    },
+    "hist_half_points": [
+     0,
+     0,
+     10,
+     81,
+     359,
+     1157,
+     2527,
+     4350,
+     5874,
+     7303,
+     8028,
+     7886,
+     7163,
+     6219,
+     5124,
+     4134,
+     3336,
+     2559,
+     1778,
+     1035
+    ]
+   },
+   {
+    "name": "Lịch sử",
+    "mean": 6.191,
+    "sd": 1.701,
+    "n": 565055,
+    "median": 6.1,
+    "tens": 2465,
+    "below5_pct": 25.77,
+    "percentiles": {
+     "p5": 3.5,
+     "p10": 4.0,
+     "p25": 4.85,
+     "p50": 6.1,
+     "p75": 7.5,
+     "p90": 8.5,
+     "p95": 9.0,
+     "p99": 9.75
+    },
+    "hist_half_points": [
+     3,
+     2,
+     80,
+     513,
+     2497,
+     7405,
+     16282,
+     28003,
+     40305,
+     50542,
+     55340,
+     57122,
+     55376,
+     52920,
+     48975,
+     44121,
+     38213,
+     31332,
+     22367,
+     13657
+    ]
+   },
+   {
+    "name": "Địa lí",
+    "mean": 5.101,
+    "sd": 1.579,
+    "n": 443883,
+    "median": 5.0,
+    "tens": 56,
+    "below5_pct": 47.01,
+    "percentiles": {
+     "p5": 2.6,
+     "p10": 3.0,
+     "p25": 3.85,
+     "p50": 5.0,
+     "p75": 6.25,
+     "p90": 7.25,
+     "p95": 7.75,
+     "p99": 8.5
+    },
+    "hist_half_points": [
+     3,
+     84,
+     853,
+     4187,
+     11457,
+     22431,
+     33610,
+     41595,
+     46226,
+     48211,
+     48406,
+     45833,
+     41623,
+     35318,
+     27209,
+     18481,
+     10842,
+     5179,
+     1793,
+     542
+    ]
+   },
+   {
+    "name": "Giáo dục kinh tế và pháp luật",
+    "mean": 5.023,
+    "sd": 1.31,
+    "n": 282519,
+    "median": 5.0,
+    "tens": 2,
+    "below5_pct": 47.88,
+    "percentiles": {
+     "p5": 2.85,
+     "p10": 3.35,
+     "p25": 4.1,
+     "p50": 5.0,
+     "p75": 6.0,
+     "p90": 6.75,
+     "p95": 7.25,
+     "p99": 8.0
+    },
+    "hist_half_points": [
+     0,
+     12,
+     175,
+     1189,
+     4534,
+     10723,
+     19117,
+     27504,
+     34146,
+     37876,
+     38742,
+     35681,
+     29389,
+     20951,
+     12694,
+     6256,
+     2553,
+     752,
+     195,
+     30
+    ]
+   },
+   {
+    "name": "Tin học",
+    "mean": 6.073,
+    "sd": 1.532,
+    "n": 18264,
+    "median": 6.0,
+    "tens": 25,
+    "below5_pct": 25.05,
+    "percentiles": {
+     "p5": 3.6,
+     "p10": 4.1,
+     "p25": 4.95,
+     "p50": 6.0,
+     "p75": 7.25,
+     "p90": 8.25,
+     "p95": 8.75,
+     "p99": 9.5
+    },
+    "hist_half_points": [
+     0,
+     0,
+     0,
+     10,
+     56,
+     159,
+     429,
+     853,
+     1327,
+     1741,
+     1952,
+     2057,
+     2090,
+     2032,
+     1752,
+     1405,
+     1014,
+     702,
+     457,
+     228
+    ]
+   },
+   {
+    "name": "Công nghệ công nghiệp",
+    "mean": 6.502,
+    "sd": 1.456,
+    "n": 7209,
+    "median": 6.25,
+    "tens": 40,
+    "below5_pct": 13.69,
+    "percentiles": {
+     "p5": 4.45,
+     "p10": 4.75,
+     "p25": 5.35,
+     "p50": 6.25,
+     "p75": 7.5,
+     "p90": 8.75,
+     "p95": 9.25,
+     "p99": 9.75
+    },
+    "hist_half_points": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     8,
+     22,
+     93,
+     276,
+     587,
+     911,
+     966,
+     887,
+     843,
+     632,
+     590,
+     458,
+     380,
+     312,
+     243
+    ]
+   },
+   {
+    "name": "Công nghệ nông nghiệp",
+    "mean": 6.961,
+    "sd": 1.265,
+    "n": 31079,
+    "median": 7.0,
+    "tens": 44,
+    "below5_pct": 6.72,
+    "percentiles": {
+     "p5": 4.7,
+     "p10": 5.25,
+     "p25": 6.25,
+     "p50": 7.0,
+     "p75": 7.75,
+     "p90": 8.5,
+     "p95": 8.75,
+     "p99": 9.5
+    },
+    "hist_half_points": [
+     0,
+     0,
+     2,
+     11,
+     27,
+     78,
+     141,
+     310,
+     574,
+     945,
+     1496,
+     2346,
+     3347,
+     4354,
+     5020,
+     4875,
+     3739,
+     2358,
+     1102,
+     354
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "code": "A00",
+    "subjects": [
+     "Toán",
+     "Vật lí",
+     "Hóa học"
+    ],
+    "n": 175241,
+    "mean": 19.41,
+    "sd": 4.28,
+    "p5": 12.1,
+    "p10": 13.45,
+    "p25": 16.25,
+    "p50": 19.75,
+    "p75": 22.75,
+    "p90": 24.75,
+    "p95": 25.75,
+    "p99": 27.5
+   },
+   {
+    "code": "A01",
+    "subjects": [
+     "Toán",
+     "Vật lí",
+     "Tiếng Anh"
+    ],
+    "n": 144299,
+    "mean": 18.41,
+    "sd": 3.99,
+    "p5": 11.95,
+    "p10": 13.1,
+    "p25": 15.35,
+    "p50": 18.5,
+    "p75": 21.5,
+    "p90": 23.75,
+    "p95": 24.75,
+    "p99": 26.75
+   },
+   {
+    "code": "B00",
+    "subjects": [
+     "Toán",
+     "Hóa học",
+     "Sinh học"
+    ],
+    "n": 47200,
+    "mean": 19.69,
+    "sd": 4.35,
+    "p5": 12.35,
+    "p10": 13.75,
+    "p25": 16.45,
+    "p50": 19.95,
+    "p75": 23.0,
+    "p90": 25.25,
+    "p95": 26.5,
+    "p99": 28.25
+   },
+   {
+    "code": "C00",
+    "subjects": [
+     "Ngữ văn",
+     "Lịch sử",
+     "Địa lí"
+    ],
+    "n": 277161,
+    "mean": 17.23,
+    "sd": 4.12,
+    "p5": 10.5,
+    "p10": 11.85,
+    "p25": 14.2,
+    "p50": 17.25,
+    "p75": 20.25,
+    "p90": 22.75,
+    "p95": 24.0,
+    "p99": 25.75
+   },
+   {
+    "code": "D01",
+    "subjects": [
+     "Toán",
+     "Ngữ văn",
+     "Tiếng Anh"
+    ],
+    "n": 340059,
+    "mean": 19.02,
+    "sd": 3.17,
+    "p5": 13.85,
+    "p10": 15.0,
+    "p25": 16.75,
+    "p50": 19.0,
+    "p75": 21.25,
+    "p90": 23.25,
+    "p95": 24.25,
+    "p99": 25.75
+   },
+   {
+    "code": "D07",
+    "subjects": [
+     "Toán",
+     "Hóa học",
+     "Tiếng Anh"
+    ],
+    "n": 19295,
+    "mean": 18.78,
+    "sd": 3.74,
+    "p5": 12.5,
+    "p10": 13.75,
+    "p25": 16.0,
+    "p50": 18.85,
+    "p75": 21.5,
+    "p90": 23.5,
+    "p95": 24.75,
+    "p99": 26.5
+   },
+   {
+    "code": "C01",
+    "subjects": [
+     "Toán",
+     "Ngữ văn",
+     "Vật lí"
+    ],
+    "n": 378056,
+    "mean": 19.24,
+    "sd": 3.55,
+    "p5": 13.25,
+    "p10": 14.45,
+    "p25": 16.6,
+    "p50": 19.5,
+    "p75": 22.0,
+    "p90": 23.75,
+    "p95": 24.75,
+    "p99": 26.0
+   },
+   {
+    "code": "C03",
+    "subjects": [
+     "Toán",
+     "Ngữ văn",
+     "Lịch sử"
+    ],
+    "n": 550933,
+    "mean": 17.2,
+    "sd": 3.88,
+    "p5": 10.85,
+    "p10": 12.1,
+    "p25": 14.45,
+    "p50": 17.2,
+    "p75": 20.0,
+    "p90": 22.35,
+    "p95": 23.75,
+    "p99": 25.5
+   },
+   {
+    "code": "C04",
+    "subjects": [
+     "Toán",
+     "Ngữ văn",
+     "Địa lí"
+    ],
+    "n": 431310,
+    "mean": 15.96,
+    "sd": 3.81,
+    "p5": 9.75,
+    "p10": 11.0,
+    "p25": 13.25,
+    "p50": 16.0,
+    "p75": 18.7,
+    "p90": 21.0,
+    "p95": 22.25,
+    "p99": 24.25
+   },
+   {
+    "code": "D09",
+    "subjects": [
+     "Toán",
+     "Lịch sử",
+     "Tiếng Anh"
+    ],
+    "n": 88020,
+    "mean": 18.34,
+    "sd": 3.49,
+    "p5": 12.6,
+    "p10": 13.75,
+    "p25": 15.85,
+    "p50": 18.25,
+    "p75": 20.75,
+    "p90": 23.0,
+    "p95": 24.1,
+    "p99": 26.0
+   },
+   {
+    "code": "D10",
+    "subjects": [
+     "Toán",
+     "Địa lí",
+     "Tiếng Anh"
+    ],
+    "n": 45777,
+    "mean": 17.66,
+    "sd": 3.31,
+    "p5": 12.25,
+    "p10": 13.35,
+    "p25": 15.25,
+    "p50": 17.6,
+    "p75": 20.0,
+    "p90": 22.0,
+    "p95": 23.25,
+    "p99": 25.0
+   },
+   {
+    "code": "D14",
+    "subjects": [
+     "Ngữ văn",
+     "Lịch sử",
+     "Tiếng Anh"
+    ],
+    "n": 89110,
+    "mean": 19.58,
+    "sd": 3.07,
+    "p5": 14.5,
+    "p10": 15.6,
+    "p25": 17.5,
+    "p50": 19.6,
+    "p75": 21.75,
+    "p90": 23.5,
+    "p95": 24.5,
+    "p99": 26.25
+   },
+   {
+    "code": "D15",
+    "subjects": [
+     "Ngữ văn",
+     "Địa lí",
+     "Tiếng Anh"
+    ],
+    "n": 46098,
+    "mean": 18.64,
+    "sd": 2.85,
+    "p5": 14.0,
+    "p10": 15.0,
+    "p25": 16.75,
+    "p50": 18.5,
+    "p75": 20.5,
+    "p90": 22.5,
+    "p95": 23.5,
+    "p99": 25.0
+   },
+   {
+    "code": "B08",
+    "subjects": [
+     "Toán",
+     "Sinh học",
+     "Tiếng Anh"
+    ],
+    "n": 3422,
+    "mean": 16.95,
+    "sd": 3.68,
+    "p5": 11.45,
+    "p10": 12.35,
+    "p25": 14.25,
+    "p50": 16.6,
+    "p75": 19.5,
+    "p90": 22.1,
+    "p95": 23.5,
+    "p99": 25.75
+   },
+   {
+    "code": "A02",
+    "subjects": [
+     "Toán",
+     "Vật lí",
+     "Sinh học"
+    ],
+    "n": 3944,
+    "mean": 15.05,
+    "sd": 3.45,
+    "p5": 9.95,
+    "p10": 10.8,
+    "p25": 12.55,
+    "p50": 14.6,
+    "p75": 17.35,
+    "p90": 19.85,
+    "p95": 21.25,
+    "p99": 23.5
+   },
+   {
+    "code": "X06",
+    "subjects": [
+     "Toán",
+     "Vật lí",
+     "Tin học"
+    ],
+    "n": 6188,
+    "mean": 18.23,
+    "sd": 4.22,
+    "p5": 11.8,
+    "p10": 12.85,
+    "p25": 14.95,
+    "p50": 18.0,
+    "p75": 21.25,
+    "p90": 24.25,
+    "p95": 25.5,
+    "p99": 27.25
+   },
+   {
+    "code": "X26",
+    "subjects": [
+     "Toán",
+     "Tiếng Anh",
+     "Tin học"
+    ],
+    "n": 3970,
+    "mean": 18.76,
+    "sd": 3.84,
+    "p5": 12.75,
+    "p10": 13.85,
+    "p25": 16.0,
+    "p50": 18.5,
+    "p75": 21.5,
+    "p90": 24.0,
+    "p95": 25.25,
+    "p99": 27.25
+   },
+   {
+    "code": "X02",
+    "subjects": [
+     "Toán",
+     "Ngữ văn",
+     "Tin học"
+    ],
+    "n": 18072,
+    "mean": 17.79,
+    "sd": 3.7,
+    "p5": 11.85,
+    "p10": 13.05,
+    "p25": 15.1,
+    "p50": 17.75,
+    "p75": 20.5,
+    "p90": 22.75,
+    "p95": 24.0,
+    "p99": 25.75
+   },
+   {
+    "code": "X01",
+    "subjects": [
+     "Toán",
+     "Ngữ văn",
+     "Giáo dục kinh tế và pháp luật"
+    ],
+    "n": 280614,
+    "mean": 15.75,
+    "sd": 3.33,
+    "p5": 10.3,
+    "p10": 11.45,
+    "p25": 13.45,
+    "p50": 15.75,
+    "p75": 18.0,
+    "p90": 20.1,
+    "p95": 21.35,
+    "p99": 23.5
+   },
+   {
+    "code": "X25",
+    "subjects": [
+     "Toán",
+     "Giáo dục kinh tế và pháp luật",
+     "Tiếng Anh"
+    ],
+    "n": 34165,
+    "mean": 17.05,
+    "sd": 3.39,
+    "p5": 11.75,
+    "p10": 12.75,
+    "p25": 14.6,
+    "p50": 16.85,
+    "p75": 19.35,
+    "p90": 21.7,
+    "p95": 23.0,
+    "p99": 25.0
+   },
+   {
+    "code": "X78",
+    "subjects": [
+     "Ngữ văn",
+     "Giáo dục kinh tế và pháp luật",
+     "Tiếng Anh"
+    ],
+    "n": 34227,
+    "mean": 18.09,
+    "sd": 2.89,
+    "p5": 13.5,
+    "p10": 14.5,
+    "p25": 16.1,
+    "p50": 18.0,
+    "p75": 20.0,
+    "p90": 22.0,
+    "p95": 23.0,
+    "p99": 25.0
+   }
+  ],
+  "source_url": "https://github.com/ZipTGhz/diem_thi_2026",
+  "cross_check_urls": [
+   "https://tienphong.vn/bang-bach-phan-vi-cua-bo-gddt-to-hop-nao-co-loi-post1856298.tpo",
+   "https://www.vietnamplus.vn/ky-thi-tot-nghiep-thpt-2026-ket-qua-phan-tich-pho-diem-post1121558.amp"
+  ],
+  "note": "Mean, SD and n computed from raw scores; checked against published means, percentiles and counts of 10s."
+ },
+ "unresolved": [
+  {
+   "topic": "province income",
+   "missing": "2025 income per person for 26 of 34 provinces (null); use regional quintile rows meanwhile",
+   "next_url": "https://www.nso.gov.vn/wp-content/uploads/2026/07/Thong-cao-bao-chi-ksms2025.pdf"
+  },
+  {
+   "topic": "province population",
+   "missing": "Figures are from Resolution 202/2025/QH15 and sum to 113.57 million, 11% above the NSO average of 102.3 million. Use as relative weights.",
+   "next_url": ""
+  },
+  {
+   "topic": "city dates",
+   "missing": "Start dates for the six older cities other than Huế not checked",
+   "next_url": ""
+  },
+  {
+   "topic": "wage zones 2027",
+   "missing": "Decree 399/2026/NĐ-CP takes effect 2027-01-01; its area appendix was unreadable, so zones may change",
+   "next_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/399_2026_nd-cp_02112026_6-signed.signed.pdf"
+  },
+  {
+   "topic": "wage zone Lào Cai",
+   "missing": "Zone III at the administrative centre (Yên Bái), zone II in Lào Cai ward",
+   "next_url": ""
+  },
+  {
+   "topic": "divorce",
+   "missing": "2025 divorce count and rate",
+   "next_url": ""
+  },
+  {
+   "topic": "names",
+   "missing": "National surname shares and name popularity for children born in the 2010s and 2020s. The 38.4% for Nguyễn was not confirmed; the sample gives 31.72%",
+   "next_url": ""
+  },
+  {
+   "topic": "THPT 2026 pass rate",
+   "missing": "Not found",
+   "next_url": ""
+  },
+  {
+   "topic": "grade 10",
+   "missing": "Exact public quotas and registrations in both cities; national share going to public, continuing and vocational schools",
+   "next_url": "https://huongnghiep.hocmai.vn/ty-le-choi-vao-10/ha-noi"
+  },
+  {
+   "topic": "combination codes",
+   "missing": "Subject lists for the codes are from general knowledge; A00, A01, B00, C00 and D01 scores match published figures, the others were not checked",
+   "next_url": ""
+  },
+  {
+   "topic": "tuition policy",
+   "missing": "Resolution 217/2025/QH15 and free textbooks not checked",
+   "next_url": ""
+  },
+  {
+   "topic": "student loans",
+   "missing": "Ordinary NHCSXH loan amount and rate; STEM loan cap without collateral and repayment terms",
+   "next_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-29-2025-qd-ttg-cua-thu-tuong-chinh-phu-ve-tin-dung-doi-voi-hoc-sinh-sinh-vien-hoc-vien-thac-si-nghien-cuu-sinh-hoc-cac-nganh-khoa-hoc-cong-nghe-ky-thuat-va-toan-410082-d1.html"
+  },
+  {
+   "topic": "living costs",
+   "missing": "Student budget, room and 2-bedroom rent, nursery and private school fees, wedding cost",
+   "next_url": ""
+  },
+  {
+   "topic": "property",
+   "missing": "Average apartment prices in Đà Nẵng and smaller provinces; introductory home-loan rates",
+   "next_url": ""
+  },
+  {
+   "topic": "spending by region",
+   "missing": "Not published in the release read",
+   "next_url": ""
+  },
+  {
+   "topic": "motorbikes",
+   "missing": "Honda Wave price; confirm Vision",
+   "next_url": "https://cafef.vn/bang-gia-xe-may-honda-thang-11-2026-moi-nhat-188261103234132817.chn"
+  },
+  {
+   "topic": "cars",
+   "missing": "VinFast VF 3 and VF 5; Toyota Vios",
+   "next_url": "https://baoquocte.vn/cap-nhat-bang-gia-xe-hang-vinfast-moi-nhat-thang-12-2026-480161.html"
+  },
+  {
+   "topic": "health and hazards",
+   "missing": "Share of men who smoke; child drowning count; provinces most often hit by typhoons and floods",
+   "next_url": ""
+  },
+  {
+   "topic": "traffic conflict",
+   "missing": "NSO gives 8,680 deaths for 11 months of 2026; a VietnamNet headline says 8,780",
+   "next_url": "https://vietnamnet.vn/en/traffic-accidents-kill-8-780-people-in-vietnam-in-11-months-2576729.html"
+  }
+ ]
+}

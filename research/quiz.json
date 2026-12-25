@@ -1,0 +1,782 @@
+[
+ {
+  "q_vi": "Chính phủ nhiệm kỳ 2026-2031 có bao nhiêu bộ và cơ quan ngang bộ?",
+  "q_en": "How many ministries and ministerial-level agencies does the 2026-2031 Government have?",
+  "options": [
+   [
+    "12 bộ và 5 cơ quan ngang bộ",
+    "12 ministries and 5 ministerial-level agencies"
+   ],
+   [
+    "14 bộ và 3 cơ quan ngang bộ",
+    "14 ministries and 3 ministerial-level agencies"
+   ],
+   [
+    "16 bộ và 4 cơ quan ngang bộ",
+    "16 ministries and 4 ministerial-level agencies"
+   ],
+   [
+    "18 bộ và 4 cơ quan ngang bộ",
+    "18 ministries and 4 ministerial-level agencies"
+   ]
+  ],
+  "answer": 1,
+  "why_vi": "Nghị quyết về cơ cấu tổ chức Chính phủ mà Quốc hội khóa XVI thông qua ngày 7/4/2026 ấn định 14 bộ và 3 cơ quan ngang bộ.",
+  "why_en": "The National Assembly's resolution of 7 April 2026 on the Government's structure sets 14 ministries and 3 ministerial-level agencies.",
+  "fact_id": "gov_structure_2026"
+ },
+ {
+  "q_vi": "Từ 1/7/2025, chính quyền địa phương gồm những cấp nào?",
+  "q_en": "Which tiers has local government had since 1 July 2025?",
+  "options": [
+   [
+    "Cấp tỉnh, cấp huyện, cấp xã",
+    "Province, district, commune"
+   ],
+   [
+    "Cấp tỉnh và cấp huyện",
+    "Province and district"
+   ],
+   [
+    "Cấp huyện và cấp xã",
+    "District and commune"
+   ],
+   [
+    "Cấp tỉnh và cấp xã",
+    "Province and commune"
+   ]
+  ],
+  "answer": 3,
+  "why_vi": "Luật Tổ chức chính quyền địa phương 72/2025/QH15 cho cấp huyện ngừng hoạt động từ 1/7/2025.",
+  "why_en": "The Law on Organization of Local Government 72/2025/QH15 closed the district tier on 1 July 2025.",
+  "fact_id": "local_two_tier"
+ },
+ {
+  "q_vi": "Đến cuối năm 2026, cả nước có bao nhiêu đơn vị hành chính cấp tỉnh?",
+  "q_en": "How many provincial-level units does the country have at the end of 2026?",
+  "options": [
+   [
+    "28 đơn vị",
+    "28 units"
+   ],
+   [
+    "34 đơn vị",
+    "34 units"
+   ],
+   [
+    "54 đơn vị",
+    "54 units"
+   ],
+   [
+    "63 đơn vị",
+    "63 units"
+   ]
+  ],
+  "answer": 1,
+  "why_vi": "Tính đến Nghị quyết 39/2026/QH16, cả nước có 34 đơn vị cấp tỉnh, gồm 9 thành phố và 25 tỉnh.",
+  "why_en": "As of Resolution 39/2026/QH16 there are 34 provincial-level units: 9 cities and 25 provinces.",
+  "fact_id": "central_cities"
+ },
+ {
+  "q_vi": "Từ 20/9/2026, cả nước có bao nhiêu thành phố trực thuộc Trung ương?",
+  "q_en": "How many centrally-run cities have there been since 20 September 2026?",
+  "options": [
+   [
+    "6 thành phố",
+    "6 cities"
+   ],
+   [
+    "7 thành phố",
+    "7 cities"
+   ],
+   [
+    "8 thành phố",
+    "8 cities"
+   ],
+   [
+    "9 thành phố",
+    "9 cities"
+   ]
+  ],
+  "answer": 3,
+  "why_vi": "Nghị quyết 39/2026/QH16 lập thành phố Bắc Ninh từ 20/9/2026, đưa tổng số lên 9.",
+  "why_en": "Resolution 39/2026/QH16 made Bắc Ninh a centrally-run city on 20 September 2026, bringing the total to 9.",
+  "fact_id": "central_cities"
+ },
+ {
+  "q_vi": "Ngoài Hà Nội và TP. Hồ Chí Minh, mỗi tỉnh, thành phố được có tối đa bao nhiêu sở?",
+  "q_en": "Outside Hanoi and Ho Chi Minh City, how many departments (sở) may a province or city have at most?",
+  "options": [
+   [
+    "10 sở",
+    "10 departments"
+   ],
+   [
+    "12 sở",
+    "12 departments"
+   ],
+   [
+    "14 sở",
+    "14 departments"
+   ],
+   [
+    "15 sở",
+    "15 departments"
+   ]
+  ],
+  "answer": 2,
+  "why_vi": "Nghị định 150/2025/NĐ-CP, sửa đổi bởi Nghị định 370/2025/NĐ-CP, cho tối đa 14 sở, riêng Hà Nội và TP. Hồ Chí Minh được 15.",
+  "why_en": "Decree 150/2025/NĐ-CP, amended by Decree 370/2025/NĐ-CP, allows up to 14, or 15 in Hanoi and Ho Chi Minh City.",
+  "fact_id": "province_departments"
+ },
+ {
+  "q_vi": "Theo Hiến pháp, đâu là cơ quan hành chính nhà nước cao nhất?",
+  "q_en": "Under the Constitution, which body is the highest state administrative body?",
+  "options": [
+   [
+    "Chính phủ",
+    "The Government"
+   ],
+   [
+    "Quốc hội",
+    "The National Assembly"
+   ],
+   [
+    "Chủ tịch nước",
+    "The State President"
+   ],
+   [
+    "Kiểm toán nhà nước",
+    "The State Audit Office"
+   ]
+  ],
+  "answer": 0,
+  "why_vi": "Điều 94 Hiến pháp 2013 đặt Chính phủ ở vị trí cao nhất trong hệ thống hành chính nhà nước.",
+  "why_en": "Article 94 of the 2013 Constitution places the Government at the top of the state administration.",
+  "fact_id": "constitutional_bodies"
+ },
+ {
+  "q_vi": "Chủ tịch Ủy ban nhân dân cấp xã do ai bầu?",
+  "q_en": "Who elects the chair of a commune People's Committee?",
+  "options": [
+   [
+    "Cử tri trong toàn xã",
+    "All voters in the commune"
+   ],
+   [
+    "Ủy ban nhân dân cấp tỉnh",
+    "The provincial People's Committee"
+   ],
+   [
+    "Hội đồng nhân dân cấp xã",
+    "The commune People's Council"
+   ],
+   [
+    "Hội đồng nhân dân cấp tỉnh",
+    "The provincial People's Council"
+   ]
+  ],
+  "answer": 2,
+  "why_vi": "Điều 36 Luật Tổ chức chính quyền địa phương 72/2025/QH15 giao Hội đồng nhân dân cùng cấp bầu chức danh này.",
+  "why_en": "Article 36 of Law 72/2025/QH15 on local government gives this vote to the People's Council of the same level.",
+  "fact_id": "ubnd_election"
+ },
+ {
+  "q_vi": "Ai phê chuẩn kết quả bầu Chủ tịch Ủy ban nhân dân cấp tỉnh?",
+  "q_en": "Who confirms the election of a provincial People's Committee chair?",
+  "options": [
+   [
+    "Chủ tịch nước",
+    "The State President"
+   ],
+   [
+    "Thủ tướng Chính phủ",
+    "The Prime Minister"
+   ],
+   [
+    "Chủ tịch Quốc hội",
+    "The National Assembly Chair"
+   ],
+   [
+    "Bộ trưởng Bộ Nội vụ",
+    "The Minister of Home Affairs"
+   ]
+  ],
+  "answer": 1,
+  "why_vi": "Điều 36 Luật Tổ chức chính quyền địa phương 72/2025/QH15 giao Thủ tướng phê chuẩn kết quả bầu ở cấp tỉnh.",
+  "why_en": "Article 36 of Law 72/2025/QH15 on local government makes the Prime Minister confirm provincial results.",
+  "fact_id": "ubnd_approval"
+ },
+ {
+  "q_vi": "Ai phê chuẩn kết quả bầu Chủ tịch Ủy ban nhân dân cấp xã?",
+  "q_en": "Who confirms the election of a commune People's Committee chair?",
+  "options": [
+   [
+    "Chủ tịch UBND cấp tỉnh",
+    "The provincial People's Committee chair"
+   ],
+   [
+    "Chủ tịch HĐND cấp tỉnh",
+    "The provincial People's Council chair"
+   ],
+   [
+    "Giám đốc Sở Nội vụ",
+    "The director of Home Affairs"
+   ],
+   [
+    "Bộ trưởng Bộ Nội vụ",
+    "The Minister of Home Affairs"
+   ]
+  ],
+  "answer": 0,
+  "why_vi": "Điều 36 Luật Tổ chức chính quyền địa phương 72/2025/QH15 giao Chủ tịch UBND cấp tỉnh phê chuẩn kết quả bầu ở cấp xã.",
+  "why_en": "Article 36 of Law 72/2025/QH15 on local government makes the provincial chair confirm commune results.",
+  "fact_id": "ubnd_approval"
+ },
+ {
+  "q_vi": "Ai quyết định bổ nhiệm giám đốc sở?",
+  "q_en": "Who appoints the director of a provincial department (sở)?",
+  "options": [
+   [
+    "Hội đồng nhân dân cấp tỉnh",
+    "The provincial People's Council"
+   ],
+   [
+    "Bộ trưởng quản lý ngành đó",
+    "The minister in charge of that field"
+   ],
+   [
+    "Thủ tướng Chính phủ",
+    "The Prime Minister"
+   ],
+   [
+    "Chủ tịch UBND cấp tỉnh",
+    "The provincial People's Committee chair"
+   ]
+  ],
+  "answer": 3,
+  "why_vi": "Điều 17 Luật Tổ chức chính quyền địa phương 72/2025/QH15 trao quyền này cho Chủ tịch UBND cấp tỉnh.",
+  "why_en": "Article 17 of Law 72/2025/QH15 on local government gives this power to the provincial People's Committee chair.",
+  "fact_id": "so_director_appointment"
+ },
+ {
+  "q_vi": "Thủ tướng Chính phủ được chọn bằng cách nào?",
+  "q_en": "How is the Prime Minister chosen?",
+  "options": [
+   [
+    "Chủ tịch nước chọn trong số các bộ trưởng",
+    "Picked by the State President from the ministers"
+   ],
+   [
+    "Chính phủ bầu trong số các phó thủ tướng",
+    "Elected by the Government from the deputy premiers"
+   ],
+   [
+    "Quốc hội bầu trong số đại biểu Quốc hội",
+    "Elected by the National Assembly from its deputies"
+   ],
+   [
+    "Cử tri cả nước bầu trực tiếp bằng lá phiếu",
+    "Elected directly by voters across the country"
+   ]
+  ],
+  "answer": 2,
+  "why_vi": "Điều 98 Hiến pháp 2013 giao Quốc hội bầu Thủ tướng và đòi hỏi người đó là đại biểu Quốc hội.",
+  "why_en": "Article 98 of the 2013 Constitution has the National Assembly elect the Prime Minister, who must be a deputy.",
+  "fact_id": "pm_election"
+ },
+ {
+  "q_vi": "Sau khi Quốc hội phê chuẩn, ai bổ nhiệm bộ trưởng?",
+  "q_en": "After the National Assembly approves, who appoints a minister?",
+  "options": [
+   [
+    "Chủ tịch nước",
+    "The State President"
+   ],
+   [
+    "Thủ tướng Chính phủ",
+    "The Prime Minister"
+   ],
+   [
+    "Chủ tịch Quốc hội",
+    "The National Assembly Chair"
+   ],
+   [
+    "Bộ trưởng Bộ Nội vụ",
+    "The Minister of Home Affairs"
+   ]
+  ],
+  "answer": 0,
+  "why_vi": "Điều 88 Hiến pháp 2013 giao Chủ tịch nước bổ nhiệm bộ trưởng dựa trên nghị quyết của Quốc hội.",
+  "why_en": "Article 88 of the 2013 Constitution has the State President appoint ministers on the basis of the Assembly's resolution.",
+  "fact_id": "ministers_appointment"
+ },
+ {
+  "q_vi": "Cán bộ, công chức phải kê khai từng tài sản như xe, vàng, tiền khi giá trị đạt từ mức nào?",
+  "q_en": "From what value must officials declare each item such as a car, gold or cash?",
+  "options": [
+   [
+    "50 triệu đồng",
+    "50 million VND"
+   ],
+   [
+    "100 triệu đồng",
+    "100 million VND"
+   ],
+   [
+    "150 triệu đồng",
+    "150 million VND"
+   ],
+   [
+    "200 triệu đồng",
+    "200 million VND"
+   ]
+  ],
+  "answer": 2,
+  "why_vi": "Luật Phòng, chống tham nhũng, sửa đổi bởi Luật 132/2025/QH15, đặt mức kê khai cho mỗi tài sản từ 150 triệu đồng.",
+  "why_en": "The Anti-Corruption Law, amended by Law 132/2025/QH15, sets the threshold at 150 million VND per item.",
+  "fact_id": "asset_declaration"
+ },
+ {
+  "q_vi": "Công dân từ đủ bao nhiêu tuổi có quyền bầu cử?",
+  "q_en": "At what age may a citizen vote?",
+  "options": [
+   [
+    "18 tuổi",
+    "18"
+   ],
+   [
+    "20 tuổi",
+    "20"
+   ],
+   [
+    "21 tuổi",
+    "21"
+   ],
+   [
+    "25 tuổi",
+    "25"
+   ]
+  ],
+  "answer": 0,
+  "why_vi": "Điều 27 Hiến pháp 2013 trao quyền bầu cử cho công dân từ đủ 18 tuổi.",
+  "why_en": "Article 27 of the 2013 Constitution gives the vote to citizens aged 18 or older.",
+  "fact_id": "election_ages"
+ },
+ {
+  "q_vi": "Công dân từ đủ bao nhiêu tuổi được ứng cử vào Quốc hội, Hội đồng nhân dân?",
+  "q_en": "At what age may a citizen stand for the National Assembly or a People's Council?",
+  "options": [
+   [
+    "18 tuổi",
+    "18"
+   ],
+   [
+    "21 tuổi",
+    "21"
+   ],
+   [
+    "25 tuổi",
+    "25"
+   ],
+   [
+    "30 tuổi",
+    "30"
+   ]
+  ],
+  "answer": 1,
+  "why_vi": "Điều 27 Hiến pháp 2013 và Luật Bầu cử đặt tuổi ứng cử là từ đủ 21 tuổi.",
+  "why_en": "Article 27 of the 2013 Constitution and the Election Law set the minimum age for candidates at 21.",
+  "fact_id": "election_ages"
+ },
+ {
+  "q_vi": "Muốn trúng cử đại biểu Quốc hội, người ứng cử cần đạt mức phiếu nào?",
+  "q_en": "What share of votes does a National Assembly candidate need to win?",
+  "options": [
+   [
+    "Ít nhất một phần ba số phiếu hợp lệ",
+    "At least one third of the valid votes"
+   ],
+   [
+    "Ít nhất hai phần ba số phiếu hợp lệ",
+    "At least two thirds of the valid votes"
+   ],
+   [
+    "Nhiều phiếu nhất, không có mức sàn",
+    "The most votes, with no minimum share"
+   ],
+   [
+    "Hơn một nửa tổng số phiếu hợp lệ",
+    "More than half of the valid votes"
+   ]
+  ],
+  "answer": 3,
+  "why_vi": "Luật Bầu cử đại biểu Quốc hội và đại biểu Hội đồng nhân dân đòi hỏi quá nửa số phiếu hợp lệ.",
+  "why_en": "The Law on Election of National Assembly and People's Council Deputies requires more than half of the valid votes.",
+  "fact_id": "election_votes_needed"
+ },
+ {
+  "q_vi": "Mỗi khóa Quốc hội có nhiệm kỳ bao nhiêu năm?",
+  "q_en": "How long is one term of the National Assembly?",
+  "options": [
+   [
+    "3 năm",
+    "3 years"
+   ],
+   [
+    "4 năm",
+    "4 years"
+   ],
+   [
+    "5 năm",
+    "5 years"
+   ],
+   [
+    "6 năm",
+    "6 years"
+   ]
+  ],
+  "answer": 2,
+  "why_vi": "Điều 71 Hiến pháp 2013 ấn định nhiệm kỳ Quốc hội là 5 năm.",
+  "why_en": "Article 71 of the 2013 Constitution fixes the term at 5 years.",
+  "fact_id": "na_term_sessions"
+ },
+ {
+  "q_vi": "Theo quy định chung, mỗi lần bổ nhiệm chức vụ lãnh đạo cho công chức có thời hạn bao lâu?",
+  "q_en": "As a general rule, how long does one leadership appointment of a civil servant last?",
+  "options": [
+   [
+    "3 năm",
+    "3 years"
+   ],
+   [
+    "5 năm",
+    "5 years"
+   ],
+   [
+    "7 năm",
+    "7 years"
+   ],
+   [
+    "10 năm",
+    "10 years"
+   ]
+  ],
+  "answer": 1,
+  "why_vi": "Điều 28 Nghị định 170/2025/NĐ-CP đặt thời hạn 5 năm cho mỗi lần bổ nhiệm.",
+  "why_en": "Article 28 of Decree 170/2025/NĐ-CP sets 5 years for each appointment.",
+  "fact_id": "leader_term"
+ },
+ {
+  "q_vi": "Từ 1/7/2026, mức lương cơ sở mỗi tháng là bao nhiêu?",
+  "q_en": "What has the monthly base salary been since 1 July 2026?",
+  "options": [
+   [
+    "1.490.000 đồng",
+    "1,490,000 VND"
+   ],
+   [
+    "1.800.000 đồng",
+    "1,800,000 VND"
+   ],
+   [
+    "2.340.000 đồng",
+    "2,340,000 VND"
+   ],
+   [
+    "2.530.000 đồng",
+    "2,530,000 VND"
+   ]
+  ],
+  "answer": 3,
+  "why_vi": "Nghị định 161/2026/NĐ-CP nâng lương cơ sở lên 2.530.000 đồng từ 1/7/2026.",
+  "why_en": "Decree 161/2026/NĐ-CP raised the base salary to 2,530,000 VND from 1 July 2026.",
+  "fact_id": "base_salary"
+ },
+ {
+  "q_vi": "Công chức loại A như chuyên viên thường được nâng một bậc lương sau bao lâu?",
+  "q_en": "How often does a group A civil servant such as a chuyên viên normally move up one pay step?",
+  "options": [
+   [
+    "2 năm",
+    "Every 2 years"
+   ],
+   [
+    "3 năm",
+    "Every 3 years"
+   ],
+   [
+    "4 năm",
+    "Every 4 years"
+   ],
+   [
+    "5 năm",
+    "Every 5 years"
+   ]
+  ],
+  "answer": 1,
+  "why_vi": "Điều 7 Nghị định 204/2004/NĐ-CP đặt khoảng cách 3 năm cho loại A, còn loại B và C là 2 năm.",
+  "why_en": "Article 7 of Decree 204/2004/NĐ-CP sets 3 years for group A and 2 years for groups B and C.",
+  "fact_id": "step_years"
+ },
+ {
+  "q_vi": "Về quốc tịch, người dự tuyển công chức phải đáp ứng điều kiện nào?",
+  "q_en": "What nationality rule applies to civil-service candidates?",
+  "options": [
+   [
+    "Chỉ có quốc tịch Việt Nam",
+    "Vietnamese nationality only"
+   ],
+   [
+    "Được có hai quốc tịch",
+    "Dual nationality is allowed"
+   ],
+   [
+    "Không xét đến quốc tịch",
+    "Nationality does not matter"
+   ],
+   [
+    "Có quốc tịch một nước ASEAN",
+    "Any ASEAN nationality will do"
+   ]
+  ],
+  "answer": 0,
+  "why_vi": "Điều 19 Luật Cán bộ, công chức 80/2025/QH15 chỉ nhận người có một quốc tịch duy nhất là Việt Nam.",
+  "why_en": "Article 19 of the Law on Cadres and Civil Servants 80/2025/QH15 accepts only people whose sole nationality is Vietnamese.",
+  "fact_id": "recruit_conditions_art19"
+ },
+ {
+  "q_vi": "Ai trong số này không được đăng ký dự tuyển công chức?",
+  "q_en": "Which of these people may not apply to join the civil service?",
+  "options": [
+   [
+    "Người có bằng đại học hệ vừa làm vừa học",
+    "Someone with a part-time university degree"
+   ],
+   [
+    "Người đang là viên chức trường công lập",
+    "Someone employed at a public school"
+   ],
+   [
+    "Người đang làm cho doanh nghiệp tư nhân",
+    "Someone employed at a private company"
+   ],
+   [
+    "Người đang bị truy cứu trách nhiệm hình sự",
+    "Someone under criminal prosecution"
+   ]
+  ],
+  "answer": 3,
+  "why_vi": "Điều 19 khoản 3 Luật Cán bộ, công chức 80/2025/QH15 loại người đang bị truy cứu trách nhiệm hình sự.",
+  "why_en": "Article 19(3) of Law 80/2025/QH15 bars anyone under criminal prosecution.",
+  "fact_id": "recruit_excluded_art19"
+ },
+ {
+  "q_vi": "Vòng 1 thi công chức có 60 câu trắc nghiệm. Phải đúng ít nhất bao nhiêu để vào vòng 2?",
+  "q_en": "Round 1 of the civil-service exam has 60 questions. What share must be right to reach round 2?",
+  "options": [
+   [
+    "30% số câu",
+    "30% of them"
+   ],
+   [
+    "40% số câu",
+    "40% of them"
+   ],
+   [
+    "50% số câu",
+    "50% of them"
+   ],
+   [
+    "60% số câu",
+    "60% of them"
+   ]
+  ],
+  "answer": 2,
+  "why_vi": "Điều 9 Nghị định 170/2025/NĐ-CP lấy mức đúng từ 50% số câu làm điều kiện vào vòng 2.",
+  "why_en": "Article 9 of Decree 170/2025/NĐ-CP makes half of the answers the pass mark for round 1.",
+  "fact_id": "exam_round1"
+ },
+ {
+  "q_vi": "Thí sinh thuộc nhiều diện ưu tiên khi thi công chức được cộng điểm thế nào?",
+  "q_en": "How are points added for a candidate who fits several priority groups?",
+  "options": [
+   [
+    "Chỉ cộng mức ưu tiên cao nhất",
+    "Only the highest level is added"
+   ],
+   [
+    "Cộng dồn mọi mức ưu tiên",
+    "All levels are added together"
+   ],
+   [
+    "Cộng hai mức ưu tiên cao nhất",
+    "The two highest levels are added"
+   ],
+   [
+    "Cộng trung bình các mức ưu tiên",
+    "The average of the levels is added"
+   ]
+  ],
+  "answer": 0,
+  "why_vi": "Điều 6 Nghị định 170/2025/NĐ-CP chỉ cho cộng một mức điểm ưu tiên, là mức cao nhất.",
+  "why_en": "Article 6 of Decree 170/2025/NĐ-CP lets a candidate use only the highest priority level.",
+  "fact_id": "priority_points"
+ },
+ {
+  "q_vi": "Cán bộ lỡ nhận quà không từ chối được phải nộp lại và báo cáo trong bao lâu?",
+  "q_en": "How soon must an official hand in and report a gift that could not be refused?",
+  "options": [
+   [
+    "3 ngày làm việc",
+    "3 working days"
+   ],
+   [
+    "5 ngày làm việc",
+    "5 working days"
+   ],
+   [
+    "7 ngày làm việc",
+    "7 working days"
+   ],
+   [
+    "10 ngày làm việc",
+    "10 working days"
+   ]
+  ],
+  "answer": 1,
+  "why_vi": "Nghị định 59/2019/NĐ-CP, đã sửa đổi, đặt thời hạn 5 ngày làm việc để nộp lại quà và báo cáo.",
+  "why_en": "Decree 59/2019/NĐ-CP, as amended, gives 5 working days to hand in and report the gift.",
+  "fact_id": "gift_rules"
+ },
+ {
+  "q_vi": "Một doanh nghiệp đang chờ bạn duyệt hồ sơ tặng bạn món quà nhỏ. Bạn được làm gì?",
+  "q_en": "A company waiting for you to approve its file offers you a small gift. What may you do?",
+  "options": [
+   [
+    "Nhận nếu quà dưới 500.000 đồng",
+    "Accept it if it is under 500,000 VND"
+   ],
+   [
+    "Nhận nếu cấp trên đã đồng ý",
+    "Accept it if your superior agrees"
+   ],
+   [
+    "Nhận nếu đang là dịp lễ, Tết",
+    "Accept it if it is a holiday or Tết"
+   ],
+   [
+    "Từ chối, dù quà nhỏ đến đâu",
+    "Refuse it, however small the gift is"
+   ]
+  ],
+  "answer": 3,
+  "why_vi": "Luật Phòng, chống tham nhũng và Nghị định 59/2019/NĐ-CP cấm nhận mọi loại quà từ bên có liên quan đến công việc của mình.",
+  "why_en": "The Anti-Corruption Law and Decree 59/2019/NĐ-CP ban any gift from a party connected to the official's work.",
+  "fact_id": "gift_rules"
+ },
+ {
+  "q_vi": "Người có chức vụ lần đầu nhận hối lộ bằng tiền từ mức nào trở lên thì đã phạm tội?",
+  "q_en": "From what amount does a first cash bribe already count as a crime for an official?",
+  "options": [
+   [
+    "500.000 đồng",
+    "500,000 VND"
+   ],
+   [
+    "1.000.000 đồng",
+    "1,000,000 VND"
+   ],
+   [
+    "2.000.000 đồng",
+    "2,000,000 VND"
+   ],
+   [
+    "5.000.000 đồng",
+    "5,000,000 VND"
+   ]
+  ],
+  "answer": 2,
+  "why_vi": "Điều 354 Bộ luật Hình sự, sửa đổi bởi Luật 86/2025/QH15, lấy mốc 2 triệu đồng.",
+  "why_en": "Article 354 of the Penal Code, amended by Law 86/2025/QH15, starts at 2 million VND.",
+  "fact_id": "bribery_354"
+ },
+ {
+  "q_vi": "Theo quy định chung, công chức không được làm việc nào sau đây?",
+  "q_en": "As a general rule, which of these may a civil servant not do?",
+  "options": [
+   [
+    "Lập và điều hành một công ty riêng",
+    "Set up and run their own company"
+   ],
+   [
+    "Gửi tiền tiết kiệm ở ngân hàng",
+    "Keep savings in a bank account"
+   ],
+   [
+    "Mua một căn nhà cho gia đình ở",
+    "Buy a home for their family"
+   ],
+   [
+    "Học thạc sĩ ngoài giờ làm việc",
+    "Study for a master's after work"
+   ]
+  ],
+  "answer": 0,
+  "why_vi": "Điều 20 Luật Phòng, chống tham nhũng cấm công chức lập hoặc quản lý doanh nghiệp, trừ khi luật khác cho phép.",
+  "why_en": "Article 20 of the Anti-Corruption Law bars civil servants from founding or managing a company unless another law allows it.",
+  "fact_id": "no_private_business"
+ },
+ {
+  "q_vi": "Chất lượng làm việc của công chức hằng năm được xếp theo mấy mức?",
+  "q_en": "How many levels are used to rate a civil servant's work each year?",
+  "options": [
+   [
+    "3 mức",
+    "3 levels"
+   ],
+   [
+    "4 mức",
+    "4 levels"
+   ],
+   [
+    "5 mức",
+    "5 levels"
+   ],
+   [
+    "6 mức",
+    "6 levels"
+   ]
+  ],
+  "answer": 1,
+  "why_vi": "Điều 26 Luật Cán bộ, công chức 80/2025/QH15 chia bốn mức, từ hoàn thành xuất sắc đến không hoàn thành nhiệm vụ.",
+  "why_en": "Article 26 of Law 80/2025/QH15 sets four levels, from excellent to not completed.",
+  "fact_id": "annual_rating_levels"
+ },
+ {
+  "q_vi": "Từ 1/7/2025, hình thức nào không còn dùng để kỷ luật công chức?",
+  "q_en": "Which penalty has no longer been used on civil servants since 1 July 2025?",
+  "options": [
+   [
+    "Khiển trách",
+    "Reprimand"
+   ],
+   [
+    "Cảnh cáo",
+    "Warning"
+   ],
+   [
+    "Hạ bậc lương",
+    "Pay-step cut"
+   ],
+   [
+    "Buộc thôi việc",
+    "Forced resignation"
+   ]
+  ],
+  "answer": 2,
+  "why_vi": "Điều 36 Luật Cán bộ, công chức 80/2025/QH15 chỉ giữ khiển trách, cảnh cáo, cách chức và buộc thôi việc.",
+  "why_en": "Article 36 of Law 80/2025/QH15 keeps only reprimand, warning, removal from post and forced resignation.",
+  "fact_id": "discipline_forms_2025"
+ }
+]

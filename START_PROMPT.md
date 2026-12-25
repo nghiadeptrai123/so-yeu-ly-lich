@@ -1,0 +1,3 @@
+Paste this into Claude Code, opened in this folder:
+
+> Read CLAUDE.md and HANDOFF.md fully, then finish the game. Work through HANDOFF.md section 8 in order. After each step, run the tests and commit. Apply every correction in section 5 before you write any events. Don't stop at a prototype: the game is done only when every check in section 9 passes, including the 5,000-life simulation and a full playthrough on a 390 x 844 phone screen in Playwright with screenshots you have looked at. If a rule or number is missing from the research files, look it up in an official Vietnamese source, or label it as an estimate in the game. Ask me only if a decision can't be undone.

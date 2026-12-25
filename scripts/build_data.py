@@ -1,0 +1,159 @@
+import sys
+if hasattr(sys.stdout,'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
+import json,re,math,os
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D=R+'/research/'; O=R+'/game/data/'
+os.makedirs(O,exist_ok=True)
+L=lambda f: json.load(open(D+f,encoding='utf-8'))
+soc,jobs,sch,st,st2,law,law2=[L(f+'.json') for f in ['society','jobs','schools','state','state2','law','law2']]
+com=L('communes.json')
+def pn(s):
+    if not s: return None
+    s=s.strip()
+    if s in('TP.HCM','TP. Hồ Chí Minh','Hồ Chí Minh','TP.Hồ Chí Minh','Thành phố Hồ Chí Minh'): return 'TP. Hồ Chí Minh'
+    return re.sub(r'^(TP\.|Thành phố|Tỉnh)\s*','',s)
+# provinces
+REG={'Đồng bằng sông Hồng':('N',6.7e6),'Trung du và miền núi phía Bắc':('N',4.3e6),'Bắc Trung Bộ':('C',4.9e6),'Duyên hải Nam Trung Bộ và Tây Nguyên':('C',4.9e6),'Đông Nam Bộ':('S',7.2e6),'Đồng bằng sông Cửu Long':('S',5.0e6)}
+FLAT={'Hà Nội':60,'TP. Hồ Chí Minh':60,'Đà Nẵng':50,'Hải Phòng':38,'Bắc Ninh':34,'Đồng Nai':36,'Quảng Ninh':34,'Khánh Hòa':38,'Hưng Yên':36,'Cần Thơ':30,'Huế':26}
+prov=[]
+for p in soc['provinces']:
+    n=pn(p['name_vi']); r,inc=REG[p['region']]; big=n in('Hà Nội','TP. Hồ Chí Minh'); city=bool(p['central_city'])
+    prov.append(dict(vi=n,en=p['name_en'],pop=p['population'],reg=r,city=city,big=big,zone=p['wage_zone'],inc=p.get('income_per_capita_month_vnd') or inc,incE=0 if p.get('income_per_capita_month_vnd') else 1,
+      cv=p['color_vi'],ce=p['color_en'],flat=FLAT.get(n,22)*1e6,rent1=3.5e6 if big else 2.2e6 if city else 1.5e6,rent2=9e6 if big else 5.5e6 if city else 3.5e6,com=com['Hồ Chí Minh' if big and n!='Hà Nội' else n]))
+ix={p['vi']:i for i,p in enumerate(prov)}
+def P(s):
+    n=pn(s)
+    if n not in ix: raise SystemExit('prov? '+repr(s))
+    return ix[n]
+# universities
+unis=[];seen=set();fix={x['id']:x for x in L('uni_more.json')['tuition_fixes']}
+YR=dict(medicine=6,pharmacy=5,engineering=4,electronics=4,construction=4.5,architecture=5)
+TE=dict(medicine=60e6,pharmacy=45e6,nursing=35e6)
+for f in ['uni_north','uni_south','uni_more']:
+    for u in L(f+'.json')['universities']:
+        if u['id'] in seen:
+            print('dup',u['id']); continue
+        seen.add(u['id']); maj=[]
+        nm=u['name_vi'].replace('Thành phố Hồ Chí Minh','TP.HCM').replace('Đại học Quốc gia','ĐHQG').replace('Trường Đại học','Trường ĐH')
+        if u['id']=='HBT': nm='Trường ĐH Báo chí và Tuyên truyền'
+        if u['id']=='HCH': nm='Trường ĐH Hành chính và Quản trị công'
+        for m in u['majors']:
+            t=m.get('tuition_vnd_per_year'); est=0
+            if (not t or t[0] is None) and u['id'] in fix: t=fix[u['id']]['tuition_vnd_per_year']
+            if u['id']=='DKC': t=None
+            if not t or t[0] is None:
+                b=TE.get(m['field'],28e6)*(1.6 if u['type']=='private' else 1); t=[b,b]; est=1
+            sc=m.get('scale') or 30; cut=m['cutoff2026']; c30=None if cut is None else round(min(29.95,cut/sc*30),2)
+            o=dict(c=m.get('code'),vi=m['name_vi'],en=m['name_en'],f=m['field'],cb=m.get('combos') or [],cut=cut,sc=sc,c30=c30,y=m.get('years') or YR.get(m['field'],4),t=[int(t[0]),int(t[1])])
+            if est: o['te']=1
+            k=re.search(r'Cutoff by combo:\s*(.*)',m.get('note') or '')
+            if k:
+                by={}
+                for part in k.group(1).split(';'):
+                    q=re.match(r'\s*([A-Z0-9, ]+)=([\d.]+)',part)
+                    if q:
+                        for c in q.group(1).split(','): by[c.strip()]=round(min(29.95,float(q.group(2).rstrip('.'))/sc*30),2)
+                if len(set(by.values()))>1: o['by']=by
+            if u['type']=='armed': o['f']='police' if u['id'] in('CSH','ANH') else 'military'
+            maj.append(o)
+        x=dict(id=u['id'],vi=nm,en=u['name_en'],sh=u.get('short') or u['id'],ty=u['type'],prov=P(u['province']),src=u.get('cutoff_source'),tsrc=u.get('tuition_source'),maj=maj)
+        if u['id']=='VIN': x['hard']=80
+        if u['id']=='RMU': x['hard']=60
+        unis.append(x)
+# occupations
+LV=['fresher','junior','middle','senior','manager']
+MADE=dict(flight_attendant=[16e6,28e6],pilot=[70e6,170e6],psychologist=[10e6,18e6],domestic_worker=[6.5e6,10e6],farmer=[4.5e6,7e6],fisher=[4.8e6,8e6])
+occ=[]
+for o in jobs['occupations']:
+    b=o['monthly_gross_vnd'] or {}; al=o.get('all_levels_vnd') or MADE.get(o['id']); blue=o['min_education'] in('none','thpt','vocational')
+    pay={};est=[];dv={}
+    if al:
+        lo,hi=al; mid=(lo+hi)/2
+        dv={'fresher':[lo*.85,lo*1.1],'junior':[lo,mid],'middle':[mid*.95,hi*.95],'senior':[hi*.95,hi*1.2],'manager':[hi*1.15,hi*1.6]} if not blue else {'fresher':[lo*.9,lo*1.12],'junior':[lo,mid],'middle':[mid*.95,hi*.95],'senior':[hi*.9,hi*1.12],'manager':[hi*1.1,hi*1.4]}
+    for k in LV:
+        r=b.get(k)
+        if r:
+            a,z=r
+            if z/a>2.2: c=math.sqrt(a*z); a,z=c*.72,c*1.2
+            if z<a*1.12: a,z=a*.92,a*1.08
+            if al and k=='junior' and a>al[1]: a,z=dv[k]; est.append(k)
+        elif al: a,z=dv[k]; est.append(k)
+        else: continue
+        pay[k]=[a,z]
+    prev=0
+    for k in LV:
+        if k in pay:
+            if pay[k][0]<prev*1.03: s=prev*1.05/pay[k][0]; pay[k]=[pay[k][0]*s,max(pay[k][1],pay[k][0]*s*1.25)]
+            prev=pay[k][0]; pay[k]=[int(round(v/1e5)*1e5) for v in pay[k]]
+    e=o['min_education']; f=o['fields']; i=o['id']
+    if i=='pilot': e,f='university',['engineering','electronics','it']
+    if i=='medical_technician': f=['nursing','science']
+    if i=='chef': f=['tourism']
+    if i=='hairdresser': f=['beauty']
+    if i=='auto_technician': f=['automotive','engineering']
+    if i in('welder','electrician'): f=['electronics','engineering','construction']
+    if i=='seafarer': f=['logistics','engineering']
+    x=dict(id=i,vi=o['name_vi'],en=o['name_en'],f=f,ed=e,pay=pay,src=o.get('source_url'))
+    if est: x['est']=[LV.index(k) for k in est]
+    if i in('delivery_driver','farmer','fisher'): x['gig']=1
+    occ.append(x)
+ids={o['id'] for o in occ}
+TOP=r"Samsung|Intel|LG |Viettel|Vietcombank|Techcombank|Unilever|Nestl|Deloitte|PwC|KPMG|EY |Shopee|Grab|HSBC|Petrovietnam|AstraZeneca|Huawei|L'Oréal|Coherent|FPT|VNG|Vinamilk|Four Seasons|UOB|Fulbright|OPSWAT|MoMo|Bosch|Toyota"
+HI=r'Vin|BIDV|VPBank|ACB|MB\)|Hòa Phát|EVN|VNPT|Petrolimex|ACV|Vietnam Airlines|Vietjet|Masan|Coca|Pepsi|Carlsberg|Mondelez|AIA|Manulife|Danone|Beiersdorf|Tân Cảng|Agribank|Coteccons|THACO|Honda|Canon|HDBank|TPBank|SSI|Foxconn|Fushan|Wistron|LITEON|FedEx|DEEP|KMS|NashTech|MobiFone|CMC|AEON|PNJ|G-Group|Green SM'
+emp=[]
+def add(n,en,k,sec,hq,oc,src,gk):
+    rp=1.22 if re.search(TOP,n) else 1.1 if re.search(HI,n) else 1.0
+    emp.append(dict(n=n,en=en,k=k,sec=sec,prov=P(hq),occ=[i for i in oc if i in ids],rp=rp,src=src,gk=gk))
+for e in jobs['employers']:
+    n=re.sub(r'^Ngân hàng TMCP .*\((.+)\)$',r'Ngân hàng \1',e['name']); n=re.sub(r'^Ngân hàng Nông nghiệp.*\((.+)\)$',r'Ngân hàng \1',n); n=re.sub(r'^(Tập đoàn|Tổng công ty) .*\(([^)]+)\)$',r'\2',n)
+    n=n.replace('Công ty CP ','').replace('Công ty TNHH ','').replace('Tập đoàn Công nghệ G-Group','G-Group')
+    hq=e['hq_province'] or e.get('hq_province_unsourced') or 'TP. Hồ Chí Minh'
+    k='unit' if e['kind']=='public_unit' else e['kind']
+    add(n,(e['name_en'] or n) if k=='unit' else n,k,e['sector'],hq,e['occupations'],e.get('source_url'),0 if e['hq_province'] else 1)
+FAC=['factory_worker','production_supervisor','electronics','automation','mechanical','accountant','hr']
+FMCG=['sales','marketing','production_supervisor','factory_worker','logistics','accountant','hr']
+IT=['software','ai_data','tester','data_analyst','devops_security','it_project_manager','ui_ux_designer','marketing','hr']
+BANK=['bank_teller','credit_officer','financial_analyst','data_analyst','accountant','software','marketing','hr']
+AUD=['auditor','accountant','financial_analyst','lawyer']; MED=['doctor','nurse','pharmacist','medical_technician','physiotherapist']
+S='TP. Hồ Chí Minh';H='Hà Nội'
+MORE=[('Samsung Electronics Việt Nam','fdi','điện tử','Bắc Ninh',FAC+['software']),('LG Display Việt Nam Hải Phòng','fdi','điện tử','Hải Phòng',FAC),('Intel Products Việt Nam','fdi','bán dẫn',S,['semiconductor','electronics','automation','production_supervisor','accountant','hr']),('Foxconn Việt Nam','fdi','điện tử','Bắc Ninh',FAC),('Canon Việt Nam','fdi','thiết bị văn phòng',H,FAC),('Toyota Việt Nam','fdi','ô tô','Phú Thọ',FAC+['auto_technician','sales']),('Honda Việt Nam','fdi','xe máy, ô tô','Phú Thọ',FAC+['auto_technician','sales']),('Bosch Việt Nam','fdi','công nghệ, phụ tùng',S,['software','automation','mechanical','electronics','production_supervisor']),('Grab Việt Nam','fdi','gọi xe, giao hàng',S,IT+['customer_service','delivery_driver']),('Shopee Việt Nam','fdi','thương mại điện tử',S,['ecommerce','data_analyst','marketing','customer_service','warehouse_staff','logistics','delivery_driver','hr']),('HSBC Việt Nam','fdi','ngân hàng',S,BANK),('PwC Việt Nam','fdi','kiểm toán, tư vấn',S,AUD),('KPMG Việt Nam','fdi','kiểm toán, tư vấn',H,AUD),('EY Việt Nam','fdi','kiểm toán, tư vấn',S,AUD),('AEON Việt Nam','fdi','bán lẻ',S,['retail_staff','customer_service','logistics','marketing','accountant']),('PouYuen Việt Nam','fdi','da giày',S,['garment_worker','production_supervisor','hr','accountant']),
+('Vinamilk','private','sữa',S,FMCG+['agri_engineer']),('VNG','private','công nghệ',S,IT+['graphic_designer','content_creator']),('MoMo','private','ví điện tử',S,IT+['customer_service']),('THACO','private','ô tô, cơ khí','Đà Nẵng',FAC+['auto_technician','welder','sales']),('Ngân hàng Quân đội (MB)','private','ngân hàng',H,BANK),('Ngân hàng TPBank','private','ngân hàng',H,BANK),('Chứng khoán SSI','private','chứng khoán',S,['securities_broker','financial_analyst','accountant','software','lawyer']),('PNJ','private','trang sức',S,['retail_staff','sales','marketing','accountant','graphic_designer']),('KMS Technology','private','phần mềm',S,IT),('NashTech Việt Nam','fdi','phần mềm',H,IT),('Bệnh viện Đa khoa Tâm Anh','private','y tế',H,MED),('Hệ thống Bệnh viện Hoàn Mỹ','private','y tế',S,MED+['dentist']),('Dược Hậu Giang','private','dược','Cần Thơ',['pharmacist','factory_worker','sales','researcher','accountant']),('Traphaco','private','dược',H,['pharmacist','factory_worker','sales','researcher']),('Highlands Coffee','private','đồ uống',S,['barista_waiter','retail_staff','marketing','accountant']),('Vinschool','private','giáo dục',H,['private_teacher','english_teacher','psychologist','accountant']),('Anh văn Hội Việt Mỹ (VUS)','private','trung tâm tiếng Anh',S,['english_teacher','customer_service','marketing']),
+('MobiFone','soe','viễn thông',H,['software','devops_security','electronics','sales','customer_service','accountant']),('Vietnam Post','soe','bưu chính',H,['delivery_driver','warehouse_staff','logistics','customer_service','accountant','truck_driver']),
+('Đài Truyền hình Việt Nam (VTV)','unit','truyền hình',H,['journalist','graphic_designer']),('Đài Tiếng nói Việt Nam (VOV)','unit','phát thanh',H,['journalist'])]
+for n,k,sec,hq,oc in MORE: add(n,n,k,sec,hq,oc,None,1)
+# misc
+names=dict(sur=soc['names']['surnames'],M=soc['names']['male'],F=soc['names']['female'])
+mort={k:[[r['age_from'],r['age_to'] or 110,r['q']] for r in soc['mortality'][v]] for k,v in(('M','male'),('F','female'))}
+key={'Toán':'toan','Ngữ văn':'van','Vật lí':'ly','Hóa học':'hoa','Sinh học':'sinh','Lịch sử':'su','Địa lí':'dia','Tin học':'tin'}
+ex={}
+for s in soc['exam2026']['subjects']:
+    n=s['name'].lower(); k=key.get(s['name']) or ('anh' if 'ngoại ngữ' in n else 'ktpl' if 'pháp luật' in n else 'cnnn' if 'nông' in n else 'cncn')
+    ex[k]=[s['mean'],s['sd']]
+print(ex)
+state=dict(min=[[m['name_vi'],m['name_en']] for m in st['tables']['ministries']],dep=[[m['name_vi'],m['name_en']]+([1] if 'Quy hoạch' in m['name_vi'] else []) for m in st['tables']['departments'] if m['type']=='uniform' or 'Quy hoạch' in m['name_vi']])
+gif=[dict(n=g['name_vi'],en=g['name_en'],p=P(g['province'])) for g in sch['gifted']]
+high=[dict(n=g['name_vi'],p=P(g['province']),c=g['cutoff2026'] if g.get('scale') in(None,30) else None) for g in sch['public_high']]
+col=[]
+for c in sch['colleges']:
+    pr=[]
+    for p in c['programmes']:
+        t=p.get('tuition_vnd_per_year'); e=0
+        if not t or t[0] is None: t=[16e6,16e6]; e=1
+        pr.append([p['name_vi'],p['name_en'],p['field'],math.ceil(p.get('years') or 3),int(sum(t)/2),e])
+    col.append(dict(n=c['name_vi'],en=c['name_en'],p=P(c['province']),pr=pr))
+F={}
+for d,t in((law,'law'),(st,'state'),(st2,'state'),(law2,'law'),(soc,'stat'),(sch,'school')):
+    for f in d['facts']: F[f['id']]=dict(f,_t=t)
+WANT='pit_brackets pit_deductions pit_lottery pit_family_exemption pit_real_estate_sale pit_only_home_exemption pit_shares pit_savings_interest base_salary regional_minimum_wage minimum_wage_2027 si_rates_private si_caps si_rates_civil_servant pension_formula retirement_age unemployment_benefit maternity_leave maternity_benefit paternity_leave childbirth_cash one_off_withdrawal social_pension hi_coverage hkd_threshold hkd_pit_rates hkd_vat_rates cit_rates cit_micro_exemption marriage_age children_number_free divorce_rules child_support military_age military_length military_deferral military_discharge drink_driving vape_ban driving_licence id_card social_housing_income social_housing_loan_policy_bank reg_tax_motorbike reg_tax_car export_korea_eps export_japan export_taiwan export_germany_nursing penal_code_switch bribe_taking gambling gov_structure_2026 province_departments commune_structure central_cities recruit_conditions_art19 priority_points exam_round1 exam_round2 exam_ranking no_probation excellent_graduates salary_formula step_years over_frame public_duty_allowance_commune public_duty_allowance_other_levels leader_term leader_general_conditions title_standards post_rank_match commune_allowances allowance_province allowance_ministry_vu state_leader_salary ubnd_election ubnd_approval ministers_appointment pm_election senior_rank_no_fixed_years party_age_education party_admission_2026 election_ages na_election_2026_outsiders election_consultations election_votes_needed gift_rules asset_declaration no_private_business discipline_forms_2025 teacher_pay_scale_2026 teacher_allowance_by_level health_pay_scale medical_allowance_ordinary_ward officer_rank_pay army_promotion_years army_age_limits police_age_limits life_expectancy sex_ratio_birth income_quintiles admission_rules stem_loan apartment_price deposit_rate mortgage_floating vnindex gold direct_hsg_quoc_gia medical_practice_months phd_rule master_rule grade10_hanoi_2026 grade10_hcm_2026 voc_free_trung_cap'.split()
+src=[]
+for w in WANT:
+    if w not in F: print('missing fact',w); continue
+    f=F[w]; src.append([f['_t'],f['text_vi'],f['text_en'],f.get('doc') or '',f.get('source_url') or '',1 if f.get('confidence')=='high' else 0])
+quiz=[[q['q_vi'],q['q_en'],q['options'],q['answer'],q['why_vi'],q['why_en']] for q in L('quiz.json')]
+def dump(n,a):
+    with open(O+n,'w',encoding='utf-8',newline='\n') as f: f.write('[\n'+',\n'.join(json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in a)+'\n]\n')
+dump('uni.json',unis);dump('occ.json',occ);dump('emp.json',emp);dump('prov.json',prov);dump('quiz.json',quiz);dump('sources.json',src);dump('schools.json',[dict(gif=gif),dict(high=high),dict(col=col)])
+dump('misc.json',[dict(names=names),dict(mort=mort),dict(exam=ex),dict(state=state)])
+print(len(unis),sum(len(u['maj']) for u in unis),len(occ),len(emp),len(src),len(gif),len(high),len(col))
+for o in occ:
+    if o['id'] in('software','it_support','ui_ux_designer','factory_worker','ai_data','pilot','doctor','garment_worker','hr'): print(o['id'],{k:[a/1e6 for a in v] for k,v in o['pay'].items()},o.get('est'))
+print([e['n'] for e in emp if e['k'] in('soe','unit')])

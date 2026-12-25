@@ -1,0 +1,5395 @@
+{
+ "occupations": [
+  {
+   "id": "software",
+   "name_vi": "Kỹ sư phần mềm",
+   "name_en": "Software engineer",
+   "fields": [
+    "it"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": [
+     8000000,
+     14000000
+    ],
+    "junior": [
+     12000000,
+     20000000
+    ],
+    "middle": [
+     20000000,
+     30000000
+    ],
+    "senior": [
+     29650000,
+     41050000
+    ],
+    "manager": [
+     50000000,
+     68421000
+    ]
+   },
+   "source_url": "https://vietnamnet.vn/chi-tiet-muc-luong-cua-cac-nganh-nghe-hot-nhat-nam-2026-2587189.html",
+   "source_year": 2026,
+   "note": "JobOKO row 'IT - Phần mềm'; manager = median top pay for team leads to median top pay for managers (JobOKO 2025). ITviec 2026 gross medians for back-end: 15 (<1 year), 20 (1-2), 28 (3-4), 40 (5-8), 47.5 (>8) million.",
+   "all_levels_vnd": [
+    13000000,
+    30000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": "joboko26",
+    "junior": "joboko26",
+    "middle": "joboko26",
+    "senior": "joboko26",
+    "manager": "joboko25"
+   }
+  },
+  {
+   "id": "ai_data",
+   "name_vi": "Kỹ sư AI / dữ liệu",
+   "name_en": "AI / data engineer",
+   "fields": [
+    "it",
+    "science"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": [
+     23500000,
+     23500000
+    ],
+    "middle": [
+     33500000,
+     34500000
+    ],
+    "senior": [
+     50000000,
+     53500000
+    ],
+    "manager": [
+     50000000,
+     55000000
+    ]
+   },
+   "source_url": "https://itviec.com/blog/bao-cao-luong-it",
+   "source_year": 2026,
+   "note": "ITviec medians: AI Engineer and Data Engineer at 1-2, 3-4 and 5-8 years (no range published); manager = Tech Lead medians, any stack. Adecco 1-5 years: 25-70, 5+ years: 50-120 million. all_levels = JobsGO 'Dữ Liệu - AI - Học Máy'.",
+   "all_levels_vnd": [
+    10000000,
+    30000000
+   ],
+   "basis": "job",
+   "gross_stated": "partly",
+   "band_sources": {
+    "fresher": null,
+    "junior": "itviec26",
+    "middle": "itviec26",
+    "senior": "itviec26",
+    "manager": "itviec26"
+   }
+  },
+  {
+   "id": "data_analyst",
+   "name_vi": "Chuyên viên phân tích dữ liệu",
+   "name_en": "Data analyst",
+   "fields": [
+    "it",
+    "science",
+    "finance"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO group 'Dữ Liệu - AI - Học Máy', all levels. ITviec gives one gross median for Data/BI Analyst, 28.5 million, with no split by experience.",
+   "all_levels_vnd": [
+    10000000,
+    30000000
+   ],
+   "basis": "group",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "tester",
+   "name_vi": "Kiểm thử phần mềm (Tester / QA)",
+   "name_en": "Software tester / QA",
+   "fields": [
+    "it"
+   ],
+   "min_education": "college",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": [
+     16500000,
+     24500000
+    ],
+    "senior": [
+     26000000,
+     35000000
+    ],
+    "manager": [
+     40000000,
+     44000000
+    ]
+   },
+   "source_url": "https://itviec.com/blog/bao-cao-luong-it",
+   "source_year": 2026,
+   "note": "Range = ITviec medians for Tester and for QA-QC at 3-4, 5-8 and >8 years; last band is >8 years, not a manager title.",
+   "all_levels_vnd": [
+    10000000,
+    20000000
+   ],
+   "basis": "job",
+   "gross_stated": "partly",
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": "itviec26",
+    "senior": "itviec26",
+    "manager": "itviec26"
+   }
+  },
+  {
+   "id": "it_support",
+   "name_vi": "Nhân viên hỗ trợ IT (Helpdesk)",
+   "name_en": "IT support",
+   "fields": [
+    "it"
+   ],
+   "min_education": "college",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": [
+     15000000,
+     40000000
+    ],
+    "middle": [
+     15000000,
+     40000000
+    ],
+    "senior": [
+     25000000,
+     60000000
+    ],
+    "manager": null
+   },
+   "source_url": "https://www.adecco.com/-/jssmedia/project/adecco/adeccovn/pdf/adecco-vietnam-salary-guide-2026.pdf",
+   "source_year": 2026,
+   "note": "Adecco 'IT Support/Helpdesk', Hà Nội and TP.HCM together (1-5 and 5+ years). JobsGO's posted range is far lower: 9-17 million.",
+   "all_levels_vnd": [
+    9000000,
+    17000000
+   ],
+   "basis": "job",
+   "gross_stated": "partly",
+   "band_sources": {
+    "fresher": null,
+    "junior": "adecco26",
+    "middle": "adecco26",
+    "senior": "adecco26",
+    "manager": null
+   }
+  },
+  {
+   "id": "devops_security",
+   "name_vi": "Kỹ sư DevOps / an ninh mạng",
+   "name_en": "DevOps / security engineer",
+   "fields": [
+    "it"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": [
+     18000000,
+     18000000
+    ],
+    "middle": [
+     32500000,
+     32500000
+    ],
+    "senior": [
+     50000000,
+     50000000
+    ],
+    "manager": [
+     50000000,
+     55000000
+    ]
+   },
+   "source_url": "https://itviec.com/blog/bao-cao-luong-it",
+   "source_year": 2026,
+   "note": "ITviec medians for DevOps/DevSecOps/Security (no range published); manager = Tech Lead medians. all_levels = JobsGO 'DevOps - Cloud'.",
+   "all_levels_vnd": [
+    15000000,
+    45000000
+   ],
+   "basis": "job",
+   "gross_stated": "partly",
+   "band_sources": {
+    "fresher": null,
+    "junior": "itviec26",
+    "middle": "itviec26",
+    "senior": "itviec26",
+    "manager": "itviec26"
+   }
+  },
+  {
+   "id": "it_project_manager",
+   "name_vi": "Quản lý dự án IT",
+   "name_en": "IT project manager",
+   "fields": [
+    "it",
+    "business"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": [
+     35000000,
+     35000000
+    ],
+    "middle": [
+     49500000,
+     49500000
+    ],
+    "senior": [
+     50000000,
+     50000000
+    ],
+    "manager": [
+     60000000,
+     60000000
+    ]
+   },
+   "source_url": "https://itviec.com/blog/bao-cao-luong-it",
+   "source_year": 2026,
+   "note": "ITviec medians for Project Leader/Manager at 1-2, 3-4, 5-8 and >8 years. JobsGO's posted range is far lower: 12-25 million.",
+   "all_levels_vnd": [
+    12000000,
+    25000000
+   ],
+   "basis": "job",
+   "gross_stated": "partly",
+   "band_sources": {
+    "fresher": null,
+    "junior": "itviec26",
+    "middle": "itviec26",
+    "senior": "itviec26",
+    "manager": "itviec26"
+   }
+  },
+  {
+   "id": "ui_ux_designer",
+   "name_vi": "Thiết kế giao diện UI/UX",
+   "name_en": "UI/UX designer",
+   "fields": [
+    "arts",
+    "it"
+   ],
+   "min_education": "college",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": [
+     20000000,
+     60000000
+    ],
+    "middle": [
+     20000000,
+     60000000
+    ],
+    "senior": [
+     40000000,
+     100000000
+    ],
+    "manager": null
+   },
+   "source_url": "https://www.adecco.com/-/jssmedia/project/adecco/adeccovn/pdf/adecco-vietnam-salary-guide-2026.pdf",
+   "source_year": 2026,
+   "note": "Adecco 'UI/UX Designer', Hà Nội and TP.HCM together (1-5 and 5+ years). JobsGO's posted range is lower: 10-25 million.",
+   "all_levels_vnd": [
+    10000000,
+    25000000
+   ],
+   "basis": "job",
+   "gross_stated": "partly",
+   "band_sources": {
+    "fresher": null,
+    "junior": "adecco26",
+    "middle": "adecco26",
+    "senior": "adecco26",
+    "manager": null
+   }
+  },
+  {
+   "id": "electronics",
+   "name_vi": "Kỹ sư điện - điện tử",
+   "name_en": "Electrical / electronics engineer",
+   "fields": [
+    "electronics",
+    "engineering"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": [
+     15000000,
+     35000000
+    ],
+    "middle": [
+     15000000,
+     35000000
+    ],
+    "senior": [
+     28000000,
+     50000000
+    ],
+    "manager": null
+   },
+   "source_url": "https://www.adecco.com/-/jssmedia/project/adecco/adeccovn/pdf/adecco-vietnam-salary-guide-2026.pdf",
+   "source_year": 2026,
+   "note": "Adecco row 'Electrical/Mechanical/Automation/Chemical Engineer' (1-5 and 5+ years). JobsGO 'Điện Tử - Vi Mạch - Bán Dẫn' 9-15, 'Điện - Điện Công Nghiệp' 11-20 million.",
+   "all_levels_vnd": [
+    9000000,
+    15000000
+   ],
+   "basis": "group",
+   "gross_stated": "partly",
+   "band_sources": {
+    "fresher": null,
+    "junior": "adecco26",
+    "middle": "adecco26",
+    "senior": "adecco26",
+    "manager": null
+   }
+  },
+  {
+   "id": "semiconductor",
+   "name_vi": "Kỹ sư bán dẫn (thiết kế vi mạch)",
+   "name_en": "Semiconductor (chip design) engineer",
+   "fields": [
+    "electronics"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": [
+     18000000,
+     60000000
+    ],
+    "middle": [
+     18000000,
+     60000000
+    ],
+    "senior": [
+     30000000,
+     110000000
+    ],
+    "manager": [
+     80000000,
+     180000000
+    ]
+   },
+   "source_url": "https://www.adecco.com/-/jssmedia/project/adecco/adeccovn/pdf/adecco-vietnam-salary-guide-2026.pdf",
+   "source_year": 2026,
+   "note": "Lowest to highest across Adecco's seven chip-design engineer rows (1-5 and 5+ years) and its design-manager rows, both cities.",
+   "all_levels_vnd": null,
+   "basis": "job",
+   "gross_stated": true,
+   "band_sources": {
+    "fresher": null,
+    "junior": "adecco26",
+    "middle": "adecco26",
+    "senior": "adecco26",
+    "manager": "adecco26"
+   }
+  },
+  {
+   "id": "mechanical",
+   "name_vi": "Kỹ sư cơ khí",
+   "name_en": "Mechanical engineer",
+   "fields": [
+    "engineering"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": [
+     10000000,
+     15000000
+    ],
+    "junior": [
+     12000000,
+     18000000
+    ],
+    "middle": [
+     15000000,
+     22000000
+    ],
+    "senior": [
+     20000000,
+     30000000
+    ],
+    "manager": [
+     35000000,
+     100000000
+    ]
+   },
+   "source_url": "https://vietnamnet.vn/chi-tiet-muc-luong-cua-cac-nganh-nghe-hot-nhat-nam-2026-2587189.html",
+   "source_year": 2026,
+   "note": "JobOKO row 'Cơ khí - Chế tạo'; manager = Adecco 'Maintenance Manager', both cities.",
+   "all_levels_vnd": [
+    10000000,
+    18000000
+   ],
+   "basis": "job",
+   "gross_stated": "partly",
+   "band_sources": {
+    "fresher": "joboko26",
+    "junior": "joboko26",
+    "middle": "joboko26",
+    "senior": "joboko26",
+    "manager": "adecco26"
+   }
+  },
+  {
+   "id": "automation",
+   "name_vi": "Kỹ sư tự động hóa / cơ điện tử",
+   "name_en": "Automation / mechatronics engineer",
+   "fields": [
+    "engineering",
+    "electronics"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": [
+     10000000,
+     15000000
+    ],
+    "junior": [
+     12000000,
+     20000000
+    ],
+    "middle": [
+     20000000,
+     30000000
+    ],
+    "senior": [
+     30000000,
+     40000000
+    ],
+    "manager": [
+     34210500,
+     65000000
+    ]
+   },
+   "source_url": "https://vietnamnet.vn/chi-tiet-muc-luong-cua-cac-nganh-nghe-hot-nhat-nam-2026-2587189.html",
+   "source_year": 2026,
+   "note": "JobOKO row 'Tự động hóa - Cơ điện tử'; manager = median top pay for team leads to median top pay for managers (JobOKO 2025, 'Cơ điện tử').",
+   "all_levels_vnd": [
+    12000000,
+    20000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": "joboko26",
+    "junior": "joboko26",
+    "middle": "joboko26",
+    "senior": "joboko26",
+    "manager": "joboko25"
+   }
+  },
+  {
+   "id": "civil_engineer",
+   "name_vi": "Kỹ sư xây dựng",
+   "name_en": "Civil engineer",
+   "fields": [
+    "construction"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": [
+     12000000,
+     20000000
+    ],
+    "junior": [
+     15000000,
+     20000000
+    ],
+    "middle": [
+     18000000,
+     25000000
+    ],
+    "senior": [
+     22000000,
+     30000000
+    ],
+    "manager": [
+     35000000,
+     70000000
+    ]
+   },
+   "source_url": "https://vietnamnet.vn/chi-tiet-muc-luong-cua-cac-nganh-nghe-hot-nhat-nam-2026-2587189.html",
+   "source_year": 2026,
+   "note": "JobOKO row 'Xây dựng'; manager = Adecco 'Construction Manager', both cities.",
+   "all_levels_vnd": [
+    13000000,
+    20000000
+   ],
+   "basis": "job",
+   "gross_stated": "partly",
+   "band_sources": {
+    "fresher": "joboko26",
+    "junior": "joboko26",
+    "middle": "joboko26",
+    "senior": "joboko26",
+    "manager": "adecco26"
+   }
+  },
+  {
+   "id": "architect",
+   "name_vi": "Kiến trúc sư",
+   "name_en": "Architect",
+   "fields": [
+    "architecture"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": [
+     40000000,
+     90000000
+    ]
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "all_levels = JobsGO 'Kiến Trúc - Quy Hoạch'; manager = Adecco 'Architectural Manager', both cities.",
+   "all_levels_vnd": [
+    13000000,
+    22000000
+   ],
+   "basis": "job",
+   "gross_stated": "partly",
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": "adecco26"
+   }
+  },
+  {
+   "id": "production_supervisor",
+   "name_vi": "Giám sát sản xuất",
+   "name_en": "Production supervisor",
+   "fields": [
+    "engineering"
+   ],
+   "min_education": "college",
+   "monthly_gross_vnd": {
+    "fresher": [
+     9000000,
+     13000000
+    ],
+    "junior": [
+     12000000,
+     15000000
+    ],
+    "middle": [
+     16000000,
+     22810000
+    ],
+    "senior": [
+     22000000,
+     30000000
+    ],
+    "manager": [
+     28000000,
+     60000000
+    ]
+   },
+   "source_url": "https://vietnamnet.vn/chi-tiet-muc-luong-cua-cac-nganh-nghe-hot-nhat-nam-2026-2587189.html",
+   "source_year": 2026,
+   "note": "JobOKO row 'Sản xuất - Vận hành'; manager = Adecco 'Production Supervisor/Leader', both cities.",
+   "all_levels_vnd": [
+    12000000,
+    25000000
+   ],
+   "basis": "job",
+   "gross_stated": "partly",
+   "band_sources": {
+    "fresher": "joboko26",
+    "junior": "joboko26",
+    "middle": "joboko26",
+    "senior": "joboko26",
+    "manager": "adecco26"
+   }
+  },
+  {
+   "id": "auto_technician",
+   "name_vi": "Kỹ thuật viên ô tô",
+   "name_en": "Auto technician",
+   "fields": [],
+   "min_education": "vocational",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Kỹ Thuật Ô Tô', all levels.",
+   "all_levels_vnd": [
+    9000000,
+    15000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "factory_worker",
+   "name_vi": "Công nhân nhà máy",
+   "name_en": "Factory worker",
+   "fields": [],
+   "min_education": "none",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/luong-nganh-lao-dong-pho-thong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Công Nhân', all levels, average 10.3 million; overtime not separated.",
+   "all_levels_vnd": [
+    8000000,
+    12000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "garment_worker",
+   "name_vi": "Công nhân may",
+   "name_en": "Garment worker",
+   "fields": [],
+   "min_education": "none",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Sản Xuất Ngành Thời Trang - May Mặc', which mixes line workers with other garment-production jobs.",
+   "all_levels_vnd": [
+    10000000,
+    17000000
+   ],
+   "basis": "group",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "welder",
+   "name_vi": "Thợ hàn",
+   "name_en": "Welder",
+   "fields": [],
+   "min_education": "vocational",
+   "monthly_gross_vnd": {
+    "fresher": [
+     9000000,
+     15000000
+    ],
+    "junior": [
+     10000000,
+     15000000
+    ],
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/luong-nganh-tho-nghe.html",
+   "source_year": 2026,
+   "note": "JobsGO group 'Thợ Nghề'; the page has no row for welders.",
+   "all_levels_vnd": [
+    9000000,
+    15000000
+   ],
+   "basis": "group",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": "jobsgo26_trades",
+    "junior": "jobsgo26_trades",
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "electrician",
+   "name_vi": "Thợ điện",
+   "name_en": "Electrician",
+   "fields": [],
+   "min_education": "vocational",
+   "monthly_gross_vnd": {
+    "fresher": [
+     9000000,
+     15000000
+    ],
+    "junior": [
+     10000000,
+     15000000
+    ],
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/luong-nganh-tho-nghe.html",
+   "source_year": 2026,
+   "note": "JobsGO group 'Thợ Nghề'; the page has no row for electricians. Nearby groups: 'Điện Lạnh - HVAC' and 'Vận Hành - Bảo Trì' 10-16 million.",
+   "all_levels_vnd": [
+    9000000,
+    15000000
+   ],
+   "basis": "group",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": "jobsgo26_trades",
+    "junior": "jobsgo26_trades",
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "construction_worker",
+   "name_vi": "Thợ xây / công nhân xây dựng",
+   "name_en": "Construction worker",
+   "fields": [],
+   "min_education": "none",
+   "monthly_gross_vnd": {
+    "fresher": [
+     9000000,
+     15000000
+    ],
+    "junior": [
+     10000000,
+     15000000
+    ],
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/luong-nganh-tho-nghe.html",
+   "source_year": 2026,
+   "note": "JobsGO group 'Thợ Nghề' (carpenters 10-15, painters 8-14, aluminium-glass 9-17 million); no row for bricklayers. Helpers ('Phụ Việc') 8-14 million.",
+   "all_levels_vnd": [
+    9000000,
+    15000000
+   ],
+   "basis": "group",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": "jobsgo26_trades",
+    "junior": "jobsgo26_trades",
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "general_labourer",
+   "name_vi": "Lao động phổ thông",
+   "name_en": "General labourer",
+   "fields": [],
+   "min_education": "none",
+   "monthly_gross_vnd": {
+    "fresher": [
+     8000000,
+     12000000
+    ],
+    "junior": [
+     8000000,
+     13000000
+    ],
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/luong-nganh-lao-dong-pho-thong-khac.html",
+   "source_year": 2026,
+   "note": "JobsGO group 'Lao Động Phổ Thông Khác'.",
+   "all_levels_vnd": [
+    8000000,
+    12000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": "jobsgo26_labour",
+    "junior": "jobsgo26_labour",
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "cleaner",
+   "name_vi": "Nhân viên vệ sinh, tạp vụ",
+   "name_en": "Cleaner",
+   "fields": [],
+   "min_education": "none",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/luong-nganh-lao-dong-pho-thong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Vệ Sinh - Tạp Vụ', all levels, average 8.5 million.",
+   "all_levels_vnd": [
+    7000000,
+    10000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "security_guard",
+   "name_vi": "Bảo vệ",
+   "name_en": "Security guard",
+   "fields": [],
+   "min_education": "none",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/luong-nganh-lao-dong-pho-thong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Bảo Vệ - An Ninh', all levels, average 9.2 million.",
+   "all_levels_vnd": [
+    7000000,
+    11000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "warehouse_staff",
+   "name_vi": "Nhân viên kho",
+   "name_en": "Warehouse staff",
+   "fields": [],
+   "min_education": "thpt",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Nhân Viên Kho', all levels.",
+   "all_levels_vnd": [
+    8000000,
+    12000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "domestic_worker",
+   "name_vi": "Người giúp việc gia đình",
+   "name_en": "Domestic worker",
+   "fields": [],
+   "min_education": "none",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": null,
+   "source_year": null,
+   "note": "No source found. Nearest JobsGO rows: 'Bảo Mẫu' and 'Vệ Sinh - Tạp Vụ', both 7-10 million.",
+   "all_levels_vnd": null,
+   "basis": null,
+   "gross_stated": null,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "accountant",
+   "name_vi": "Kế toán",
+   "name_en": "Accountant",
+   "fields": [
+    "finance",
+    "business"
+   ],
+   "min_education": "college",
+   "monthly_gross_vnd": {
+    "fresher": [
+     8000000,
+     12000000
+    ],
+    "junior": [
+     11000000,
+     15000000
+    ],
+    "middle": [
+     15000000,
+     20000000
+    ],
+    "senior": [
+     22810000,
+     30000000
+    ],
+    "manager": [
+     35000000,
+     40000000
+    ]
+   },
+   "source_url": "https://vietnamnet.vn/chi-tiet-muc-luong-cua-cac-nganh-nghe-hot-nhat-nam-2026-2587189.html",
+   "source_year": 2026,
+   "note": "JobOKO row 'Kế toán'; manager = JobOKO 2025 'Quản lý/Trưởng phòng'.",
+   "all_levels_vnd": [
+    10000000,
+    17000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": "joboko26",
+    "junior": "joboko26",
+    "middle": "joboko26",
+    "senior": "joboko26",
+    "manager": "joboko25"
+   }
+  },
+  {
+   "id": "auditor",
+   "name_vi": "Kiểm toán viên",
+   "name_en": "Auditor",
+   "fields": [
+    "finance"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": [
+     8000000,
+     13000000
+    ],
+    "junior": [
+     12500000,
+     16000000
+    ],
+    "middle": [
+     20000000,
+     25000000
+    ],
+    "senior": [
+     25000000,
+     30000000
+    ],
+    "manager": [
+     40000000,
+     55000000
+    ]
+   },
+   "source_url": "https://kinhdoanhviet.vn/content/uploads/files/2025/12/kdv_64a50922c500a5e4b048b1cb9ab357ed.pdf",
+   "source_year": 2025,
+   "note": "JobOKO 2025 'Kiểm toán': <1, 1-3, >3 years, team lead (used as senior), manager. No Big4-only figure found.",
+   "all_levels_vnd": [
+    11000000,
+    20000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": "joboko25",
+    "junior": "joboko25",
+    "middle": "joboko25",
+    "senior": "joboko25",
+    "manager": "joboko25"
+   }
+  },
+  {
+   "id": "bank_teller",
+   "name_vi": "Giao dịch viên ngân hàng",
+   "name_en": "Bank teller",
+   "fields": [
+    "finance",
+    "business"
+   ],
+   "min_education": "college",
+   "monthly_gross_vnd": {
+    "fresher": [
+     9000000,
+     12000000
+    ],
+    "junior": [
+     12000000,
+     17000000
+    ],
+    "middle": [
+     18000000,
+     25000000
+    ],
+    "senior": [
+     25000000,
+     35000000
+    ],
+    "manager": [
+     40000000,
+     55000000
+    ]
+   },
+   "source_url": "https://vietnamnet.vn/chi-tiet-muc-luong-cua-cac-nganh-nghe-hot-nhat-nam-2026-2587189.html",
+   "source_year": 2026,
+   "note": "JobOKO row 'Ngân hàng - Tài chính', the whole field; no teller-only figure found. Manager = JobOKO 2025.",
+   "all_levels_vnd": [
+    10000000,
+    25000000
+   ],
+   "basis": "group",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": "joboko26",
+    "junior": "joboko26",
+    "middle": "joboko26",
+    "senior": "joboko26",
+    "manager": "joboko25"
+   }
+  },
+  {
+   "id": "credit_officer",
+   "name_vi": "Chuyên viên tín dụng / quan hệ khách hàng",
+   "name_en": "Credit officer",
+   "fields": [
+    "finance",
+    "business"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": [
+     9000000,
+     12000000
+    ],
+    "junior": [
+     12000000,
+     17000000
+    ],
+    "middle": [
+     18000000,
+     25000000
+    ],
+    "senior": [
+     25000000,
+     35000000
+    ],
+    "manager": [
+     40000000,
+     55000000
+    ]
+   },
+   "source_url": "https://vietnamnet.vn/chi-tiet-muc-luong-cua-cac-nganh-nghe-hot-nhat-nam-2026-2587189.html",
+   "source_year": 2026,
+   "note": "JobOKO row 'Ngân hàng - Tài chính', the whole field; manager = JobOKO 2025. Adecco Priority Relationship Manager: 18-35 (1-5 years), 30-60 million (5+).",
+   "all_levels_vnd": [
+    10000000,
+    25000000
+   ],
+   "basis": "group",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": "joboko26",
+    "junior": "joboko26",
+    "middle": "joboko26",
+    "senior": "joboko26",
+    "manager": "joboko25"
+   }
+  },
+  {
+   "id": "financial_analyst",
+   "name_vi": "Chuyên viên phân tích tài chính / đầu tư",
+   "name_en": "Investment / financial analyst",
+   "fields": [
+    "finance"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": [
+     9000000,
+     12000000
+    ],
+    "junior": [
+     25000000,
+     40000000
+    ],
+    "middle": [
+     25000000,
+     40000000
+    ],
+    "senior": [
+     40000000,
+     50000000
+    ],
+    "manager": [
+     50000000,
+     120000000
+    ]
+   },
+   "source_url": "https://www.adecco.com/-/jssmedia/project/adecco/adeccovn/pdf/adecco-vietnam-salary-guide-2026.pdf",
+   "source_year": 2026,
+   "note": "Adecco 'Investment Analyst' (1-5 and 5+ years); manager = 'Financial Planning Manager'. Fresher is JobOKO's whole banking-finance field, so the jump to junior partly reflects the change of source.",
+   "all_levels_vnd": [
+    12000000,
+    30000000
+   ],
+   "basis": "job",
+   "gross_stated": "partly",
+   "band_sources": {
+    "fresher": "joboko26",
+    "junior": "adecco26",
+    "middle": "adecco26",
+    "senior": "adecco26",
+    "manager": "adecco26"
+   }
+  },
+  {
+   "id": "securities_broker",
+   "name_vi": "Môi giới chứng khoán",
+   "name_en": "Securities broker",
+   "fields": [
+    "finance",
+    "business"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": [
+     60000000,
+     150000000
+    ]
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "all_levels = JobsGO 'Đầu Tư - Chứng Khoán - Quản Lý Quỹ'; manager = Adecco 'Head of Brokerage'. Commission not covered.",
+   "all_levels_vnd": [
+    12000000,
+    30000000
+   ],
+   "basis": "group",
+   "gross_stated": "partly",
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": "adecco26"
+   }
+  },
+  {
+   "id": "insurance_advisor",
+   "name_vi": "Tư vấn bảo hiểm",
+   "name_en": "Insurance advisor",
+   "fields": [],
+   "min_education": "thpt",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Tư Vấn Bảo Hiểm', all levels.",
+   "all_levels_vnd": [
+    10000000,
+    24000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "marketing",
+   "name_vi": "Nhân viên marketing",
+   "name_en": "Marketing",
+   "fields": [
+    "business",
+    "media"
+   ],
+   "min_education": "college",
+   "monthly_gross_vnd": {
+    "fresher": [
+     8000000,
+     12000000
+    ],
+    "junior": [
+     12000000,
+     15000000
+    ],
+    "middle": [
+     16000000,
+     24000000
+    ],
+    "senior": [
+     25000000,
+     35000000
+    ],
+    "manager": [
+     35000000,
+     45614000
+    ]
+   },
+   "source_url": "https://vietnamnet.vn/chi-tiet-muc-luong-cua-cac-nganh-nghe-hot-nhat-nam-2026-2587189.html",
+   "source_year": 2026,
+   "note": "JobOKO row 'Marketing - PR'; manager = median top pay for team leads to median top pay for managers (JobOKO 2025). all_levels = JobsGO 'Trade - Brand - Product Marketing'.",
+   "all_levels_vnd": [
+    10000000,
+    20000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": "joboko26",
+    "junior": "joboko26",
+    "middle": "joboko26",
+    "senior": "joboko26",
+    "manager": "joboko25"
+   }
+  },
+  {
+   "id": "sales",
+   "name_vi": "Nhân viên kinh doanh",
+   "name_en": "Sales",
+   "fields": [],
+   "min_education": "thpt",
+   "monthly_gross_vnd": {
+    "fresher": [
+     10000000,
+     16000000
+    ],
+    "junior": [
+     12000000,
+     20000000
+    ],
+    "middle": [
+     20000000,
+     30000000
+    ],
+    "senior": [
+     25000000,
+     40000000
+    ],
+    "manager": [
+     35000000,
+     50000000
+    ]
+   },
+   "source_url": "https://vietnamnet.vn/chi-tiet-muc-luong-cua-cac-nganh-nghe-hot-nhat-nam-2026-2587189.html",
+   "source_year": 2026,
+   "note": "JobOKO row 'Kinh doanh'; manager = median top pay for team leads to median top pay for managers (JobOKO 2025).",
+   "all_levels_vnd": [
+    10000000,
+    20000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": "joboko26",
+    "junior": "joboko26",
+    "middle": "joboko26",
+    "senior": "joboko26",
+    "manager": "joboko25"
+   }
+  },
+  {
+   "id": "ecommerce",
+   "name_vi": "Nhân viên thương mại điện tử",
+   "name_en": "E-commerce",
+   "fields": [
+    "business",
+    "it"
+   ],
+   "min_education": "college",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": [
+     40000000,
+     130000000
+    ]
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "all_levels = JobsGO 'Thương Mại Điện Tử'; manager = Adecco 'E-commerce Manager' (FMCG), both cities.",
+   "all_levels_vnd": [
+    9000000,
+    16000000
+   ],
+   "basis": "job",
+   "gross_stated": "partly",
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": "adecco26"
+   }
+  },
+  {
+   "id": "hr",
+   "name_vi": "Chuyên viên nhân sự",
+   "name_en": "Human resources",
+   "fields": [
+    "business",
+    "law",
+    "social"
+   ],
+   "min_education": "college",
+   "monthly_gross_vnd": {
+    "fresher": [
+     8000000,
+     12000000
+    ],
+    "junior": [
+     10000000,
+     15000000
+    ],
+    "middle": [
+     15000000,
+     20000000
+    ],
+    "senior": [
+     20000000,
+     30000000
+    ],
+    "manager": [
+     50000000,
+     150000000
+    ]
+   },
+   "source_url": "https://vietnamnet.vn/chi-tiet-muc-luong-cua-cac-nganh-nghe-hot-nhat-nam-2026-2587189.html",
+   "source_year": 2026,
+   "note": "JobOKO row 'Nhân sự'; manager = Adecco 'HR Manager', both cities.",
+   "all_levels_vnd": [
+    10000000,
+    15000000
+   ],
+   "basis": "job",
+   "gross_stated": "partly",
+   "band_sources": {
+    "fresher": "joboko26",
+    "junior": "joboko26",
+    "middle": "joboko26",
+    "senior": "joboko26",
+    "manager": "adecco26"
+   }
+  },
+  {
+   "id": "logistics",
+   "name_vi": "Nhân viên xuất nhập khẩu / logistics",
+   "name_en": "Logistics / import-export",
+   "fields": [
+    "logistics",
+    "business"
+   ],
+   "min_education": "college",
+   "monthly_gross_vnd": {
+    "fresher": [
+     9000000,
+     14000000
+    ],
+    "junior": [
+     12000000,
+     16000000
+    ],
+    "middle": [
+     15000000,
+     22000000
+    ],
+    "senior": [
+     20000000,
+     30000000
+    ],
+    "manager": [
+     45000000,
+     90000000
+    ]
+   },
+   "source_url": "https://vietnamnet.vn/chi-tiet-muc-luong-cua-cac-nganh-nghe-hot-nhat-nam-2026-2587189.html",
+   "source_year": 2026,
+   "note": "JobOKO row 'Xuất nhập khẩu - Logistics'; manager = Adecco 'Import-Export/Customs Manager', both cities.",
+   "all_levels_vnd": [
+    10000000,
+    18000000
+   ],
+   "basis": "job",
+   "gross_stated": "partly",
+   "band_sources": {
+    "fresher": "joboko26",
+    "junior": "joboko26",
+    "middle": "joboko26",
+    "senior": "joboko26",
+    "manager": "adecco26"
+   }
+  },
+  {
+   "id": "lawyer",
+   "name_vi": "Luật sư / chuyên viên pháp lý",
+   "name_en": "Lawyer / legal officer",
+   "fields": [
+    "law"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": [
+     8000000,
+     12000000
+    ],
+    "junior": [
+     11000000,
+     15000000
+    ],
+    "middle": [
+     15000000,
+     20000000
+    ],
+    "senior": [
+     20000000,
+     30000000
+    ],
+    "manager": [
+     60000000,
+     170000000
+    ]
+   },
+   "source_url": "https://vietnamnet.vn/chi-tiet-muc-luong-cua-cac-nganh-nghe-hot-nhat-nam-2026-2587189.html",
+   "source_year": 2026,
+   "note": "JobOKO row 'Pháp luật - Pháp lý'; manager = Adecco in-house 'Legal Manager', both cities. Adecco law-firm Associate: 40-120 million.",
+   "all_levels_vnd": [
+    12000000,
+    30000000
+   ],
+   "basis": "job",
+   "gross_stated": "partly",
+   "band_sources": {
+    "fresher": "joboko26",
+    "junior": "joboko26",
+    "middle": "joboko26",
+    "senior": "joboko26",
+    "manager": "adecco26"
+   }
+  },
+  {
+   "id": "customer_service",
+   "name_vi": "Nhân viên chăm sóc khách hàng",
+   "name_en": "Customer service",
+   "fields": [],
+   "min_education": "thpt",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Nhân Viên Chăm Sóc Khách Hàng', all levels.",
+   "all_levels_vnd": [
+    8000000,
+    15000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "retail_staff",
+   "name_vi": "Nhân viên bán lẻ, cửa hàng",
+   "name_en": "Retail staff",
+   "fields": [],
+   "min_education": "thpt",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Bán Lẻ - Cửa Hàng', all levels.",
+   "all_levels_vnd": [
+    8000000,
+    15000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "real_estate_broker",
+   "name_vi": "Môi giới bất động sản",
+   "name_en": "Real-estate broker",
+   "fields": [],
+   "min_education": "thpt",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Tư Vấn Bất Động Sản', all levels; the page does not say how much is commission.",
+   "all_levels_vnd": [
+    10000000,
+    50000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "journalist",
+   "name_vi": "Nhà báo / biên tập viên",
+   "name_en": "Journalist / editor",
+   "fields": [
+    "media",
+    "language",
+    "social"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Biên Tập - Sản Xuất Nội Dung', all levels; no reporter-only figure found.",
+   "all_levels_vnd": [
+    10000000,
+    15000000
+   ],
+   "basis": "group",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "graphic_designer",
+   "name_vi": "Thiết kế đồ họa",
+   "name_en": "Graphic designer",
+   "fields": [
+    "arts"
+   ],
+   "min_education": "college",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Thiết Kế Đồ Họa', all levels.",
+   "all_levels_vnd": [
+    10000000,
+    16000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "content_creator",
+   "name_vi": "Sáng tạo nội dung",
+   "name_en": "Content creator",
+   "fields": [],
+   "min_education": "thpt",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Sáng Tạo Nội Dung', all levels; salaried posts, not platform income.",
+   "all_levels_vnd": [
+    9000000,
+    15000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "translator",
+   "name_vi": "Biên phiên dịch",
+   "name_en": "Translator / interpreter",
+   "fields": [
+    "language"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Biên Dịch' and 'Phiên Dịch', all levels. By language: Korean 13-22, English 10-22, Chinese 12-20, Japanese 12-18 million.",
+   "all_levels_vnd": [
+    12000000,
+    20000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "private_teacher",
+   "name_vi": "Giáo viên trường tư / quốc tế",
+   "name_en": "Private / international school teacher",
+   "fields": [
+    "education",
+    "science",
+    "language"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": [
+     8000000,
+     14000000
+    ],
+    "junior": [
+     11000000,
+     15000000
+    ],
+    "middle": [
+     15000000,
+     20000000
+    ],
+    "senior": [
+     15000000,
+     22000000
+    ],
+    "manager": null
+   },
+   "source_url": "https://vietnamnet.vn/chi-tiet-muc-luong-cua-cac-nganh-nghe-hot-nhat-nam-2026-2587189.html",
+   "source_year": 2026,
+   "note": "JobOKO row 'Giáo dục - Đào tạo', the whole field. No figure for international schools found.",
+   "all_levels_vnd": [
+    8000000,
+    15000000
+   ],
+   "basis": "group",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": "joboko26",
+    "junior": "joboko26",
+    "middle": "joboko26",
+    "senior": "joboko26",
+    "manager": null
+   }
+  },
+  {
+   "id": "english_teacher",
+   "name_vi": "Giáo viên trung tâm tiếng Anh",
+   "name_en": "English-centre teacher",
+   "fields": [
+    "language",
+    "education"
+   ],
+   "min_education": "college",
+   "monthly_gross_vnd": {
+    "fresher": [
+     8000000,
+     14000000
+    ],
+    "junior": [
+     11000000,
+     15000000
+    ],
+    "middle": [
+     15000000,
+     20000000
+    ],
+    "senior": [
+     15000000,
+     22000000
+    ],
+    "manager": null
+   },
+   "source_url": "https://vietnamnet.vn/chi-tiet-muc-luong-cua-cac-nganh-nghe-hot-nhat-nam-2026-2587189.html",
+   "source_year": 2026,
+   "note": "Bands = JobOKO row 'Giáo dục - Đào tạo', the whole field; all_levels = JobsGO 'Giáo Viên Tiếng Anh'.",
+   "all_levels_vnd": [
+    9000000,
+    20000000
+   ],
+   "basis": "group",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": "joboko26",
+    "junior": "joboko26",
+    "middle": "joboko26",
+    "senior": "joboko26",
+    "manager": null
+   }
+  },
+  {
+   "id": "researcher",
+   "name_vi": "Nhà nghiên cứu / R&D",
+   "name_en": "Researcher (R&D)",
+   "fields": [
+    "science",
+    "engineering",
+    "agri"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Nghiên Cứu & Phát Triển (R&D)', all levels; company R&D, not public institutes.",
+   "all_levels_vnd": [
+    10000000,
+    18000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "psychologist",
+   "name_vi": "Chuyên viên tâm lý",
+   "name_en": "Psychologist",
+   "fields": [
+    "social"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": null,
+   "source_year": null,
+   "note": "No source found.",
+   "all_levels_vnd": null,
+   "basis": null,
+   "gross_stated": null,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "doctor",
+   "name_vi": "Bác sĩ (bệnh viện tư)",
+   "name_en": "Doctor (private hospital)",
+   "fields": [
+    "medicine"
+   ],
+   "min_education": "medical",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Bác Sĩ', all levels. Dermatology 20-70, aesthetic medicine 25-100 million. JobOKO 2025 top pay in 'Y tế - Dược': 18 (1-3 years), 25 (>3), 50 (team lead), 70 (manager).",
+   "all_levels_vnd": [
+    20000000,
+    60000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "dentist",
+   "name_vi": "Bác sĩ răng hàm mặt",
+   "name_en": "Dentist",
+   "fields": [
+    "medicine"
+   ],
+   "min_education": "medical",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Bác Sĩ Răng Hàm Mặt', all levels.",
+   "all_levels_vnd": [
+    22000000,
+    70000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "nurse",
+   "name_vi": "Điều dưỡng",
+   "name_en": "Nurse",
+   "fields": [
+    "nursing"
+   ],
+   "min_education": "college",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Y Tá - Điều Dưỡng', all levels.",
+   "all_levels_vnd": [
+    9000000,
+    15000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "pharmacist",
+   "name_vi": "Dược sĩ",
+   "name_en": "Pharmacist",
+   "fields": [
+    "pharmacy"
+   ],
+   "min_education": "college",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Dược', all levels.",
+   "all_levels_vnd": [
+    8000000,
+    15000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "medical_technician",
+   "name_vi": "Kỹ thuật viên y học / xét nghiệm",
+   "name_en": "Medical technician",
+   "fields": [
+    "medicine",
+    "science"
+   ],
+   "min_education": "college",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Kỹ Thuật Y Học - Xét Nghiệm', all levels.",
+   "all_levels_vnd": [
+    9000000,
+    15000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "physiotherapist",
+   "name_vi": "Kỹ thuật viên vật lý trị liệu",
+   "name_en": "Physiotherapist",
+   "fields": [
+    "medicine",
+    "nursing"
+   ],
+   "min_education": "college",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Vật Lý Trị Liệu', all levels.",
+   "all_levels_vnd": [
+    10000000,
+    20000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "veterinarian",
+   "name_vi": "Bác sĩ thú y",
+   "name_en": "Veterinarian",
+   "fields": [
+    "agri"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Thú Y', all levels.",
+   "all_levels_vnd": [
+    8000000,
+    15000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "hotel_receptionist",
+   "name_vi": "Lễ tân khách sạn",
+   "name_en": "Hotel receptionist",
+   "fields": [],
+   "min_education": "thpt",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Lễ Tân', all levels (not only hotels); 'Khách Sạn' as a whole 7-12 million.",
+   "all_levels_vnd": [
+    8000000,
+    12000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "tour_guide",
+   "name_vi": "Hướng dẫn viên du lịch",
+   "name_en": "Tour guide",
+   "fields": [
+    "tourism",
+    "language"
+   ],
+   "min_education": "college",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Du Lịch - Lữ Hành', the whole field; tips not covered.",
+   "all_levels_vnd": [
+    8000000,
+    20000000
+   ],
+   "basis": "group",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "chef",
+   "name_vi": "Đầu bếp",
+   "name_en": "Chef / cook",
+   "fields": [],
+   "min_education": "vocational",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Nhà Hàng - F&B', the whole field; no figure for head chefs found.",
+   "all_levels_vnd": [
+    7000000,
+    12000000
+   ],
+   "basis": "group",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "barista_waiter",
+   "name_vi": "Pha chế / phục vụ",
+   "name_en": "Barista / waiter",
+   "fields": [],
+   "min_education": "none",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Nhà Hàng - F&B', the whole field.",
+   "all_levels_vnd": [
+    7000000,
+    12000000
+   ],
+   "basis": "group",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "hairdresser",
+   "name_vi": "Thợ làm tóc",
+   "name_en": "Hairdresser",
+   "fields": [],
+   "min_education": "vocational",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Dịch Vụ Làm Đẹp - Spa', the whole field.",
+   "all_levels_vnd": [
+    10000000,
+    20000000
+   ],
+   "basis": "group",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "delivery_driver",
+   "name_vi": "Tài xế công nghệ / giao hàng",
+   "name_en": "Ride-hailing / delivery driver",
+   "fields": [],
+   "min_education": "none",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Lái Xe - Giao Nhận', hired drivers and couriers; not app-driver earnings, which were not found.",
+   "all_levels_vnd": [
+    9000000,
+    14000000
+   ],
+   "basis": "group",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "truck_driver",
+   "name_vi": "Tài xế xe tải",
+   "name_en": "Truck driver",
+   "fields": [],
+   "min_education": "none",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Lái Xe - Giao Nhận'; 'Vận Tải' as a whole 10-17 million.",
+   "all_levels_vnd": [
+    9000000,
+    14000000
+   ],
+   "basis": "group",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "flight_attendant",
+   "name_vi": "Tiếp viên hàng không",
+   "name_en": "Flight attendant",
+   "fields": [],
+   "min_education": "thpt",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": null,
+   "source_year": null,
+   "note": "No usable source. JobsGO's aviation group (11-74 million) rests on 11 samples and has no job rows.",
+   "all_levels_vnd": null,
+   "basis": null,
+   "gross_stated": null,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "pilot",
+   "name_vi": "Phi công",
+   "name_en": "Pilot",
+   "fields": [],
+   "min_education": "thpt",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": null,
+   "source_year": null,
+   "note": "No usable source. JobsGO's aviation group (11-74 million) rests on 11 samples and has no job rows. Flight training is needed on top of the schooling shown.",
+   "all_levels_vnd": null,
+   "basis": null,
+   "gross_stated": null,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "seafarer",
+   "name_vi": "Thuyền viên",
+   "name_en": "Seafarer",
+   "fields": [],
+   "min_education": "vocational",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Hàng Hải', the whole field.",
+   "all_levels_vnd": [
+    12000000,
+    20000000
+   ],
+   "basis": "group",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  },
+  {
+   "id": "farmer",
+   "name_vi": "Nông dân",
+   "name_en": "Farmer",
+   "fields": [],
+   "min_education": "none",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://24hmoney.vn/news/thu-nhap-lao-dong-dich-vu-xay-dung-tang-nong-nghiep-giam-c2a2840992.html",
+   "source_year": 2026,
+   "note": "No salary range. avg_income_vnd is the statistics office average for all workers in agriculture, forestry and fishery, Q3/2026.",
+   "all_levels_vnd": null,
+   "basis": "group",
+   "gross_stated": null,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "avg_income_vnd": 5400000
+  },
+  {
+   "id": "fisher",
+   "name_vi": "Ngư dân",
+   "name_en": "Fisher",
+   "fields": [],
+   "min_education": "none",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://24hmoney.vn/news/thu-nhap-lao-dong-dich-vu-xay-dung-tang-nong-nghiep-giam-c2a2840992.html",
+   "source_year": 2026,
+   "note": "No salary range. avg_income_vnd is the statistics office average for all workers in agriculture, forestry and fishery, Q3/2026.",
+   "all_levels_vnd": null,
+   "basis": "group",
+   "gross_stated": null,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "avg_income_vnd": 5400000
+  },
+  {
+   "id": "agri_engineer",
+   "name_vi": "Kỹ sư nông nghiệp",
+   "name_en": "Agriculture engineer",
+   "fields": [
+    "agri"
+   ],
+   "min_education": "university",
+   "monthly_gross_vnd": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   },
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "source_year": 2026,
+   "note": "JobsGO 'Trồng Trọt - Lâm Nghiệp', all levels; 'Chăn Nuôi' 11-20 million.",
+   "all_levels_vnd": [
+    10000000,
+    15000000
+   ],
+   "basis": "job",
+   "gross_stated": false,
+   "band_sources": {
+    "fresher": null,
+    "junior": null,
+    "middle": null,
+    "senior": null,
+    "manager": null
+   }
+  }
+ ],
+ "employers": [
+  {
+   "name": "Tập đoàn Công nghiệp - Năng lượng Quốc gia Việt Nam (Petrovietnam)",
+   "name_en": "Vietnam National Industry - Energy Group (Petrovietnam)",
+   "kind": "soe",
+   "sector": "dầu khí, năng lượng",
+   "hq_province": null,
+   "occupations": [
+    "mechanical",
+    "automation",
+    "electronics",
+    "welder",
+    "accountant",
+    "lawyer",
+    "researcher"
+   ],
+   "note_vi": "Khai thác dầu khí và công nghiệp năng lượng; Nhà nước nắm 100% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "Hà Nội",
+   "state_share_pct": 100
+  },
+  {
+   "name": "Tập đoàn Điện lực Việt Nam (EVN)",
+   "name_en": "Vietnam Electricity",
+   "kind": "soe",
+   "sector": "điện lực",
+   "hq_province": null,
+   "occupations": [
+    "electronics",
+    "electrician",
+    "automation",
+    "civil_engineer",
+    "accountant",
+    "customer_service"
+   ],
+   "note_vi": "Sản xuất, truyền tải và phân phối điện; Nhà nước nắm 100% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "Hà Nội",
+   "state_share_pct": 100
+  },
+  {
+   "name": "Tập đoàn Công nghiệp Than - Khoáng sản Việt Nam (TKV)",
+   "name_en": "Vietnam National Coal and Mineral Industries Group (Vinacomin)",
+   "kind": "soe",
+   "sector": "khai khoáng",
+   "hq_province": null,
+   "occupations": [
+    "mechanical",
+    "electrician",
+    "welder",
+    "truck_driver",
+    "accountant",
+    "general_labourer"
+   ],
+   "note_vi": "Khai thác than và khoáng sản; Nhà nước nắm 100% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "Hà Nội",
+   "state_share_pct": 100
+  },
+  {
+   "name": "Tập đoàn Bưu chính Viễn thông Việt Nam (VNPT)",
+   "name_en": "Vietnam Posts and Telecommunications Group",
+   "kind": "soe",
+   "sector": "viễn thông, công nghệ thông tin",
+   "hq_province": null,
+   "occupations": [
+    "software",
+    "devops_security",
+    "it_support",
+    "electronics",
+    "sales",
+    "customer_service",
+    "accountant"
+   ],
+   "note_vi": "Cung cấp dịch vụ viễn thông và công nghệ thông tin; Nhà nước nắm 100% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "Hà Nội",
+   "state_share_pct": 100
+  },
+  {
+   "name": "Tập đoàn Công nghiệp - Viễn thông Quân đội (Viettel)",
+   "name_en": "Viettel Group",
+   "kind": "soe",
+   "sector": "viễn thông, công nghệ, công nghiệp quốc phòng",
+   "hq_province": null,
+   "occupations": [
+    "software",
+    "ai_data",
+    "semiconductor",
+    "devops_security",
+    "electronics",
+    "sales",
+    "customer_service",
+    "researcher"
+   ],
+   "note_vi": "Tập đoàn nhà nước về viễn thông và công nghệ",
+   "source_url": "https://thuvienphapluat.vn/chinh-sach-phap-luat-moi/vn/ho-tro-phap-luat/chinh-sach-moi/104523/danh-muc-doanh-nghiep-nha-nuoc-la-tap-doan-tong-cong-ty-moi-nhat",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Tập đoàn Hóa chất Việt Nam (Vinachem)",
+   "name_en": "Vietnam National Chemical Group",
+   "kind": "soe",
+   "sector": "hóa chất, phân bón",
+   "hq_province": null,
+   "occupations": [
+    "factory_worker",
+    "production_supervisor",
+    "mechanical",
+    "researcher",
+    "accountant"
+   ],
+   "note_vi": "Sản xuất hóa chất và phân bón; Nhà nước nắm 100% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "Hà Nội",
+   "state_share_pct": 100
+  },
+  {
+   "name": "Tập đoàn Đường sắt Quốc gia Việt Nam (VNR)",
+   "name_en": "Vietnam Railways",
+   "kind": "soe",
+   "sector": "vận tải đường sắt",
+   "hq_province": null,
+   "occupations": [
+    "mechanical",
+    "civil_engineer",
+    "logistics",
+    "customer_service",
+    "accountant"
+   ],
+   "note_vi": "Quản lý và khai thác vận tải đường sắt; Nhà nước nắm 100% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "Hà Nội",
+   "state_share_pct": 100
+  },
+  {
+   "name": "Tổng công ty Đầu tư và Kinh doanh vốn nhà nước (SCIC)",
+   "name_en": "State Capital Investment Corporation",
+   "kind": "soe",
+   "sector": "đầu tư vốn nhà nước",
+   "hq_province": null,
+   "occupations": [
+    "financial_analyst",
+    "accountant",
+    "auditor",
+    "lawyer"
+   ],
+   "note_vi": "Đầu tư và quản lý vốn nhà nước tại doanh nghiệp; Nhà nước nắm 100% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "Hà Nội",
+   "state_share_pct": 100
+  },
+  {
+   "name": "Tổng công ty Đầu tư phát triển đường cao tốc Việt Nam (VEC)",
+   "name_en": "Vietnam Expressway Corporation",
+   "kind": "soe",
+   "sector": "hạ tầng giao thông",
+   "hq_province": null,
+   "occupations": [
+    "civil_engineer",
+    "accountant",
+    "lawyer"
+   ],
+   "note_vi": "Đầu tư và khai thác đường cao tốc; Nhà nước nắm 100% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "Hà Nội",
+   "state_share_pct": 100
+  },
+  {
+   "name": "Tổng công ty Lương thực miền Bắc (Vinafood 1)",
+   "name_en": "Vietnam Northern Food Corporation",
+   "kind": "soe",
+   "sector": "lương thực, xuất khẩu gạo",
+   "hq_province": null,
+   "occupations": [
+    "logistics",
+    "agri_engineer",
+    "sales",
+    "accountant"
+   ],
+   "note_vi": "Kinh doanh và xuất khẩu lương thực; Nhà nước nắm 100% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "Hà Nội",
+   "state_share_pct": 100
+  },
+  {
+   "name": "Tổng công ty Lương thực miền Nam (Vinafood 2)",
+   "name_en": "Vietnam Southern Food Corporation",
+   "kind": "soe",
+   "sector": "lương thực, xuất khẩu gạo",
+   "hq_province": null,
+   "occupations": [
+    "logistics",
+    "agri_engineer",
+    "sales",
+    "accountant"
+   ],
+   "note_vi": "Kinh doanh và xuất khẩu lương thực; Nhà nước nắm 51,43% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "TP. Hồ Chí Minh",
+   "state_share_pct": 51.43
+  },
+  {
+   "name": "Tổng công ty Lâm nghiệp Việt Nam (Vinafor)",
+   "name_en": "Vietnam Forestry Corporation",
+   "kind": "soe",
+   "sector": "lâm nghiệp, chế biến gỗ",
+   "hq_province": null,
+   "occupations": [
+    "agri_engineer",
+    "factory_worker",
+    "accountant"
+   ],
+   "note_vi": "Trồng rừng và chế biến gỗ; Nhà nước nắm 51% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "Hà Nội",
+   "state_share_pct": 51
+  },
+  {
+   "name": "Tập đoàn Công nghiệp Cao su Việt Nam (VRG)",
+   "name_en": "Vietnam Rubber Group",
+   "kind": "soe",
+   "sector": "cao su, khu công nghiệp",
+   "hq_province": null,
+   "occupations": [
+    "agri_engineer",
+    "general_labourer",
+    "factory_worker",
+    "accountant"
+   ],
+   "note_vi": "Trồng và chế biến cao su; Nhà nước nắm 96,77% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "TP. Hồ Chí Minh",
+   "state_share_pct": 96.77
+  },
+  {
+   "name": "Tổng công ty Cảng hàng không Việt Nam (ACV)",
+   "name_en": "Airports Corporation of Vietnam",
+   "kind": "soe",
+   "sector": "cảng hàng không",
+   "hq_province": null,
+   "occupations": [
+    "customer_service",
+    "security_guard",
+    "electronics",
+    "civil_engineer",
+    "accountant"
+   ],
+   "note_vi": "Quản lý và khai thác cảng hàng không; Nhà nước nắm 95,40% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "TP. Hồ Chí Minh",
+   "state_share_pct": 95.4
+  },
+  {
+   "name": "Tổng công ty Hàng hải Việt Nam (VIMC)",
+   "name_en": "Vietnam Maritime Corporation",
+   "kind": "soe",
+   "sector": "vận tải biển, cảng biển",
+   "hq_province": null,
+   "occupations": [
+    "seafarer",
+    "logistics",
+    "mechanical",
+    "accountant"
+   ],
+   "note_vi": "Vận tải biển, cảng biển và dịch vụ hàng hải; Nhà nước nắm 99,469% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "Hà Nội",
+   "state_share_pct": 99.469
+  },
+  {
+   "name": "Tập đoàn Xăng dầu Việt Nam (Petrolimex)",
+   "name_en": "Vietnam National Petroleum Group",
+   "kind": "soe",
+   "sector": "xăng dầu",
+   "hq_province": null,
+   "occupations": [
+    "retail_staff",
+    "truck_driver",
+    "sales",
+    "logistics",
+    "accountant"
+   ],
+   "note_vi": "Kinh doanh xăng dầu; Nhà nước nắm 75,87% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "Hà Nội",
+   "state_share_pct": 75.87
+  },
+  {
+   "name": "Tập đoàn Bảo Việt",
+   "name_en": "Bao Viet Group",
+   "kind": "soe",
+   "sector": "bảo hiểm, tài chính",
+   "hq_province": null,
+   "occupations": [
+    "insurance_advisor",
+    "financial_analyst",
+    "securities_broker",
+    "accountant"
+   ],
+   "note_vi": "Bảo hiểm và dịch vụ tài chính; Nhà nước nắm 67,98% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "Hà Nội",
+   "state_share_pct": 67.98
+  },
+  {
+   "name": "Tổng công ty Bảo Việt Nhân thọ",
+   "name_en": "Bao Viet Life",
+   "kind": "soe",
+   "sector": "bảo hiểm nhân thọ",
+   "hq_province": null,
+   "occupations": [
+    "insurance_advisor",
+    "financial_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Doanh nghiệp bảo hiểm nhân thọ thuộc Tập đoàn Bảo Việt",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Tổng công ty Hàng không Việt Nam (Vietnam Airlines)",
+   "name_en": "Vietnam Airlines",
+   "kind": "soe",
+   "sector": "hàng không",
+   "hq_province": null,
+   "occupations": [
+    "pilot",
+    "flight_attendant",
+    "customer_service",
+    "mechanical",
+    "sales",
+    "accountant"
+   ],
+   "note_vi": "Hãng hàng không; Quyết định 2054 ghi vốn nhà nước 39,29%, kế hoạch nâng lên 86,42% vào năm 2030",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "Hà Nội",
+   "state_share_pct": 39.29
+  },
+  {
+   "name": "Tổng công ty Tân Cảng Sài Gòn",
+   "name_en": "Saigon Newport Corporation",
+   "kind": "soe",
+   "sector": "cảng biển, logistics",
+   "hq_province": null,
+   "occupations": [
+    "logistics",
+    "truck_driver",
+    "warehouse_staff",
+    "mechanical",
+    "accountant"
+   ],
+   "note_vi": "Khai thác cảng biển và dịch vụ logistics",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Ngân hàng Nông nghiệp và Phát triển Nông thôn Việt Nam (Agribank)",
+   "name_en": "Agribank",
+   "kind": "soe",
+   "sector": "ngân hàng",
+   "hq_province": null,
+   "occupations": [
+    "bank_teller",
+    "credit_officer",
+    "financial_analyst",
+    "data_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Ngân hàng thương mại; Nhà nước nắm 100% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "Hà Nội",
+   "state_share_pct": 100
+  },
+  {
+   "name": "Ngân hàng TMCP Ngoại thương Việt Nam (Vietcombank)",
+   "name_en": "Vietcombank",
+   "kind": "soe",
+   "sector": "ngân hàng",
+   "hq_province": null,
+   "occupations": [
+    "bank_teller",
+    "credit_officer",
+    "financial_analyst",
+    "data_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Ngân hàng thương mại; Nhà nước nắm 74,80% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "Hà Nội",
+   "state_share_pct": 74.8
+  },
+  {
+   "name": "Ngân hàng TMCP Đầu tư và Phát triển Việt Nam (BIDV)",
+   "name_en": "BIDV",
+   "kind": "soe",
+   "sector": "ngân hàng",
+   "hq_province": null,
+   "occupations": [
+    "bank_teller",
+    "credit_officer",
+    "financial_analyst",
+    "data_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Ngân hàng thương mại; Nhà nước nắm 76,73% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "Hà Nội",
+   "state_share_pct": 76.73
+  },
+  {
+   "name": "Ngân hàng TMCP Công Thương Việt Nam (VietinBank)",
+   "name_en": "VietinBank",
+   "kind": "soe",
+   "sector": "ngân hàng",
+   "hq_province": null,
+   "occupations": [
+    "bank_teller",
+    "credit_officer",
+    "financial_analyst",
+    "data_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Ngân hàng thương mại; Nhà nước nắm 64,46% vốn",
+   "source_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-2054-qd-ttg-2026-phe-duyet-ke-hoach-co-cau-lai-von-nha-nuoc-tai-doanh-nghiep-giai-doan-2026-2030-453359-d1.html",
+   "hq_province_unsourced": "Hà Nội",
+   "state_share_pct": 64.46
+  },
+  {
+   "name": "Tập đoàn Vingroup",
+   "name_en": "Vingroup",
+   "kind": "private",
+   "sector": "đa ngành: ô tô, bất động sản, dịch vụ",
+   "hq_province": null,
+   "occupations": [
+    "software",
+    "ai_data",
+    "automation",
+    "mechanical",
+    "real_estate_broker",
+    "marketing",
+    "accountant",
+    "hr"
+   ],
+   "note_vi": "Tập đoàn tư nhân đa ngành",
+   "source_url": "https://vietnamnet.vn/en/vietnam-s-500-largest-enterprises-announced-2576346.html",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Hệ thống Y tế Vinmec",
+   "name_en": "Vinmec Healthcare System",
+   "kind": "private",
+   "sector": "bệnh viện tư",
+   "hq_province": null,
+   "occupations": [
+    "doctor",
+    "nurse",
+    "pharmacist",
+    "medical_technician",
+    "physiotherapist",
+    "psychologist",
+    "accountant",
+    "dentist"
+   ],
+   "note_vi": "Hệ thống bệnh viện tư nhân",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Tập đoàn Hòa Phát",
+   "name_en": "Hoa Phat Group",
+   "kind": "private",
+   "sector": "thép",
+   "hq_province": null,
+   "occupations": [
+    "factory_worker",
+    "welder",
+    "mechanical",
+    "automation",
+    "production_supervisor",
+    "sales",
+    "accountant"
+   ],
+   "note_vi": "Sản xuất thép",
+   "source_url": "https://vietnamnet.vn/en/vietnam-s-500-largest-enterprises-announced-2576346.html",
+   "hq_province_unsourced": "Hưng Yên"
+  },
+  {
+   "name": "Công ty CP Đầu tư Thế Giới Di Động",
+   "name_en": "Mobile World Investment Corporation",
+   "kind": "private",
+   "sector": "bán lẻ",
+   "hq_province": null,
+   "occupations": [
+    "retail_staff",
+    "sales",
+    "warehouse_staff",
+    "ecommerce",
+    "software",
+    "marketing",
+    "accountant"
+   ],
+   "note_vi": "Bán lẻ điện thoại, điện máy và thực phẩm",
+   "source_url": "https://vietnamnet.vn/en/vietnam-s-500-largest-enterprises-announced-2576346.html",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Tập đoàn Masan",
+   "name_en": "Masan Group",
+   "kind": "private",
+   "sector": "hàng tiêu dùng, bán lẻ",
+   "hq_province": null,
+   "occupations": [
+    "sales",
+    "marketing",
+    "production_supervisor",
+    "factory_worker",
+    "logistics",
+    "accountant",
+    "hr",
+    "retail_staff"
+   ],
+   "note_vi": "Sản xuất và bán lẻ hàng tiêu dùng",
+   "source_url": "https://vietnamnet.vn/en/vietnam-s-500-largest-enterprises-announced-2576346.html",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "FPT",
+   "name_en": "FPT Corporation",
+   "kind": "private",
+   "sector": "công nghệ thông tin, viễn thông, giáo dục",
+   "hq_province": null,
+   "occupations": [
+    "software",
+    "ai_data",
+    "tester",
+    "semiconductor",
+    "it_project_manager",
+    "devops_security",
+    "sales",
+    "private_teacher"
+   ],
+   "note_vi": "Dịch vụ công nghệ thông tin, viễn thông và giáo dục",
+   "source_url": "https://vietnamnet.vn/en/vietnam-s-500-largest-enterprises-announced-2576346.html",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Công ty CP Hàng không Vietjet",
+   "name_en": "Vietjet Air",
+   "kind": "private",
+   "sector": "hàng không",
+   "hq_province": null,
+   "occupations": [
+    "pilot",
+    "flight_attendant",
+    "customer_service",
+    "mechanical",
+    "sales",
+    "accountant"
+   ],
+   "note_vi": "Hãng hàng không tư nhân",
+   "source_url": "https://vietnamnet.vn/en/vietnam-s-500-largest-enterprises-announced-2576346.html",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Ngân hàng TMCP Việt Nam Thịnh Vượng (VPBank)",
+   "name_en": "VPBank",
+   "kind": "private",
+   "sector": "ngân hàng",
+   "hq_province": null,
+   "occupations": [
+    "bank_teller",
+    "credit_officer",
+    "financial_analyst",
+    "data_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Ngân hàng thương mại",
+   "source_url": "https://vietnamnet.vn/en/vietnam-s-500-largest-enterprises-announced-2576346.html",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Ngân hàng TMCP Kỹ Thương Việt Nam (Techcombank)",
+   "name_en": "Techcombank",
+   "kind": "private",
+   "sector": "ngân hàng",
+   "hq_province": null,
+   "occupations": [
+    "bank_teller",
+    "credit_officer",
+    "financial_analyst",
+    "data_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Ngân hàng thương mại",
+   "source_url": "https://vietnamnet.vn/en/vietnam-s-500-largest-enterprises-announced-2576346.html",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Ngân hàng TMCP Phát triển TP. Hồ Chí Minh (HDBank)",
+   "name_en": "HDBank",
+   "kind": "private",
+   "sector": "ngân hàng",
+   "hq_province": null,
+   "occupations": [
+    "bank_teller",
+    "credit_officer",
+    "financial_analyst",
+    "data_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Ngân hàng thương mại",
+   "source_url": "https://vietnamnet.vn/en/vietnam-s-500-largest-enterprises-announced-2576346.html",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Ngân hàng TMCP Á Châu (ACB)",
+   "name_en": "ACB",
+   "kind": "private",
+   "sector": "ngân hàng",
+   "hq_province": null,
+   "occupations": [
+    "bank_teller",
+    "credit_officer",
+    "financial_analyst",
+    "data_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Ngân hàng thương mại",
+   "source_url": "https://vietnamnet.vn/en/vietnam-s-500-largest-enterprises-announced-2576346.html",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Ngân hàng TMCP An Bình (ABBANK)",
+   "name_en": "ABBANK",
+   "kind": "private",
+   "sector": "ngân hàng",
+   "hq_province": null,
+   "occupations": [
+    "bank_teller",
+    "credit_officer",
+    "financial_analyst",
+    "data_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Ngân hàng thương mại",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Ngân hàng TMCP Bắc Á (BAC A BANK)",
+   "name_en": "BAC A BANK",
+   "kind": "private",
+   "sector": "ngân hàng",
+   "hq_province": null,
+   "occupations": [
+    "bank_teller",
+    "credit_officer",
+    "financial_analyst",
+    "data_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Ngân hàng thương mại",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Nghệ An"
+  },
+  {
+   "name": "Ngân hàng TMCP Lộc Phát Việt Nam (LPBank)",
+   "name_en": "LPBank",
+   "kind": "private",
+   "sector": "ngân hàng",
+   "hq_province": null,
+   "occupations": [
+    "bank_teller",
+    "credit_officer",
+    "financial_analyst",
+    "data_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Ngân hàng thương mại",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": null
+  },
+  {
+   "name": "Ngân hàng TMCP Nam Á (Nam A Bank)",
+   "name_en": "Nam A Bank",
+   "kind": "private",
+   "sector": "ngân hàng",
+   "hq_province": null,
+   "occupations": [
+    "bank_teller",
+    "credit_officer",
+    "financial_analyst",
+    "data_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Ngân hàng thương mại",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Ngân hàng TMCP Quốc Dân (NCB)",
+   "name_en": "National Citizen Bank",
+   "kind": "private",
+   "sector": "ngân hàng",
+   "hq_province": null,
+   "occupations": [
+    "bank_teller",
+    "credit_officer",
+    "financial_analyst",
+    "data_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Ngân hàng thương mại",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Ngân hàng TMCP Sài Gòn Tài Lộc",
+   "name_en": "Sai Gon Tai Loc Bank",
+   "kind": "private",
+   "sector": "ngân hàng",
+   "hq_province": null,
+   "occupations": [
+    "bank_teller",
+    "credit_officer",
+    "financial_analyst",
+    "data_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Ngân hàng thương mại",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Ngân hàng số Vikki",
+   "name_en": "Vikki Digital Bank",
+   "kind": "private",
+   "sector": "ngân hàng",
+   "hq_province": null,
+   "occupations": [
+    "bank_teller",
+    "credit_officer",
+    "financial_analyst",
+    "data_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Ngân hàng thương mại",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Công ty Tài chính TNHH HD SAISON",
+   "name_en": "HD SAISON Finance",
+   "kind": "private",
+   "sector": "tài chính tiêu dùng",
+   "hq_province": null,
+   "occupations": [
+    "credit_officer",
+    "sales",
+    "customer_service",
+    "accountant",
+    "software"
+   ],
+   "note_vi": "Công ty tài chính tiêu dùng",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Công ty CP Chứng khoán Rồng Việt",
+   "name_en": "Viet Dragon Securities",
+   "kind": "private",
+   "sector": "chứng khoán",
+   "hq_province": null,
+   "occupations": [
+    "securities_broker",
+    "financial_analyst",
+    "accountant",
+    "software",
+    "lawyer"
+   ],
+   "note_vi": "Công ty chứng khoán",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Công ty CP Chứng khoán Sài Gòn - Hà Nội (SHS)",
+   "name_en": "Saigon - Hanoi Securities",
+   "kind": "private",
+   "sector": "chứng khoán",
+   "hq_province": null,
+   "occupations": [
+    "securities_broker",
+    "financial_analyst",
+    "accountant",
+    "software",
+    "lawyer"
+   ],
+   "note_vi": "Công ty chứng khoán",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "CMC Telecom",
+   "name_en": "CMC Telecom",
+   "kind": "private",
+   "sector": "viễn thông, điện toán đám mây",
+   "hq_province": null,
+   "occupations": [
+    "devops_security",
+    "software",
+    "it_support",
+    "sales",
+    "customer_service"
+   ],
+   "note_vi": "Dịch vụ viễn thông và điện toán đám mây",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Công ty CP Tập đoàn Công nghệ G-Group",
+   "name_en": "G-Group Technology Corporation",
+   "kind": "private",
+   "sector": "công nghệ",
+   "hq_province": null,
+   "occupations": [
+    "software",
+    "ai_data",
+    "ui_ux_designer",
+    "marketing",
+    "hr"
+   ],
+   "note_vi": "Tập đoàn công nghệ",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Tập đoàn YeaH1",
+   "name_en": "Yeah1 Group",
+   "kind": "private",
+   "sector": "truyền thông, giải trí",
+   "hq_province": null,
+   "occupations": [
+    "content_creator",
+    "journalist",
+    "graphic_designer",
+    "marketing"
+   ],
+   "note_vi": "Sản xuất nội dung và truyền thông",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Green SM",
+   "name_en": "Green SM",
+   "kind": "private",
+   "sector": "gọi xe, taxi điện",
+   "hq_province": null,
+   "occupations": [
+    "delivery_driver",
+    "customer_service",
+    "software",
+    "marketing",
+    "auto_technician"
+   ],
+   "note_vi": "Dịch vụ taxi và gọi xe điện",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Công ty CP Xây dựng Coteccons",
+   "name_en": "Coteccons",
+   "kind": "private",
+   "sector": "xây dựng",
+   "hq_province": null,
+   "occupations": [
+    "civil_engineer",
+    "architect",
+    "construction_worker",
+    "electrician",
+    "accountant",
+    "lawyer"
+   ],
+   "note_vi": "Nhà thầu xây dựng",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Tập đoàn Xây dựng Delta",
+   "name_en": "Delta Group",
+   "kind": "private",
+   "sector": "xây dựng",
+   "hq_province": null,
+   "occupations": [
+    "civil_engineer",
+    "architect",
+    "construction_worker",
+    "electrician",
+    "accountant"
+   ],
+   "note_vi": "Nhà thầu xây dựng",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Công ty CP Địa ốc Phú Long",
+   "name_en": "Phu Long Real Estate",
+   "kind": "private",
+   "sector": "bất động sản",
+   "hq_province": null,
+   "occupations": [
+    "real_estate_broker",
+    "architect",
+    "civil_engineer",
+    "marketing",
+    "accountant"
+   ],
+   "note_vi": "Phát triển bất động sản",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Công ty CP Bất động sản Sơn Kim",
+   "name_en": "SonKim Land",
+   "kind": "private",
+   "sector": "bất động sản",
+   "hq_province": null,
+   "occupations": [
+    "real_estate_broker",
+    "architect",
+    "civil_engineer",
+    "marketing",
+    "accountant"
+   ],
+   "note_vi": "Phát triển bất động sản",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Công ty CP Tập đoàn Sunshine",
+   "name_en": "Sunshine Group",
+   "kind": "private",
+   "sector": "bất động sản, công nghệ",
+   "hq_province": null,
+   "occupations": [
+    "real_estate_broker",
+    "architect",
+    "civil_engineer",
+    "software",
+    "marketing"
+   ],
+   "note_vi": "Phát triển bất động sản và công nghệ",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Công ty CP Tập đoàn GELEX",
+   "name_en": "GELEX Group",
+   "kind": "private",
+   "sector": "thiết bị điện, vật liệu xây dựng",
+   "hq_province": null,
+   "occupations": [
+    "electronics",
+    "mechanical",
+    "factory_worker",
+    "sales",
+    "financial_analyst",
+    "accountant"
+   ],
+   "note_vi": "Thiết bị điện, vật liệu xây dựng và hạ tầng",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Tập đoàn Vàng bạc Đá quý DOJI",
+   "name_en": "DOJI Gold & Gems Group",
+   "kind": "private",
+   "sector": "vàng bạc, trang sức",
+   "hq_province": null,
+   "occupations": [
+    "retail_staff",
+    "sales",
+    "marketing",
+    "accountant"
+   ],
+   "note_vi": "Sản xuất và bán lẻ vàng bạc, trang sức",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Công ty CP Phúc Long Heritage",
+   "name_en": "Phuc Long Heritage",
+   "kind": "private",
+   "sector": "trà, cà phê, F&B",
+   "hq_province": null,
+   "occupations": [
+    "barista_waiter",
+    "retail_staff",
+    "marketing",
+    "accountant"
+   ],
+   "note_vi": "Chuỗi cửa hàng trà và cà phê",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Công ty CP Thành Thành Công - Biên Hòa (AgriS)",
+   "name_en": "AgriS (TTC Bien Hoa)",
+   "kind": "private",
+   "sector": "mía đường, nông nghiệp",
+   "hq_province": null,
+   "occupations": [
+    "agri_engineer",
+    "factory_worker",
+    "production_supervisor",
+    "sales",
+    "accountant"
+   ],
+   "note_vi": "Sản xuất đường và nông sản",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Tây Ninh"
+  },
+  {
+   "name": "Công ty CP GREENFEED Việt Nam",
+   "name_en": "GREENFEED Vietnam",
+   "kind": "private",
+   "sector": "thức ăn chăn nuôi, thực phẩm",
+   "hq_province": null,
+   "occupations": [
+    "agri_engineer",
+    "veterinarian",
+    "factory_worker",
+    "sales",
+    "logistics",
+    "accountant"
+   ],
+   "note_vi": "Thức ăn chăn nuôi và thực phẩm",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Tây Ninh"
+  },
+  {
+   "name": "Công ty TNHH Vĩnh Hiệp",
+   "name_en": "Vinh Hiep Co., Ltd",
+   "kind": "private",
+   "sector": "cà phê xuất khẩu",
+   "hq_province": null,
+   "occupations": [
+    "agri_engineer",
+    "factory_worker",
+    "logistics",
+    "accountant"
+   ],
+   "note_vi": "Chế biến và xuất khẩu cà phê",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Gia Lai"
+  },
+  {
+   "name": "Tập đoàn Thủy sản Việt Úc",
+   "name_en": "Viet-Uc Seafood",
+   "kind": "private",
+   "sector": "tôm giống, thủy sản",
+   "hq_province": null,
+   "occupations": [
+    "agri_engineer",
+    "researcher",
+    "factory_worker",
+    "logistics",
+    "accountant"
+   ],
+   "note_vi": "Tôm giống và nuôi trồng thủy sản",
+   "source_url": "https://24hmoney.vn/news/100-noi-lam-viec-tot-nhat-viet-nam-nam-2026-c2a2860081.html",
+   "hq_province_unsourced": null
+  },
+  {
+   "name": "Trường Đại học Văn Lang",
+   "name_en": "Van Lang University",
+   "kind": "private",
+   "sector": "giáo dục đại học",
+   "hq_province": null,
+   "occupations": [
+    "private_teacher",
+    "researcher",
+    "english_teacher",
+    "marketing",
+    "accountant"
+   ],
+   "note_vi": "Trường đại học tư thục",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Trường Đại học Fulbright Việt Nam",
+   "name_en": "Fulbright University Vietnam",
+   "kind": "private",
+   "sector": "giáo dục đại học",
+   "hq_province": null,
+   "occupations": [
+    "private_teacher",
+    "researcher",
+    "translator",
+    "marketing",
+    "accountant"
+   ],
+   "note_vi": "Trường đại học tư thục, không vì lợi nhuận",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Công ty TNHH Samsung Electronics Việt Nam Thái Nguyên",
+   "name_en": "Samsung Electronics Vietnam Thai Nguyen",
+   "kind": "fdi",
+   "sector": "điện tử",
+   "hq_province": "Thái Nguyên",
+   "occupations": [
+    "factory_worker",
+    "production_supervisor",
+    "electronics",
+    "automation",
+    "accountant",
+    "hr",
+    "logistics",
+    "translator"
+   ],
+   "note_vi": "Sản xuất điện thoại và thiết bị điện tử",
+   "source_url": "https://vietnamnet.vn/en/vietnam-s-500-largest-enterprises-announced-2576346.html",
+   "hq_province_unsourced": null
+  },
+  {
+   "name": "Công ty TNHH Fushan Technology (Việt Nam)",
+   "name_en": "Fushan Technology (Vietnam)",
+   "kind": "fdi",
+   "sector": "điện tử",
+   "hq_province": null,
+   "occupations": [
+    "factory_worker",
+    "production_supervisor",
+    "electronics",
+    "automation",
+    "accountant",
+    "hr",
+    "logistics",
+    "translator"
+   ],
+   "note_vi": "Sản xuất thiết bị điện tử, thuộc nhóm FIH (Foxconn)",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Bắc Ninh"
+  },
+  {
+   "name": "Công ty TNHH Wistron Infocomm (Việt Nam)",
+   "name_en": "Wistron InfoComm (Vietnam)",
+   "kind": "fdi",
+   "sector": "điện tử",
+   "hq_province": null,
+   "occupations": [
+    "factory_worker",
+    "production_supervisor",
+    "electronics",
+    "automation",
+    "accountant",
+    "hr",
+    "logistics",
+    "translator"
+   ],
+   "note_vi": "Sản xuất máy tính và thiết bị điện tử",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Ninh Bình"
+  },
+  {
+   "name": "Công ty TNHH LITEON Việt Nam",
+   "name_en": "LITEON Vietnam",
+   "kind": "fdi",
+   "sector": "linh kiện điện tử",
+   "hq_province": null,
+   "occupations": [
+    "factory_worker",
+    "production_supervisor",
+    "electronics",
+    "automation",
+    "accountant",
+    "hr",
+    "logistics"
+   ],
+   "note_vi": "Sản xuất linh kiện điện tử",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": null
+  },
+  {
+   "name": "Spartronics Việt Nam",
+   "name_en": "Spartronics Vietnam",
+   "kind": "fdi",
+   "sector": "lắp ráp điện tử",
+   "hq_province": null,
+   "occupations": [
+    "factory_worker",
+    "production_supervisor",
+    "electronics",
+    "automation",
+    "accountant",
+    "hr",
+    "logistics"
+   ],
+   "note_vi": "Gia công, lắp ráp điện tử",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Coherent",
+   "name_en": "Coherent",
+   "kind": "fdi",
+   "sector": "quang học, bán dẫn",
+   "hq_province": null,
+   "occupations": [
+    "semiconductor",
+    "electronics",
+    "factory_worker",
+    "production_supervisor",
+    "accountant"
+   ],
+   "note_vi": "Sản xuất linh kiện quang học và bán dẫn",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": null
+  },
+  {
+   "name": "Công ty TNHH Công nghệ Huawei Việt Nam",
+   "name_en": "Huawei Vietnam",
+   "kind": "fdi",
+   "sector": "thiết bị viễn thông",
+   "hq_province": null,
+   "occupations": [
+    "electronics",
+    "software",
+    "devops_security",
+    "sales",
+    "translator"
+   ],
+   "note_vi": "Thiết bị và giải pháp viễn thông",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "OPSWAT",
+   "name_en": "OPSWAT",
+   "kind": "fdi",
+   "sector": "an ninh mạng",
+   "hq_province": null,
+   "occupations": [
+    "software",
+    "devops_security",
+    "tester",
+    "it_project_manager"
+   ],
+   "note_vi": "Phát triển phần mềm an ninh mạng",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Công ty TNHH Pepperl+Fuchs (Việt Nam)",
+   "name_en": "Pepperl+Fuchs Vietnam",
+   "kind": "fdi",
+   "sector": "cảm biến công nghiệp",
+   "hq_province": null,
+   "occupations": [
+    "automation",
+    "electronics",
+    "factory_worker",
+    "production_supervisor"
+   ],
+   "note_vi": "Sản xuất cảm biến và thiết bị tự động hóa",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Công ty CP DRAEXLMAIER Automotive Việt Nam",
+   "name_en": "DRÄXLMAIER Automotive Vietnam",
+   "kind": "fdi",
+   "sector": "linh kiện ô tô",
+   "hq_province": null,
+   "occupations": [
+    "factory_worker",
+    "production_supervisor",
+    "mechanical",
+    "electrician",
+    "accountant",
+    "hr",
+    "logistics"
+   ],
+   "note_vi": "Sản xuất hệ thống dây điện ô tô",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Đồng Tháp"
+  },
+  {
+   "name": "Tập đoàn Quốc tế Crystal",
+   "name_en": "Crystal International Group",
+   "kind": "fdi",
+   "sector": "may mặc",
+   "hq_province": null,
+   "occupations": [
+    "garment_worker",
+    "production_supervisor",
+    "logistics",
+    "accountant",
+    "hr"
+   ],
+   "note_vi": "Gia công hàng may mặc xuất khẩu",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": null
+  },
+  {
+   "name": "Công ty TNHH New Apparel Far Eastern (Việt Nam)",
+   "name_en": "Far Eastern New Apparel (Vietnam)",
+   "kind": "fdi",
+   "sector": "may mặc",
+   "hq_province": null,
+   "occupations": [
+    "garment_worker",
+    "production_supervisor",
+    "logistics",
+    "accountant",
+    "hr"
+   ],
+   "note_vi": "Gia công hàng may mặc xuất khẩu",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Nestlé Việt Nam",
+   "name_en": "Nestlé Vietnam",
+   "kind": "fdi",
+   "sector": "thực phẩm, đồ uống",
+   "hq_province": null,
+   "occupations": [
+    "sales",
+    "marketing",
+    "production_supervisor",
+    "factory_worker",
+    "logistics",
+    "accountant",
+    "hr"
+   ],
+   "note_vi": "Sản xuất thực phẩm và đồ uống",
+   "source_url": "https://24hmoney.vn/news/100-noi-lam-viec-tot-nhat-viet-nam-nam-2026-c2a2860081.html",
+   "hq_province_unsourced": "Đồng Nai"
+  },
+  {
+   "name": "Unilever Việt Nam",
+   "name_en": "Unilever Vietnam",
+   "kind": "fdi",
+   "sector": "hàng tiêu dùng",
+   "hq_province": null,
+   "occupations": [
+    "sales",
+    "marketing",
+    "production_supervisor",
+    "factory_worker",
+    "logistics",
+    "accountant",
+    "hr"
+   ],
+   "note_vi": "Sản xuất hàng tiêu dùng",
+   "source_url": "https://24hmoney.vn/news/100-noi-lam-viec-tot-nhat-viet-nam-nam-2026-c2a2860081.html",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "L'Oréal Việt Nam",
+   "name_en": "L'Oréal Vietnam",
+   "kind": "fdi",
+   "sector": "mỹ phẩm",
+   "hq_province": null,
+   "occupations": [
+    "marketing",
+    "sales",
+    "retail_staff",
+    "ecommerce",
+    "accountant",
+    "hr"
+   ],
+   "note_vi": "Kinh doanh mỹ phẩm",
+   "source_url": "https://24hmoney.vn/news/100-noi-lam-viec-tot-nhat-viet-nam-nam-2026-c2a2860081.html",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Công ty TNHH Nước giải khát Coca-Cola Việt Nam",
+   "name_en": "Coca-Cola Beverages Vietnam",
+   "kind": "fdi",
+   "sector": "đồ uống",
+   "hq_province": null,
+   "occupations": [
+    "sales",
+    "marketing",
+    "production_supervisor",
+    "factory_worker",
+    "logistics",
+    "accountant",
+    "hr"
+   ],
+   "note_vi": "Sản xuất nước giải khát",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Công ty TNHH Nước giải khát Suntory PepsiCo Việt Nam",
+   "name_en": "Suntory PepsiCo Vietnam Beverage",
+   "kind": "fdi",
+   "sector": "đồ uống",
+   "hq_province": null,
+   "occupations": [
+    "sales",
+    "marketing",
+    "production_supervisor",
+    "factory_worker",
+    "logistics",
+    "accountant",
+    "hr"
+   ],
+   "note_vi": "Sản xuất nước giải khát",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Carlsberg Việt Nam",
+   "name_en": "Carlsberg Vietnam",
+   "kind": "fdi",
+   "sector": "bia",
+   "hq_province": null,
+   "occupations": [
+    "sales",
+    "marketing",
+    "production_supervisor",
+    "factory_worker",
+    "logistics",
+    "accountant",
+    "hr"
+   ],
+   "note_vi": "Sản xuất bia",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": null
+  },
+  {
+   "name": "Mondelez Kinh Đô Việt Nam",
+   "name_en": "Mondelez Kinh Do Vietnam",
+   "kind": "fdi",
+   "sector": "bánh kẹo",
+   "hq_province": null,
+   "occupations": [
+    "sales",
+    "marketing",
+    "production_supervisor",
+    "factory_worker",
+    "logistics",
+    "accountant",
+    "hr"
+   ],
+   "note_vi": "Sản xuất bánh kẹo",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Công ty TNHH Danone Việt Nam",
+   "name_en": "Danone Vietnam",
+   "kind": "fdi",
+   "sector": "dinh dưỡng, sữa",
+   "hq_province": null,
+   "occupations": [
+    "sales",
+    "marketing",
+    "logistics",
+    "accountant",
+    "hr"
+   ],
+   "note_vi": "Kinh doanh sản phẩm dinh dưỡng",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Reckitt - Mead Johnson Nutrition Việt Nam",
+   "name_en": "Reckitt - Mead Johnson Nutrition Vietnam",
+   "kind": "fdi",
+   "sector": "dinh dưỡng, chăm sóc sức khỏe",
+   "hq_province": null,
+   "occupations": [
+    "sales",
+    "marketing",
+    "logistics",
+    "accountant",
+    "hr"
+   ],
+   "note_vi": "Kinh doanh sản phẩm dinh dưỡng và chăm sóc sức khỏe",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Beiersdorf Việt Nam",
+   "name_en": "Beiersdorf Vietnam",
+   "kind": "fdi",
+   "sector": "mỹ phẩm",
+   "hq_province": null,
+   "occupations": [
+    "marketing",
+    "sales",
+    "ecommerce",
+    "accountant"
+   ],
+   "note_vi": "Kinh doanh sản phẩm chăm sóc da",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "De Heus Việt Nam",
+   "name_en": "De Heus Vietnam",
+   "kind": "fdi",
+   "sector": "thức ăn chăn nuôi",
+   "hq_province": null,
+   "occupations": [
+    "agri_engineer",
+    "veterinarian",
+    "factory_worker",
+    "sales",
+    "logistics"
+   ],
+   "note_vi": "Sản xuất thức ăn chăn nuôi",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Công ty TNHH Jollibee Việt Nam",
+   "name_en": "Jollibee Vietnam",
+   "kind": "fdi",
+   "sector": "nhà hàng",
+   "hq_province": null,
+   "occupations": [
+    "chef",
+    "barista_waiter",
+    "retail_staff",
+    "marketing",
+    "accountant"
+   ],
+   "note_vi": "Chuỗi nhà hàng thức ăn nhanh",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Công ty TNHH Watsons (Việt Nam)",
+   "name_en": "Watsons Vietnam",
+   "kind": "fdi",
+   "sector": "bán lẻ",
+   "hq_province": null,
+   "occupations": [
+    "retail_staff",
+    "pharmacist",
+    "ecommerce",
+    "marketing",
+    "accountant"
+   ],
+   "note_vi": "Chuỗi bán lẻ sản phẩm sức khỏe và làm đẹp",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "AstraZeneca Việt Nam",
+   "name_en": "AstraZeneca Vietnam",
+   "kind": "fdi",
+   "sector": "dược phẩm",
+   "hq_province": null,
+   "occupations": [
+    "pharmacist",
+    "sales",
+    "marketing",
+    "researcher"
+   ],
+   "note_vi": "Kinh doanh dược phẩm",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Công ty TNHH Sandoz Việt Nam",
+   "name_en": "Sandoz Vietnam",
+   "kind": "fdi",
+   "sector": "dược phẩm",
+   "hq_province": null,
+   "occupations": [
+    "pharmacist",
+    "sales",
+    "marketing"
+   ],
+   "note_vi": "Kinh doanh dược phẩm",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": null
+  },
+  {
+   "name": "Công ty TNHH B. Braun Việt Nam",
+   "name_en": "B. Braun Vietnam",
+   "kind": "fdi",
+   "sector": "thiết bị y tế",
+   "hq_province": null,
+   "occupations": [
+    "factory_worker",
+    "production_supervisor",
+    "pharmacist",
+    "sales",
+    "accountant"
+   ],
+   "note_vi": "Sản xuất thiết bị y tế và dịch truyền",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Công ty TNHH Terumo Việt Nam",
+   "name_en": "Terumo Vietnam",
+   "kind": "fdi",
+   "sector": "thiết bị y tế",
+   "hq_province": null,
+   "occupations": [
+    "factory_worker",
+    "production_supervisor",
+    "mechanical",
+    "accountant"
+   ],
+   "note_vi": "Sản xuất thiết bị y tế",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Công ty TNHH Bảo hiểm Nhân thọ AIA (Việt Nam)",
+   "name_en": "AIA Vietnam",
+   "kind": "fdi",
+   "sector": "bảo hiểm nhân thọ",
+   "hq_province": null,
+   "occupations": [
+    "insurance_advisor",
+    "financial_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Doanh nghiệp bảo hiểm nhân thọ",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Công ty TNHH Manulife (Việt Nam)",
+   "name_en": "Manulife Vietnam",
+   "kind": "fdi",
+   "sector": "bảo hiểm nhân thọ",
+   "hq_province": null,
+   "occupations": [
+    "insurance_advisor",
+    "financial_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Doanh nghiệp bảo hiểm nhân thọ",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Công ty TNHH Bảo hiểm Nhân thọ Chubb Việt Nam",
+   "name_en": "Chubb Life Vietnam",
+   "kind": "fdi",
+   "sector": "bảo hiểm nhân thọ",
+   "hq_province": null,
+   "occupations": [
+    "insurance_advisor",
+    "financial_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Doanh nghiệp bảo hiểm nhân thọ",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Hanwha Life Việt Nam",
+   "name_en": "Hanwha Life Vietnam",
+   "kind": "fdi",
+   "sector": "bảo hiểm nhân thọ",
+   "hq_province": null,
+   "occupations": [
+    "insurance_advisor",
+    "financial_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Doanh nghiệp bảo hiểm nhân thọ",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Công ty TNHH Bảo hiểm Nhân thọ FWD Việt Nam",
+   "name_en": "FWD Vietnam",
+   "kind": "fdi",
+   "sector": "bảo hiểm nhân thọ",
+   "hq_province": null,
+   "occupations": [
+    "insurance_advisor",
+    "financial_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Doanh nghiệp bảo hiểm nhân thọ",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Ngân hàng UOB Việt Nam",
+   "name_en": "UOB Vietnam",
+   "kind": "fdi",
+   "sector": "ngân hàng",
+   "hq_province": null,
+   "occupations": [
+    "bank_teller",
+    "credit_officer",
+    "financial_analyst",
+    "data_analyst",
+    "accountant",
+    "software",
+    "marketing",
+    "hr",
+    "lawyer"
+   ],
+   "note_vi": "Ngân hàng 100% vốn nước ngoài",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Ngân hàng Cathay United Bank - Chi nhánh TP. Hồ Chí Minh",
+   "name_en": "Cathay United Bank, Ho Chi Minh City Branch",
+   "kind": "fdi",
+   "sector": "ngân hàng",
+   "hq_province": "TP. Hồ Chí Minh",
+   "occupations": [
+    "credit_officer",
+    "financial_analyst",
+    "accountant",
+    "translator"
+   ],
+   "note_vi": "Chi nhánh ngân hàng nước ngoài",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": null
+  },
+  {
+   "name": "Công ty Cho thuê Tài chính TNHH MTV Quốc tế Chailease",
+   "name_en": "Chailease International Leasing",
+   "kind": "fdi",
+   "sector": "cho thuê tài chính",
+   "hq_province": null,
+   "occupations": [
+    "credit_officer",
+    "accountant",
+    "sales",
+    "translator"
+   ],
+   "note_vi": "Cho thuê tài chính",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Deloitte Việt Nam",
+   "name_en": "Deloitte Vietnam",
+   "kind": "fdi",
+   "sector": "kiểm toán, tư vấn",
+   "hq_province": null,
+   "occupations": [
+    "auditor",
+    "accountant",
+    "financial_analyst",
+    "lawyer",
+    "it_project_manager"
+   ],
+   "note_vi": "Kiểm toán, thuế và tư vấn",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "FedEx Việt Nam",
+   "name_en": "FedEx Vietnam",
+   "kind": "fdi",
+   "sector": "chuyển phát nhanh",
+   "hq_province": null,
+   "occupations": [
+    "logistics",
+    "delivery_driver",
+    "customer_service",
+    "sales"
+   ],
+   "note_vi": "Chuyển phát nhanh quốc tế",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": null
+  },
+  {
+   "name": "Tổ hợp Khu công nghiệp DEEP C",
+   "name_en": "DEEP C Industrial Zones",
+   "kind": "fdi",
+   "sector": "khu công nghiệp",
+   "hq_province": null,
+   "occupations": [
+    "civil_engineer",
+    "sales",
+    "logistics",
+    "lawyer",
+    "accountant"
+   ],
+   "note_vi": "Phát triển hạ tầng khu công nghiệp",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "Hải Phòng"
+  },
+  {
+   "name": "Concentrix Việt Nam",
+   "name_en": "Concentrix Vietnam",
+   "kind": "fdi",
+   "sector": "dịch vụ khách hàng thuê ngoài",
+   "hq_province": null,
+   "occupations": [
+    "customer_service",
+    "translator",
+    "it_support",
+    "hr"
+   ],
+   "note_vi": "Trung tâm dịch vụ khách hàng thuê ngoài",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Four Seasons Resort The Nam Hai, Hội An",
+   "name_en": "Four Seasons Resort The Nam Hai, Hoi An",
+   "kind": "fdi",
+   "sector": "khách sạn, nghỉ dưỡng",
+   "hq_province": "Đà Nẵng",
+   "occupations": [
+    "hotel_receptionist",
+    "chef",
+    "barista_waiter",
+    "cleaner",
+    "security_guard"
+   ],
+   "note_vi": "Khu nghỉ dưỡng ven biển",
+   "source_url": "https://tienphong.vn/hr-asia-vinh-danh-cac-doanh-nghiep-tot-nhat-de-lam-viec-tai-viet-nam-nam-2026-post1858809.tpo",
+   "hq_province_unsourced": null
+  },
+  {
+   "name": "Bệnh viện Bạch Mai",
+   "name_en": "Bach Mai Hospital",
+   "kind": "public_unit",
+   "sector": "bệnh viện công",
+   "hq_province": "Hà Nội",
+   "occupations": [
+    "doctor",
+    "nurse",
+    "pharmacist",
+    "medical_technician",
+    "physiotherapist",
+    "psychologist",
+    "accountant"
+   ],
+   "note_vi": "Bệnh viện đa khoa công lập",
+   "source_url": "https://baolaocai.vn/bo-y-te-de-xuat-sap-xep-lai-he-thong-benh-vien-chi-con-25-don-vi-truc-thuoc-post884276.html",
+   "hq_province_unsourced": null
+  },
+  {
+   "name": "Bệnh viện Hữu nghị Việt Đức",
+   "name_en": "Viet Duc University Hospital",
+   "kind": "public_unit",
+   "sector": "bệnh viện công",
+   "hq_province": null,
+   "occupations": [
+    "doctor",
+    "nurse",
+    "pharmacist",
+    "medical_technician",
+    "physiotherapist",
+    "psychologist",
+    "accountant"
+   ],
+   "note_vi": "Bệnh viện công lập chuyên ngoại khoa",
+   "source_url": "https://baolaocai.vn/bo-y-te-de-xuat-sap-xep-lai-he-thong-benh-vien-chi-con-25-don-vi-truc-thuoc-post884276.html",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Bệnh viện K",
+   "name_en": "Vietnam National Cancer Hospital",
+   "kind": "public_unit",
+   "sector": "bệnh viện công",
+   "hq_province": null,
+   "occupations": [
+    "doctor",
+    "nurse",
+    "pharmacist",
+    "medical_technician",
+    "physiotherapist",
+    "psychologist",
+    "accountant"
+   ],
+   "note_vi": "Bệnh viện công lập chuyên ung bướu",
+   "source_url": "https://baolaocai.vn/bo-y-te-de-xuat-sap-xep-lai-he-thong-benh-vien-chi-con-25-don-vi-truc-thuoc-post884276.html",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Bệnh viện Nhi Trung ương",
+   "name_en": "Vietnam National Children's Hospital",
+   "kind": "public_unit",
+   "sector": "bệnh viện công",
+   "hq_province": null,
+   "occupations": [
+    "doctor",
+    "nurse",
+    "pharmacist",
+    "medical_technician",
+    "physiotherapist",
+    "psychologist",
+    "accountant"
+   ],
+   "note_vi": "Bệnh viện công lập chuyên nhi khoa",
+   "source_url": "https://baolaocai.vn/bo-y-te-de-xuat-sap-xep-lai-he-thong-benh-vien-chi-con-25-don-vi-truc-thuoc-post884276.html",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Bệnh viện Phụ sản Trung ương",
+   "name_en": "National Hospital of Obstetrics and Gynecology",
+   "kind": "public_unit",
+   "sector": "bệnh viện công",
+   "hq_province": null,
+   "occupations": [
+    "doctor",
+    "nurse",
+    "pharmacist",
+    "medical_technician",
+    "physiotherapist",
+    "psychologist",
+    "accountant"
+   ],
+   "note_vi": "Bệnh viện công lập chuyên sản phụ khoa",
+   "source_url": "https://baolaocai.vn/bo-y-te-de-xuat-sap-xep-lai-he-thong-benh-vien-chi-con-25-don-vi-truc-thuoc-post884276.html",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Bệnh viện Chợ Rẫy",
+   "name_en": "Cho Ray Hospital",
+   "kind": "public_unit",
+   "sector": "bệnh viện công",
+   "hq_province": null,
+   "occupations": [
+    "doctor",
+    "nurse",
+    "pharmacist",
+    "medical_technician",
+    "physiotherapist",
+    "psychologist",
+    "accountant"
+   ],
+   "note_vi": "Bệnh viện đa khoa công lập",
+   "source_url": "https://baolaocai.vn/bo-y-te-de-xuat-sap-xep-lai-he-thong-benh-vien-chi-con-25-don-vi-truc-thuoc-post884276.html",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Bệnh viện Thống Nhất",
+   "name_en": "Thong Nhat Hospital",
+   "kind": "public_unit",
+   "sector": "bệnh viện công",
+   "hq_province": null,
+   "occupations": [
+    "doctor",
+    "nurse",
+    "pharmacist",
+    "medical_technician",
+    "physiotherapist",
+    "psychologist",
+    "accountant"
+   ],
+   "note_vi": "Bệnh viện đa khoa công lập",
+   "source_url": "https://baolaocai.vn/bo-y-te-de-xuat-sap-xep-lai-he-thong-benh-vien-chi-con-25-don-vi-truc-thuoc-post884276.html",
+   "hq_province_unsourced": "TP. Hồ Chí Minh"
+  },
+  {
+   "name": "Viện Vệ sinh dịch tễ Trung ương",
+   "name_en": "National Institute of Hygiene and Epidemiology",
+   "kind": "public_unit",
+   "sector": "y tế dự phòng, nghiên cứu",
+   "hq_province": null,
+   "occupations": [
+    "researcher",
+    "doctor",
+    "medical_technician"
+   ],
+   "note_vi": "Nghiên cứu và phòng chống dịch bệnh",
+   "source_url": "https://baolaocai.vn/bo-y-te-de-xuat-sap-xep-lai-he-thong-benh-vien-chi-con-25-don-vi-truc-thuoc-post884276.html",
+   "hq_province_unsourced": "Hà Nội"
+  },
+  {
+   "name": "Viện Pasteur TP. Hồ Chí Minh",
+   "name_en": "Pasteur Institute in Ho Chi Minh City",
+   "kind": "public_unit",
+   "sector": "y tế dự phòng, nghiên cứu",
+   "hq_province": "TP. Hồ Chí Minh",
+   "occupations": [
+    "researcher",
+    "doctor",
+    "medical_technician"
+   ],
+   "note_vi": "Nghiên cứu và phòng chống dịch bệnh",
+   "source_url": "https://baolaocai.vn/bo-y-te-de-xuat-sap-xep-lai-he-thong-benh-vien-chi-con-25-don-vi-truc-thuoc-post884276.html",
+   "hq_province_unsourced": null
+  },
+  {
+   "name": "Trường Đại học Y Hà Nội",
+   "name_en": "Hanoi Medical University",
+   "kind": "public_unit",
+   "sector": "đào tạo y dược",
+   "hq_province": "Hà Nội",
+   "occupations": [
+    "researcher",
+    "doctor",
+    "nurse",
+    "pharmacist"
+   ],
+   "note_vi": "Trường đại học công lập đào tạo khối ngành sức khỏe",
+   "source_url": "https://baolaocai.vn/bo-y-te-de-xuat-sap-xep-lai-he-thong-benh-vien-chi-con-25-don-vi-truc-thuoc-post884276.html",
+   "hq_province_unsourced": null
+  },
+  {
+   "name": "Trường Đại học Dược Hà Nội",
+   "name_en": "Hanoi University of Pharmacy",
+   "kind": "public_unit",
+   "sector": "đào tạo y dược",
+   "hq_province": "Hà Nội",
+   "occupations": [
+    "researcher",
+    "doctor",
+    "nurse",
+    "pharmacist"
+   ],
+   "note_vi": "Trường đại học công lập đào tạo khối ngành sức khỏe",
+   "source_url": "https://baolaocai.vn/bo-y-te-de-xuat-sap-xep-lai-he-thong-benh-vien-chi-con-25-don-vi-truc-thuoc-post884276.html",
+   "hq_province_unsourced": null
+  },
+  {
+   "name": "Đại học Y Dược TP. Hồ Chí Minh",
+   "name_en": "University of Medicine and Pharmacy at Ho Chi Minh City",
+   "kind": "public_unit",
+   "sector": "đào tạo y dược",
+   "hq_province": "TP. Hồ Chí Minh",
+   "occupations": [
+    "researcher",
+    "doctor",
+    "nurse",
+    "pharmacist"
+   ],
+   "note_vi": "Trường đại học công lập đào tạo khối ngành sức khỏe",
+   "source_url": "https://baolaocai.vn/bo-y-te-de-xuat-sap-xep-lai-he-thong-benh-vien-chi-con-25-don-vi-truc-thuoc-post884276.html",
+   "hq_province_unsourced": null
+  },
+  {
+   "name": "Trường Đại học Y Dược Cần Thơ",
+   "name_en": "Can Tho University of Medicine and Pharmacy",
+   "kind": "public_unit",
+   "sector": "đào tạo y dược",
+   "hq_province": "Cần Thơ",
+   "occupations": [
+    "researcher",
+    "doctor",
+    "nurse",
+    "pharmacist"
+   ],
+   "note_vi": "Trường đại học công lập đào tạo khối ngành sức khỏe",
+   "source_url": "https://baolaocai.vn/bo-y-te-de-xuat-sap-xep-lai-he-thong-benh-vien-chi-con-25-don-vi-truc-thuoc-post884276.html",
+   "hq_province_unsourced": null
+  },
+  {
+   "name": "Trường Đại học Điều dưỡng Nam Định",
+   "name_en": "Nam Dinh University of Nursing",
+   "kind": "public_unit",
+   "sector": "đào tạo y dược",
+   "hq_province": "Ninh Bình",
+   "occupations": [
+    "researcher",
+    "doctor",
+    "nurse",
+    "pharmacist"
+   ],
+   "note_vi": "Trường đại học công lập đào tạo khối ngành sức khỏe",
+   "source_url": "https://baolaocai.vn/bo-y-te-de-xuat-sap-xep-lai-he-thong-benh-vien-chi-con-25-don-vi-truc-thuoc-post884276.html",
+   "hq_province_unsourced": null
+  },
+  {
+   "name": "Trường Đại học Y Dược Hải Phòng",
+   "name_en": "Hai Phong University of Medicine and Pharmacy",
+   "kind": "public_unit",
+   "sector": "đào tạo y dược",
+   "hq_province": "Hải Phòng",
+   "occupations": [
+    "researcher",
+    "doctor",
+    "nurse",
+    "pharmacist"
+   ],
+   "note_vi": "Trường đại học công lập đào tạo khối ngành sức khỏe",
+   "source_url": "https://baolaocai.vn/bo-y-te-de-xuat-sap-xep-lai-he-thong-benh-vien-chi-con-25-don-vi-truc-thuoc-post884276.html",
+   "hq_province_unsourced": null
+  }
+ ],
+ "macro": {
+  "average_monthly_income_vnd": {
+   "note": "All workers unless stated. By sex and area for Q3 as quoted by 24hmoney; the 9-month and wage-worker figures are from the press release itself.",
+   "q3_2026": {
+    "all": 9200000,
+    "yoy_pct": 9.9,
+    "male": 10300000,
+    "female": 7900000,
+    "urban": 10900000,
+    "rural": 8000000,
+    "by_sector": {
+     "agriculture_forestry_fishery": 5400000,
+     "industry_construction": 9900000,
+     "services": 10900000
+    },
+    "source_urls": [
+     "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/",
+     "https://24hmoney.vn/news/thu-nhap-lao-dong-dich-vu-xay-dung-tang-nong-nghiep-giam-c2a2840992.html"
+    ]
+   },
+   "nine_months_2026": {
+    "all": 9100000,
+    "yoy_pct": 9.1,
+    "male": 10200000,
+    "female": 7800000,
+    "urban": 10700000,
+    "rural": 8000000,
+    "source_urls": [
+     "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/"
+    ]
+   },
+   "wage_workers_nine_months_2026": {
+    "all": 10100000,
+    "yoy_pct": 7.9,
+    "male": 10600000,
+    "female": 9600000,
+    "urban": 11200000,
+    "rural": 9200000,
+    "source_urls": [
+     "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/"
+    ]
+   },
+   "by_region": null,
+   "by_economic_activity": null
+  },
+  "average_wage_2026_by_enterprise_type_vnd": {
+   "all": 10850000,
+   "all_2025": 9690000,
+   "yoy_pct": 12,
+   "state_owned_100pct": 14330000,
+   "private_domestic": 9750000,
+   "fdi": 11390000,
+   "coverage": "63,705 enterprises and 5.8 million workers in 33 provinces; preliminary, as of 01/12/2026",
+   "source_url": "https://thitruongtaichinhtiente.vn/luong-binh-quan-nam-2026-dat-10-85-trieu-dong-thang-thuong-tet-nguyen-dan-tang-4-87566.html"
+  },
+  "tet_bonus_vnd": {
+   "tet_nguyen_dan_2027": {
+    "all": 8910000,
+    "yoy_pct": 4,
+    "state_owned_100pct": 9370000,
+    "private_domestic": 8090000,
+    "fdi": 9360000,
+    "highest_single": 1843000000
+   },
+   "tet_nguyen_dan_2026": {
+    "all": 8530000
+   },
+   "tet_duong_lich_2027": {
+    "all": 1390000,
+    "yoy_pct": 21,
+    "state_owned_100pct": 2690000,
+    "private_domestic": 1290000,
+    "fdi": 1360000
+   },
+   "tet_duong_lich_2026": {
+    "all": 1150000
+   },
+   "caveat": "Plans reported by 01/12/2026; many firms had not reported yet.",
+   "source_url": "https://thitruongtaichinhtiente.vn/luong-binh-quan-nam-2026-dat-10-85-trieu-dong-thang-thuong-tet-nguyen-dan-tang-4-87566.html"
+  },
+  "unemployment_pct": {
+   "q3_2026": {
+    "working_age": 2.22,
+    "urban": 2.72,
+    "rural": null,
+    "youth_15_24": 9.07,
+    "youth_urban": 12.49,
+    "youth_rural": 7.12
+   },
+   "nine_months_2026": {
+    "working_age": 2.22,
+    "urban": 2.55,
+    "rural": 1.99,
+    "youth_15_24": 8.87,
+    "youth_urban": 10.97,
+    "youth_rural": 7.68
+   },
+   "source_url": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/"
+  },
+  "underemployment_pct": {
+   "q3_2026": 1.31,
+   "nine_months_2026": 1.53,
+   "source_url": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/"
+  },
+  "informal_employment_pct": {
+   "q3_2026": 60.6,
+   "q3_2026_by_sector": {
+    "agriculture_forestry_fishery": 98.7,
+    "industry_construction": 41.9,
+    "services": 52.7
+   },
+   "nine_months_2026": 61.5,
+   "source_url": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/"
+  },
+  "neet_15_24_pct_q3_2026": {
+   "value": 11.2,
+   "people": 1600000,
+   "source_url": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/"
+  },
+  "employed_people_q3_2026": {
+   "total": 53000000,
+   "agriculture_forestry_fishery": 13300000,
+   "industry_construction": 18000000,
+   "services": 21700000,
+   "source_url": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/"
+  },
+  "workers_with_qualification_pct_q3_2026": {
+   "value": 30.4,
+   "source_url": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/"
+  },
+  "pay_policy": {
+   "regional_minimum_wage_rise_pct_from_2026_01_01": 7.2,
+   "regional_minimum_wage_rise_pct_from_2027_01_01": 7.8,
+   "public_base_salary_vnd_before_2026_07_01": 2340000,
+   "public_base_salary_vnd_from_2026_07_01": 2530000,
+   "source_url": "https://vnexpress.net/thu-nhap-binh-quan-lao-dong-nam-2026-dat-9-1-trieu-dong-thang-5158337.html"
+  },
+  "factory_workers": {
+   "actual_income_with_overtime_vnd": null,
+   "posted_range_vnd": [
+    8000000,
+    12000000
+   ],
+   "posted_average_vnd": 10300000,
+   "source_url": "https://jobsgo.vn/luong-nganh-lao-dong-pho-thong.html",
+   "note": "Posted pay only. No survey of real income including overtime was found."
+  },
+  "ride_hailing_drivers": {
+   "actual_income_vnd": null,
+   "posted_range_vnd": [
+    9000000,
+    14000000
+   ],
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html",
+   "note": "Range is for hired drivers and couriers. No survey of app-driver earnings was found."
+  },
+  "interns": {
+   "posted_range_vnd": [
+    2000000,
+    5000000
+   ],
+   "source_url": "https://jobsgo.vn/tra-cuu-luong.html"
+  },
+  "sources": {
+   "joboko26": {
+    "name": "JobOKO salary and recruitment report, as reported by VietNamNet on 22/12/2026",
+    "url": "https://vietnamnet.vn/chi-tiet-muc-luong-cua-cac-nganh-nghe-hot-nhat-nam-2026-2587189.html",
+    "year": 2026,
+    "gross_or_net": "not stated",
+    "measure": "median of the lowest and highest pay in job postings, by <1, 1-3, 3-5 and >5 years"
+   },
+   "joboko25": {
+    "name": "JobOKO Báo cáo lương 2025 (581,660 postings, first 10 months of 2025)",
+    "url": "https://kinhdoanhviet.vn/content/uploads/files/2025/12/kdv_64a50922c500a5e4b048b1cb9ab357ed.pdf",
+    "year": 2025,
+    "gross_or_net": "not stated",
+    "measure": "median of the lowest and highest pay in job postings, by <1, 1-3, >3 years, team lead, manager"
+   },
+   "itviec26": {
+    "name": "ITviec IT salary report 2026-2027 (pay answers from 2,594 IT professionals)",
+    "url": "https://itviec.com/blog/bao-cao-luong-it",
+    "year": 2026,
+    "gross_or_net": "gross",
+    "measure": "median only, by <1, 1-2, 3-4, 5-8 and >8 years"
+   },
+   "adecco26": {
+    "name": "Adecco Vietnam Salary Guide 2026",
+    "url": "https://www.adecco.com/-/jssmedia/project/adecco/adeccovn/pdf/adecco-vietnam-salary-guide-2026.pdf",
+    "year": 2026,
+    "gross_or_net": "gross base salary",
+    "measure": "min-max for 1-5 and 5+ years, TP.HCM and Hà Nội; clearly above job-board medians"
+   },
+   "jobsgo26": {
+    "name": "JobsGO salary lookup 2026",
+    "url": "https://jobsgo.vn/tra-cuu-luong.html",
+    "year": 2026,
+    "gross_or_net": "not stated",
+    "measure": "common posted range over the last 12 months plus user-supplied pay, all experience levels together; method not explained"
+   },
+   "jobsgo26_trades": {
+    "name": "JobsGO, group Thợ Nghề 2026 (158 samples)",
+    "url": "https://jobsgo.vn/luong-nganh-tho-nghe.html",
+    "year": 2026,
+    "gross_or_net": "not stated",
+    "measure": "low-high by <1 and 1-3 years, whole group"
+   },
+   "jobsgo26_labour": {
+    "name": "JobsGO, group Lao Động Phổ Thông Khác 2026 (633 samples)",
+    "url": "https://jobsgo.vn/luong-nganh-lao-dong-pho-thong-khac.html",
+    "year": 2026,
+    "gross_or_net": "not stated",
+    "measure": "low-high by <1 and 1-3 years, whole group"
+   },
+   "jobsgo26_aviation": {
+    "name": "JobsGO, group Hàng Không 2026 (11 samples only)",
+    "url": "https://jobsgo.vn/luong-nganh-hang-khong.html",
+    "year": 2026,
+    "gross_or_net": "not stated",
+    "measure": "group range only, no job rows"
+   },
+   "jobsgo26_blue_collar": {
+    "name": "JobsGO, Lao Động Phổ Thông overview 2026",
+    "url": "https://jobsgo.vn/luong-nganh-lao-dong-pho-thong.html",
+    "year": 2026,
+    "gross_or_net": "not stated",
+    "measure": "range and average per group"
+   },
+   "nso_q3_2026": {
+    "name": "Cục Thống kê, press release on labour and employment, Q3 and 9 months of 2026",
+    "url": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/",
+    "year": 2026
+   },
+   "24hmoney_q3_2026": {
+    "name": "24hmoney 06/10/2026, quoting Cục Thống kê",
+    "url": "https://24hmoney.vn/news/thu-nhap-lao-dong-dich-vu-xay-dung-tang-nong-nghiep-giam-c2a2840992.html",
+    "year": 2026
+   },
+   "moha_dec_2026": {
+    "name": "Thị trường Tài chính Tiền tệ 07/12/2026, quoting Bộ Nội vụ (preliminary, as of 01/12/2026)",
+    "url": "https://thitruongtaichinhtiente.vn/luong-binh-quan-nam-2026-dat-10-85-trieu-dong-thang-thuong-tet-nguyen-dan-tang-4-87566.html",
+    "year": 2026
+   },
+   "vnexpress_dec_2026": {
+    "name": "VnExpress 21/12/2026, quoting Bộ Nội vụ",
+    "url": "https://vnexpress.net/thu-nhap-binh-quan-lao-dong-nam-2026-dat-9-1-trieu-dong-thang-5158337.html",
+    "year": 2026
+   }
+  },
+  "method": {
+   "extra_keys": "Added to the requested schema. Occupations: all_levels_vnd, basis, gross_stated, band_sources (keys of macro.sources), avg_income_vnd. Employers: hq_province_unsourced, state_share_pct.",
+   "bands": "JobOKO 2026: <1 = fresher, 1-3 = junior, 3-5 = middle, >5 = senior. JobOKO 2025: >3 = middle, team lead = senior, manager = manager. ITviec: 1-2 = junior, 3-4 = middle, 5-8 = senior. Adecco: 1-5 = junior and middle, 5+ = senior.",
+   "all_levels_vnd": "Common posted range with experience levels mixed. Where the five bands are null, this is all that was found.",
+   "basis": "job = the source row is that job or its own field; group = a wider set of jobs used as a stand-in.",
+   "market_gap": "JobOKO and JobsGO describe ordinary job postings; Adecco's ranges sit well above them, so manager bands taken from Adecco can jump.",
+   "joboko25_chart": "JobOKO 2025 prints four top-pay figures per field without level labels. For banking and auditing they equal the 1-3 years, >3 years, team-lead and manager maxima in its Table 1, so the same order was assumed for IT, marketing, mechatronics and sales. This is a reading, not a printed label.",
+   "own_coding": "min_education, fields, employer kind, sector, occupations and note_vi were assigned by the compiler unless the cited page states them; state_share_pct comes from Decision 2054/QĐ-TTg of 27/10/2026.",
+   "employer_sources": "source_url shows that the organisation is named on that page. Most pages do not give its head office. hq_province is filled only when the page or the organisation's own name gives the place, using the province name after the July 2025 merger."
+  }
+ },
+ "unresolved": [
+  {
+   "topic": "No pay range at all",
+   "items": [
+    "domestic_worker",
+    "psychologist",
+    "flight_attendant",
+    "pilot",
+    "farmer",
+    "fisher"
+   ],
+   "detail": "Bands and all_levels_vnd are null. Farmers and fishers have only the sector's average income."
+  },
+  {
+   "topic": "No split by experience",
+   "items": [
+    "data_analyst",
+    "auto_technician",
+    "factory_worker",
+    "garment_worker",
+    "cleaner",
+    "security_guard",
+    "warehouse_staff",
+    "insurance_advisor",
+    "customer_service",
+    "retail_staff",
+    "real_estate_broker",
+    "journalist",
+    "graphic_designer",
+    "content_creator",
+    "translator",
+    "researcher",
+    "doctor",
+    "dentist",
+    "nurse",
+    "pharmacist",
+    "medical_technician",
+    "physiotherapist",
+    "veterinarian",
+    "hotel_receptionist",
+    "tour_guide",
+    "chef",
+    "barista_waiter",
+    "hairdresser",
+    "delivery_driver",
+    "truck_driver",
+    "seafarer",
+    "agri_engineer"
+   ],
+   "detail": "Five bands null; only all_levels_vnd found."
+  },
+  {
+   "topic": "Some bands missing",
+   "items": [
+    "ai_data",
+    "tester",
+    "it_support",
+    "devops_security",
+    "it_project_manager",
+    "ui_ux_designer",
+    "electronics",
+    "semiconductor",
+    "architect",
+    "welder",
+    "electrician",
+    "construction_worker",
+    "general_labourer",
+    "securities_broker",
+    "ecommerce",
+    "private_teacher",
+    "english_teacher"
+   ],
+   "detail": "Null bands had no source."
+  },
+  {
+   "topic": "Group figure used as a stand-in",
+   "items": [
+    "data_analyst",
+    "electronics",
+    "garment_worker",
+    "welder",
+    "electrician",
+    "construction_worker",
+    "bank_teller",
+    "credit_officer",
+    "securities_broker",
+    "journalist",
+    "private_teacher",
+    "english_teacher",
+    "tour_guide",
+    "chef",
+    "barista_waiter",
+    "hairdresser",
+    "delivery_driver",
+    "truck_driver",
+    "seafarer",
+    "farmer",
+    "fisher"
+   ],
+   "detail": "The source covers a wider field than the job."
+  },
+  {
+   "topic": "Gross or net not stated",
+   "items": [
+    "software",
+    "ai_data",
+    "data_analyst",
+    "tester",
+    "it_support",
+    "devops_security",
+    "it_project_manager",
+    "ui_ux_designer",
+    "electronics",
+    "mechanical",
+    "automation",
+    "civil_engineer",
+    "architect",
+    "production_supervisor",
+    "auto_technician",
+    "factory_worker",
+    "garment_worker",
+    "welder",
+    "electrician",
+    "construction_worker",
+    "general_labourer",
+    "cleaner",
+    "security_guard",
+    "warehouse_staff",
+    "accountant",
+    "auditor",
+    "bank_teller",
+    "credit_officer",
+    "financial_analyst",
+    "securities_broker",
+    "insurance_advisor",
+    "marketing",
+    "sales",
+    "ecommerce",
+    "hr",
+    "logistics",
+    "lawyer",
+    "customer_service",
+    "retail_staff",
+    "real_estate_broker",
+    "journalist",
+    "graphic_designer",
+    "content_creator",
+    "translator",
+    "private_teacher",
+    "english_teacher",
+    "researcher",
+    "doctor",
+    "dentist",
+    "nurse",
+    "pharmacist",
+    "medical_technician",
+    "physiotherapist",
+    "veterinarian",
+    "hotel_receptionist",
+    "tour_guide",
+    "chef",
+    "barista_waiter",
+    "hairdresser",
+    "delivery_driver",
+    "truck_driver",
+    "seafarer",
+    "agri_engineer"
+   ],
+   "detail": "JobOKO and JobsGO do not say whether pay is gross. Only ITviec and Adecco state gross."
+  },
+  {
+   "topic": "Specific pay not found",
+   "items": [
+    "Big4 auditors",
+    "international-school teachers",
+    "app-driver earnings",
+    "factory-worker income including overtime",
+    "pilots",
+    "flight attendants"
+   ],
+   "detail": "No page read gives these."
+  },
+  {
+   "topic": "Income by region and by economic activity",
+   "items": [
+    "macro.average_monthly_income_vnd.by_region",
+    "macro.average_monthly_income_vnd.by_economic_activity"
+   ],
+   "detail": "The Q3/2026 press release page and the news reports read do not give them."
+  },
+  {
+   "topic": "Head office not on the cited page",
+   "items": [
+    "Tập đoàn Công nghiệp - Năng lượng Quốc gia Việt Nam (Petrovietnam)",
+    "Tập đoàn Điện lực Việt Nam (EVN)",
+    "Tập đoàn Công nghiệp Than - Khoáng sản Việt Nam (TKV)",
+    "Tập đoàn Bưu chính Viễn thông Việt Nam (VNPT)",
+    "Tập đoàn Công nghiệp - Viễn thông Quân đội (Viettel)",
+    "Tập đoàn Hóa chất Việt Nam (Vinachem)",
+    "Tập đoàn Đường sắt Quốc gia Việt Nam (VNR)",
+    "Tổng công ty Đầu tư và Kinh doanh vốn nhà nước (SCIC)",
+    "Tổng công ty Đầu tư phát triển đường cao tốc Việt Nam (VEC)",
+    "Tổng công ty Lương thực miền Bắc (Vinafood 1)",
+    "Tổng công ty Lương thực miền Nam (Vinafood 2)",
+    "Tổng công ty Lâm nghiệp Việt Nam (Vinafor)",
+    "Tập đoàn Công nghiệp Cao su Việt Nam (VRG)",
+    "Tổng công ty Cảng hàng không Việt Nam (ACV)",
+    "Tổng công ty Hàng hải Việt Nam (VIMC)",
+    "Tập đoàn Xăng dầu Việt Nam (Petrolimex)",
+    "Tập đoàn Bảo Việt",
+    "Tổng công ty Bảo Việt Nhân thọ",
+    "Tổng công ty Hàng không Việt Nam (Vietnam Airlines)",
+    "Tổng công ty Tân Cảng Sài Gòn",
+    "Ngân hàng Nông nghiệp và Phát triển Nông thôn Việt Nam (Agribank)",
+    "Ngân hàng TMCP Ngoại thương Việt Nam (Vietcombank)",
+    "Ngân hàng TMCP Đầu tư và Phát triển Việt Nam (BIDV)",
+    "Ngân hàng TMCP Công Thương Việt Nam (VietinBank)",
+    "Tập đoàn Vingroup",
+    "Hệ thống Y tế Vinmec",
+    "Tập đoàn Hòa Phát",
+    "Công ty CP Đầu tư Thế Giới Di Động",
+    "Tập đoàn Masan",
+    "FPT",
+    "Công ty CP Hàng không Vietjet",
+    "Ngân hàng TMCP Việt Nam Thịnh Vượng (VPBank)",
+    "Ngân hàng TMCP Kỹ Thương Việt Nam (Techcombank)",
+    "Ngân hàng TMCP Phát triển TP. Hồ Chí Minh (HDBank)",
+    "Ngân hàng TMCP Á Châu (ACB)",
+    "Ngân hàng TMCP An Bình (ABBANK)",
+    "Ngân hàng TMCP Bắc Á (BAC A BANK)",
+    "Ngân hàng TMCP Lộc Phát Việt Nam (LPBank)",
+    "Ngân hàng TMCP Nam Á (Nam A Bank)",
+    "Ngân hàng TMCP Quốc Dân (NCB)",
+    "Ngân hàng TMCP Sài Gòn Tài Lộc",
+    "Ngân hàng số Vikki",
+    "Công ty Tài chính TNHH HD SAISON",
+    "Công ty CP Chứng khoán Rồng Việt",
+    "Công ty CP Chứng khoán Sài Gòn - Hà Nội (SHS)",
+    "CMC Telecom",
+    "Công ty CP Tập đoàn Công nghệ G-Group",
+    "Tập đoàn YeaH1",
+    "Green SM",
+    "Công ty CP Xây dựng Coteccons",
+    "Tập đoàn Xây dựng Delta",
+    "Công ty CP Địa ốc Phú Long",
+    "Công ty CP Bất động sản Sơn Kim",
+    "Công ty CP Tập đoàn Sunshine",
+    "Công ty CP Tập đoàn GELEX",
+    "Tập đoàn Vàng bạc Đá quý DOJI",
+    "Công ty CP Phúc Long Heritage",
+    "Công ty CP Thành Thành Công - Biên Hòa (AgriS)",
+    "Công ty CP GREENFEED Việt Nam",
+    "Công ty TNHH Vĩnh Hiệp",
+    "Tập đoàn Thủy sản Việt Úc",
+    "Trường Đại học Văn Lang",
+    "Trường Đại học Fulbright Việt Nam",
+    "Công ty TNHH Fushan Technology (Việt Nam)",
+    "Công ty TNHH Wistron Infocomm (Việt Nam)",
+    "Công ty TNHH LITEON Việt Nam",
+    "Spartronics Việt Nam",
+    "Coherent",
+    "Công ty TNHH Công nghệ Huawei Việt Nam",
+    "OPSWAT",
+    "Công ty TNHH Pepperl+Fuchs (Việt Nam)",
+    "Công ty CP DRAEXLMAIER Automotive Việt Nam",
+    "Tập đoàn Quốc tế Crystal",
+    "Công ty TNHH New Apparel Far Eastern (Việt Nam)",
+    "Nestlé Việt Nam",
+    "Unilever Việt Nam",
+    "L'Oréal Việt Nam",
+    "Công ty TNHH Nước giải khát Coca-Cola Việt Nam",
+    "Công ty TNHH Nước giải khát Suntory PepsiCo Việt Nam",
+    "Carlsberg Việt Nam",
+    "Mondelez Kinh Đô Việt Nam",
+    "Công ty TNHH Danone Việt Nam",
+    "Reckitt - Mead Johnson Nutrition Việt Nam",
+    "Beiersdorf Việt Nam",
+    "De Heus Việt Nam",
+    "Công ty TNHH Jollibee Việt Nam",
+    "Công ty TNHH Watsons (Việt Nam)",
+    "AstraZeneca Việt Nam",
+    "Công ty TNHH Sandoz Việt Nam",
+    "Công ty TNHH B. Braun Việt Nam",
+    "Công ty TNHH Terumo Việt Nam",
+    "Công ty TNHH Bảo hiểm Nhân thọ AIA (Việt Nam)",
+    "Công ty TNHH Manulife (Việt Nam)",
+    "Công ty TNHH Bảo hiểm Nhân thọ Chubb Việt Nam",
+    "Hanwha Life Việt Nam",
+    "Công ty TNHH Bảo hiểm Nhân thọ FWD Việt Nam",
+    "Ngân hàng UOB Việt Nam",
+    "Công ty Cho thuê Tài chính TNHH MTV Quốc tế Chailease",
+    "Deloitte Việt Nam",
+    "FedEx Việt Nam",
+    "Tổ hợp Khu công nghiệp DEEP C",
+    "Concentrix Việt Nam",
+    "Bệnh viện Hữu nghị Việt Đức",
+    "Bệnh viện K",
+    "Bệnh viện Nhi Trung ương",
+    "Bệnh viện Phụ sản Trung ương",
+    "Bệnh viện Chợ Rẫy",
+    "Bệnh viện Thống Nhất",
+    "Viện Vệ sinh dịch tễ Trung ương"
+   ],
+   "detail": "hq_province is null. hq_province_unsourced holds a value from general knowledge where confident; check it before use."
+  },
+  {
+   "topic": "Vietnam Airlines",
+   "items": [
+    "Tổng công ty Hàng không Việt Nam (Vietnam Airlines)"
+   ],
+   "detail": "Decision 2054 lists a 39.29% State share, planned to reach 86.42% by 2030. Other State-held shares were not confirmed, so the 'over 50%' test is unverified."
+  },
+  {
+   "topic": "State share not confirmed",
+   "items": [
+    "Tập đoàn Công nghiệp - Viễn thông Quân đội (Viettel)",
+    "Tổng công ty Tân Cảng Sài Gòn",
+    "Tổng công ty Bảo Việt Nhân thọ"
+   ],
+   "detail": "Not listed with a percentage in Decision 2054. Viettel is listed as a state group in the page on Decree 366/2025."
+  },
+  {
+   "topic": "Possible renaming",
+   "items": [
+    "Ngân hàng TMCP Sài Gòn Tài Lộc"
+   ],
+   "detail": "Name as printed in a 2026 list. Probably the renamed Sacombank; not confirmed on any page read."
+  },
+  {
+   "topic": "Hospital reorganisation",
+   "items": [
+    "Bệnh viện Bạch Mai",
+    "Bệnh viện Hữu nghị Việt Đức",
+    "Bệnh viện K",
+    "Bệnh viện Nhi Trung ương",
+    "Bệnh viện Phụ sản Trung ương",
+    "Bệnh viện Chợ Rẫy",
+    "Bệnh viện Thống Nhất",
+    "Viện Vệ sinh dịch tễ Trung ương",
+    "Viện Pasteur TP. Hồ Chí Minh",
+    "Trường Đại học Y Hà Nội",
+    "Trường Đại học Dược Hà Nội",
+    "Đại học Y Dược TP. Hồ Chí Minh",
+    "Trường Đại học Y Dược Cần Thơ",
+    "Trường Đại học Điều dưỡng Nam Định",
+    "Trường Đại học Y Dược Hải Phòng"
+   ],
+   "detail": "Source is an October 2025 proposal by the Ministry of Health that keeps these units; the final decision was not checked."
+  },
+  {
+   "topic": "Named in the brief but left out: no page read names them",
+   "items": [
+    "MobiFone",
+    "Vietnam Post",
+    "LG",
+    "Intel",
+    "Canon",
+    "Toyota",
+    "Honda",
+    "Bosch",
+    "HSBC",
+    "Standard Chartered",
+    "Grab",
+    "Shopee",
+    "AEON",
+    "Pouyuen",
+    "KPMG",
+    "EY",
+    "PwC",
+    "VNG",
+    "MoMo",
+    "Vinamilk",
+    "MB",
+    "TPBank",
+    "SSI",
+    "THACO",
+    "Hòa Bình",
+    "KMS",
+    "NashTech",
+    "Tiki",
+    "PNJ",
+    "TH",
+    "Trung Nguyên",
+    "Highlands",
+    "Biti's",
+    "Rạng Đông",
+    "Traphaco",
+    "DHG",
+    "Tâm Anh",
+    "Hoàn Mỹ",
+    "Bệnh viện Trung ương Huế",
+    "VTV",
+    "VOV",
+    "TTXVN",
+    "Viện Hàn lâm Khoa học và Công nghệ Việt Nam"
+   ],
+   "detail": "Unsourced caution: NashTech, DHG, Highlands and Hoàn Mỹ may be foreign-controlled, so check 'kind' before labelling them private."
+  }
+ ]
+}

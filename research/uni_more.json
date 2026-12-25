@@ -1,0 +1,2032 @@
+{
+ "universities": [
+  {
+   "id": "QSQ",
+   "name_vi": "Trường Đại học Quốc tế, Đại học Quốc gia Thành phố Hồ Chí Minh",
+   "name_en": "International University, VNU-HCM",
+   "short": "HCMIU",
+   "type": "public",
+   "province": "TP. Hồ Chí Minh",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-quoc-te-dhqg-tphcm-QSQ.html",
+   "cutoff_note": "Method: combined admission score. Scale 100 is inferred from the score range; the page states none.",
+   "tuition_source": null,
+   "tuition_note": "",
+   "school_tuition_vnd_per_year": null,
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Ngôn ngữ Anh",
+     "name_en": "English Language",
+     "field": "language",
+     "combos": [
+      "D09",
+      "D10",
+      "D01",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 73,
+     "scale": 100,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Logistics và Quản lý chuỗi cung ứng",
+     "name_en": "Logistics and Supply Chain",
+     "field": "logistics",
+     "combos": [
+      "A00",
+      "A01",
+      "B00",
+      "D07",
+      "B08",
+      "D01"
+     ],
+     "cutoff2026": 72,
+     "scale": 100,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Kỹ thuật y sinh",
+     "name_en": "Biomedical Engineering",
+     "field": "engineering",
+     "combos": [
+      "A00",
+      "A01",
+      "B00",
+      "D07",
+      "B08",
+      "D01"
+     ],
+     "cutoff2026": 68,
+     "scale": 100,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Khoa học máy tính",
+     "name_en": "Computer Science",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "X26",
+      "X06",
+      "X10"
+     ],
+     "cutoff2026": 65,
+     "scale": 100,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Công nghệ thông tin",
+     "name_en": "Information Technology",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "X26",
+      "X06",
+      "X10"
+     ],
+     "cutoff2026": 62,
+     "scale": 100,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Quản trị kinh doanh",
+     "name_en": "Business Administration",
+     "field": "business",
+     "combos": [
+      "A01",
+      "D07",
+      "D09",
+      "D10",
+      "X25",
+      "D01"
+     ],
+     "cutoff2026": 53,
+     "scale": 100,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Công nghệ thực phẩm",
+     "name_en": "Food Technology",
+     "field": "engineering",
+     "combos": [
+      "A00",
+      "B00",
+      "D07",
+      "B08",
+      "C08",
+      "D12",
+      "D13"
+     ],
+     "cutoff2026": 52,
+     "scale": 100,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Kỹ thuật xây dựng",
+     "name_en": "Civil Engineering",
+     "field": "construction",
+     "combos": [
+      "A00",
+      "A01",
+      "B00",
+      "D07",
+      "B08",
+      "D01"
+     ],
+     "cutoff2026": 50,
+     "scale": 100,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "NHS",
+   "name_vi": "Trường Đại học Ngân hàng Thành phố Hồ Chí Minh",
+   "name_en": "Ho Chi Minh University of Banking",
+   "short": "HUB",
+   "type": "public",
+   "province": "TP. Hồ Chí Minh",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-ngan-hang-tphcm-NHS.html",
+   "cutoff_note": "Method: THPT exam. Scale 30 is inferred from the score range; the page states none.",
+   "tuition_source": "https://vietbao.vn/cap-nhat-hoc-phi-nam-hoc-2026-2027-cua-hon-120-truong-dai-hoc-598742.html",
+   "tuition_note": "Projected 2026-2027 school-wide range from the Việt Báo table. 25.5 million standard, 59 million dual degree.",
+   "school_tuition_vnd_per_year": [
+    25500000,
+    59000000
+   ],
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Kinh doanh quốc tế",
+     "name_en": "International Business",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "C02",
+      "D01",
+      "D07",
+      "X02",
+      "X26"
+     ],
+     "cutoff2026": 24.53,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Kiểm toán",
+     "name_en": "Auditing",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "C02",
+      "D01",
+      "D07",
+      "X02",
+      "X26"
+     ],
+     "cutoff2026": 24.48,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Thương mại điện tử",
+     "name_en": "E-commerce",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "C02",
+      "D01",
+      "D07",
+      "X02",
+      "X26"
+     ],
+     "cutoff2026": 23.96,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Tài chính - Ngân hàng",
+     "name_en": "Finance and Banking",
+     "field": "finance",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "C02",
+      "D01",
+      "D07",
+      "X02",
+      "X26"
+     ],
+     "cutoff2026": 23.48,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Trí tuệ nhân tạo",
+     "name_en": "Artificial Intelligence",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "C02",
+      "D01",
+      "D07",
+      "X02",
+      "X26"
+     ],
+     "cutoff2026": 20.1,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Công nghệ thông tin",
+     "name_en": "Information Technology",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "C02",
+      "D01",
+      "D07",
+      "X02",
+      "X26"
+     ],
+     "cutoff2026": 19.3,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Bảo hiểm",
+     "name_en": "Insurance",
+     "field": "finance",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "C02",
+      "D01",
+      "D07",
+      "X02",
+      "X26"
+     ],
+     "cutoff2026": 16.1,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Quản trị kinh doanh (Quốc tế)",
+     "name_en": "Business Administration (International)",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "C02",
+      "D01",
+      "D07",
+      "X02",
+      "X26"
+     ],
+     "cutoff2026": 16,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "DMS",
+   "name_vi": "Trường Đại học Tài chính - Marketing",
+   "name_en": "University of Finance - Marketing",
+   "short": "UFM",
+   "type": "public",
+   "province": "TP. Hồ Chí Minh",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-tai-chinh-marketing-DMS.html",
+   "cutoff_note": "Method: THPT exam. Scale 30 is inferred from the score range; the page states none.",
+   "tuition_source": "https://vietbao.vn/cap-nhat-hoc-phi-nam-hoc-2026-2027-cua-hon-120-truong-dai-hoc-598742.html",
+   "tuition_note": "Projected 2026-2027 school-wide range from the Việt Báo table.",
+   "school_tuition_vnd_per_year": [
+    30000000,
+    65000000
+   ],
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Kinh doanh quốc tế (Chương trình Tiếng Anh toàn phần)",
+     "name_en": "International Business (English)",
+     "field": "business",
+     "combos": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "X01",
+      "D01",
+      "A00",
+      "A01",
+      "D07"
+     ],
+     "cutoff2026": 26,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Hệ thống thông tin quản lý",
+     "name_en": "Management Information Systems",
+     "field": "it",
+     "combos": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "X01",
+      "D01",
+      "A00",
+      "A01",
+      "D07"
+     ],
+     "cutoff2026": 25.41,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Luật kinh tế",
+     "name_en": "Economic Law",
+     "field": "law",
+     "combos": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "X01",
+      "D01",
+      "A00",
+      "A01",
+      "D07"
+     ],
+     "cutoff2026": 23.47,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Khoa học dữ liệu",
+     "name_en": "Data Science",
+     "field": "it",
+     "combos": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "X01",
+      "D01",
+      "A00",
+      "A01",
+      "D07"
+     ],
+     "cutoff2026": 23.23,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Ngôn ngữ Anh",
+     "name_en": "English Language",
+     "field": "language",
+     "combos": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "X01",
+      "D01",
+      "A00",
+      "A01",
+      "D07"
+     ],
+     "cutoff2026": 22.6,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Kinh tế",
+     "name_en": "Economics",
+     "field": "business",
+     "combos": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "X01",
+      "D01",
+      "A00",
+      "A01",
+      "D07"
+     ],
+     "cutoff2026": 21.25,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Trí tuệ nhân tạo",
+     "name_en": "Artificial Intelligence",
+     "field": "it",
+     "combos": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "X01",
+      "D01",
+      "A00",
+      "A01",
+      "D07"
+     ],
+     "cutoff2026": 16.5,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Kế toán (Cơ sở Huế)",
+     "name_en": "Accounting (Hue campus)",
+     "field": "business",
+     "combos": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "X01",
+      "D01",
+      "A00",
+      "A01",
+      "D07"
+     ],
+     "cutoff2026": 16,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": "Branch campus outside HCMC."
+    }
+   ]
+  },
+  {
+   "id": "MBS",
+   "name_vi": "Trường Đại học Mở Thành phố Hồ Chí Minh",
+   "name_en": "Ho Chi Minh City Open University",
+   "short": "HCMCOU",
+   "type": "public",
+   "province": "TP. Hồ Chí Minh",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-mo-tphcm-MBS.html",
+   "cutoff_note": "Method: THPT exam. Scale 30 is inferred from the score range; the page states none.",
+   "tuition_source": null,
+   "tuition_note": "",
+   "school_tuition_vnd_per_year": null,
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Truyền thông đa phương tiện",
+     "name_en": "Multimedia Communication",
+     "field": "media",
+     "combos": [
+      "D01",
+      "C03",
+      "C04",
+      "C02"
+     ],
+     "cutoff2026": 26.2,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Ngôn ngữ Anh",
+     "name_en": "English Language",
+     "field": "language",
+     "combos": [
+      "D01",
+      "A01",
+      "D07",
+      "D14"
+     ],
+     "cutoff2026": 25.5,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Marketing",
+     "name_en": "Marketing",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "X06",
+      "D07",
+      "D01"
+     ],
+     "cutoff2026": 25,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Logistics và quản lý chuỗi cung ứng",
+     "name_en": "Logistics and Supply Chain",
+     "field": "logistics",
+     "combos": [
+      "A00",
+      "A01",
+      "X06",
+      "D07",
+      "D01"
+     ],
+     "cutoff2026": 24.9,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Trí tuệ nhân tạo",
+     "name_en": "Artificial Intelligence",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "X06",
+      "D07",
+      "D01"
+     ],
+     "cutoff2026": 22.5,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Công nghệ thông tin",
+     "name_en": "Information Technology",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "X06",
+      "D07",
+      "D01"
+     ],
+     "cutoff2026": 21.5,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Kỹ thuật xây dựng",
+     "name_en": "Civil Engineering",
+     "field": "construction",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 18.5,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Sinh học ứng dụng",
+     "name_en": "Applied Biology",
+     "field": "science",
+     "combos": [
+      "A00",
+      "B00",
+      "D07"
+     ],
+     "cutoff2026": 15.5,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "IUH",
+   "name_vi": "Trường Đại học Công nghiệp Thành phố Hồ Chí Minh",
+   "name_en": "Industrial University of Ho Chi Minh City",
+   "short": "IUH",
+   "type": "public",
+   "province": "TP. Hồ Chí Minh",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-cong-nghiep-tphcm-IUH.html",
+   "cutoff_note": "Method: combined admission score. Scale 30 is inferred from the score range; the page states none.",
+   "tuition_source": null,
+   "tuition_note": "",
+   "school_tuition_vnd_per_year": null,
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Công nghệ kỹ thuật điều khiển và tự động hóa",
+     "name_en": "Control and Automation",
+     "field": "engineering",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "X05",
+      "X06",
+      "X07"
+     ],
+     "cutoff2026": 26,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Công nghệ kỹ thuật cơ điện tử",
+     "name_en": "Mechatronics",
+     "field": "engineering",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "X05",
+      "X06",
+      "X07"
+     ],
+     "cutoff2026": 25.5,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Logistics và Quản lý chuỗi cung ứng",
+     "name_en": "Logistics and Supply Chain",
+     "field": "logistics",
+     "combos": [
+      "D01",
+      "C01",
+      "C03",
+      "C04",
+      "X01",
+      "X02"
+     ],
+     "cutoff2026": 24,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Công nghệ chế tạo máy",
+     "name_en": "Manufacturing Technology",
+     "field": "engineering",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "X05",
+      "X06",
+      "X07"
+     ],
+     "cutoff2026": 23.5,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Công nghệ tài chính",
+     "name_en": "Financial Technology",
+     "field": "finance",
+     "combos": [
+      "D01",
+      "C01",
+      "C03",
+      "C04",
+      "X01",
+      "X02"
+     ],
+     "cutoff2026": 20,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Marketing",
+     "name_en": "Marketing",
+     "field": "business",
+     "combos": [
+      "D01",
+      "C01",
+      "C03",
+      "C04",
+      "X01",
+      "X02"
+     ],
+     "cutoff2026": 18,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Công nghệ thông tin (Quảng Ngãi)",
+     "name_en": "Information Technology (Quang Ngai campus)",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "X05",
+      "X06",
+      "X07",
+      "D01"
+     ],
+     "cutoff2026": 16,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": "Branch campus."
+    }
+   ]
+  },
+  {
+   "id": "KTS",
+   "name_vi": "Trường Đại học Kiến trúc Thành phố Hồ Chí Minh",
+   "name_en": "University of Architecture Ho Chi Minh City",
+   "short": "UAH",
+   "type": "public",
+   "province": "TP. Hồ Chí Minh",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-kien-truc-tphcm-KTS.html",
+   "cutoff_note": "Method: THPT exam. Scale 30 is inferred from the score range; the page states none.",
+   "tuition_source": null,
+   "tuition_note": "",
+   "school_tuition_vnd_per_year": null,
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Quản lý xây dựng",
+     "name_en": "Construction Management",
+     "field": "construction",
+     "combos": [
+      "A00",
+      "A01",
+      "C01"
+     ],
+     "cutoff2026": 21.35,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Kỹ thuật xây dựng",
+     "name_en": "Civil Engineering",
+     "field": "construction",
+     "combos": [
+      "A00",
+      "A01",
+      "C01"
+     ],
+     "cutoff2026": 20.5,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Kỹ thuật cơ sở hạ tầng",
+     "name_en": "Infrastructure Engineering",
+     "field": "construction",
+     "combos": [
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 17.5,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Kỹ thuật xây dựng (Định hướng Quốc tế)",
+     "name_en": "Civil Engineering (international)",
+     "field": "construction",
+     "combos": [
+      "A00",
+      "A01",
+      "C01"
+     ],
+     "cutoff2026": 17.1,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Kỹ thuật cơ sở hạ tầng (Định hướng Quốc tế)",
+     "name_en": "Infrastructure Engineering (international)",
+     "field": "construction",
+     "combos": [
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 16,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "SGD",
+   "name_vi": "Trường Đại học Sài Gòn",
+   "name_en": "Saigon University",
+   "short": "SGU",
+   "type": "public",
+   "province": "TP. Hồ Chí Minh",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-sai-gon-SGD.html",
+   "cutoff_note": "Method: THPT exam. Scale 30 is inferred from the score range; the page states none.",
+   "tuition_source": "https://vietbao.vn/cap-nhat-hoc-phi-nam-hoc-2026-2027-cua-hon-120-truong-dai-hoc-598742.html",
+   "tuition_note": "Projected 2026-2027 school-wide range from the Việt Báo table.",
+   "school_tuition_vnd_per_year": [
+    21000000,
+    53000000
+   ],
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Sư phạm Toán học",
+     "name_en": "Mathematics Teacher Education",
+     "field": "education",
+     "combos": [
+      "A00"
+     ],
+     "cutoff2026": 28.89,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": "Cutoff differs by combination."
+    },
+    {
+     "code": null,
+     "name_vi": "Giáo dục Tiểu học",
+     "name_en": "Primary Education",
+     "field": "education",
+     "combos": [
+      "D01"
+     ],
+     "cutoff2026": 25.75,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Giáo dục mầm non",
+     "name_en": "Early Childhood Education",
+     "field": "education",
+     "combos": [
+      "M01",
+      "M02"
+     ],
+     "cutoff2026": 25.43,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Giáo dục chính trị",
+     "name_en": "Political Education",
+     "field": "education",
+     "combos": [
+      "D01"
+     ],
+     "cutoff2026": 25.03,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Quản lý giáo dục",
+     "name_en": "Education Management",
+     "field": "education",
+     "combos": [
+      "D01"
+     ],
+     "cutoff2026": 24.34,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Du lịch",
+     "name_en": "Tourism",
+     "field": "tourism",
+     "combos": [
+      "C00"
+     ],
+     "cutoff2026": 22.82,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Quản trị nhà hàng và dịch vụ ăn uống",
+     "name_en": "Restaurant Management",
+     "field": "tourism",
+     "combos": [
+      "A01"
+     ],
+     "cutoff2026": 22.11,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": "Lowest among rows read."
+    }
+   ]
+  },
+  {
+   "id": "DHK",
+   "name_vi": "Trường Đại học Kinh tế, Đại học Huế",
+   "name_en": "University of Economics, Hue University",
+   "short": "HCE",
+   "type": "public",
+   "province": "TP. Huế",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-kinh-te-dai-hoc-hue-DHK.html",
+   "cutoff_note": "Method: THPT exam. Scale 30 is inferred from the score range; the page states none.",
+   "tuition_source": null,
+   "tuition_note": "",
+   "school_tuition_vnd_per_year": null,
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Marketing",
+     "name_en": "Marketing",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "D07",
+      "X01"
+     ],
+     "cutoff2026": 20.5,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Logistics và Quản lý chuỗi cung ứng",
+     "name_en": "Logistics and Supply Chain",
+     "field": "logistics",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "D07",
+      "X01"
+     ],
+     "cutoff2026": 20,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Thương mại điện tử",
+     "name_en": "E-commerce",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "D07",
+      "X01"
+     ],
+     "cutoff2026": 19.5,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Tài chính - Ngân hàng",
+     "name_en": "Finance and Banking",
+     "field": "finance",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "D07",
+      "X01"
+     ],
+     "cutoff2026": 19,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Quản trị kinh doanh",
+     "name_en": "Business Administration",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "D07",
+      "X01"
+     ],
+     "cutoff2026": 18,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Kinh tế",
+     "name_en": "Economics",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "D07",
+      "X01"
+     ],
+     "cutoff2026": 16,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Kiểm toán",
+     "name_en": "Auditing",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "D07",
+      "X01"
+     ],
+     "cutoff2026": 16,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "TSN",
+   "name_vi": "Trường Đại học Nha Trang",
+   "name_en": "Nha Trang University",
+   "short": "NTU",
+   "type": "public",
+   "province": "Khánh Hòa",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-nha-trang-TSN.html",
+   "cutoff_note": "Method: THPT exam. Scale 30 is inferred from the score range; the page states none.",
+   "tuition_source": null,
+   "tuition_note": "",
+   "school_tuition_vnd_per_year": null,
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Ngôn ngữ Anh",
+     "name_en": "English Language",
+     "field": "language",
+     "combos": [
+      "D01"
+     ],
+     "cutoff2026": 24.61,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Khoa học hàng hải",
+     "name_en": "Maritime Science",
+     "field": "transport",
+     "combos": [
+      "D01"
+     ],
+     "cutoff2026": 25,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": "Cutoff differs by combination."
+    },
+    {
+     "code": null,
+     "name_vi": "Kinh tế",
+     "name_en": "Economics",
+     "field": "business",
+     "combos": [
+      "D01"
+     ],
+     "cutoff2026": 22,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Ngôn ngữ Trung Quốc",
+     "name_en": "Chinese Language",
+     "field": "language",
+     "combos": [
+      "D01"
+     ],
+     "cutoff2026": 21.56,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Kinh tế phát triển",
+     "name_en": "Development Economics",
+     "field": "business",
+     "combos": [
+      "D01"
+     ],
+     "cutoff2026": 21.5,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Quản trị khách sạn (Chương trình Vin)",
+     "name_en": "Hotel Management (Vin program)",
+     "field": "tourism",
+     "combos": [
+      "X01"
+     ],
+     "cutoff2026": 20.36,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "TDL",
+   "name_vi": "Trường Đại học Đà Lạt",
+   "name_en": "Dalat University",
+   "short": "DLU",
+   "type": "public",
+   "province": "Lâm Đồng",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-da-lat-TDL.html",
+   "cutoff_note": "Method: THPT exam. Scale 30 is inferred from the score range; the page states none.",
+   "tuition_source": null,
+   "tuition_note": "",
+   "school_tuition_vnd_per_year": null,
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Sư phạm Toán học",
+     "name_en": "Mathematics Teacher Education",
+     "field": "education",
+     "combos": [
+      "A00",
+      "A01",
+      "A02",
+      "D07"
+     ],
+     "cutoff2026": 24.8,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Kỹ thuật hạt nhân",
+     "name_en": "Nuclear Engineering",
+     "field": "engineering",
+     "combos": [
+      "A00",
+      "A01",
+      "A02"
+     ],
+     "cutoff2026": 24,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Giáo dục tiểu học",
+     "name_en": "Primary Education",
+     "field": "education",
+     "combos": [
+      "C01",
+      "C02",
+      "C03",
+      "D01"
+     ],
+     "cutoff2026": 23.72,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Ngôn ngữ Anh",
+     "name_en": "English Language",
+     "field": "language",
+     "combos": [
+      "D01",
+      "D09",
+      "D10"
+     ],
+     "cutoff2026": 20,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Luật",
+     "name_en": "Law",
+     "field": "law",
+     "combos": [],
+     "cutoff2026": 20,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": "Combos not captured."
+    },
+    {
+     "code": null,
+     "name_vi": "Công nghệ Thông tin",
+     "name_en": "Information Technology",
+     "field": "it",
+     "combos": [],
+     "cutoff2026": 17,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": "Combos not captured."
+    },
+    {
+     "code": null,
+     "name_vi": "Quốc tế học",
+     "name_en": "International Studies",
+     "field": "social",
+     "combos": [
+      "A01",
+      "D01",
+      "D09",
+      "D10"
+     ],
+     "cutoff2026": 16.5,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "TTN",
+   "name_vi": "Trường Đại học Tây Nguyên",
+   "name_en": "Tay Nguyen University",
+   "short": "TNU",
+   "type": "public",
+   "province": "Đắk Lắk",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-tay-nguyen-TTN.html",
+   "cutoff_note": "Method: THPT exam. Scale 30 is inferred from the score range; the page states none.",
+   "tuition_source": null,
+   "tuition_note": "",
+   "school_tuition_vnd_per_year": null,
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Sư phạm Ngữ văn",
+     "name_en": "Literature Teacher Education",
+     "field": "education",
+     "combos": [
+      "C00",
+      "D14",
+      "C03",
+      "X70"
+     ],
+     "cutoff2026": 24.61,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Sư phạm Toán học",
+     "name_en": "Mathematics Teacher Education",
+     "field": "education",
+     "combos": [
+      "A00",
+      "A01",
+      "A02",
+      "X06"
+     ],
+     "cutoff2026": 24.37,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Y khoa",
+     "name_en": "Medicine",
+     "field": "health",
+     "combos": [
+      "B00",
+      "B08"
+     ],
+     "cutoff2026": 23,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Điều dưỡng",
+     "name_en": "Nursing",
+     "field": "health",
+     "combos": [
+      "B00",
+      "B08"
+     ],
+     "cutoff2026": 18,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Kinh tế",
+     "name_en": "Economics",
+     "field": "business",
+     "combos": [
+      "D01",
+      "A01",
+      "D07",
+      "D09"
+     ],
+     "cutoff2026": 19.09,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Thú y",
+     "name_en": "Veterinary Medicine",
+     "field": "agriculture",
+     "combos": [
+      "B00",
+      "B02",
+      "B03",
+      "B08"
+     ],
+     "cutoff2026": 17.19,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Lâm sinh",
+     "name_en": "Silviculture",
+     "field": "agriculture",
+     "combos": [
+      "B00",
+      "B02",
+      "B03",
+      "B08"
+     ],
+     "cutoff2026": 15,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "QSA",
+   "name_vi": "Trường Đại học An Giang, Đại học Quốc gia Thành phố Hồ Chí Minh",
+   "name_en": "An Giang University, VNU-HCM",
+   "short": "AGU",
+   "type": "public",
+   "province": "An Giang",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-an-giang-QSA.html",
+   "cutoff_note": "Method: combined admission score. Scale 100 is inferred from the score range; the page states none.",
+   "tuition_source": "https://huongnghiep.hocmai.vn/gan-120-dai-hoc-cong-bo-hoc-phi-nam-hoc-2026-2027-toan-canh-buc-tranh-tai-chinh-cho-si-tu",
+   "tuition_note": "Projected first-year range, 2026-2027.",
+   "school_tuition_vnd_per_year": [
+    24780000,
+    30850000
+   ],
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Sư phạm Toán học",
+     "name_en": "Mathematics Teacher Education",
+     "field": "education",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 87.98,
+     "scale": 100,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Sư phạm Hóa học",
+     "name_en": "Chemistry Teacher Education",
+     "field": "education",
+     "combos": [
+      "A00",
+      "B00",
+      "C02",
+      "D07"
+     ],
+     "cutoff2026": 86.6,
+     "scale": 100,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Giáo dục Tiểu học",
+     "name_en": "Primary Education",
+     "field": "education",
+     "combos": [
+      "C01",
+      "C02",
+      "C03",
+      "D01"
+     ],
+     "cutoff2026": 82.79,
+     "scale": 100,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Ngôn ngữ Anh",
+     "name_en": "English Language",
+     "field": "language",
+     "combos": [
+      "A01",
+      "D01",
+      "D09",
+      "D14"
+     ],
+     "cutoff2026": 67.6,
+     "scale": 100,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Thú y",
+     "name_en": "Veterinary Medicine",
+     "field": "agriculture",
+     "combos": [
+      "A00",
+      "B00",
+      "B08",
+      "D07"
+     ],
+     "cutoff2026": 63.2,
+     "scale": 100,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Phát triển nông thôn",
+     "name_en": "Rural Development",
+     "field": "agriculture",
+     "combos": [
+      "A07",
+      "C04",
+      "D01"
+     ],
+     "cutoff2026": 55,
+     "scale": 100,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Công nghệ nông nghiệp số",
+     "name_en": "Digital Agriculture Technology",
+     "field": "agriculture",
+     "combos": [
+      "A00",
+      "A01",
+      "B00",
+      "D07"
+     ],
+     "cutoff2026": 50,
+     "scale": 100,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "DKC",
+   "name_vi": "Trường Đại học Công nghệ Thành phố Hồ Chí Minh",
+   "name_en": "HCMC University of Technology (HUTECH)",
+   "short": "HUTECH",
+   "type": "private",
+   "province": "TP. Hồ Chí Minh",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-cong-nghe-tphcm-DKC.html",
+   "cutoff_note": "Method: THPT exam. Scale 30 is inferred from the score range; the page states none.",
+   "tuition_source": "https://vietbao.vn/cap-nhat-hoc-phi-nam-hoc-2026-2027-cua-hon-120-truong-dai-hoc-598742.html",
+   "tuition_note": "Projected 2026-2027 school-wide range from the Việt Báo table. Range looks unusually high; verify before relying on it.",
+   "school_tuition_vnd_per_year": [
+    59500000,
+    160000000
+   ],
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Kỹ thuật xét nghiệm y học",
+     "name_en": "Medical Laboratory Technology",
+     "field": "health",
+     "combos": [
+      "A00",
+      "B00",
+      "B03",
+      "C02",
+      "D07",
+      "D08"
+     ],
+     "cutoff2026": 18,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Truyền thông đa phương tiện",
+     "name_en": "Multimedia Communication",
+     "field": "media",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "C03",
+      "D01",
+      "X01"
+     ],
+     "cutoff2026": 15,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Thiết kế đồ họa",
+     "name_en": "Graphic Design",
+     "field": "design",
+     "combos": [
+      "A01",
+      "C00",
+      "D01",
+      "H01",
+      "V00"
+     ],
+     "cutoff2026": 15,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Ngôn ngữ Anh",
+     "name_en": "English Language",
+     "field": "language",
+     "combos": [
+      "A01",
+      "D01",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 15,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Kinh tế số",
+     "name_en": "Digital Economy",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "C03",
+      "D01",
+      "X01"
+     ],
+     "cutoff2026": 15,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Quản trị khách sạn",
+     "name_en": "Hotel Management",
+     "field": "tourism",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "C03",
+      "D01",
+      "X01"
+     ],
+     "cutoff2026": 15,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "DDT",
+   "name_vi": "Đại học Duy Tân",
+   "name_en": "Duy Tan University",
+   "short": "DTU",
+   "type": "private",
+   "province": "TP. Đà Nẵng",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-dan-lap-duy-tan-DDT.html",
+   "cutoff_note": "Method: THPT exam. Scale 30 is inferred from the score range; the page states none.",
+   "tuition_source": null,
+   "tuition_note": "",
+   "school_tuition_vnd_per_year": null,
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Y khoa",
+     "name_en": "Medicine",
+     "field": "health",
+     "combos": [
+      "A00",
+      "B00",
+      "B03",
+      "A02",
+      "D08",
+      "D07"
+     ],
+     "cutoff2026": 22,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Răng - Hàm - Mặt",
+     "name_en": "Dentistry",
+     "field": "health",
+     "combos": [
+      "A00",
+      "B00",
+      "B03",
+      "A02",
+      "D08",
+      "D07"
+     ],
+     "cutoff2026": 22,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Dược",
+     "name_en": "Pharmacy",
+     "field": "health",
+     "combos": [
+      "A00",
+      "B00",
+      "B03",
+      "A02",
+      "D08",
+      "D07"
+     ],
+     "cutoff2026": 20,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Luật",
+     "name_en": "Law",
+     "field": "law",
+     "combos": [
+      "C00",
+      "D01",
+      "C03",
+      "C04",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 20,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Điều dưỡng",
+     "name_en": "Nursing",
+     "field": "health",
+     "combos": [
+      "A00",
+      "B00",
+      "B03",
+      "A02",
+      "D08",
+      "D07"
+     ],
+     "cutoff2026": 18,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Kỹ thuật Phần mềm",
+     "name_en": "Software Engineering",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "C01",
+      "C02",
+      "X26"
+     ],
+     "cutoff2026": 15,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Quản trị Kinh doanh",
+     "name_en": "Business Administration",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "C01",
+      "A07",
+      "X01"
+     ],
+     "cutoff2026": 15,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Du lịch",
+     "name_en": "Tourism",
+     "field": "tourism",
+     "combos": [
+      "A01",
+      "C00",
+      "D01",
+      "C03",
+      "C04",
+      "X01"
+     ],
+     "cutoff2026": 15,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "tuition_fixes": [
+  {
+   "id": "SPK",
+   "tuition_vnd_per_year": [
+    40000000,
+    68000000
+   ],
+   "note": "2026-2027: standard 40-48M, Vietnamese-Japanese 58M, English-taught 62-68M.",
+   "source_url": "https://diemthi.tuyensinh247.com/hoc-phi-dh/dai-hoc-cong-nghe-ky-thuat-tphcm-SPK.html"
+  }
+ ],
+ "unresolved": [
+  "QSQ: major codes, program length, per-major tuition, school tuition",
+  "NHS: major codes, program length, per-major tuition",
+  "DMS: major codes, program length, per-major tuition",
+  "MBS: major codes, program length, per-major tuition, school tuition",
+  "IUH: major codes, program length, per-major tuition, school tuition",
+  "KTS: major codes, program length, per-major tuition, school tuition",
+  "KTS: page shows no architecture or design majors; only construction rows obtained",
+  "SGD: major codes, program length, per-major tuition",
+  "DHK: major codes, program length, per-major tuition, school tuition",
+  "TSN: major codes, program length, per-major tuition, school tuition",
+  "TSN: fisheries and IT majors not in rows read; low cutoff is not confirmed as the school minimum",
+  "TDL: major codes, program length, per-major tuition, school tuition",
+  "TTN: major codes, program length, per-major tuition, school tuition",
+  "QSA: major codes, program length, per-major tuition",
+  "DKC: major codes, program length, per-major tuition",
+  "DKC: IT, pharmacy and other high-cutoff majors not in rows read",
+  "DDT: major codes, program length, per-major tuition, school tuition",
+  "SPS: 2026-2027 tuition",
+  "LPS: 2026-2027 tuition",
+  "DHY: 2026-2027 tuition",
+  "TDV (Đại học Vinh): 2026-2027 tuition",
+  "DVL: 2026-2027 tuition",
+  "Web call limit (25) reached"
+ ]
+}

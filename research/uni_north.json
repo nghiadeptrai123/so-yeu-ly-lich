@@ -1,0 +1,6615 @@
+{
+ "universities": [
+  {
+   "id": "BKA",
+   "name_vi": "Đại học Bách khoa Hà Nội",
+   "name_en": "Hanoi University of Science and Technology",
+   "short": "HUST",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/BKA.html",
+   "tuition_source": "https://vnexpress.net/hoc-phi-dai-hoc-bach-khoa-ha-noi-hust-nam-hoc-2026-2027-chi-tiet-nhat-5102344.html",
+   "tuition_note": "2026-2027, new students: standard programs 28-40M VND/year; advanced (English-taught), enhanced-language and PFIEV programs 35-68M. Per-program fees are only published as images, so the group range is used.",
+   "majors": [
+    {
+     "code": "IT-E10",
+     "name_vi": "Khoa học dữ liệu và Trí tuệ nhân tạo (CT tiên tiến)",
+     "name_en": "Data Science and Artificial Intelligence (Advanced Program)",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "B03",
+      "C01",
+      "C02",
+      "X02"
+     ],
+     "cutoff2026": 29.54,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35000000,
+      68000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "IT1",
+     "name_vi": "Khoa học máy tính",
+     "name_en": "Computer Science",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "B03",
+      "C01",
+      "C02",
+      "X02"
+     ],
+     "cutoff2026": 29.27,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      28000000,
+      40000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "EE2",
+     "name_vi": "Kỹ thuật Điều khiển - Tự động hóa",
+     "name_en": "Control Engineering and Automation",
+     "field": "electronics",
+     "combos": [
+      "A00",
+      "A01",
+      "B03",
+      "C01",
+      "C02",
+      "X02"
+     ],
+     "cutoff2026": 28.98,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      28000000,
+      40000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "MS2",
+     "name_vi": "Kỹ thuật Vi điện tử và Công nghệ nano",
+     "name_en": "Microelectronics Engineering and Nanotechnology",
+     "field": "electronics",
+     "combos": [
+      "A00",
+      "B00",
+      "B03",
+      "C01",
+      "C02",
+      "D07",
+      "X02"
+     ],
+     "cutoff2026": 28.64,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      28000000,
+      40000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "ET1",
+     "name_vi": "Kỹ thuật Điện tử - Viễn thông",
+     "name_en": "Electronics and Telecommunications Engineering",
+     "field": "electronics",
+     "combos": [
+      "A00",
+      "A01",
+      "B03",
+      "C01",
+      "C02",
+      "X02"
+     ],
+     "cutoff2026": 28.57,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      28000000,
+      40000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "ME1",
+     "name_vi": "Kỹ thuật Cơ điện tử",
+     "name_en": "Mechatronics Engineering",
+     "field": "engineering",
+     "combos": [
+      "A00",
+      "A01",
+      "B03",
+      "C01",
+      "C02",
+      "X02"
+     ],
+     "cutoff2026": 28.47,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      28000000,
+      40000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "EM2",
+     "name_vi": "Quản lý công nghiệp",
+     "name_en": "Industrial Management",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "B03",
+      "C01",
+      "C02",
+      "X02",
+      "D01"
+     ],
+     "cutoff2026": 25.57,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      28000000,
+      40000000
+     ],
+     "note": "Cutoff by combo: A00,A01,B03,C01,C02,X02=25.57; D01=25.07."
+    },
+    {
+     "code": "EM-E14",
+     "name_vi": "Logistics và Quản lý chuỗi cung ứng (CT tiên tiến)",
+     "name_en": "Logistics and Supply Chain Management (Advanced Program)",
+     "field": "logistics",
+     "combos": [
+      "A01",
+      "B03",
+      "C01",
+      "C02",
+      "D07",
+      "X02",
+      "D01"
+     ],
+     "cutoff2026": 25.06,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35000000,
+      68000000
+     ],
+     "note": "Cutoff by combo: A01,B03,C01,C02,D07,X02=25.06; D01=24.56."
+    },
+    {
+     "code": "EM-E17",
+     "name_vi": "Kế toán (CT tiên tiến)",
+     "name_en": "Accounting (Advanced Program)",
+     "field": "finance",
+     "combos": [
+      "A01",
+      "B03",
+      "C01",
+      "C02",
+      "D07",
+      "X02",
+      "D01"
+     ],
+     "cutoff2026": 20.56,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35000000,
+      68000000
+     ],
+     "note": "Cutoff by combo: A01,B03,C01,C02,D07,X02=20.56; D01=20.06."
+    },
+    {
+     "code": "BF-E19",
+     "name_vi": "Kỹ thuật sinh học (CT tiên tiến)",
+     "name_en": "Bioengineering (Advanced Program)",
+     "field": "science",
+     "combos": [
+      "A00",
+      "B00",
+      "B03",
+      "C01",
+      "C02",
+      "D07",
+      "X02"
+     ],
+     "cutoff2026": 20.06,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35000000,
+      68000000
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "KHA",
+   "name_vi": "Đại học Kinh tế Quốc dân",
+   "name_en": "National Economics University",
+   "short": "NEU",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-kinh-te-quoc-dan-KHA.html",
+   "tuition_source": "https://vietnamnet.vn/cac-truong-kinh-te-o-ha-noi-dong-loat-tang-hoc-phi-nam-2026-2529572.html",
+   "tuition_note": "2026-2027: standard programs about 20-28M VND/year (used for the majors listed here); advanced, high-quality, POHE and English-taught programs 45-70M. tuyensinh247 lists 24.6-71M school-wide.",
+   "majors": [
+    {
+     "code": "7340302",
+     "name_vi": "Kiểm toán",
+     "name_en": "Auditing",
+     "field": "finance",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 28.84,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      20000000,
+      28000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7340122",
+     "name_vi": "Thương mại điện tử",
+     "name_en": "E-Commerce",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 28.62,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      20000000,
+      28000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7510605",
+     "name_vi": "Logistics và Quản lý chuỗi cung ứng",
+     "name_en": "Logistics and Supply Chain Management",
+     "field": "logistics",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 28.53,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      20000000,
+      28000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7340120",
+     "name_vi": "Kinh doanh quốc tế",
+     "name_en": "International Business",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 28.5,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      20000000,
+      28000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7340115",
+     "name_vi": "Marketing",
+     "name_en": "Marketing",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 27.99,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      20000000,
+      28000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7340201",
+     "name_vi": "Tài chính - Ngân hàng",
+     "name_en": "Finance and Banking",
+     "field": "finance",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 27.43,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      20000000,
+      28000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7340301",
+     "name_vi": "Kế toán",
+     "name_en": "Accounting",
+     "field": "finance",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 27.3,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      20000000,
+      28000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7380107",
+     "name_vi": "Luật kinh tế",
+     "name_en": "Economic Law",
+     "field": "law",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 26.62,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      20000000,
+      28000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7480101",
+     "name_vi": "Khoa học máy tính",
+     "name_en": "Computer Science",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 26.19,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      20000000,
+      28000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7340403",
+     "name_vi": "Quản lý công",
+     "name_en": "Public Management",
+     "field": "publicadmin",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 25.37,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      20000000,
+      28000000
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "NTH",
+   "name_vi": "Trường Đại học Ngoại thương",
+   "name_en": "Foreign Trade University",
+   "short": "FTU",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-ngoai-thuong-co-so-phia-bac-NTH.html",
+   "tuition_source": "https://vietnamnet.vn/cac-truong-kinh-te-o-ha-noi-dong-loat-tang-hoc-phi-nam-2026-2529572.html",
+   "tuition_note": "2026-2027, VND/year: standard programs 28-32M; integrated 34-39M; high-quality 50-54M; career-oriented/international 50-70M; advanced 77-80M; i-Hons 88M.",
+   "majors": [
+    {
+     "code": "NTHKT02",
+     "name_vi": "Kinh tế đối ngoại (CT tiêu chuẩn)",
+     "name_en": "Foreign Economic Relations (Standard Program)",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D06",
+      "D07"
+     ],
+     "cutoff2026": 28.75,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      28000000,
+      32000000
+     ],
+     "note": "Cutoff by combo: A00=28.75; A01,D01,D02,D03,D04,D06,D07=27.75. Code is printed for the high-quality version, which has the same cutoff."
+    },
+    {
+     "code": "NTHKD06",
+     "name_vi": "Kinh doanh quốc tế (CT tiêu chuẩn)",
+     "name_en": "International Business (Standard Program)",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 28.75,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      28000000,
+      32000000
+     ],
+     "note": "Cutoff by combo: A00=28.75; A01,D01,D07=27.75. Code is printed for the high-quality version, which has the same cutoff."
+    },
+    {
+     "code": "NTHKT03",
+     "name_vi": "Logistics toàn cầu và đổi mới chuỗi cung ứng (CT định hướng nghề nghiệp quốc tế)",
+     "name_en": "Global Logistics and Supply Chain Innovation (Career-oriented Program)",
+     "field": "logistics",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 28.7,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      50000000,
+      70000000
+     ],
+     "note": "Cutoff by combo: A00=28.7; A01,D01,D07=27.7."
+    },
+    {
+     "code": "NTHKE16",
+     "name_vi": "Kế toán - Kiểm toán (CT tiêu chuẩn)",
+     "name_en": "Accounting and Auditing (Standard Program)",
+     "field": "finance",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 27.1,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      28000000,
+      32000000
+     ],
+     "note": "Cutoff by combo: A00=27.1; A01,D01,D07=26.1."
+    },
+    {
+     "code": "NTHTC15",
+     "name_vi": "Tài chính - Ngân hàng (CT tiêu chuẩn)",
+     "name_en": "Finance and Banking (Standard Program)",
+     "field": "finance",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 27,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      28000000,
+      32000000
+     ],
+     "note": "Cutoff by combo: A00=27; A01,D01,D07=26. Code is printed for the high-quality version, which has the same cutoff."
+    },
+    {
+     "code": "NTHQT10",
+     "name_vi": "Quản trị kinh doanh (CT tiêu chuẩn)",
+     "name_en": "Business Administration (Standard Program)",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 26.6,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      28000000,
+      32000000
+     ],
+     "note": "Cutoff by combo: A00=26.6; A01,D01,D07=25.6. Code is printed for the high-quality version, which has the same cutoff."
+    },
+    {
+     "code": "NTHLS17",
+     "name_vi": "Luật thương mại quốc tế (CT tiêu chuẩn)",
+     "name_en": "International Commercial Law (Standard Program)",
+     "field": "law",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 25,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      28000000,
+      32000000
+     ],
+     "note": "Cutoff by combo: A00=25; A01,D01,D07=24."
+    },
+    {
+     "code": "NTHQK12",
+     "name_vi": "Quản trị khách sạn (CT định hướng nghề nghiệp quốc tế)",
+     "name_en": "Hospitality Management (Career-oriented Program)",
+     "field": "tourism",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 25,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      50000000,
+      70000000
+     ],
+     "note": "Cutoff by combo: A00=25; A01,D01,D07=24."
+    },
+    {
+     "code": "NTHCN18",
+     "name_vi": "Khoa học máy tính và dữ liệu trong kinh tế và kinh doanh (CT tích hợp)",
+     "name_en": "Computer Science and Data in Economics and Business (Integrated Program)",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 34.66,
+     "scale": 40,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      34000000,
+      39000000
+     ],
+     "note": "40-point scale (one subject doubled)."
+    },
+    {
+     "code": "NTHNN19",
+     "name_vi": "Tiếng Anh thương mại (CT tích hợp)",
+     "name_en": "Business English (Integrated Program)",
+     "field": "language",
+     "combos": [
+      "D01"
+     ],
+     "cutoff2026": 33.88,
+     "scale": 40,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      34000000,
+      39000000
+     ],
+     "note": "40-point scale (one subject doubled)."
+    }
+   ]
+  },
+  {
+   "id": "QHI",
+   "name_vi": "Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội",
+   "name_en": "University of Engineering and Technology, Vietnam National University, Hanoi",
+   "short": "UET",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-cong-nghe-dai-hoc-quoc-gia-ha-noi-QHI.html",
+   "tuition_source": "https://diemthi.tuyensinh247.com/hoc-phi-dh.html",
+   "tuition_note": "School-wide 2026-2027 range: 36-44M VND/year.",
+   "majors": [
+    {
+     "code": "CN11",
+     "name_vi": "Kỹ thuật điều khiển và tự động hóa",
+     "name_en": "Control Engineering and Automation",
+     "field": "electronics",
+     "combos": [
+      "A00",
+      "A01",
+      "X06"
+     ],
+     "cutoff2026": 27.78,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      36000000,
+      44000000
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": "CN8",
+     "name_vi": "Khoa học máy tính",
+     "name_en": "Computer Science",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "X06"
+     ],
+     "cutoff2026": 26.86,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      36000000,
+      44000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "CN6",
+     "name_vi": "Công nghệ kỹ thuật cơ - điện tử",
+     "name_en": "Mechatronics Engineering Technology",
+     "field": "engineering",
+     "combos": [
+      "A00",
+      "A01",
+      "X06"
+     ],
+     "cutoff2026": 26.86,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      36000000,
+      44000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "CN2",
+     "name_vi": "Kỹ thuật máy tính",
+     "name_en": "Computer Engineering",
+     "field": "electronics",
+     "combos": [
+      "A00",
+      "A01",
+      "X06"
+     ],
+     "cutoff2026": 26.63,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      36000000,
+      44000000
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": "CN9",
+     "name_vi": "Công nghệ kỹ thuật điện tử - viễn thông",
+     "name_en": "Electronics and Communications Engineering Technology",
+     "field": "electronics",
+     "combos": [
+      "A00",
+      "A01",
+      "X06"
+     ],
+     "cutoff2026": 26.29,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      36000000,
+      44000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "CN12",
+     "name_vi": "Trí tuệ nhân tạo",
+     "name_en": "Artificial Intelligence",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "X06"
+     ],
+     "cutoff2026": 26.26,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      36000000,
+      44000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "CN1",
+     "name_vi": "Công nghệ thông tin",
+     "name_en": "Information Technology",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "X06"
+     ],
+     "cutoff2026": 25,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      36000000,
+      44000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "CN7",
+     "name_vi": "Công nghệ hàng không vũ trụ",
+     "name_en": "Aerospace Technology",
+     "field": "engineering",
+     "combos": [
+      "A00",
+      "A01",
+      "X06"
+     ],
+     "cutoff2026": 24.49,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      36000000,
+      44000000
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": "CN5",
+     "name_vi": "Công nghệ kỹ thuật xây dựng",
+     "name_en": "Civil Engineering Technology",
+     "field": "construction",
+     "combos": [
+      "A00",
+      "A01",
+      "X06"
+     ],
+     "cutoff2026": 22.51,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      36000000,
+      44000000
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": "CN10",
+     "name_vi": "Công nghệ nông nghiệp",
+     "name_en": "Agricultural Technology",
+     "field": "agri",
+     "combos": [
+      "A00",
+      "A01",
+      "A02",
+      "X06"
+     ],
+     "cutoff2026": 22,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      36000000,
+      44000000
+     ],
+     "note": "Program length not stated on the pages read."
+    }
+   ]
+  },
+  {
+   "id": "QHT",
+   "name_vi": "Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Hà Nội",
+   "name_en": "University of Science, Vietnam National University, Hanoi",
+   "short": "HUS",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-khoa-hoc-tu-nhien-dai-hoc-quoc-gia-ha-noi-QHT.html",
+   "tuition_source": "https://vietnamnet.vn/loat-dai-hoc-o-ha-noi-tang-hoc-phi-2493950.html",
+   "tuition_note": "2026-2027: 19.1-40M VND/year depending on program (computer science, data science, chemistry, biology among those charging up to 40M; meteorology 19.3M).",
+   "majors": [
+    {
+     "code": "QHT01",
+     "name_vi": "Toán học",
+     "name_en": "Mathematics",
+     "field": "science",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "D07",
+      "D08",
+      "X26"
+     ],
+     "cutoff2026": 26.35,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      40000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "QHT93",
+     "name_vi": "Khoa học dữ liệu",
+     "name_en": "Data Science",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "D07",
+      "D08",
+      "X26"
+     ],
+     "cutoff2026": 26.06,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      40000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "QHT99",
+     "name_vi": "Công nghệ bán dẫn",
+     "name_en": "Semiconductor Technology",
+     "field": "electronics",
+     "combos": [
+      "A00",
+      "A01",
+      "A02",
+      "B00",
+      "C01",
+      "C02",
+      "D07",
+      "X06"
+     ],
+     "cutoff2026": 25.43,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      40000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "QHT98",
+     "name_vi": "Khoa học máy tính và thông tin",
+     "name_en": "Computer and Information Science",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "D07",
+      "D08",
+      "X26"
+     ],
+     "cutoff2026": 25.28,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      40000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "QHT03",
+     "name_vi": "Vật lý học",
+     "name_en": "Physics",
+     "field": "science",
+     "combos": [
+      "A00",
+      "A01",
+      "A02",
+      "B00",
+      "C01",
+      "C02",
+      "D07",
+      "X06"
+     ],
+     "cutoff2026": 24.74,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      40000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "QHT06",
+     "name_vi": "Hóa học",
+     "name_en": "Chemistry",
+     "field": "science",
+     "combos": [
+      "A00",
+      "A05",
+      "A06",
+      "B00",
+      "C02",
+      "D07"
+     ],
+     "cutoff2026": 24.73,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      40000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "QHT43",
+     "name_vi": "Hóa dược",
+     "name_en": "Pharmaceutical Chemistry",
+     "field": "pharmacy",
+     "combos": [
+      "A00",
+      "A05",
+      "A06",
+      "B00",
+      "C02",
+      "D07"
+     ],
+     "cutoff2026": 23.85,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      40000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "QHT16",
+     "name_vi": "Khí tượng và khí hậu học",
+     "name_en": "Meteorology and Climatology",
+     "field": "science",
+     "combos": [
+      "A00",
+      "A01",
+      "A02",
+      "B00",
+      "B03",
+      "C01",
+      "C02",
+      "C04",
+      "D01",
+      "D07",
+      "X02",
+      "X26"
+     ],
+     "cutoff2026": 23.22,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19300000,
+      19300000
+     ],
+     "note": ""
+    },
+    {
+     "code": "QHT09",
+     "name_vi": "Công nghệ sinh học",
+     "name_en": "Biotechnology",
+     "field": "science",
+     "combos": [
+      "A00",
+      "A02",
+      "B00",
+      "B03",
+      "B08",
+      "D07"
+     ],
+     "cutoff2026": 23.2,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      40000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "QHT08",
+     "name_vi": "Sinh học",
+     "name_en": "Biology",
+     "field": "science",
+     "combos": [
+      "A00",
+      "A02",
+      "B00",
+      "B03",
+      "B08",
+      "D07"
+     ],
+     "cutoff2026": 22,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      40000000
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "QHF",
+   "name_vi": "Trường Đại học Ngoại ngữ, Đại học Quốc gia Hà Nội",
+   "name_en": "University of Languages and International Studies, Vietnam National University, Hanoi",
+   "short": "ULIS",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-ngoai-ngu-ha-noi-QHF.html",
+   "tuition_source": "https://vietnamnet.vn/loat-dai-hoc-o-ha-noi-tang-hoc-phi-2493950.html",
+   "tuition_note": "2026-2027: English, French, Chinese, German, Japanese, Korean 42M VND/year; Russian, Arabic, Vietnamese and transnational media programs 31M; teacher-training set by State rules (tuyensinh247 lists 0).",
+   "majors": [
+    {
+     "code": "7140231",
+     "name_vi": "Sư phạm tiếng Anh",
+     "name_en": "English Language Teacher Education",
+     "field": "education",
+     "combos": [
+      "A01",
+      "D01",
+      "D07",
+      "D08",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 28.12,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Teacher-training: tuition-exempt under State policy, plus 3.6M VND/month living allowance."
+    },
+    {
+     "code": "7140234",
+     "name_vi": "Sư phạm tiếng Trung Quốc",
+     "name_en": "Chinese Language Teacher Education",
+     "field": "education",
+     "combos": [
+      "A01",
+      "D01",
+      "D07",
+      "D08",
+      "D14",
+      "D15",
+      "D04",
+      "D45",
+      "D65"
+     ],
+     "cutoff2026": 28.11,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Teacher-training: tuition-exempt under State policy, plus 3.6M VND/month living allowance."
+    },
+    {
+     "code": "7220201",
+     "name_vi": "Ngôn ngữ Anh",
+     "name_en": "English Language",
+     "field": "language",
+     "combos": [
+      "A01",
+      "D01",
+      "D07",
+      "D08",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 25.92,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      42000000,
+      42000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7220204",
+     "name_vi": "Ngôn ngữ Trung Quốc",
+     "name_en": "Chinese Language",
+     "field": "language",
+     "combos": [
+      "A01",
+      "D01",
+      "D07",
+      "D08",
+      "D14",
+      "D15",
+      "D04",
+      "D45",
+      "D65"
+     ],
+     "cutoff2026": 25.65,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      42000000,
+      42000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7320107",
+     "name_vi": "Truyền thông quốc tế",
+     "name_en": "International Communication",
+     "field": "media",
+     "combos": [
+      "A01",
+      "D01",
+      "D07",
+      "D08",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 24.49,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      31000000,
+      42000000
+     ],
+     "note": "Fee for this exact program not itemised; range covers the two fee tiers."
+    },
+    {
+     "code": "7220210",
+     "name_vi": "Ngôn ngữ Hàn Quốc",
+     "name_en": "Korean Language",
+     "field": "language",
+     "combos": [
+      "A01",
+      "D01",
+      "D07",
+      "D08",
+      "D14",
+      "D15",
+      "DD2",
+      "DH1",
+      "DH5"
+     ],
+     "cutoff2026": 24.3,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      42000000,
+      42000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7220209",
+     "name_vi": "Ngôn ngữ Nhật",
+     "name_en": "Japanese Language",
+     "field": "language",
+     "combos": [
+      "A01",
+      "D01",
+      "D07",
+      "D08",
+      "D14",
+      "D15",
+      "D06",
+      "D43",
+      "D63"
+     ],
+     "cutoff2026": 23,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      42000000,
+      42000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7220205",
+     "name_vi": "Ngôn ngữ Đức",
+     "name_en": "German Language",
+     "field": "language",
+     "combos": [
+      "A01",
+      "D01",
+      "D07",
+      "D08",
+      "D14",
+      "D15",
+      "D05",
+      "D41",
+      "D61"
+     ],
+     "cutoff2026": 22.8,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      42000000,
+      42000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7220203",
+     "name_vi": "Ngôn ngữ Pháp",
+     "name_en": "French Language",
+     "field": "language",
+     "combos": [
+      "A01",
+      "D01",
+      "D07",
+      "D08",
+      "D14",
+      "D15",
+      "D03",
+      "D44",
+      "D64"
+     ],
+     "cutoff2026": 21.45,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      42000000,
+      42000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7220211",
+     "name_vi": "Ngôn ngữ Ả Rập",
+     "name_en": "Arabic Language",
+     "field": "language",
+     "combos": [
+      "A01",
+      "D01",
+      "D07",
+      "D08",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 21.05,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      31000000,
+      31000000
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "QHX",
+   "name_vi": "Trường Đại học Khoa học Xã hội và Nhân văn, Đại học Quốc gia Hà Nội",
+   "name_en": "University of Social Sciences and Humanities, Vietnam National University, Hanoi",
+   "short": "USSH",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-khoa-hoc-xa-hoi-va-nhan-van-ha-noi-QHX.html",
+   "tuition_source": "https://diemthi.tuyensinh247.com/hoc-phi-dh.html",
+   "tuition_note": "School-wide 2026-2027 range: 19.1-35M VND/year.",
+   "majors": [
+    {
+     "code": "QHX21",
+     "name_vi": "Tâm lý học",
+     "name_en": "Psychology",
+     "field": "social",
+     "combos": [
+      "D01",
+      "D09",
+      "D10",
+      "D11",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 25,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      35000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "QHX15",
+     "name_vi": "Quan hệ công chúng",
+     "name_en": "Public Relations",
+     "field": "media",
+     "combos": [
+      "D01",
+      "D09",
+      "D10",
+      "D11",
+      "D14",
+      "D15",
+      "A01"
+     ],
+     "cutoff2026": 24.2,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      35000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "QHX10",
+     "name_vi": "Lịch sử",
+     "name_en": "History",
+     "field": "social",
+     "combos": [
+      "D01",
+      "D09",
+      "D10",
+      "D11",
+      "D14",
+      "D15",
+      "C00"
+     ],
+     "cutoff2026": 24,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      35000000
+     ],
+     "note": "Cutoff by combo: D01,D09,D10,D11,D14,D15=24; C00=25.5."
+    },
+    {
+     "code": "QHX26",
+     "name_vi": "Văn học",
+     "name_en": "Literature",
+     "field": "social",
+     "combos": [
+      "D01",
+      "D09",
+      "D10",
+      "D11",
+      "D14",
+      "D15",
+      "C00"
+     ],
+     "cutoff2026": 23.91,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      35000000
+     ],
+     "note": "Cutoff by combo: D01,D09,D10,D11,D14,D15=23.91; C00=25.41."
+    },
+    {
+     "code": "QHX03",
+     "name_vi": "Công tác xã hội",
+     "name_en": "Social Work",
+     "field": "social",
+     "combos": [
+      "D01",
+      "D09",
+      "D10",
+      "D11",
+      "D14",
+      "D15",
+      "A01",
+      "C00"
+     ],
+     "cutoff2026": 23.67,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      35000000
+     ],
+     "note": "Cutoff by combo: D01,D09,D10,D11,D14,D15,A01=23.67; C00=25.17."
+    },
+    {
+     "code": "QHX06",
+     "name_vi": "Đông phương học",
+     "name_en": "Oriental Studies",
+     "field": "social",
+     "combos": [
+      "D01",
+      "D09",
+      "D10",
+      "D11",
+      "D14",
+      "D15",
+      "D04"
+     ],
+     "cutoff2026": 23.23,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      35000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "QHX02",
+     "name_vi": "Chính trị học",
+     "name_en": "Political Science",
+     "field": "publicadmin",
+     "combos": [
+      "D01",
+      "D09",
+      "D10",
+      "D11",
+      "D14",
+      "D15",
+      "C00"
+     ],
+     "cutoff2026": 22.7,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      35000000
+     ],
+     "note": "Cutoff by combo: D01,D09,D10,D11,D14,D15=22.7; C00=24.2."
+    },
+    {
+     "code": "QHX17",
+     "name_vi": "Quản trị dịch vụ du lịch và lữ hành",
+     "name_en": "Tourism and Travel Services Management",
+     "field": "tourism",
+     "combos": [
+      "D01",
+      "D09",
+      "D10",
+      "D11",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 22.5,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      35000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "QHX01",
+     "name_vi": "Báo chí",
+     "name_en": "Journalism",
+     "field": "media",
+     "combos": [
+      "D01",
+      "D09",
+      "D10",
+      "D11",
+      "D14",
+      "D15",
+      "A01"
+     ],
+     "cutoff2026": 22,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      35000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "QHX09",
+     "name_vi": "Khoa học quản lý",
+     "name_en": "Management Science",
+     "field": "publicadmin",
+     "combos": [
+      "D01",
+      "D09",
+      "D10",
+      "D11",
+      "D14",
+      "D15",
+      "A01"
+     ],
+     "cutoff2026": 19,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      35000000
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "QHE",
+   "name_vi": "Trường Đại học Kinh tế, Đại học Quốc gia Hà Nội",
+   "name_en": "University of Economics and Business, Vietnam National University, Hanoi",
+   "short": "UEB",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-kinh-te-ha-noi-QHE.html",
+   "tuition_source": "https://vietnamnet.vn/cac-truong-kinh-te-o-ha-noi-dong-loat-tang-hoc-phi-nam-2026-2529572.html",
+   "tuition_note": "2026-2027: domestic full-time programs 48-54M VND/year. Joint Troy / St. Francis degrees (cutoff 19) cost 389M / 373M per course and are not listed here.",
+   "majors": [
+    {
+     "code": "7310106",
+     "name_vi": "Kinh tế quốc tế",
+     "name_en": "International Economics",
+     "field": "business",
+     "combos": [
+      "D01",
+      "A01",
+      "D09",
+      "D10",
+      "C01",
+      "C03",
+      "C04",
+      "X01"
+     ],
+     "cutoff2026": 25.17,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      48000000,
+      54000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7340301",
+     "name_vi": "Kế toán",
+     "name_en": "Accounting",
+     "field": "finance",
+     "combos": [
+      "D01",
+      "A01",
+      "D09",
+      "D10",
+      "C01",
+      "C03",
+      "C04",
+      "X01"
+     ],
+     "cutoff2026": 24.54,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      48000000,
+      54000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7310101",
+     "name_vi": "Kinh tế",
+     "name_en": "Economics",
+     "field": "business",
+     "combos": [
+      "D01",
+      "A01",
+      "D09",
+      "D10",
+      "C01",
+      "C03",
+      "C04",
+      "X01"
+     ],
+     "cutoff2026": 24.44,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      48000000,
+      54000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7340101",
+     "name_vi": "Quản trị kinh doanh",
+     "name_en": "Business Administration",
+     "field": "business",
+     "combos": [
+      "D01",
+      "A01",
+      "D09",
+      "D10",
+      "C01",
+      "C03",
+      "C04",
+      "X01"
+     ],
+     "cutoff2026": 24.4,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      48000000,
+      54000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7340201",
+     "name_vi": "Tài chính - Ngân hàng",
+     "name_en": "Finance and Banking",
+     "field": "finance",
+     "combos": [
+      "D01",
+      "A01",
+      "D09",
+      "D10",
+      "C01",
+      "C03",
+      "C04",
+      "X01"
+     ],
+     "cutoff2026": 24.4,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      48000000,
+      54000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7310105",
+     "name_vi": "Kinh tế phát triển",
+     "name_en": "Development Economics",
+     "field": "business",
+     "combos": [
+      "D01",
+      "A01",
+      "D09",
+      "D10",
+      "C01",
+      "C03",
+      "C04",
+      "X01"
+     ],
+     "cutoff2026": 24.2,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      48000000,
+      54000000
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "QHL",
+   "name_vi": "Trường Đại học Luật, Đại học Quốc gia Hà Nội",
+   "name_en": "University of Law, Vietnam National University, Hanoi",
+   "short": "VNU-UL",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-luat-dai-hoc-quoc-gia-ha-noi-QHL.html",
+   "tuition_source": "https://diemthi.tuyensinh247.com/hoc-phi-dh.html",
+   "tuition_note": "School-wide 2026-2027 range: 30.43-32.22M VND/year. The school offers only these three majors.",
+   "majors": [
+    {
+     "code": "7380107",
+     "name_vi": "Luật kinh tế (CTĐT Luật Kinh doanh)",
+     "name_en": "Economic Law (Business Law curriculum)",
+     "field": "law",
+     "combos": [
+      "A01",
+      "A07",
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "D01",
+      "D03",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 24.83,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      30430000,
+      32220000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7380101",
+     "name_vi": "Luật",
+     "name_en": "Law",
+     "field": "law",
+     "combos": [
+      "A01",
+      "A07",
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "D01",
+      "D03",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 24.52,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      30430000,
+      32220000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7380109",
+     "name_vi": "Luật thương mại quốc tế",
+     "name_en": "International Commercial Law",
+     "field": "law",
+     "combos": [
+      "A01",
+      "A07",
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "D01",
+      "D03",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 24.5,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      30430000,
+      32220000
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "QHY",
+   "name_vi": "Trường Đại học Y Dược, Đại học Quốc gia Hà Nội",
+   "name_en": "University of Medicine and Pharmacy, Vietnam National University, Hanoi",
+   "short": "VNU-UMP",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-y-duoc-dai-hoc-quoc-gia-ha-noi-QHY.html",
+   "tuition_source": "https://diemthi.tuyensinh247.com/hoc-phi-dh.html",
+   "tuition_note": "School-wide 2026-2027 range: 53.2-70M VND/year.",
+   "majors": [
+    {
+     "code": "7720101",
+     "name_vi": "Y khoa",
+     "name_en": "Medicine",
+     "field": "medicine",
+     "combos": [
+      "B00",
+      "D08"
+     ],
+     "cutoff2026": 27.43,
+     "scale": 30,
+     "years": 6,
+     "tuition_vnd_per_year": [
+      53200000,
+      70000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7720501",
+     "name_vi": "Răng - Hàm - Mặt",
+     "name_en": "Dentistry",
+     "field": "medicine",
+     "combos": [
+      "B00",
+      "D08"
+     ],
+     "cutoff2026": 27.19,
+     "scale": 30,
+     "years": 6,
+     "tuition_vnd_per_year": [
+      53200000,
+      70000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7720201",
+     "name_vi": "Dược học",
+     "name_en": "Pharmacy",
+     "field": "pharmacy",
+     "combos": [
+      "A00",
+      "D07"
+     ],
+     "cutoff2026": 23.39,
+     "scale": 30,
+     "years": 5,
+     "tuition_vnd_per_year": [
+      53200000,
+      70000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7720601",
+     "name_vi": "Kỹ thuật xét nghiệm y học",
+     "name_en": "Medical Laboratory Technology",
+     "field": "nursing",
+     "combos": [
+      "B00",
+      "D08"
+     ],
+     "cutoff2026": 23.21,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      53200000,
+      70000000
+     ],
+     "note": "Allied health."
+    },
+    {
+     "code": "7720301",
+     "name_vi": "Điều dưỡng",
+     "name_en": "Nursing",
+     "field": "nursing",
+     "combos": [
+      "B00",
+      "D08"
+     ],
+     "cutoff2026": 22.76,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      53200000,
+      70000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7720602",
+     "name_vi": "Kỹ thuật hình ảnh y học",
+     "name_en": "Medical Imaging Technology",
+     "field": "nursing",
+     "combos": [
+      "B00",
+      "D08"
+     ],
+     "cutoff2026": 22.51,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      53200000,
+      70000000
+     ],
+     "note": "Allied health."
+    }
+   ]
+  },
+  {
+   "id": "QHS",
+   "name_vi": "Trường Đại học Giáo dục, Đại học Quốc gia Hà Nội",
+   "name_en": "University of Education, Vietnam National University, Hanoi",
+   "short": "VNU-UEd",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-giao-duc-ha-noi-QHS.html",
+   "tuition_source": "https://diemthi.tuyensinh247.com/hoc-phi-dh.html",
+   "tuition_note": "School-wide 2026-2027 fee: 17.9-19.1M VND/year. Teacher-training majors are set to 0 because State policy exempts those students (source: VnExpress on HNUE).",
+   "majors": [
+    {
+     "code": "7140209",
+     "name_vi": "Sư phạm Toán học",
+     "name_en": "Mathematics Teacher Education",
+     "field": "education",
+     "combos": [
+      "A00",
+      "A01",
+      "B00",
+      "B03",
+      "C01",
+      "C02",
+      "D01"
+     ],
+     "cutoff2026": 27.55,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Teacher-training: tuition-exempt under State policy, plus 3.6M VND/month living allowance."
+    },
+    {
+     "code": "7140217",
+     "name_vi": "Sư phạm Ngữ văn",
+     "name_en": "Literature Teacher Education",
+     "field": "education",
+     "combos": [
+      "C00",
+      "C03",
+      "C04",
+      "D01",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 27.19,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Teacher-training: tuition-exempt under State policy, plus 3.6M VND/month living allowance."
+    },
+    {
+     "code": "7140202",
+     "name_vi": "Giáo dục Tiểu học",
+     "name_en": "Primary Education",
+     "field": "education",
+     "combos": [
+      "A00",
+      "B00",
+      "C00",
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "D01",
+      "D04"
+     ],
+     "cutoff2026": 27.18,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Teacher-training: tuition-exempt under State policy, plus 3.6M VND/month living allowance."
+    },
+    {
+     "code": "7140218",
+     "name_vi": "Sư phạm Lịch sử",
+     "name_en": "History Teacher Education",
+     "field": "education",
+     "combos": [
+      "A07",
+      "C00",
+      "C03",
+      "D09",
+      "D14"
+     ],
+     "cutoff2026": 27.18,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Teacher-training: tuition-exempt under State policy, plus 3.6M VND/month living allowance."
+    },
+    {
+     "code": "7140212",
+     "name_vi": "Sư phạm Hóa học",
+     "name_en": "Chemistry Teacher Education",
+     "field": "education",
+     "combos": [
+      "A00",
+      "B00",
+      "C02",
+      "D07"
+     ],
+     "cutoff2026": 27.16,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Teacher-training: tuition-exempt under State policy, plus 3.6M VND/month living allowance."
+    },
+    {
+     "code": "7140211",
+     "name_vi": "Sư phạm Vật lý",
+     "name_en": "Physics Teacher Education",
+     "field": "education",
+     "combos": [
+      "A00",
+      "A01",
+      "A02",
+      "C01"
+     ],
+     "cutoff2026": 26.72,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Teacher-training: tuition-exempt under State policy, plus 3.6M VND/month living allowance."
+    },
+    {
+     "code": "7140201",
+     "name_vi": "Giáo dục Mầm non",
+     "name_en": "Early Childhood Education",
+     "field": "education",
+     "combos": [
+      "A00",
+      "C00",
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "D01",
+      "D04"
+     ],
+     "cutoff2026": 25.85,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Teacher-training: tuition-exempt under State policy, plus 3.6M VND/month living allowance."
+    },
+    {
+     "code": null,
+     "name_vi": "Nhóm ngành Tâm lý học và Tâm lý học giáo dục",
+     "name_en": "Psychology and Educational Psychology (group)",
+     "field": "social",
+     "combos": [
+      "A00",
+      "A01",
+      "B00",
+      "C00",
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "D01",
+      "D04"
+     ],
+     "cutoff2026": 22.25,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      17900000,
+      19100000
+     ],
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Nhóm ngành Khoa học giáo dục và khác",
+     "name_en": "Educational Sciences and related (group)",
+     "field": "education",
+     "combos": [
+      "A00",
+      "A01",
+      "B00",
+      "C00",
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "D01",
+      "D04"
+     ],
+     "cutoff2026": 19.5,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      17900000,
+      19100000
+     ],
+     "note": "Covers Khoa học giáo dục, Quản trị trường học, Quản trị chất lượng giáo dục, Quản trị công nghệ giáo dục."
+    }
+   ]
+  },
+  {
+   "id": "YHB",
+   "name_vi": "Trường Đại học Y Hà Nội",
+   "name_en": "Hanoi Medical University",
+   "short": "HMU",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-y-ha-noi-YHB.html",
+   "tuition_source": "https://diemthi.tuyensinh247.com/hoc-phi-dh/dai-hoc-y-ha-noi-YHB.html",
+   "tuition_note": "Per-major 2026-2027 fee in VND/year. Figures are for the Hà Nội campus.",
+   "majors": [
+    {
+     "code": "7720101",
+     "name_vi": "Y khoa",
+     "name_en": "Medicine",
+     "field": "medicine",
+     "combos": [
+      "B00"
+     ],
+     "cutoff2026": 28.5,
+     "scale": 30,
+     "years": 6,
+     "tuition_vnd_per_year": [
+      70000000,
+      70000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7720501",
+     "name_vi": "Răng - Hàm - Mặt",
+     "name_en": "Dentistry",
+     "field": "medicine",
+     "combos": [
+      "B00"
+     ],
+     "cutoff2026": 27.57,
+     "scale": 30,
+     "years": 6,
+     "tuition_vnd_per_year": [
+      80000000,
+      80000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7310401",
+     "name_vi": "Tâm lý học",
+     "name_en": "Psychology",
+     "field": "social",
+     "combos": [
+      "A01",
+      "D01",
+      "D07",
+      "D10"
+     ],
+     "cutoff2026": 25.3,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      19100000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7720115",
+     "name_vi": "Y học cổ truyền",
+     "name_en": "Traditional Medicine",
+     "field": "medicine",
+     "combos": [
+      "A00",
+      "B00"
+     ],
+     "cutoff2026": 24.7,
+     "scale": 30,
+     "years": 6,
+     "tuition_vnd_per_year": [
+      70000000,
+      70000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7720601",
+     "name_vi": "Kỹ thuật xét nghiệm y học",
+     "name_en": "Medical Laboratory Technology",
+     "field": "nursing",
+     "combos": [
+      "A00",
+      "B00"
+     ],
+     "cutoff2026": 24.17,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      53200000,
+      53200000
+     ],
+     "note": "Allied health."
+    },
+    {
+     "code": "7720603",
+     "name_vi": "Kỹ thuật phục hồi chức năng",
+     "name_en": "Rehabilitation Technology",
+     "field": "nursing",
+     "combos": [
+      "A00",
+      "B00"
+     ],
+     "cutoff2026": 23.7,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      53200000,
+      53200000
+     ],
+     "note": "Allied health."
+    },
+    {
+     "code": "7720301",
+     "name_vi": "Điều dưỡng (CT tiên tiến)",
+     "name_en": "Nursing (Advanced Program)",
+     "field": "nursing",
+     "combos": [
+      "A00",
+      "B00",
+      "D07"
+     ],
+     "cutoff2026": 22.99,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      53200000,
+      53200000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7720401",
+     "name_vi": "Dinh dưỡng",
+     "name_en": "Nutrition",
+     "field": "nursing",
+     "combos": [
+      "A00",
+      "B00",
+      "D07"
+     ],
+     "cutoff2026": 20.5,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      26600000,
+      26600000
+     ],
+     "note": "Allied health."
+    },
+    {
+     "code": "7720110",
+     "name_vi": "Y học dự phòng",
+     "name_en": "Preventive Medicine",
+     "field": "medicine",
+     "combos": [
+      "A00",
+      "B00",
+      "D07"
+     ],
+     "cutoff2026": 20.25,
+     "scale": 30,
+     "years": 6,
+     "tuition_vnd_per_year": [
+      35000000,
+      35000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7760101",
+     "name_vi": "Công tác xã hội",
+     "name_en": "Social Work",
+     "field": "social",
+     "combos": [
+      "A01",
+      "D01",
+      "D07",
+      "D10"
+     ],
+     "cutoff2026": 17.75,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19100000,
+      19100000
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "DKH",
+   "name_vi": "Trường Đại học Dược Hà Nội",
+   "name_en": "Hanoi University of Pharmacy",
+   "short": "HUP",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-duoc-ha-noi-DKH.html",
+   "tuition_source": "https://vnexpress.net/diem-chuan-dai-hoc-duoc-ha-noi-2026-o-4-nganh-kem-hoc-phi-chi-tiet-5107088.html",
+   "tuition_note": "Per-major 2026-2027 fee in VND/year. The school offers only these four majors.",
+   "majors": [
+    {
+     "code": "7720201",
+     "name_vi": "Dược học",
+     "name_en": "Pharmacy",
+     "field": "pharmacy",
+     "combos": [
+      "A00",
+      "B00"
+     ],
+     "cutoff2026": 23.5,
+     "scale": 30,
+     "years": 5,
+     "tuition_vnd_per_year": [
+      58000000,
+      58000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7720203",
+     "name_vi": "Hóa dược",
+     "name_en": "Pharmaceutical Chemistry",
+     "field": "pharmacy",
+     "combos": [
+      "A00"
+     ],
+     "cutoff2026": 22.75,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      38500000,
+      38500000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7440112",
+     "name_vi": "Hóa học",
+     "name_en": "Chemistry",
+     "field": "science",
+     "combos": [
+      "A00",
+      "D07"
+     ],
+     "cutoff2026": 22.1,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      28000000,
+      28000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7420201",
+     "name_vi": "Công nghệ sinh học",
+     "name_en": "Biotechnology",
+     "field": "science",
+     "combos": [
+      "B00",
+      "B08"
+     ],
+     "cutoff2026": 21.35,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      28000000,
+      28000000
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "LPH",
+   "name_vi": "Trường Đại học Luật Hà Nội",
+   "name_en": "Hanoi Law University",
+   "short": "HLU",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-luat-ha-noi-LPH.html",
+   "tuition_source": "https://diemthi.tuyensinh247.com/hoc-phi-dh.html",
+   "tuition_note": "School-wide 2026-2027 range 29.4-33.4M VND/year as converted by tuyensinh247; the school prices per credit (standard about 840,000 VND, high-quality up to 1.85M, per VnExpress). Only these four majors are recruited in Hà Nội.",
+   "majors": [
+    {
+     "code": "7380107",
+     "name_vi": "Luật kinh tế",
+     "name_en": "Economic Law",
+     "field": "law",
+     "combos": [
+      "A00",
+      "A01",
+      "C00",
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06"
+     ],
+     "cutoff2026": 27.43,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      29400000,
+      33407500
+     ],
+     "note": "Cutoff by combo: A00=27.43; A01=26.21; C00,D01,D02,D03,D04,D05,D06=25.95."
+    },
+    {
+     "code": "7380101",
+     "name_vi": "Luật",
+     "name_en": "Law",
+     "field": "law",
+     "combos": [
+      "A00",
+      "A01",
+      "C00",
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06"
+     ],
+     "cutoff2026": 25.6,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      29400000,
+      33407500
+     ],
+     "note": "Cutoff by combo: A00=25.6; A01=24.38; C00,D01,D02,D03,D04,D05,D06=24.12."
+    },
+    {
+     "code": "7380109",
+     "name_vi": "Luật thương mại quốc tế",
+     "name_en": "International Commercial Law",
+     "field": "law",
+     "combos": [
+      "D01",
+      "A01"
+     ],
+     "cutoff2026": 24.22,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      29400000,
+      33407500
+     ],
+     "note": "Cutoff by combo: D01=24.22; A01=24.48."
+    },
+    {
+     "code": "7220201",
+     "name_vi": "Ngôn ngữ Anh",
+     "name_en": "English Language",
+     "field": "language",
+     "combos": [
+      "D01",
+      "A01"
+     ],
+     "cutoff2026": 23.09,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      29400000,
+      33407500
+     ],
+     "note": "Cutoff by combo: D01=23.09; A01=23.35."
+    }
+   ]
+  },
+  {
+   "id": "SPH",
+   "name_vi": "Trường Đại học Sư phạm Hà Nội",
+   "name_en": "Hanoi National University of Education",
+   "short": "HNUE",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-su-pham-ha-noi-SPH.html",
+   "tuition_source": "https://vnexpress.net/diem-chuan-dai-hoc-su-pham-ha-noi-hnue-2026-chi-tiet-tat-ca-nganh-5106909.html",
+   "tuition_note": "Teacher-training students are exempt from tuition under State policy and receive 3.6M VND/month. Fees for non-teaching majors were not published on the pages read (null).",
+   "majors": [
+    {
+     "code": "7140212",
+     "name_vi": "Sư phạm Hóa học",
+     "name_en": "Chemistry Teacher Education",
+     "field": "education",
+     "combos": [
+      "A00",
+      "B00"
+     ],
+     "cutoff2026": 28.99,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Teacher-training: tuition-exempt under State policy, plus 3.6M VND/month living allowance."
+    },
+    {
+     "code": "7140209",
+     "name_vi": "Sư phạm Toán học",
+     "name_en": "Mathematics Teacher Education",
+     "field": "education",
+     "combos": [
+      "A00",
+      "A01"
+     ],
+     "cutoff2026": 28.95,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Teacher-training: tuition-exempt under State policy, plus 3.6M VND/month living allowance."
+    },
+    {
+     "code": "7140217",
+     "name_vi": "Sư phạm Ngữ văn",
+     "name_en": "Literature Teacher Education",
+     "field": "education",
+     "combos": [
+      "C00",
+      "D01"
+     ],
+     "cutoff2026": 28.71,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Teacher-training: tuition-exempt under State policy, plus 3.6M VND/month living allowance."
+    },
+    {
+     "code": "7140202",
+     "name_vi": "Giáo dục Tiểu học",
+     "name_en": "Primary Education",
+     "field": "education",
+     "combos": [
+      "D01"
+     ],
+     "cutoff2026": 28.15,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Teacher-training: tuition-exempt under State policy, plus 3.6M VND/month living allowance."
+    },
+    {
+     "code": "7140231",
+     "name_vi": "Sư phạm Tiếng Anh",
+     "name_en": "English Language Teacher Education",
+     "field": "education",
+     "combos": [
+      "D01"
+     ],
+     "cutoff2026": 27.69,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Teacher-training: tuition-exempt under State policy, plus 3.6M VND/month living allowance."
+    },
+    {
+     "code": "7140210",
+     "name_vi": "Sư phạm Tin học",
+     "name_en": "Informatics Teacher Education",
+     "field": "education",
+     "combos": [
+      "A01",
+      "X06"
+     ],
+     "cutoff2026": 23.96,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Teacher-training: tuition-exempt under State policy, plus 3.6M VND/month living allowance."
+    },
+    {
+     "code": "7140201",
+     "name_vi": "Giáo dục Mầm non",
+     "name_en": "Early Childhood Education",
+     "field": "education",
+     "combos": [
+      "M00"
+     ],
+     "cutoff2026": 23.93,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Teacher-training: tuition-exempt under State policy, plus 3.6M VND/month living allowance."
+    },
+    {
+     "code": "7220201",
+     "name_vi": "Ngôn ngữ Anh",
+     "name_en": "English Language",
+     "field": "language",
+     "combos": [
+      "D01"
+     ],
+     "cutoff2026": 25.57,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": null,
+     "note": "2026-2027 fee for non-teaching majors not found."
+    },
+    {
+     "code": "7310401",
+     "name_vi": "Tâm lý học (Tâm lý học trường học)",
+     "name_en": "Psychology (School Psychology)",
+     "field": "social",
+     "combos": [
+      "C00",
+      "D01"
+     ],
+     "cutoff2026": 24.25,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": null,
+     "note": "2026-2027 fee for non-teaching majors not found."
+    },
+    {
+     "code": "7480201",
+     "name_vi": "Công nghệ thông tin",
+     "name_en": "Information Technology",
+     "field": "it",
+     "combos": [
+      "A01",
+      "X06"
+     ],
+     "cutoff2026": 20.25,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": null,
+     "note": "2026-2027 fee for non-teaching majors not found."
+    }
+   ]
+  },
+  {
+   "id": "HQT",
+   "name_vi": "Học viện Ngoại giao",
+   "name_en": "Diplomatic Academy of Vietnam",
+   "short": "DAV",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/hoc-vien-ngoai-giao-HQT.html",
+   "tuition_source": "https://diemthi.tuyensinh247.com/hoc-phi-dh.html",
+   "tuition_note": "School-wide 2026-2027 range: 47.75-52M VND/year.",
+   "majors": [
+    {
+     "code": "7310206",
+     "name_vi": "Quan hệ quốc tế",
+     "name_en": "International Relations",
+     "field": "diplomacy",
+     "combos": [
+      "D01",
+      "A00",
+      "A01",
+      "D03",
+      "D04",
+      "D06",
+      "D07",
+      "D09",
+      "D10",
+      "D14",
+      "D15",
+      "DD2",
+      "C00"
+     ],
+     "cutoff2026": 26.25,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      47750000,
+      52000000
+     ],
+     "note": "Cutoff by combo: D01,A00,A01,D03,D04,D06,D07,D09,D10,D14,D15,DD2=26.25; C00=27.75."
+    },
+    {
+     "code": "7320107",
+     "name_vi": "Truyền thông quốc tế",
+     "name_en": "International Communication",
+     "field": "media",
+     "combos": [
+      "D01",
+      "A00",
+      "A01",
+      "D03",
+      "D04",
+      "D06",
+      "D07",
+      "D09",
+      "D10",
+      "D14",
+      "D15",
+      "DD2",
+      "C00"
+     ],
+     "cutoff2026": 26,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      47750000,
+      52000000
+     ],
+     "note": "Cutoff by combo: D01,A00,A01,D03,D04,D06,D07,D09,D10,D14,D15,DD2=26; C00=27.5."
+    },
+    {
+     "code": "7340120",
+     "name_vi": "Kinh doanh quốc tế",
+     "name_en": "International Business",
+     "field": "business",
+     "combos": [
+      "D01",
+      "A00",
+      "A01",
+      "D03",
+      "D04",
+      "D06",
+      "D07",
+      "D09",
+      "D10",
+      "DD2"
+     ],
+     "cutoff2026": 25.42,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      47750000,
+      52000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7220201",
+     "name_vi": "Ngôn ngữ Anh",
+     "name_en": "English Language",
+     "field": "language",
+     "combos": [
+      "D01",
+      "A01",
+      "D07",
+      "D09",
+      "D10",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 25.25,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      47750000,
+      52000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7380108",
+     "name_vi": "Luật quốc tế",
+     "name_en": "International Law",
+     "field": "law",
+     "combos": [
+      "D01",
+      "A00",
+      "A01",
+      "D03",
+      "D04",
+      "D06",
+      "D07",
+      "D09",
+      "D10",
+      "D14",
+      "D15",
+      "DD2",
+      "C00"
+     ],
+     "cutoff2026": 25.07,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      47750000,
+      52000000
+     ],
+     "note": "Cutoff by combo: D01,A00,A01,D03,D04,D06,D07,D09,D10,D14,D15,DD2=25.07; C00=26.57."
+    },
+    {
+     "code": "7310106",
+     "name_vi": "Kinh tế quốc tế",
+     "name_en": "International Economics",
+     "field": "business",
+     "combos": [
+      "D01",
+      "A00",
+      "A01",
+      "D03",
+      "D04",
+      "D06",
+      "D07",
+      "D09",
+      "D10",
+      "DD2"
+     ],
+     "cutoff2026": 25,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      47750000,
+      52000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7380109",
+     "name_vi": "Luật thương mại quốc tế",
+     "name_en": "International Commercial Law",
+     "field": "law",
+     "combos": [
+      "D01",
+      "A00",
+      "A01",
+      "D03",
+      "D04",
+      "D06",
+      "D07",
+      "D09",
+      "D10",
+      "D14",
+      "D15",
+      "DD2",
+      "C00"
+     ],
+     "cutoff2026": 24.87,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      47750000,
+      52000000
+     ],
+     "note": "Cutoff by combo: D01,A00,A01,D03,D04,D06,D07,D09,D10,D14,D15,DD2=24.87; C00=26.37."
+    },
+    {
+     "code": "7310612",
+     "name_vi": "Trung Quốc học",
+     "name_en": "Chinese Studies",
+     "field": "diplomacy",
+     "combos": [
+      "D01",
+      "A00",
+      "A01",
+      "D04",
+      "D07",
+      "D09",
+      "D10",
+      "D14",
+      "D15",
+      "C00"
+     ],
+     "cutoff2026": 24.5,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      47750000,
+      52000000
+     ],
+     "note": "Cutoff by combo: D01,A00,A01,D04,D07,D09,D10,D14,D15=24.5; C00=26."
+    },
+    {
+     "code": "7310614",
+     "name_vi": "Hàn Quốc học",
+     "name_en": "Korean Studies",
+     "field": "diplomacy",
+     "combos": [
+      "D01",
+      "A00",
+      "A01",
+      "D07",
+      "D09",
+      "D10",
+      "D14",
+      "D15",
+      "DD2",
+      "C00"
+     ],
+     "cutoff2026": 23.75,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      47750000,
+      52000000
+     ],
+     "note": "Cutoff by combo: D01,A00,A01,D07,D09,D10,D14,D15,DD2=23.75; C00=25.25."
+    },
+    {
+     "code": "7310613",
+     "name_vi": "Nhật Bản học",
+     "name_en": "Japanese Studies",
+     "field": "diplomacy",
+     "combos": [
+      "D01",
+      "A00",
+      "A01",
+      "D06",
+      "D07",
+      "D09",
+      "D10",
+      "D14",
+      "D15",
+      "C00"
+     ],
+     "cutoff2026": 23.75,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      47750000,
+      52000000
+     ],
+     "note": "Cutoff by combo: D01,A00,A01,D06,D07,D09,D10,D14,D15=23.75; C00=25.25."
+    }
+   ]
+  },
+  {
+   "id": "HTC",
+   "name_vi": "Học viện Tài chính",
+   "name_en": "Academy of Finance",
+   "short": "AOF",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/hoc-vien-tai-chinh-HTC.html",
+   "tuition_source": "https://vietnamnet.vn/cac-truong-kinh-te-o-ha-noi-dong-loat-tang-hoc-phi-nam-2026-2529572.html",
+   "tuition_note": "2026-2027, VND/year: standard programs 25-35M; international-certificate programs 50-55M; International Training Institute 75-80M. Cutoffs are for the Hà Nội campus.",
+   "majors": [
+    {
+     "code": "7340302",
+     "name_vi": "Kiểm toán",
+     "name_en": "Auditing",
+     "field": "finance",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 28.07,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25000000,
+      35000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7340301",
+     "name_vi": "Kế toán",
+     "name_en": "Accounting",
+     "field": "finance",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 26.7,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25000000,
+      35000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7340201",
+     "name_vi": "Tài chính - Ngân hàng",
+     "name_en": "Finance and Banking",
+     "field": "finance",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 26.66,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25000000,
+      35000000
+     ],
+     "note": "Group covering tax, customs, corporate finance, banking, investment and digital finance."
+    },
+    {
+     "code": "7310104",
+     "name_vi": "Kinh tế đầu tư",
+     "name_en": "Investment Economics",
+     "field": "finance",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 26.56,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25000000,
+      35000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7340115",
+     "name_vi": "Marketing",
+     "name_en": "Marketing",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 26.29,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25000000,
+      35000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7460108",
+     "name_vi": "Khoa học dữ liệu",
+     "name_en": "Data Science",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 25.92,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25000000,
+      35000000
+     ],
+     "note": "Data science in finance; financial security."
+    },
+    {
+     "code": "7340101",
+     "name_vi": "Quản trị kinh doanh",
+     "name_en": "Business Administration",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 25.72,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25000000,
+      35000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7220201",
+     "name_vi": "Ngôn ngữ Anh",
+     "name_en": "English Language",
+     "field": "language",
+     "combos": [
+      "A01",
+      "D01",
+      "D07",
+      "X26"
+     ],
+     "cutoff2026": 25.37,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25000000,
+      35000000
+     ],
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Hải quan và Logistics (chứng chỉ FIATA)",
+     "name_en": "Customs and Logistics (FIATA certificate)",
+     "field": "logistics",
+     "combos": [
+      "A01",
+      "D01",
+      "D07",
+      "X26"
+     ],
+     "cutoff2026": 24.44,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      50000000,
+      55000000
+     ],
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Quản trị kinh doanh khách sạn (chứng chỉ AHLEI)",
+     "name_en": "Hotel Business Management (AHLEI certificate)",
+     "field": "tourism",
+     "combos": [
+      "A01",
+      "D01",
+      "D07",
+      "X26"
+     ],
+     "cutoff2026": 21,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      50000000,
+      55000000
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "NHH",
+   "name_vi": "Học viện Ngân hàng",
+   "name_en": "Banking Academy of Vietnam",
+   "short": "BAV",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/hoc-vien-ngan-hang-NHH.html",
+   "tuition_source": "https://vietnamnet.vn/cac-truong-kinh-te-o-ha-noi-dong-loat-tang-hoc-phi-nam-2026-2529572.html",
+   "tuition_note": "2026-2027, VND/year: standard programs 27.8-29.4M; high-quality 45M; joint international degrees 340-380M per course, shown here divided by 4 years.",
+   "majors": [
+    {
+     "code": "7340120",
+     "name_vi": "Kinh doanh quốc tế",
+     "name_en": "International Business",
+     "field": "business",
+     "combos": [
+      "A01",
+      "D01",
+      "D07",
+      "D09"
+     ],
+     "cutoff2026": 26.61,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      27800000,
+      29400000
+     ],
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Tài chính",
+     "name_en": "Finance",
+     "field": "finance",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 26.58,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      27800000,
+      29400000
+     ],
+     "note": "Cutoff by combo: A00=26.58; A01,D01,D07=26.08."
+    },
+    {
+     "code": "7340302",
+     "name_vi": "Kiểm toán",
+     "name_en": "Auditing",
+     "field": "finance",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 26.56,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      27800000,
+      29400000
+     ],
+     "note": "Cutoff by combo: A00=26.56; A01,D01,D07=26.06."
+    },
+    {
+     "code": "7340301",
+     "name_vi": "Kế toán",
+     "name_en": "Accounting",
+     "field": "finance",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 26.33,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      27800000,
+      29400000
+     ],
+     "note": "Cutoff by combo: A00=26.33; A01,D01,D07=25.83."
+    },
+    {
+     "code": "7510605",
+     "name_vi": "Logistics và quản lý chuỗi cung ứng",
+     "name_en": "Logistics and Supply Chain Management",
+     "field": "logistics",
+     "combos": [
+      "A01",
+      "D01",
+      "D07",
+      "D09"
+     ],
+     "cutoff2026": 26.28,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      27800000,
+      29400000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7340201",
+     "name_vi": "Ngân hàng",
+     "name_en": "Banking",
+     "field": "finance",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 26.12,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      27800000,
+      29400000
+     ],
+     "note": "Cutoff by combo: A00=26.12; A01,D01,D07=25.62."
+    },
+    {
+     "code": "7340115",
+     "name_vi": "Marketing",
+     "name_en": "Marketing",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 26.06,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      27800000,
+      29400000
+     ],
+     "note": "Cutoff by combo: A00=26.06; A01,D01,D07=25.56."
+    },
+    {
+     "code": "7380107",
+     "name_vi": "Luật kinh tế",
+     "name_en": "Economic Law",
+     "field": "law",
+     "combos": [
+      "D01",
+      "D14",
+      "C00",
+      "C03"
+     ],
+     "cutoff2026": 25.75,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      27800000,
+      29400000
+     ],
+     "note": "Cutoff by combo: D01,D14=25.75; C00,C03=25.25."
+    },
+    {
+     "code": "7480201",
+     "name_vi": "Công nghệ thông tin",
+     "name_en": "Information Technology",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 24.7,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      27800000,
+      29400000
+     ],
+     "note": "Cutoff by combo: A00=24.7; A01,D01,D07=24.2."
+    },
+    {
+     "code": null,
+     "name_vi": "Quản trị kinh doanh (liên kết ĐH CityU, Hoa Kỳ, cấp song bằng)",
+     "name_en": "Business Administration (dual degree with CityU, USA)",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 20.7,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      85000000,
+      95000000
+     ],
+     "note": "Cutoff by combo: A00=20.7; A01,D01,D07=20.2. Fee derived: 340-380M VND per course / 4 years."
+    }
+   ]
+  },
+  {
+   "id": "TMU",
+   "name_vi": "Trường Đại học Thương mại",
+   "name_en": "Thuongmai University",
+   "short": "TMU",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-thuong-mai-TMU.html",
+   "tuition_source": "https://vietnamnet.vn/cac-truong-kinh-te-o-ha-noi-dong-loat-tang-hoc-phi-nam-2026-2529572.html",
+   "tuition_note": "2026-2027: standard programs 25.75-30.69M VND/year (used here); career-oriented IPOP 42.35M/year.",
+   "majors": [
+    {
+     "code": "7510605",
+     "name_vi": "Logistics và Quản lý chuỗi cung ứng",
+     "name_en": "Logistics and Supply Chain Management",
+     "field": "logistics",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 27,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25750000,
+      30690000
+     ],
+     "note": "Cutoff by combo: A00=27; A01,D01,D07=26.5."
+    },
+    {
+     "code": "7340120",
+     "name_vi": "Kinh doanh quốc tế (Thương mại quốc tế)",
+     "name_en": "International Business (International Trade)",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 25.75,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25750000,
+      30690000
+     ],
+     "note": "Cutoff by combo: A00=25.75; A01,D01,D07=25.25."
+    },
+    {
+     "code": "7220204",
+     "name_vi": "Ngôn ngữ Trung Quốc (Tiếng Trung thương mại)",
+     "name_en": "Chinese Language (Business Chinese)",
+     "field": "language",
+     "combos": [
+      "A01",
+      "D01",
+      "D04",
+      "D07"
+     ],
+     "cutoff2026": 25.75,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25750000,
+      30690000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7340122",
+     "name_vi": "Thương mại điện tử (Quản trị thương mại điện tử)",
+     "name_en": "E-Commerce (E-Commerce Management)",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 25.25,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25750000,
+      30690000
+     ],
+     "note": "Cutoff by combo: A00=25.25; A01,D01,D07=24.75."
+    },
+    {
+     "code": "7340301",
+     "name_vi": "Kế toán (Kế toán doanh nghiệp)",
+     "name_en": "Accounting (Corporate Accounting)",
+     "field": "finance",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 25,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25750000,
+      30690000
+     ],
+     "note": "Cutoff by combo: A00=25; A01,D01,D07=24.5."
+    },
+    {
+     "code": "7340115",
+     "name_vi": "Marketing (Marketing thương mại)",
+     "name_en": "Marketing (Commercial Marketing)",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 24.25,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25750000,
+      30690000
+     ],
+     "note": "Cutoff by combo: A00=24.25; A01,D01,D07=23.75."
+    },
+    {
+     "code": "7340201",
+     "name_vi": "Tài chính - Ngân hàng (Tài chính - Ngân hàng thương mại)",
+     "name_en": "Finance and Banking (Commercial Banking)",
+     "field": "finance",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 24.25,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25750000,
+      30690000
+     ],
+     "note": "Cutoff by combo: A00=24.25; A01,D01,D07=23.75."
+    },
+    {
+     "code": "7340101",
+     "name_vi": "Quản trị kinh doanh",
+     "name_en": "Business Administration",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 23.75,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25750000,
+      30690000
+     ],
+     "note": "Cutoff by combo: A00=23.75; A01,D01,D07=23.25."
+    },
+    {
+     "code": "7810201",
+     "name_vi": "Quản trị khách sạn",
+     "name_en": "Hotel Management",
+     "field": "tourism",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 23,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25750000,
+      30690000
+     ],
+     "note": "Cutoff by combo: A00=23; A01,D01,D07=22.5."
+    },
+    {
+     "code": "7480101",
+     "name_vi": "Khoa học máy tính (Ứng dụng AI trong kinh doanh)",
+     "name_en": "Computer Science (AI in Business)",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+     ],
+     "cutoff2026": 22,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25750000,
+      30690000
+     ],
+     "note": "Cutoff by combo: A00=22; A01,D01,D07=21.5."
+    }
+   ]
+  },
+  {
+   "id": "BVH",
+   "name_vi": "Học viện Công nghệ Bưu chính Viễn thông",
+   "name_en": "Posts and Telecommunications Institute of Technology",
+   "short": "PTIT",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/hoc-vien-cong-nghe-buu-chinh-vien-thong-phia-bac-BVH.html",
+   "tuition_source": "https://diemthi.tuyensinh247.com/hoc-phi-dh.html",
+   "tuition_note": "School-wide 2026-2027 range for the Hà Nội campus: 30.64-54.41M VND/year (the upper end covers high-quality and joint programs). VTC News via Việt Báo prints 35.9-67.2M.",
+   "majors": [
+    {
+     "code": "7520216",
+     "name_vi": "Kỹ thuật Điều khiển và tự động hóa",
+     "name_en": "Control Engineering and Automation",
+     "field": "electronics",
+     "combos": [
+      "A00",
+      "A01",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 26.91,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      30642500,
+      54413333
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": null,
+     "name_vi": "Công nghệ vi mạch bán dẫn",
+     "name_en": "Semiconductor Chip Technology",
+     "field": "electronics",
+     "combos": [
+      "A00",
+      "A01",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 25.64,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      30642500,
+      54413333
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": "7480202",
+     "name_vi": "An toàn thông tin",
+     "name_en": "Information Security",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 25.22,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      30642500,
+      54413333
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": "7520207",
+     "name_vi": "Kỹ thuật Điện tử viễn thông",
+     "name_en": "Electronics and Telecommunications Engineering",
+     "field": "electronics",
+     "combos": [
+      "A00",
+      "A01",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 25.18,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      30642500,
+      54413333
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": "7480107",
+     "name_vi": "Trí tuệ nhân tạo",
+     "name_en": "Artificial Intelligence",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 25,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      30642500,
+      54413333
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": "7320104",
+     "name_vi": "Truyền thông đa phương tiện",
+     "name_en": "Multimedia Communication",
+     "field": "media",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 24.54,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      30642500,
+      54413333
+     ],
+     "note": ""
+    },
+    {
+     "code": "7340122",
+     "name_vi": "Thương mại điện tử",
+     "name_en": "E-Commerce",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 23.56,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      30642500,
+      54413333
+     ],
+     "note": ""
+    },
+    {
+     "code": "7480201",
+     "name_vi": "Công nghệ thông tin",
+     "name_en": "Information Technology",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 23,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      30642500,
+      54413333
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": "7340101",
+     "name_vi": "Quản trị kinh doanh",
+     "name_en": "Business Administration",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 21.93,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      30642500,
+      54413333
+     ],
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Công nghệ thông tin (định hướng ứng dụng)",
+     "name_en": "Information Technology (Applied track)",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 20.21,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      30642500,
+      54413333
+     ],
+     "note": "Program length not stated on the pages read."
+    }
+   ]
+  },
+  {
+   "id": "XDA",
+   "name_vi": "Trường Đại học Xây dựng Hà Nội",
+   "name_en": "Hanoi University of Civil Engineering",
+   "short": "HUCE",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-xay-dung-ha-noi-XDA.html",
+   "tuition_source": "https://vietnamnet.vn/loat-dai-hoc-o-ha-noi-tang-hoc-phi-2493950.html",
+   "tuition_note": "2026-2027: standard full-time programs (engineer, architect, bachelor) about 20.9M VND per school year, charged by credit.",
+   "majors": [
+    {
+     "code": "7520216",
+     "name_vi": "Kỹ thuật điều khiển và tự động hóa",
+     "name_en": "Control Engineering and Automation",
+     "field": "electronics",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "X06"
+     ],
+     "cutoff2026": 28,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      20900000,
+      20900000
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": "7520114",
+     "name_vi": "Kỹ thuật cơ điện tử",
+     "name_en": "Mechatronics Engineering",
+     "field": "engineering",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "X06"
+     ],
+     "cutoff2026": 26.67,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      20900000,
+      20900000
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": "7510605",
+     "name_vi": "Logistics và Quản lý chuỗi cung ứng",
+     "name_en": "Logistics and Supply Chain Management",
+     "field": "logistics",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "D01",
+      "D07",
+      "X05",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 25.45,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      20900000,
+      20900000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7580301",
+     "name_vi": "Kinh tế xây dựng",
+     "name_en": "Construction Economics",
+     "field": "construction",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "D01",
+      "D07",
+      "X05",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 24.92,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      20900000,
+      20900000
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": "7480101",
+     "name_vi": "Khoa học máy tính",
+     "name_en": "Computer Science",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "D01",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 24.63,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      20900000,
+      20900000
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": "7580201",
+     "name_vi": "Kỹ thuật xây dựng",
+     "name_en": "Civil Engineering",
+     "field": "construction",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "D01",
+      "D07",
+      "X06"
+     ],
+     "cutoff2026": 24.45,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      20900000,
+      20900000
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": null,
+     "name_vi": "Kỹ thuật xây dựng công trình giao thông / Đường sắt tốc độ cao và đường sắt đô thị",
+     "name_en": "Transport Construction Engineering / High-speed and Urban Railways",
+     "field": "construction",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "D01",
+      "D07",
+      "X06"
+     ],
+     "cutoff2026": 24.26,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      20900000,
+      20900000
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": "7480201",
+     "name_vi": "Công nghệ thông tin",
+     "name_en": "Information Technology",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "D01",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 23.76,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      20900000,
+      20900000
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": "7520320",
+     "name_vi": "Kỹ thuật Môi trường",
+     "name_en": "Environmental Engineering",
+     "field": "engineering",
+     "combos": [
+      "A00",
+      "A01",
+      "A02",
+      "B00",
+      "C01",
+      "C02",
+      "D07",
+      "X06",
+      "X14"
+     ],
+     "cutoff2026": 22.82,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      20900000,
+      20900000
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": "7580101",
+     "name_vi": "Kiến trúc",
+     "name_en": "Architecture",
+     "field": "architecture",
+     "combos": [
+      "V00",
+      "V02",
+      "V10"
+     ],
+     "cutoff2026": 21.87,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      20900000,
+      20900000
+     ],
+     "note": "Program length not stated on the pages read."
+    }
+   ]
+  },
+  {
+   "id": "DCN",
+   "name_vi": "Đại học Công nghiệp Hà Nội",
+   "name_en": "Hanoi University of Industry",
+   "short": "HaUI",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-cong-nghiep-ha-noi-DCN.html",
+   "tuition_source": "https://giaoduc.net.vn/8-truong-dai-hoc-sau-khi-len-dai-hoc-quy-mo-tuyen-sinh-va-hoc-phi-nam-2026-ra-sao-post261049.gd",
+   "tuition_note": "First-year standard programs about 25-31M VND/year (used here); English-taught programs about 36-44M. tuyensinh247 lists 25-41M school-wide for 2026-2027.",
+   "majors": [
+    {
+     "code": "7510303",
+     "name_vi": "Công nghệ kỹ thuật điều khiển và tự động hóa",
+     "name_en": "Control and Automation Engineering Technology",
+     "field": "electronics",
+     "combos": [
+      "A00",
+      "A01",
+      "X06",
+      "X07"
+     ],
+     "cutoff2026": 27.39,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25000000,
+      31000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7510203",
+     "name_vi": "Công nghệ kỹ thuật cơ điện tử",
+     "name_en": "Mechatronics Engineering Technology",
+     "field": "engineering",
+     "combos": [
+      "A00",
+      "A01",
+      "X06",
+      "X07"
+     ],
+     "cutoff2026": 26.5,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25000000,
+      31000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7510301",
+     "name_vi": "Công nghệ kỹ thuật điện, điện tử",
+     "name_en": "Electrical and Electronics Engineering Technology",
+     "field": "electronics",
+     "combos": [
+      "A00",
+      "A01",
+      "X06",
+      "X07"
+     ],
+     "cutoff2026": 25.14,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25000000,
+      31000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7510201",
+     "name_vi": "Công nghệ kỹ thuật cơ khí",
+     "name_en": "Mechanical Engineering Technology",
+     "field": "engineering",
+     "combos": [
+      "A00",
+      "A01",
+      "X06",
+      "X07"
+     ],
+     "cutoff2026": 24.68,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25000000,
+      31000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7220204",
+     "name_vi": "Ngôn ngữ Trung Quốc",
+     "name_en": "Chinese Language",
+     "field": "language",
+     "combos": [
+      "D01",
+      "D04"
+     ],
+     "cutoff2026": 23.72,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25000000,
+      31000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7510605",
+     "name_vi": "Logistics và quản lý chuỗi cung ứng",
+     "name_en": "Logistics and Supply Chain Management",
+     "field": "logistics",
+     "combos": [
+      "A01",
+      "D01",
+      "X25"
+     ],
+     "cutoff2026": 23.48,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25000000,
+      31000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7510205",
+     "name_vi": "Công nghệ kỹ thuật ô tô",
+     "name_en": "Automotive Engineering Technology",
+     "field": "engineering",
+     "combos": [
+      "A00",
+      "A01",
+      "X06",
+      "X07"
+     ],
+     "cutoff2026": 22.75,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25000000,
+      31000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7480201",
+     "name_vi": "Công nghệ thông tin",
+     "name_en": "Information Technology",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "X06",
+      "X07"
+     ],
+     "cutoff2026": 22,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25000000,
+      31000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7340301",
+     "name_vi": "Kế toán",
+     "name_en": "Accounting",
+     "field": "finance",
+     "combos": [
+      "A01",
+      "D01",
+      "X25"
+     ],
+     "cutoff2026": 19,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25000000,
+      31000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7810201",
+     "name_vi": "Quản trị khách sạn",
+     "name_en": "Hotel Management",
+     "field": "tourism",
+     "combos": [
+      "D01",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 17,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      25000000,
+      31000000
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "HBT",
+   "name_vi": "Học viện Báo chí và Tuyên truyền",
+   "name_en": "Academy of Journalism and Communication",
+   "short": "AJC",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/hoc-vien-bao-chi-va-tuyen-truyen-HBT.html",
+   "tuition_source": "https://diemthi.tuyensinh247.com/hoc-phi-dh.html",
+   "tuition_note": "Renamed Trường Đại học Báo chí và Tuyên truyền from 1 January 2027 (Politburo Decision 668-QĐ/TW, 24 December 2026). School-wide 2026-2027 range 18.16-38.2M VND/year; priced per credit (about 560,000 VND mainstream, 1.18M accredited programs).",
+   "majors": [
+    {
+     "code": "7320101",
+     "name_vi": "Báo chí (Báo truyền hình)",
+     "name_en": "Journalism (Television)",
+     "field": "media",
+     "combos": [
+      "D01",
+      "D14",
+      "D15",
+      "X78"
+     ],
+     "cutoff2026": 31.83,
+     "scale": 40,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      18161000,
+      38200500
+     ],
+     "note": "Cutoff by combo: D01=31.83; D14,D15,X78=32.83. 40-point scale, Literature doubled."
+    },
+    {
+     "code": null,
+     "name_vi": "Báo chí (Báo mạng điện tử)",
+     "name_en": "Journalism (Online)",
+     "field": "media",
+     "combos": [
+      "D01",
+      "D14",
+      "D15",
+      "X78"
+     ],
+     "cutoff2026": 31.3,
+     "scale": 40,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      18161000,
+      38200500
+     ],
+     "note": "Cutoff by combo: D01=31.3; D14,D15,X78=32.05. 40-point scale, Literature doubled."
+    },
+    {
+     "code": "7320104",
+     "name_vi": "Truyền thông đa phương tiện",
+     "name_en": "Multimedia Communication",
+     "field": "media",
+     "combos": [
+      "D01",
+      "D14",
+      "D15",
+      "X78"
+     ],
+     "cutoff2026": 26.23,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      18161000,
+      38200500
+     ],
+     "note": "Cutoff by combo: D01=26.23; D14,D15,X78=27.23."
+    },
+    {
+     "code": "7320108",
+     "name_vi": "Quan hệ công chúng (QHCC chuyên nghiệp)",
+     "name_en": "Public Relations (Professional PR)",
+     "field": "media",
+     "combos": [
+      "D01",
+      "D14",
+      "D15",
+      "X78"
+     ],
+     "cutoff2026": 25.86,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      18161000,
+      38200500
+     ],
+     "note": "Cutoff by combo: D01=25.86; D14,D15,X78=26.86."
+    },
+    {
+     "code": "7320107",
+     "name_vi": "Truyền thông quốc tế",
+     "name_en": "International Communication",
+     "field": "media",
+     "combos": [
+      "D01",
+      "D14",
+      "D15",
+      "X78"
+     ],
+     "cutoff2026": 25.65,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      18161000,
+      38200500
+     ],
+     "note": "Cutoff by combo: D01=25.65; D14,D15,X78=26.65."
+    },
+    {
+     "code": "7310206",
+     "name_vi": "Quan hệ quốc tế (Quan hệ quốc tế và Truyền thông toàn cầu)",
+     "name_en": "International Relations (Global Communication)",
+     "field": "diplomacy",
+     "combos": [
+      "D01",
+      "D14",
+      "D15",
+      "X78"
+     ],
+     "cutoff2026": 25.25,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      18161000,
+      38200500
+     ],
+     "note": "Cutoff by combo: D01=25.25; D14,D15,X78=26.25."
+    },
+    {
+     "code": "7310101",
+     "name_vi": "Kinh tế (Quản lý kinh tế)",
+     "name_en": "Economics (Economic Management)",
+     "field": "business",
+     "combos": [
+      "D01",
+      "C03",
+      "C04",
+      "X01"
+     ],
+     "cutoff2026": 24.15,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      18161000,
+      38200500
+     ],
+     "note": "Cutoff by combo: D01=24.15; C03,C04,X01=24.65."
+    },
+    {
+     "code": "7310202",
+     "name_vi": "Xây dựng Đảng và chính quyền nhà nước",
+     "name_en": "Party Building and State Governance",
+     "field": "publicadmin",
+     "combos": [
+      "D01",
+      "C03",
+      "C04",
+      "X01"
+     ],
+     "cutoff2026": 23.15,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      18161000,
+      38200500
+     ],
+     "note": "Cutoff by combo: D01=23.15; C03,C04,X01=23.65."
+    },
+    {
+     "code": "7310205",
+     "name_vi": "Quản lý nhà nước",
+     "name_en": "State Management",
+     "field": "publicadmin",
+     "combos": [
+      "D01",
+      "C03",
+      "C04",
+      "X01"
+     ],
+     "cutoff2026": 22.98,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      18161000,
+      38200500
+     ],
+     "note": "Cutoff by combo: D01=22.98; C03,C04,X01=23.48."
+    },
+    {
+     "code": "7340403",
+     "name_vi": "Quản lý công",
+     "name_en": "Public Management",
+     "field": "publicadmin",
+     "combos": [
+      "D01",
+      "C03",
+      "C04",
+      "X01"
+     ],
+     "cutoff2026": 22.35,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      18161000,
+      38200500
+     ],
+     "note": "Cutoff by combo: D01=22.35; C03,C04,X01=22.85."
+    }
+   ]
+  },
+  {
+   "id": "HCH",
+   "name_vi": "Học viện Hành chính và Quản trị công",
+   "name_en": "Academy of Public Administration and Governance",
+   "short": "APAG",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/hoc-vien-hanh-chinh-va-quan-tri-cong-HCH.html",
+   "tuition_source": "https://diemthi.tuyensinh247.com/hoc-phi-dh.html",
+   "tuition_note": "Renamed Trường Đại học Hành chính và Chính sách công from 1 January 2027 (Politburo Decision 668-QĐ/TW, 24 December 2026). School-wide 2026-2027 range 17.9-20.9M VND/year. Cutoffs are the Hà Nội campus rows.",
+   "majors": [
+    {
+     "code": "7340404",
+     "name_vi": "Quản trị nhân lực",
+     "name_en": "Human Resource Management",
+     "field": "business",
+     "combos": [
+      "D01",
+      "A01",
+      "C01",
+      "C04"
+     ],
+     "cutoff2026": 24.1,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      17900000,
+      20900000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7380101",
+     "name_vi": "Luật",
+     "name_en": "Law",
+     "field": "law",
+     "combos": [
+      "D01",
+      "A00",
+      "A01",
+      "C04"
+     ],
+     "cutoff2026": 23.9,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      17900000,
+      20900000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7310202",
+     "name_vi": "Xây dựng Đảng và chính quyền nhà nước",
+     "name_en": "Party Building and State Governance",
+     "field": "publicadmin",
+     "combos": [
+      "D01",
+      "C03",
+      "D14",
+      "C00"
+     ],
+     "cutoff2026": 23.6,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      17900000,
+      20900000
+     ],
+     "note": "Cutoff by combo: D01,C03,D14=23.6; C00=25.6."
+    },
+    {
+     "code": "7340406",
+     "name_vi": "Quản trị văn phòng",
+     "name_en": "Office Administration",
+     "field": "publicadmin",
+     "combos": [
+      "D01",
+      "A01",
+      "A07",
+      "D14"
+     ],
+     "cutoff2026": 23.5,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      17900000,
+      20900000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7310101",
+     "name_vi": "Kinh tế",
+     "name_en": "Economics",
+     "field": "business",
+     "combos": [
+      "D01",
+      "A01",
+      "C01",
+      "D10"
+     ],
+     "cutoff2026": 23.35,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      17900000,
+      20900000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7310205",
+     "name_vi": "Quản lý nhà nước",
+     "name_en": "State Management",
+     "field": "publicadmin",
+     "combos": [
+      "D01",
+      "C04",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 22.95,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      17900000,
+      20900000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7810103",
+     "name_vi": "Quản trị dịch vụ du lịch và lữ hành",
+     "name_en": "Tourism and Travel Services Management",
+     "field": "tourism",
+     "combos": [
+      "D01",
+      "C01",
+      "D10",
+      "D15"
+     ],
+     "cutoff2026": 22.9,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      17900000,
+      20900000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7310201",
+     "name_vi": "Chính trị học",
+     "name_en": "Political Science",
+     "field": "publicadmin",
+     "combos": [
+      "D01",
+      "C03",
+      "C04",
+      "C00"
+     ],
+     "cutoff2026": 22.7,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      17900000,
+      20900000
+     ],
+     "note": "Cutoff by combo: D01,C03,C04=22.7; C00=24.7."
+    },
+    {
+     "code": "7480104",
+     "name_vi": "Hệ thống thông tin",
+     "name_en": "Information Systems",
+     "field": "it",
+     "combos": [
+      "D01",
+      "A00",
+      "A01",
+      "X26"
+     ],
+     "cutoff2026": 21.05,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      17900000,
+      20900000
+     ],
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Quản lý nhà nước (chương trình tiếng Anh)",
+     "name_en": "State Management (English-taught)",
+     "field": "publicadmin",
+     "combos": [
+      "D01",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 20,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      17900000,
+      20900000
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "HVN",
+   "name_vi": "Học viện Nông nghiệp Việt Nam",
+   "name_en": "Vietnam National University of Agriculture",
+   "short": "VNUA",
+   "type": "public",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/hoc-vien-nong-nghiep-viet-nam-HVN.html",
+   "tuition_source": "https://vietbao.vn/cap-nhat-hoc-phi-nam-hoc-2026-2027-cua-hon-120-truong-dai-hoc-598742.html",
+   "tuition_note": "2026-2027: mainstream programs 18.3-21.56M VND/year (used here); English-taught 36.6-41.58M. The school recruits mostly by major group.",
+   "majors": [
+    {
+     "code": "7220204",
+     "name_vi": "Ngôn ngữ Trung Quốc",
+     "name_en": "Chinese Language",
+     "field": "language",
+     "combos": [
+      "D01",
+      "D04",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "D45",
+      "D55",
+      "D65"
+     ],
+     "cutoff2026": 22.6,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      18300000,
+      21560000
+     ],
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Nhóm ngành Kỹ thuật điện, Điện tử và Tự động hóa",
+     "name_en": "Electrical, Electronics and Automation Engineering (group)",
+     "field": "electronics",
+     "combos": [
+      "A00",
+      "A01",
+      "A03",
+      "B08",
+      "C01",
+      "C02",
+      "C03",
+      "D01",
+      "X02",
+      "X07",
+      "X08"
+     ],
+     "cutoff2026": 22,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      18300000,
+      21560000
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": "7510605",
+     "name_vi": "Logistics và Quản lý chuỗi cung ứng",
+     "name_en": "Logistics and Supply Chain Management",
+     "field": "logistics",
+     "combos": [
+      "A00",
+      "A01",
+      "A07",
+      "B08",
+      "C02",
+      "C03",
+      "C04",
+      "D01",
+      "X01",
+      "X03",
+      "X04"
+     ],
+     "cutoff2026": 21,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      18300000,
+      21560000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7640101",
+     "name_vi": "Thú y",
+     "name_en": "Veterinary Medicine",
+     "field": "agri",
+     "combos": [
+      "A00",
+      "A01",
+      "B00",
+      "B08",
+      "C03",
+      "C04",
+      "D01",
+      "D07",
+      "X01",
+      "X07",
+      "X08"
+     ],
+     "cutoff2026": 20.3,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      18300000,
+      21560000
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": null,
+     "name_vi": "Nhóm ngành Công nghệ thực phẩm và Chế biến",
+     "name_en": "Food Technology and Processing (group)",
+     "field": "agri",
+     "combos": [
+      "A00",
+      "A01",
+      "B00",
+      "B01",
+      "B03",
+      "B08",
+      "C03",
+      "D01",
+      "D07",
+      "X07",
+      "X08"
+     ],
+     "cutoff2026": 20.3,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      18300000,
+      21560000
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": "7380101",
+     "name_vi": "Luật",
+     "name_en": "Law",
+     "field": "law",
+     "combos": [
+      "A01",
+      "C00",
+      "C03",
+      "C04",
+      "D01",
+      "D14",
+      "D15",
+      "X03",
+      "X04",
+      "X70",
+      "X74"
+     ],
+     "cutoff2026": 20,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      18300000,
+      21560000
+     ],
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Nhóm ngành Công nghệ thông tin và Kỹ thuật số",
+     "name_en": "Information Technology and Digital Engineering (group)",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "A03",
+      "B08",
+      "C01",
+      "C02",
+      "C03",
+      "D01",
+      "X02",
+      "X07",
+      "X08"
+     ],
+     "cutoff2026": 17,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      18300000,
+      21560000
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": null,
+     "name_vi": "Nhóm ngành Kế toán, Quản trị kinh doanh và Thương mại",
+     "name_en": "Accounting, Business Administration and Commerce (group)",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "A07",
+      "B08",
+      "C02",
+      "C03",
+      "C04",
+      "D01",
+      "X01",
+      "X03",
+      "X04"
+     ],
+     "cutoff2026": 17,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      18300000,
+      21560000
+     ],
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Nhóm ngành Nông nghiệp và cảnh quan",
+     "name_en": "Agriculture and Landscape (group)",
+     "field": "agri",
+     "combos": [
+      "A00",
+      "A01",
+      "B00",
+      "B08",
+      "C03",
+      "C04",
+      "D01",
+      "D07",
+      "X01",
+      "X07",
+      "X08"
+     ],
+     "cutoff2026": 16,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      18300000,
+      21560000
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": null,
+     "name_vi": "Nhóm ngành Chăn nuôi thú y - Thủy sản",
+     "name_en": "Animal Science and Aquaculture (group)",
+     "field": "agri",
+     "combos": [
+      "A00",
+      "A01",
+      "B00",
+      "B08",
+      "C03",
+      "C04",
+      "D01",
+      "D07",
+      "X01",
+      "X07",
+      "X08"
+     ],
+     "cutoff2026": 16,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      18300000,
+      21560000
+     ],
+     "note": "Program length not stated on the pages read."
+    }
+   ]
+  },
+  {
+   "id": "DTY",
+   "name_vi": "Trường Đại học Y Dược, Đại học Thái Nguyên",
+   "name_en": "Thai Nguyen University of Medicine and Pharmacy",
+   "short": "TUMP",
+   "type": "public",
+   "province": "Thái Nguyên",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-y-duoc-thai-nguyen-DTY.html",
+   "tuition_source": "https://diemthi.tuyensinh247.com/hoc-phi-dh.html",
+   "tuition_note": "School-wide 2026-2027 range: 53.2-70M VND/year.",
+   "majors": [
+    {
+     "code": "7720501",
+     "name_vi": "Răng - Hàm - Mặt",
+     "name_en": "Dentistry",
+     "field": "medicine",
+     "combos": [
+      "A00",
+      "A02",
+      "B00",
+      "D07",
+      "D08"
+     ],
+     "cutoff2026": 26.8,
+     "scale": 30,
+     "years": 6,
+     "tuition_vnd_per_year": [
+      53200000,
+      70000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7720101",
+     "name_vi": "Y khoa",
+     "name_en": "Medicine",
+     "field": "medicine",
+     "combos": [
+      "A00",
+      "A02",
+      "B00",
+      "D07",
+      "D08"
+     ],
+     "cutoff2026": 26.5,
+     "scale": 30,
+     "years": 6,
+     "tuition_vnd_per_year": [
+      53200000,
+      70000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7720601",
+     "name_vi": "Kỹ thuật xét nghiệm y học",
+     "name_en": "Medical Laboratory Technology",
+     "field": "nursing",
+     "combos": [
+      "A00",
+      "A01",
+      "A02",
+      "B00",
+      "D07",
+      "D08"
+     ],
+     "cutoff2026": 23.25,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      53200000,
+      70000000
+     ],
+     "note": "Allied health."
+    },
+    {
+     "code": "7720603",
+     "name_vi": "Kỹ thuật phục hồi chức năng",
+     "name_en": "Rehabilitation Technology",
+     "field": "nursing",
+     "combos": [
+      "A00",
+      "A01",
+      "A02",
+      "B00",
+      "D07"
+     ],
+     "cutoff2026": 23.1,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      53200000,
+      70000000
+     ],
+     "note": "Allied health."
+    },
+    {
+     "code": "7720301",
+     "name_vi": "Điều dưỡng",
+     "name_en": "Nursing",
+     "field": "nursing",
+     "combos": [
+      "A00",
+      "A02",
+      "B00",
+      "D01",
+      "D07",
+      "D08"
+     ],
+     "cutoff2026": 22,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      53200000,
+      70000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7720201",
+     "name_vi": "Dược học",
+     "name_en": "Pharmacy",
+     "field": "pharmacy",
+     "combos": [
+      "A00",
+      "A01",
+      "A02",
+      "B00",
+      "D07",
+      "D08"
+     ],
+     "cutoff2026": 21.25,
+     "scale": 30,
+     "years": 5,
+     "tuition_vnd_per_year": [
+      53200000,
+      70000000
+     ],
+     "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "Hộ sinh",
+     "name_en": "Midwifery",
+     "field": "nursing",
+     "combos": [
+      "A00",
+      "A02",
+      "B00",
+      "D01",
+      "D07",
+      "D08"
+     ],
+     "cutoff2026": 20.35,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      53200000,
+      70000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7720110",
+     "name_vi": "Y học dự phòng",
+     "name_en": "Preventive Medicine",
+     "field": "medicine",
+     "combos": [
+      "A00",
+      "A02",
+      "B00",
+      "D07",
+      "D08"
+     ],
+     "cutoff2026": 19.75,
+     "scale": 30,
+     "years": 6,
+     "tuition_vnd_per_year": [
+      53200000,
+      70000000
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "HHA",
+   "name_vi": "Trường Đại học Hàng hải Việt Nam",
+   "name_en": "Vietnam Maritime University",
+   "short": "VMU",
+   "type": "public",
+   "province": "Hải Phòng",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-hang-hai-HHA.html",
+   "tuition_source": "https://diemthi.tuyensinh247.com/hoc-phi-dh.html",
+   "tuition_note": "School-wide 2026-2027 range: 19.02-62.06M VND/year (the upper end covers advanced programs).",
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Logistics và chuỗi cung ứng",
+     "name_en": "Logistics and Supply Chain",
+     "field": "logistics",
+     "combos": [
+      "D01",
+      "A01",
+      "C01",
+      "C03",
+      "C04",
+      "D09"
+     ],
+     "cutoff2026": 25.55,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19020000,
+      62055000
+     ],
+     "note": "Cutoff by combo: D01=25.55; A01=25.05; C01=25.8; C03=26.1; C04=25.55; D09=25.4. Doubtful: VnExpress gives the school's range as 18-24.75."
+    },
+    {
+     "code": null,
+     "name_vi": "Kinh tế ngoại thương",
+     "name_en": "Foreign Trade Economics",
+     "field": "business",
+     "combos": [
+      "D01",
+      "A01",
+      "C01",
+      "C03",
+      "C04",
+      "D09"
+     ],
+     "cutoff2026": 24.75,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19020000,
+      62055000
+     ],
+     "note": "Cutoff by combo: D01=24.75; A01=24.25; C01=25; C03=25.3; C04=24.75; D09=24.6."
+    },
+    {
+     "code": null,
+     "name_vi": "Kinh tế vận tải biển",
+     "name_en": "Shipping Economics",
+     "field": "logistics",
+     "combos": [
+      "D01",
+      "A01",
+      "C01",
+      "C03",
+      "C04",
+      "D09"
+     ],
+     "cutoff2026": 24.65,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19020000,
+      62055000
+     ],
+     "note": "Cutoff by combo: D01=24.65; A01=24.15; C01=24.9; C03=25.2; C04=24.65; D09=24.5."
+    },
+    {
+     "code": null,
+     "name_vi": "Điện tự động công nghiệp",
+     "name_en": "Industrial Electrical Automation",
+     "field": "electronics",
+     "combos": [
+      "A00",
+      "D01",
+      "A01",
+      "C01",
+      "C02",
+      "X02"
+     ],
+     "cutoff2026": 24.15,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      19020000,
+      62055000
+     ],
+     "note": "Cutoff by combo: A00=24.15; D01=24; A01=23.5; C01=24.25; C02=24.6; X02=24.5. Program length not stated on the pages read."
+    },
+    {
+     "code": null,
+     "name_vi": "Quản lý hàng hải",
+     "name_en": "Maritime Management",
+     "field": "logistics",
+     "combos": [
+      "A00",
+      "D01",
+      "A01",
+      "C01",
+      "C02",
+      "X02"
+     ],
+     "cutoff2026": 23.9,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19020000,
+      62055000
+     ],
+     "note": "Cutoff by combo: A00=23.9; D01=23.75; A01=23.25; C01=24; C02=24.35; X02=24.25."
+    },
+    {
+     "code": null,
+     "name_vi": "Công nghệ thông tin",
+     "name_en": "Information Technology",
+     "field": "it",
+     "combos": [
+      "A00",
+      "D01",
+      "A01",
+      "C01",
+      "C02",
+      "X02"
+     ],
+     "cutoff2026": 23.15,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      19020000,
+      62055000
+     ],
+     "note": "Cutoff by combo: A00=23.15; D01=23; A01=22.5; C01=23.25; C02=23.6; X02=23.5. Program length not stated on the pages read."
+    },
+    {
+     "code": null,
+     "name_vi": "Điều khiển tàu biển",
+     "name_en": "Marine Navigation",
+     "field": "logistics",
+     "combos": [
+      "A00",
+      "D01",
+      "A01",
+      "C01",
+      "C02",
+      "X02"
+     ],
+     "cutoff2026": 22.9,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      19020000,
+      62055000
+     ],
+     "note": "Cutoff by combo: A00=22.9; D01=22.75; A01=22.25; C01=23; C02=23.35; X02=23.25. Program length not stated on the pages read."
+    },
+    {
+     "code": null,
+     "name_vi": "Ngôn ngữ Anh",
+     "name_en": "English Language",
+     "field": "language",
+     "combos": [
+      "D01",
+      "A01",
+      "D09",
+      "D10",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 21.75,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      19020000,
+      62055000
+     ],
+     "note": "Cutoff by combo: D01=21.75; A01=21.25; D09=21.6; D10=21.05; D14=22; D15=21.45."
+    },
+    {
+     "code": null,
+     "name_vi": "Máy tàu thủy",
+     "name_en": "Marine Engines",
+     "field": "engineering",
+     "combos": [
+      "A00",
+      "D01",
+      "A01",
+      "C01",
+      "C02",
+      "X02"
+     ],
+     "cutoff2026": 21,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      19020000,
+      62055000
+     ],
+     "note": "Cutoff by combo: A00=21; D01=20.85; A01=20.35; C01=21.1; C02=21.45; X02=21.35. Program length not stated on the pages read."
+    },
+    {
+     "code": null,
+     "name_vi": "Xây dựng công trình thủy",
+     "name_en": "Hydraulic and Port Construction",
+     "field": "construction",
+     "combos": [
+      "A00",
+      "D01",
+      "A01",
+      "C01",
+      "C02",
+      "X02"
+     ],
+     "cutoff2026": 19.15,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      19020000,
+      62055000
+     ],
+     "note": "Cutoff by combo: A00=19.15; D01=19; A01=18.5; C01=19.25; C02=19.6; X02=19.5. Program length not stated on the pages read."
+    }
+   ]
+  },
+  {
+   "id": "CSH",
+   "name_vi": "Học viện Cảnh sát nhân dân",
+   "name_en": "People's Police Academy",
+   "short": "HVCSND",
+   "type": "armed",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/hoc-vien-canh-sat-nhan-dan-CSH.html",
+   "tuition_source": null,
+   "tuition_note": "Tuition-free as an armed-forces school (from the task brief; no page read confirms the figure for 2026-2027). The academy recruits one police-operations group (400 places), with separate male and female cutoffs.",
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Nhóm ngành Nghiệp vụ Cảnh sát (nam)",
+     "name_en": "Police Operations (male)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "X02",
+      "X03",
+      "X04"
+     ],
+     "cutoff2026": 21.61,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    },
+    {
+     "code": null,
+     "name_vi": "Nhóm ngành Nghiệp vụ Cảnh sát (nữ)",
+     "name_en": "Police Operations (female)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "X02",
+      "X03",
+      "X04"
+     ],
+     "cutoff2026": 24.42,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    }
+   ]
+  },
+  {
+   "id": "ANH",
+   "name_vi": "Học viện An ninh nhân dân",
+   "name_en": "People's Security Academy",
+   "short": "HVANND",
+   "type": "armed",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/hoc-vien-an-ninh-nhan-dan-ANH.html",
+   "tuition_source": null,
+   "tuition_note": "Tuition-free as an armed-forces school (from the task brief; no page read confirms the figure for 2026-2027). Fee for the two civilian majors not found (null).",
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Nhóm ngành Nghiệp vụ An ninh (nam, miền Bắc)",
+     "name_en": "Security Operations (male, North)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "X02",
+      "X03",
+      "X04"
+     ],
+     "cutoff2026": 21.23,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    },
+    {
+     "code": null,
+     "name_vi": "Nhóm ngành Nghiệp vụ An ninh (nữ, miền Bắc)",
+     "name_en": "Security Operations (female, North)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "X02",
+      "X03",
+      "X04"
+     ],
+     "cutoff2026": 24.3,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    },
+    {
+     "code": null,
+     "name_vi": "An ninh mạng và phòng, chống tội phạm công nghệ cao (nam, miền Bắc)",
+     "name_en": "Cybersecurity and High-tech Crime Prevention (male, North)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "X26",
+      "X27",
+      "X28"
+     ],
+     "cutoff2026": 19.01,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    },
+    {
+     "code": null,
+     "name_vi": "An ninh mạng và phòng, chống tội phạm công nghệ cao (nữ, miền Bắc)",
+     "name_en": "Cybersecurity and High-tech Crime Prevention (female, North)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "X26",
+      "X27",
+      "X28"
+     ],
+     "cutoff2026": 24.07,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    },
+    {
+     "code": null,
+     "name_vi": "Công nghệ thông tin (nam, toàn quốc)",
+     "name_en": "Information Technology, police track (male, nationwide)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "X26",
+      "X27",
+      "X28"
+     ],
+     "cutoff2026": 22.23,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    },
+    {
+     "code": "7480202",
+     "name_vi": "An toàn thông tin (hệ dân sự)",
+     "name_en": "Information Security (civilian)",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07",
+      "X06",
+      "X10",
+      "X26"
+     ],
+     "cutoff2026": 22.85,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    },
+    {
+     "code": "7480201",
+     "name_vi": "Công nghệ thông tin (hệ dân sự)",
+     "name_en": "Information Technology (civilian)",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "X06",
+      "X10",
+      "X26"
+     ],
+     "cutoff2026": 21,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "KQH",
+   "name_vi": "Học viện Kỹ thuật Quân sự",
+   "name_en": "Military Technical Academy",
+   "short": "MTA",
+   "type": "armed",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/hoc-vien-ky-thuat-quan-su-he-quan-su-KQH.html",
+   "tuition_source": "https://diemthi.tuyensinh247.com/hoc-phi-dh.html",
+   "tuition_note": "Military track: 0 VND (tuyensinh247). The separate civilian track charges 20.9M VND/year (cutoffs 21.75-26.96, no per-major table found).",
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Kỹ sư quân sự (nam, miền Bắc)",
+     "name_en": "Military Engineer (male, North)",
+     "field": "military",
+     "combos": [
+      "A00",
+      "A01",
+      "X06"
+     ],
+     "cutoff2026": 27.61,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Military engineer track; 400 places nationwide. Program length not stated on the pages read."
+    },
+    {
+     "code": null,
+     "name_vi": "Kỹ sư quân sự (nữ, miền Bắc)",
+     "name_en": "Military Engineer (female, North)",
+     "field": "military",
+     "combos": [
+      "A00",
+      "A01",
+      "X06"
+     ],
+     "cutoff2026": 28.65,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Military engineer track; 400 places nationwide. Program length not stated on the pages read."
+    },
+    {
+     "code": null,
+     "name_vi": "Kỹ sư quân sự (nam, miền Nam)",
+     "name_en": "Military Engineer (male, South)",
+     "field": "military",
+     "combos": [
+      "A00",
+      "A01",
+      "X06"
+     ],
+     "cutoff2026": 26.62,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Military engineer track; 400 places nationwide. Program length not stated on the pages read."
+    },
+    {
+     "code": null,
+     "name_vi": "Kỹ sư quân sự (nữ, miền Nam)",
+     "name_en": "Military Engineer (female, South)",
+     "field": "military",
+     "combos": [
+      "A00",
+      "A01",
+      "X06"
+     ],
+     "cutoff2026": 29.03,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Military engineer track; 400 places nationwide. Program length not stated on the pages read."
+    }
+   ]
+  },
+  {
+   "id": "VIN",
+   "name_vi": "Trường Đại học VinUni",
+   "name_en": "VinUniversity",
+   "short": "VinUni",
+   "type": "private",
+   "province": "Hà Nội",
+   "cutoff_source": null,
+   "tuition_source": "https://admissions.vinuni.edu.vn/tuition-fee/undergraduate/",
+   "tuition_note": "AY 2026-2027 list price 815.85M VND/year (Nursing 349.65M). Every admitted student automatically gets a 35% subsidy for the whole program, so min = price after subsidy, max = list price. No fixed cutoff: admission is by holistic review.",
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Y khoa",
+     "name_en": "Medical Doctor",
+     "field": "medicine",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 6,
+     "tuition_vnd_per_year": [
+      530302500,
+      815850000
+     ],
+     "note": "No fixed cutoff: holistic review."
+    },
+    {
+     "code": null,
+     "name_vi": "Điều dưỡng",
+     "name_en": "Nursing",
+     "field": "nursing",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      227272500,
+      349650000
+     ],
+     "note": "No fixed cutoff: holistic review."
+    },
+    {
+     "code": null,
+     "name_vi": "Khoa học máy tính",
+     "name_en": "Computer Science",
+     "field": "it",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      530302500,
+      815850000
+     ],
+     "note": "No fixed cutoff: holistic review."
+    },
+    {
+     "code": null,
+     "name_vi": "Kỹ thuật điện",
+     "name_en": "Electrical Engineering",
+     "field": "electronics",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      530302500,
+      815850000
+     ],
+     "note": "No fixed cutoff: holistic review. Program name not itemised on the pages read."
+    },
+    {
+     "code": null,
+     "name_vi": "Kỹ thuật cơ khí",
+     "name_en": "Mechanical Engineering",
+     "field": "engineering",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      530302500,
+      815850000
+     ],
+     "note": "No fixed cutoff: holistic review. Program name not itemised on the pages read."
+    },
+    {
+     "code": null,
+     "name_vi": "Quản trị kinh doanh",
+     "name_en": "Business Administration",
+     "field": "business",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      530302500,
+      815850000
+     ],
+     "note": "No fixed cutoff: holistic review."
+    },
+    {
+     "code": null,
+     "name_vi": "Khoa học Xã hội và Hành vi (Kinh tế)",
+     "name_en": "Social and Behavioral Sciences (Economics)",
+     "field": "business",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      530302500,
+      815850000
+     ],
+     "note": "No fixed cutoff: holistic review."
+    },
+    {
+     "code": null,
+     "name_vi": "Khoa học Xã hội và Hành vi (Tâm lý học)",
+     "name_en": "Social and Behavioral Sciences (Psychology)",
+     "field": "social",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      530302500,
+      815850000
+     ],
+     "note": "No fixed cutoff: holistic review."
+    },
+    {
+     "code": null,
+     "name_vi": "Khoa học Xã hội và Hành vi (Truyền thông)",
+     "name_en": "Social and Behavioral Sciences (Communication)",
+     "field": "media",
+     "combos": [],
+     "cutoff2026": null,
+     "scale": null,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      530302500,
+      815850000
+     ],
+     "note": "No fixed cutoff: holistic review."
+    }
+   ]
+  },
+  {
+   "id": "PKA",
+   "name_vi": "Đại học Phenikaa",
+   "name_en": "Phenikaa University",
+   "short": "Phenikaa",
+   "type": "private",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-phenikaa-PKA.html",
+   "tuition_source": "https://giaoduc.net.vn/8-truong-dai-hoc-sau-khi-len-dai-hoc-quy-mo-tuyen-sinh-va-hoc-phi-nam-2026-ra-sao-post261049.gd",
+   "tuition_note": "Most programs about 35-50M VND/year; Medicine about 150M; Dentistry about 160M. 2026 entrants get 20% off in year one and 10% off afterwards (not deducted here).",
+   "majors": [
+    {
+     "code": "7720101",
+     "name_vi": "Y khoa",
+     "name_en": "Medicine",
+     "field": "medicine",
+     "combos": [
+      "A00",
+      "B00",
+      "B03",
+      "B08",
+      "C02",
+      "D07"
+     ],
+     "cutoff2026": 23,
+     "scale": 30,
+     "years": 6,
+     "tuition_vnd_per_year": [
+      150000000,
+      150000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7720501",
+     "name_vi": "Răng - Hàm - Mặt",
+     "name_en": "Dentistry",
+     "field": "medicine",
+     "combos": [
+      "A00",
+      "B00",
+      "B03",
+      "B08",
+      "C02",
+      "D07"
+     ],
+     "cutoff2026": 22,
+     "scale": 30,
+     "years": 6,
+     "tuition_vnd_per_year": [
+      160000000,
+      160000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7520216",
+     "name_vi": "Kỹ thuật điều khiển và tự động hóa",
+     "name_en": "Control Engineering and Automation",
+     "field": "electronics",
+     "combos": [
+      "A00",
+      "A01",
+      "C01",
+      "D07",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 22,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      35000000,
+      50000000
+     ],
+     "note": "Program length not stated on the pages read."
+    },
+    {
+     "code": "7480201",
+     "name_vi": "Công nghệ thông tin",
+     "name_en": "Information Technology",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A10",
+      "D01",
+      "D07",
+      "X02",
+      "X05",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 20,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35000000,
+      50000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7480101",
+     "name_vi": "Khoa học máy tính (Trí tuệ nhân tạo và Khoa học dữ liệu)",
+     "name_en": "Computer Science (AI and Data Science)",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "D07",
+      "X06",
+      "X26",
+      "X27"
+     ],
+     "cutoff2026": 20,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35000000,
+      50000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7720201",
+     "name_vi": "Dược học",
+     "name_en": "Pharmacy",
+     "field": "pharmacy",
+     "combos": [
+      "A00",
+      "B00",
+      "B08",
+      "D07",
+      "X10",
+      "X14"
+     ],
+     "cutoff2026": 20,
+     "scale": 30,
+     "years": 5,
+     "tuition_vnd_per_year": [
+      35000000,
+      50000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7380101",
+     "name_vi": "Luật",
+     "name_en": "Law",
+     "field": "law",
+     "combos": [
+      "A00",
+      "A01",
+      "C00",
+      "C01",
+      "C02",
+      "C03",
+      "D01",
+      "D07",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "D42",
+      "D43",
+      "D45",
+      "D53",
+      "D55",
+      "D63",
+      "D65",
+      "X01",
+      "X02",
+      "X25",
+      "X70",
+      "X78"
+     ],
+     "cutoff2026": 20,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35000000,
+      50000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7220204",
+     "name_vi": "Ngôn ngữ Trung Quốc",
+     "name_en": "Chinese Language",
+     "field": "language",
+     "combos": [
+      "A01",
+      "D01",
+      "D04",
+      "D09",
+      "D30",
+      "D84",
+      "X25"
+     ],
+     "cutoff2026": 19,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35000000,
+      50000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7720301",
+     "name_vi": "Điều dưỡng",
+     "name_en": "Nursing",
+     "field": "nursing",
+     "combos": [
+      "A00",
+      "A02",
+      "B00",
+      "B03",
+      "B04",
+      "B08",
+      "D07",
+      "D08",
+      "X10",
+      "X11",
+      "X13",
+      "X14",
+      "X15"
+     ],
+     "cutoff2026": 18,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35000000,
+      50000000
+     ],
+     "note": ""
+    },
+    {
+     "code": "7340101",
+     "name_vi": "Quản trị kinh doanh",
+     "name_en": "Business Administration",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "A09",
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "D01",
+      "D07",
+      "D09",
+      "D10",
+      "X01",
+      "X05",
+      "X09",
+      "X17",
+      "X21",
+      "X25"
+     ],
+     "cutoff2026": 18,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35000000,
+      50000000
+     ],
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "FPT",
+   "name_vi": "Trường Đại học FPT",
+   "name_en": "FPT University",
+   "short": "FPTU",
+   "type": "private",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-fpt-FPT.html",
+   "tuition_source": "https://vietbao.vn/cap-nhat-hoc-phi-nam-hoc-2026-2027-cua-hon-120-truong-dai-hoc-598742.html",
+   "tuition_note": "2026-2027: 46.44-94.8M VND/year (3 terms) for the whole university; no separate Hà Nội figure or per-major split.",
+   "majors": [
+    {
+     "code": "7480101",
+     "name_vi": "Khoa học máy tính",
+     "name_en": "Computer Science",
+     "field": "it",
+     "combos": [
+      "Toán + 2 môn bất kì"
+     ],
+     "cutoff2026": 21,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      46440000,
+      94800000
+     ],
+     "note": "Not THPT-only: (THPT exam total + grade-12 averages x3) / 2, plus bonus and priority points."
+    },
+    {
+     "code": "7480201",
+     "name_vi": "Công nghệ thông tin",
+     "name_en": "Information Technology",
+     "field": "it",
+     "combos": [
+      "Toán + 2 môn bất kì"
+     ],
+     "cutoff2026": 18,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      46440000,
+      94800000
+     ],
+     "note": "Not THPT-only: (THPT exam total + grade-12 averages x3) / 2, plus bonus and priority points."
+    },
+    {
+     "code": "7340101",
+     "name_vi": "Quản trị kinh doanh",
+     "name_en": "Business Administration",
+     "field": "business",
+     "combos": [
+      "Toán + 2 môn bất kì",
+      "Văn + 2 môn bất kì"
+     ],
+     "cutoff2026": 18,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      46440000,
+      94800000
+     ],
+     "note": "Not THPT-only: (THPT exam total + grade-12 averages x3) / 2, plus bonus and priority points."
+    },
+    {
+     "code": "7320106",
+     "name_vi": "Công nghệ truyền thông",
+     "name_en": "Communication Technology",
+     "field": "media",
+     "combos": [
+      "Toán + 2 môn bất kì",
+      "Văn + 2 môn bất kì"
+     ],
+     "cutoff2026": 18,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      46440000,
+      94800000
+     ],
+     "note": "Not THPT-only: (THPT exam total + grade-12 averages x3) / 2, plus bonus and priority points."
+    },
+    {
+     "code": "7220201",
+     "name_vi": "Ngôn ngữ Anh",
+     "name_en": "English Language",
+     "field": "language",
+     "combos": [
+      "Toán + 2 môn bất kì",
+      "Văn + 2 môn bất kì"
+     ],
+     "cutoff2026": 18,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      46440000,
+      94800000
+     ],
+     "note": "Not THPT-only: (THPT exam total + grade-12 averages x3) / 2, plus bonus and priority points."
+    },
+    {
+     "code": "7220204",
+     "name_vi": "Ngôn ngữ Trung Quốc",
+     "name_en": "Chinese Language",
+     "field": "language",
+     "combos": [
+      "Toán + 2 môn bất kì",
+      "Văn + 2 môn bất kì"
+     ],
+     "cutoff2026": 18,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      46440000,
+      94800000
+     ],
+     "note": "Not THPT-only: (THPT exam total + grade-12 averages x3) / 2, plus bonus and priority points."
+    },
+    {
+     "code": "7220210",
+     "name_vi": "Ngôn ngữ Hàn Quốc",
+     "name_en": "Korean Language",
+     "field": "language",
+     "combos": [
+      "Toán + 2 môn bất kì",
+      "Văn + 2 môn bất kì"
+     ],
+     "cutoff2026": 18,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      46440000,
+      94800000
+     ],
+     "note": "Not THPT-only: (THPT exam total + grade-12 averages x3) / 2, plus bonus and priority points."
+    },
+    {
+     "code": "7380101",
+     "name_vi": "Luật",
+     "name_en": "Law",
+     "field": "law",
+     "combos": [
+      "Toán + 2 môn bất kì",
+      "Văn + 2 môn bất kì"
+     ],
+     "cutoff2026": 18,
+     "scale": 30,
+     "years": null,
+     "tuition_vnd_per_year": [
+      46440000,
+      94800000
+     ],
+     "note": "Not THPT-only: (THPT exam total + grade-12 averages x3) / 2, plus bonus and priority points."
+    }
+   ]
+  },
+  {
+   "id": "DTL",
+   "name_vi": "Trường Đại học Thăng Long",
+   "name_en": "Thang Long University",
+   "short": "TLU",
+   "type": "private",
+   "province": "Hà Nội",
+   "cutoff_source": "https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-thang-long-DTL.html",
+   "tuition_source": "https://diemthi.tuyensinh247.com/hoc-phi-dh.html",
+   "tuition_note": "School-wide 2026-2027 range: 35.1-54M VND/year.",
+   "majors": [
+    {
+     "code": "7320104",
+     "name_vi": "Truyền thông đa phương tiện",
+     "name_en": "Multimedia Communication",
+     "field": "media",
+     "combos": [
+      "D01",
+      "C00",
+      "C03",
+      "D14",
+      "C04",
+      "D15"
+     ],
+     "cutoff2026": 23.31,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35100000,
+      54000000
+     ],
+     "note": "Cutoff by combo: D01,C00,C03,D14=23.31; C04,D15=22.81."
+    },
+    {
+     "code": "7220204",
+     "name_vi": "Ngôn ngữ Trung Quốc",
+     "name_en": "Chinese Language",
+     "field": "language",
+     "combos": [
+      "D01",
+      "D04",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 22.35,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35100000,
+      54000000
+     ],
+     "note": "Cutoff by combo: D01,D04,D14=22.35; D15=21.85."
+    },
+    {
+     "code": "7810103",
+     "name_vi": "Quản trị dịch vụ du lịch và lữ hành",
+     "name_en": "Tourism and Travel Services Management",
+     "field": "tourism",
+     "combos": [
+      "D01",
+      "C01",
+      "C03",
+      "C02",
+      "C04",
+      "X01"
+     ],
+     "cutoff2026": 22.3,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35100000,
+      54000000
+     ],
+     "note": "Cutoff by combo: D01,C01,C03=22.3; C02=22.8; C04,X01=21.8."
+    },
+    {
+     "code": "7340122",
+     "name_vi": "Thương mại điện tử",
+     "name_en": "E-Commerce",
+     "field": "business",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07",
+      "X01",
+      "X25"
+     ],
+     "cutoff2026": 22.5,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35100000,
+      54000000
+     ],
+     "note": "Cutoff by combo: A00=22.5; A01,D01,D07=22; X01,X25=19.5."
+    },
+    {
+     "code": "7510605",
+     "name_vi": "Logistics và quản lý chuỗi cung ứng",
+     "name_en": "Logistics and Supply Chain Management",
+     "field": "logistics",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07",
+      "X01",
+      "X25"
+     ],
+     "cutoff2026": 21.63,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35100000,
+      54000000
+     ],
+     "note": "Cutoff by combo: A00=21.63; A01,D01,D07=21.13; X01,X25=20.63."
+    },
+    {
+     "code": "7220201",
+     "name_vi": "Ngôn ngữ Anh",
+     "name_en": "English Language",
+     "field": "language",
+     "combos": [
+      "D01",
+      "D14",
+      "D15"
+     ],
+     "cutoff2026": 21.5,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35100000,
+      54000000
+     ],
+     "note": "Cutoff by combo: D01,D14=21.5; D15=21."
+    },
+    {
+     "code": "7720301",
+     "name_vi": "Điều dưỡng",
+     "name_en": "Nursing",
+     "field": "nursing",
+     "combos": [
+      "A00",
+      "B00",
+      "B03",
+      "D07",
+      "A02",
+      "B08"
+     ],
+     "cutoff2026": 21.25,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35100000,
+      54000000
+     ],
+     "note": "Cutoff by combo: A00,B00=21.25; B03,D07=20.75; A02,B08=20.25."
+    },
+    {
+     "code": "7380107",
+     "name_vi": "Luật kinh tế",
+     "name_en": "Economic Law",
+     "field": "law",
+     "combos": [
+      "D01",
+      "C00",
+      "C03",
+      "C04",
+      "X01",
+      "X78"
+     ],
+     "cutoff2026": 20.1,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35100000,
+      54000000
+     ],
+     "note": "Cutoff by combo: D01,C00,C03=20.1; C04,X01,X78=19.6."
+    },
+    {
+     "code": "7340301",
+     "name_vi": "Kế toán",
+     "name_en": "Accounting",
+     "field": "finance",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07",
+      "X01",
+      "X25"
+     ],
+     "cutoff2026": 18.85,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35100000,
+      54000000
+     ],
+     "note": "Cutoff by combo: A00=18.85; A01,D01,D07=18.35; X01,X25=17.85."
+    },
+    {
+     "code": "7480201",
+     "name_vi": "Công nghệ thông tin",
+     "name_en": "Information Technology",
+     "field": "it",
+     "combos": [
+      "A00",
+      "A01",
+      "D01",
+      "D07",
+      "X06",
+      "X26"
+     ],
+     "cutoff2026": 16.5,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      35100000,
+      54000000
+     ],
+     "note": "Cutoff by combo: A00=16.5; A01,D01,D07,X06,X26=16."
+    }
+   ]
+  }
+ ],
+ "unresolved": [
+  "Not covered: Trường ĐH Giao thông vận tải (VnExpress range 17.74-26.5; per-major page https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-giao-thong-van-tai-co-so-phia-bac-GHA.html) and Trường ĐH Kiến trúc Hà Nội (range 17-23.47; https://diemthi.tuyensinh247.com/diem-chuan/dai-hoc-kien-truc-ha-noi-KTA.html).",
+  "Tuition null: Trường ĐH Sư phạm Hà Nội (Ngôn ngữ Anh, Tâm lý học, Công nghệ thông tin), Học viện An ninh nhân dân (two civilian majors).",
+  "Học viện Cảnh sát nhân dân and Học viện An ninh nhân dân: tuition 0 comes from the task brief; no page read confirms it. tuyensinh247 marks both as being updated.",
+  "years null: engineer, architect, veterinary and some IT programs at UET, HUCE, PTIT, VMU, VNUA, MTA and Phenikaa, and all FPT programs, because no page read states their length. years = 4 elsewhere is the standard bachelor length, not a figure printed by each school (VinUni's 4 and 6 are printed).",
+  "code: HUST, FTU, FPT and VNU-member codes (except VNU-UEd) were printed by a source; other 7-digit codes are the national major codes (Thông tư 09/2022/TT-BGDĐT list on hoatieu.vn), not necessarily the school's own admission code. null = no matching code found.",
+  "Tuition where min < max is a school-wide or program-group range, not a per-major fee.",
+  "Học viện Báo chí và Tuyên truyền and Học viện Hành chính và Quản trị công are still the names on 25 December 2026; both are renamed on 1 January 2027 (source: https://baogialai.com.vn/2-hoc-vien-lon-nao-chinh-thuc-doi-ten-thanh-truong-dai-hoc-tu-ngay-1-1-2027-post609791.html).",
+  "Học viện Công nghệ Bưu chính Viễn thông: two sources disagree on 2026-2027 tuition (tuyensinh247 30.64-54.41M for the Hà Nội campus, used here; VTC News via Việt Báo 35.9-67.2M).",
+  "Trường ĐH FPT cutoffs are a combined THPT + school-record score, not THPT-only. id FPT also exists in uni_south.json (HCMC).",
+  "Trường ĐH Hàng hải Việt Nam: tuyensinh247's Logistics cutoffs (25.05-26.1) exceed the 18-24.75 range VnExpress prints for the school. Check with the school.",
+  "Trường ĐH VinUni: the pages read give fees but not the admission criteria; 'no fixed cutoff, holistic review' comes from the task brief.",
+  "Học viện Kỹ thuật Quân sự civilian track: only the overall range 21.75-26.96 was found, so its majors are not listed.",
+  "Left out because sources conflict: UET Vật lý kỹ thuật and Cơ kỹ thuật; USSH Truyền thông đa phương tiện."
+ ]
+}

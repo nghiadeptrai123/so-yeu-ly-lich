@@ -1,0 +1,2670 @@
+{
+ "facts": [
+  {
+   "id": "pit_brackets",
+   "topic": "pit",
+   "value": {
+    "unit": "VND",
+    "monthly": [
+     {
+      "up_to": 10000000,
+      "rate": 0.05
+     },
+     {
+      "up_to": 30000000,
+      "rate": 0.1
+     },
+     {
+      "up_to": 60000000,
+      "rate": 0.2
+     },
+     {
+      "up_to": 100000000,
+      "rate": 0.3
+     },
+     {
+      "up_to": null,
+      "rate": 0.35
+     }
+    ],
+    "annual": [
+     {
+      "up_to": 120000000,
+      "rate": 0.05
+     },
+     {
+      "up_to": 360000000,
+      "rate": 0.1
+     },
+     {
+      "up_to": 720000000,
+      "rate": 0.2
+     },
+     {
+      "up_to": 1200000000,
+      "rate": 0.3
+     },
+     {
+      "up_to": null,
+      "rate": 0.35
+     }
+    ],
+    "taxable_income": "gross - employee compulsory insurance - self deduction - dependant deductions - exempt income"
+   },
+   "text_vi": "Thu nhập tính thuế từ tiền lương chịu 5 bậc thuế 5%, 10%, 20%, 30%, 35%.",
+   "text_en": "Taxable salary income is taxed in 5 progressive brackets of 5%, 10%, 20%, 30% and 35%.",
+   "doc": "Luật Thuế thu nhập cá nhân số 109/2025/QH15",
+   "article": "Điều 9",
+   "effective": "2026-01-01",
+   "source_url": "https://thuvienphapluat.vn/van-ban/thue-phi-le-phi/luat-thue-thu-nhap-ca-nhan-2025-so-109-2025-qh15-665870.aspx",
+   "confidence": "high"
+  },
+  {
+   "id": "pit_deductions",
+   "topic": "pit",
+   "value": {
+    "self_month": 15500000,
+    "self_year": 186000000,
+    "dependant_month": 6200000,
+    "dependant_year": 74400000,
+    "one_taxpayer_per_dependant": true
+   },
+   "text_vi": "Giảm trừ 15,5 triệu đồng/tháng cho bản thân và 6,2 triệu đồng/tháng cho mỗi người phụ thuộc.",
+   "text_en": "Deductions are 15.5m VND a month for the taxpayer and 6.2m VND a month for each dependant.",
+   "doc": "Luật Thuế thu nhập cá nhân số 109/2025/QH15",
+   "article": "Điều 10",
+   "effective": "2026-01-01",
+   "source_url": "https://thuvienphapluat.vn/van-ban/thue-phi-le-phi/luat-thue-thu-nhap-ca-nhan-2025-so-109-2025-qh15-665870.aspx",
+   "confidence": "high"
+  },
+  {
+   "id": "pit_monthly_vs_annual",
+   "topic": "pit",
+   "value": {
+    "withholding": "monthly",
+    "final_tax": "annual",
+    "annual_income": "sum of 12 months",
+    "game_rule": "withhold with the monthly table, then recompute with the annual table and refund or collect the difference",
+    "law_applies_from_tax_year": 2026
+   },
+   "text_vi": "Thuế lương tạm khấu trừ theo tháng và quyết toán lại theo năm dương lịch.",
+   "text_en": "Salary tax is withheld monthly and settled again on a calendar-year basis.",
+   "doc": "Nghị định 253/2026/NĐ-CP",
+   "article": "Điều 50 khoản 1; Điều 51; Điều 69 khoản 1",
+   "effective": "2026-01-01",
+   "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469959-1784171413_v1_1784174315_signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "pit_exempt_salary_items",
+   "topic": "pit",
+   "value": {
+    "exempt": [
+     "overtime pay",
+     "night-shift pay",
+     "pay for unused leave days",
+     "social insurance pension",
+     "state or programme scholarships",
+     "remittances"
+    ],
+    "changed": "before 2026 only the extra part of overtime and night pay was exempt",
+    "monthly_withholding_follows_from": "2026-07-01"
+   },
+   "text_vi": "Tiền làm thêm giờ, làm đêm, tiền phép chưa nghỉ, lương hưu, học bổng và kiều hối được miễn thuế thu nhập cá nhân.",
+   "text_en": "Overtime, night-shift pay, unused-leave pay, pensions, scholarships and remittances are exempt from income tax.",
+   "doc": "Luật Thuế thu nhập cá nhân số 109/2025/QH15",
+   "article": "Điều 4 khoản 7, 8, 9, 10; Điều 29",
+   "effective": "2026-01-01",
+   "source_url": "https://thuvienphapluat.vn/van-ban/thue-phi-le-phi/luat-thue-thu-nhap-ca-nhan-2025-so-109-2025-qh15-665870.aspx",
+   "confidence": "high"
+  },
+  {
+   "id": "pit_freelance_withholding",
+   "topic": "pit",
+   "value": {
+    "rate": 0.1,
+    "threshold_per_payment": 5000000,
+    "threshold_before_2026_07_01": 2000000,
+    "below_threshold": "withheld only if the person asks",
+    "applies_to": "no labour contract, or a contract under 3 months"
+   },
+   "text_vi": "Người không có hợp đồng lao động hoặc hợp đồng dưới 3 tháng bị khấu trừ 10% với mỗi lần trả từ 5 triệu đồng.",
+   "text_en": "People without a labour contract, or with one under 3 months, have 10% withheld on each payment of 5m VND or more.",
+   "doc": "Nghị định 253/2026/NĐ-CP",
+   "article": "Điều 50 khoản 2",
+   "effective": "2026-07-01",
+   "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469959-1784171413_v1_1784174315_signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "pit_lottery",
+   "topic": "pit",
+   "value": {
+    "rate": 0.1,
+    "exempt_up_to": 20000000,
+    "taxed_part": "excess over 20,000,000 per ticket per draw",
+    "exempt_up_to_before_2026_07_01": 10000000
+   },
+   "text_vi": "Trúng thưởng xổ số chỉ nộp thuế 10% trên phần vượt 20 triệu đồng mỗi vé mỗi kỳ quay.",
+   "text_en": "Lottery prizes are taxed 10% only on the part above 20m VND per ticket per draw.",
+   "doc": "Luật Thuế thu nhập cá nhân số 109/2025/QH15; Nghị định 253/2026/NĐ-CP",
+   "article": "Luật: Điều 15; Nghị định: Điều 58",
+   "effective": "2026-07-01",
+   "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469959-1784171413_v1_1784174315_signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "pit_inheritance_gift",
+   "topic": "pit",
+   "value": {
+    "rate": 0.1,
+    "exempt_up_to": 20000000,
+    "taxed_part": "excess over 20,000,000 per occasion",
+    "assets": [
+     "securities",
+     "capital shares",
+     "real estate",
+     "assets that must be registered"
+    ],
+    "cash_gifts_taxed": false
+   },
+   "text_vi": "Thừa kế, quà tặng là tài sản phải đăng ký chịu thuế 10% trên phần vượt 20 triệu đồng mỗi lần nhận.",
+   "text_en": "Inherited or gifted registrable assets are taxed 10% on the part above 20m VND each time.",
+   "doc": "Luật Thuế thu nhập cá nhân số 109/2025/QH15; Nghị định 253/2026/NĐ-CP",
+   "article": "Nghị định: Điều 15, Điều 61",
+   "effective": "2026-07-01",
+   "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469959-1784171413_v1_1784174315_signed.pdf",
+   "confidence": "medium"
+  },
+  {
+   "id": "pit_family_exemption",
+   "topic": "pit",
+   "value": {
+    "exempt_relations": [
+     "spouses",
+     "parents and children (birth, adoptive, in-law)",
+     "grandparents and grandchildren",
+     "siblings"
+    ],
+    "covers": "transfer, inheritance or gift of real estate",
+    "tax": 0
+   },
+   "text_vi": "Chuyển nhượng, thừa kế, tặng cho nhà đất giữa vợ chồng, cha mẹ con, ông bà cháu, anh chị em ruột được miễn thuế.",
+   "text_en": "Real estate sold, inherited or gifted between spouses, parents and children, grandparents and grandchildren, or siblings is tax exempt.",
+   "doc": "Luật Thuế thu nhập cá nhân số 109/2025/QH15; Nghị định 253/2026/NĐ-CP",
+   "article": "Luật: Điều 4 khoản 1; Nghị định: Điều 18",
+   "effective": "2026-07-01",
+   "source_url": "https://thuvienphapluat.vn/van-ban/thue-phi-le-phi/luat-thue-thu-nhap-ca-nhan-2025-so-109-2025-qh15-665870.aspx",
+   "confidence": "high"
+  },
+  {
+   "id": "pit_royalty",
+   "topic": "pit",
+   "value": {
+    "rate": 0.05,
+    "exempt_up_to": 20000000,
+    "taxed_part": "excess over 20,000,000 per contract",
+    "also": "franchising"
+   },
+   "text_vi": "Thu nhập từ bản quyền chịu thuế 5% trên phần vượt 20 triệu đồng theo từng hợp đồng.",
+   "text_en": "Royalties are taxed 5% on the part above 20m VND per contract.",
+   "doc": "Luật Thuế thu nhập cá nhân số 109/2025/QH15; Nghị định 253/2026/NĐ-CP",
+   "article": "Luật: Điều 16; Nghị định: Điều 59, 60",
+   "effective": "2026-07-01",
+   "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469959-1784171413_v1_1784174315_signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "pit_real_estate_sale",
+   "topic": "pit",
+   "value": {
+    "rate": 0.02,
+    "base": "transfer price in the contract, not below the land price table"
+   },
+   "text_vi": "Bán nhà đất nộp thuế 2% trên giá chuyển nhượng.",
+   "text_en": "Selling real estate is taxed 2% of the transfer price.",
+   "doc": "Luật Thuế thu nhập cá nhân số 109/2025/QH15; Nghị định 253/2026/NĐ-CP",
+   "article": "Luật: Điều 14; Nghị định: Điều 57",
+   "effective": "2026-07-01",
+   "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469959-1784171413_v1_1784174315_signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "pit_only_home_exemption",
+   "topic": "pit",
+   "value": {
+    "tax": 0,
+    "conditions": {
+     "only_home_or_residential_land": true,
+     "held_days_min": 183,
+     "sell_whole_property": true
+    }
+   },
+   "text_vi": "Người bán căn nhà, thửa đất ở duy nhất đã sở hữu ít nhất 183 ngày và bán toàn bộ thì được miễn thuế.",
+   "text_en": "Selling your only home or residential plot is exempt if held at least 183 days and sold in full.",
+   "doc": "Luật Thuế thu nhập cá nhân số 109/2025/QH15; Nghị định 253/2026/NĐ-CP",
+   "article": "Luật: Điều 4 khoản 2; Nghị định: Điều 19",
+   "effective": "2026-07-01",
+   "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469959-1784171413_v1_1784174315_signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "pit_shares",
+   "topic": "pit",
+   "value": {
+    "securities_rate_on_price": 0.001,
+    "private_company_capital_gain_rate": 0.2,
+    "private_company_fallback_rate_on_price": 0.02,
+    "dividends_and_investment_income_rate": 0.05
+   },
+   "text_vi": "Bán chứng khoán nộp 0,1% giá bán; chuyển nhượng vốn góp nộp 20% tiền lãi hoặc 2% giá bán nếu không rõ giá vốn; cổ tức nộp 5%.",
+   "text_en": "Securities sales are taxed 0.1% of the price; private capital transfers 20% of the gain, or 2% of the price if cost is unknown; dividends 5%.",
+   "doc": "Nghị định 253/2026/NĐ-CP",
+   "article": "Điều 52, 53, 54, 56",
+   "effective": "2026-07-01",
+   "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469959-1784171413_v1_1784174315_signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "pit_savings_interest",
+   "topic": "pit",
+   "value": {
+    "tax": 0,
+    "exempt": [
+     "bank deposit interest",
+     "government and local government bond interest",
+     "life insurance interest",
+     "green bond interest"
+    ]
+   },
+   "text_vi": "Lãi tiền gửi ngân hàng, lãi trái phiếu Chính phủ được miễn thuế thu nhập cá nhân.",
+   "text_en": "Bank deposit interest and government bond interest are exempt from income tax.",
+   "doc": "Luật Thuế thu nhập cá nhân số 109/2025/QH15; Nghị định 253/2026/NĐ-CP",
+   "article": "Luật: Điều 4 khoản 6; Nghị định: Điều 24",
+   "effective": "2026-07-01",
+   "source_url": "https://thuvienphapluat.vn/van-ban/thue-phi-le-phi/luat-thue-thu-nhap-ca-nhan-2025-so-109-2025-qh15-665870.aspx",
+   "confidence": "high"
+  },
+  {
+   "id": "pit_digital_assets",
+   "topic": "pit",
+   "value": {
+    "rate_on_price": 0.001,
+    "base": "price of each transfer"
+   },
+   "text_vi": "Chuyển nhượng tài sản số, gồm tiền mã hóa, nộp thuế 0,1% giá chuyển nhượng từng lần.",
+   "text_en": "Transfers of digital assets, including crypto, are taxed 0.1% of the price of each transfer.",
+   "doc": "Luật Thuế thu nhập cá nhân số 109/2025/QH15; Nghị định 253/2026/NĐ-CP",
+   "article": "Luật: Điều 3 khoản 10, Điều 19 khoản 2; Nghị định: Điều 16 khoản 4, Điều 62",
+   "effective": "2026-07-01",
+   "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469959-1784171413_v1_1784174315_signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "pit_gold_bars",
+   "topic": "pit",
+   "value": {
+    "rate_on_price": 0.001,
+    "in_force": false,
+    "note": "the Government sets the threshold and start date, none found yet"
+   },
+   "text_vi": "Chuyển nhượng vàng miếng sẽ chịu thuế 0,1% giá bán khi Chính phủ quy định ngưỡng và thời điểm áp dụng.",
+   "text_en": "Gold bar sales will be taxed 0.1% of the price once the Government sets the threshold and start date.",
+   "doc": "Luật Thuế thu nhập cá nhân số 109/2025/QH15",
+   "article": "Điều 3 khoản 10, Điều 19 khoản 2",
+   "effective": "",
+   "source_url": "https://thuvienphapluat.vn/van-ban/thue-phi-le-phi/luat-thue-thu-nhap-ca-nhan-2025-so-109-2025-qh15-665870.aspx",
+   "confidence": "high"
+  },
+  {
+   "id": "pit_nonresident",
+   "topic": "pit",
+   "value": {
+    "salary_rate": 0.2,
+    "resident_days": 183
+   },
+   "text_vi": "Người không cư trú nộp thuế 20% trên tiền lương làm việc tại Việt Nam.",
+   "text_en": "Non-residents pay a flat 20% on salary earned in Vietnam.",
+   "doc": "Nghị định 253/2026/NĐ-CP",
+   "article": "Điều 64",
+   "effective": "2026-07-01",
+   "source_url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469959-1784171413_v1_1784174315_signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "hkd_threshold",
+   "topic": "household_business",
+   "value": {
+    "tax_free_revenue_year": 1000000000,
+    "applies_to_tax_year_from": 2026,
+    "earlier_figures": {
+     "until_2025": 100000000,
+     "law_109_as_passed_in_2025": 500000000
+    },
+    "covers": [
+     "VAT",
+     "PIT"
+    ]
+   },
+   "text_vi": "Từ năm 2026, hộ kinh doanh có doanh thu từ 1 tỷ đồng/năm trở xuống không phải nộp thuế giá trị gia tăng và thuế thu nhập cá nhân.",
+   "text_en": "From tax year 2026, a household business with revenue of 1bn VND a year or less pays no VAT and no income tax.",
+   "doc": "Nghị định 141/2026/NĐ-CP (sửa Nghị định 68/2026/NĐ-CP)",
+   "article": "Điều 1 (sửa Điều 3, Điều 4 Nghị định 68/2026/NĐ-CP)",
+   "effective": "2026-01-01",
+   "source_url": "https://amis.misa.vn/269759/nghi-dinh-141-2026-nd-cp/",
+   "confidence": "high"
+  },
+  {
+   "id": "hkd_pit_rates",
+   "topic": "household_business",
+   "value": {
+    "profit_method": [
+     {
+      "revenue_up_to": 3000000000,
+      "rate_on_profit": 0.15
+     },
+     {
+      "revenue_up_to": 50000000000,
+      "rate_on_profit": 0.17
+     },
+     {
+      "revenue_up_to": null,
+      "rate_on_profit": 0.2
+     }
+    ],
+    "revenue_method_only_up_to": 3000000000,
+    "revenue_method_base": "revenue above the tax-free threshold",
+    "revenue_method": {
+     "goods_distribution": 0.005,
+     "services_construction_without_materials": 0.02,
+     "asset_rental_and_agency": 0.05,
+     "production_transport_construction_with_materials": 0.015,
+     "digital_content_ads": 0.05,
+     "other": 0.01
+    }
+   },
+   "text_vi": "Hộ kinh doanh vượt ngưỡng nộp thuế thu nhập 15%, 17% hoặc 20% trên lãi, hoặc 0,5% đến 5% trên phần doanh thu vượt ngưỡng nếu doanh thu không quá 3 tỷ đồng.",
+   "text_en": "Above the threshold, a household business pays 15%, 17% or 20% of profit, or 0.5% to 5% of revenue above the threshold if revenue is at most 3bn VND.",
+   "doc": "Luật Thuế thu nhập cá nhân số 109/2025/QH15",
+   "article": "Điều 7 khoản 2, 3",
+   "effective": "2026-01-01",
+   "source_url": "https://thuvienphapluat.vn/van-ban/thue-phi-le-phi/luat-thue-thu-nhap-ca-nhan-2025-so-109-2025-qh15-665870.aspx",
+   "confidence": "high"
+  },
+  {
+   "id": "rental_income_individual",
+   "topic": "household_business",
+   "value": {
+    "pit_rate": 0.05,
+    "pit_base": "rent above 1,000,000,000 a year",
+    "excludes": "accommodation services"
+   },
+   "text_vi": "Cá nhân cho thuê nhà nộp thuế thu nhập 5% trên phần tiền thuê vượt ngưỡng 1 tỷ đồng/năm.",
+   "text_en": "Individuals renting out property pay 5% income tax on rent above the 1bn VND yearly threshold.",
+   "doc": "Luật Thuế thu nhập cá nhân số 109/2025/QH15; Luật sửa đổi các luật thuế ngày 24/4/2026; Nghị định 141/2026/NĐ-CP (sửa Nghị định 68/2026/NĐ-CP)",
+   "article": "Luật 109: Điều 7 khoản 4",
+   "effective": "2026-01-01",
+   "source_url": "https://luatvietnam.vn/thue-phi-le-phi/bo-nguong-doanh-thu-mien-thue-500-trieu-dong-nam-cua-ho-kinh-doanh-trong-luat-565-108491-article.html",
+   "confidence": "high"
+  },
+  {
+   "id": "hkd_einvoice",
+   "topic": "household_business",
+   "value": {
+    "required_above_revenue": 1000000000,
+    "register_within_days_after_period": 30
+   },
+   "text_vi": "Hộ kinh doanh có doanh thu trên 1 tỷ đồng/năm phải dùng hóa đơn điện tử.",
+   "text_en": "Household businesses with revenue above 1bn VND a year must use e-invoices.",
+   "doc": "Nghị định 141/2026/NĐ-CP (sửa Nghị định 68/2026/NĐ-CP)",
+   "article": "Điều 8 khoản 5 Nghị định 68/2026/NĐ-CP (đã sửa)",
+   "effective": "2026-01-01",
+   "source_url": "https://amis.misa.vn/269759/nghi-dinh-141-2026-nd-cp/",
+   "confidence": "high"
+  },
+  {
+   "id": "tax_cut_30pct_2026_2027",
+   "topic": "household_business",
+   "value": {
+    "cut": 0.3,
+    "tax_years": [
+     2026,
+     2027
+    ],
+    "revenue_max": 10000000000,
+    "covers": [
+     "PIT on business income of resident individuals",
+     "corporate income tax"
+    ],
+    "salary_tax_cut": false
+   },
+   "text_vi": "Hộ, cá nhân kinh doanh và doanh nghiệp có doanh thu không quá 10 tỷ đồng/năm được giảm 30% thuế thu nhập cho năm 2026 và 2027.",
+   "text_en": "Household businesses and companies with revenue up to 10bn VND a year get a 30% income tax cut for 2026 and 2027.",
+   "doc": "Nghị quyết của Quốc hội khóa XVI, thông qua ngày 24/8/2026 (Kỳ họp bất thường lần thứ nhất)",
+   "article": "",
+   "effective": "2026-08-24",
+   "source_url": "https://moj.gov.vn/portal/tin-tuc/chi-tiet/giam-30-thue-thu-nhap-ca-nhan-thue-thu-nhap-doanh-nghiep-tkb06j5491.html",
+   "confidence": "high"
+  },
+  {
+   "id": "cit_micro_exemption",
+   "topic": "company_tax",
+   "value": {
+    "exempt_revenue_max": 1000000000,
+    "excludes": "subsidiaries and affiliates that do not themselves qualify"
+   },
+   "text_vi": "Doanh nghiệp có tổng doanh thu năm từ 1 tỷ đồng trở xuống được miễn thuế thu nhập doanh nghiệp.",
+   "text_en": "Companies with total yearly revenue of 1bn VND or less are exempt from corporate income tax.",
+   "doc": "Luật sửa đổi các luật thuế ngày 24/4/2026; Nghị định 141/2026/NĐ-CP",
+   "article": "Điều 4 khoản 14b Luật 67/2025/QH15; Điều 4 khoản 15 Nghị định 320/2025/NĐ-CP",
+   "effective": "2026-01-01",
+   "source_url": "https://amis.misa.vn/269759/nghi-dinh-141-2026-nd-cp/",
+   "confidence": "high"
+  },
+  {
+   "id": "cit_rates",
+   "topic": "company_tax",
+   "value": {
+    "bands": [
+     {
+      "revenue_up_to": 3000000000,
+      "rate": 0.15
+     },
+     {
+      "revenue_up_to": 50000000000,
+      "rate": 0.17
+     },
+     {
+      "revenue_up_to": null,
+      "rate": 0.2
+     }
+    ],
+    "exempt_revenue_up_to": 1000000000,
+    "rate_after_30pct_cut_2026_2027": [
+     {
+      "revenue_up_to": 3000000000,
+      "rate": 0.105
+     },
+     {
+      "revenue_up_to": 10000000000,
+      "rate": 0.119
+     }
+    ],
+    "_basis": "matches headlines found 2026-12-25, page not opened"
+   },
+   "text_vi": "Thuế thu nhập doanh nghiệp là 15% khi doanh thu năm không quá 3 tỷ đồng, 17% khi trên 3 đến 50 tỷ đồng và 20% cho các doanh nghiệp còn lại.",
+   "text_en": "Corporate income tax is 15% for yearly revenue up to 3bn VND, 17% above 3bn to 50bn, and 20% for everyone else.",
+   "doc": "Luật Thuế thu nhập doanh nghiệp số 67/2025/QH15",
+   "article": "Điều 10",
+   "effective": "2025-10-01",
+   "source_url": "https://luatvietnam.vn/thue-phi-le-phi/thue-suat-thue-tndn-moi-nhat-theo-luat-so-67-2025-qh15-565-104201-article.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "cit_startup_exemption",
+   "topic": "company_tax",
+   "value": {
+    "new_small_medium_firm": {
+     "exempt_years": 3,
+     "from": "first business registration"
+    },
+    "innovative_startup": {
+     "exempt_years": 2,
+     "then_half_tax_years": 4
+    },
+    "_basis": "matches headlines found 2026-12-25, page not opened"
+   },
+   "text_vi": "Doanh nghiệp nhỏ và vừa đăng ký lần đầu được miễn thuế thu nhập doanh nghiệp 3 năm, còn doanh nghiệp khởi nghiệp sáng tạo được miễn 2 năm và giảm 50% trong 4 năm tiếp theo.",
+   "text_en": "Newly registered small and medium firms pay no corporate income tax for 3 years, while innovative start-ups get 2 years free and then 4 years at half tax.",
+   "doc": "Nghị quyết 198/2025/QH15",
+   "article": "Điều 10",
+   "effective": "2025-05-17",
+   "source_url": "https://hatinh.gov.vn/vi/bai-viet/doanh-nghiep-moi-thanh-lap-duoc-mien-thue-3-nam-dau",
+   "confidence": "medium"
+  },
+  {
+   "id": "vat_rates",
+   "topic": "company_tax",
+   "value": {
+    "standard": 0.1,
+    "temporary": 0.08,
+    "temporary_until": "2026-12-31",
+    "from_2027_01_01": 0.1,
+    "never_reduced": [
+     "telecoms",
+     "finance, banking, securities, insurance",
+     "real estate",
+     "metals",
+     "mining except coal",
+     "goods under special consumption tax except petrol"
+    ],
+    "_basis": "matches headlines found 2026-12-25, page not opened"
+   },
+   "text_vi": "Thuế giá trị gia tăng tạm giảm từ 10% xuống 8% đến hết ngày 31/12/2026, sau đó trở lại 10%.",
+   "text_en": "VAT is temporarily 8% instead of 10% until 31 December 2026, then returns to 10%.",
+   "doc": "Nghị quyết 204/2025/QH15; Nghị định 174/2025/NĐ-CP",
+   "article": "",
+   "effective": "2025-07-01",
+   "source_url": "https://vov.vn/kinh-te/chinh-sach-giam-2-thue-gia-tri-gia-tang-sap-het-han-post1359820.vov",
+   "confidence": "high"
+  },
+  {
+   "id": "hkd_vat_rates",
+   "topic": "household_business",
+   "value": {
+    "percent_of_revenue": {
+     "goods_distribution": 0.01,
+     "services_construction_without_materials": 0.05,
+     "production_transport_construction_with_materials": 0.03,
+     "other": 0.02
+    },
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Hộ kinh doanh vượt ngưỡng nộp thuế giá trị gia tăng 1% với bán hàng, 5% với dịch vụ, 3% với sản xuất và vận tải, 2% với ngành khác.",
+   "text_en": "Household businesses above the threshold pay VAT of 1% of revenue for retail, 5% for services, 3% for production and transport, and 2% for other sectors.",
+   "doc": "Luật Thuế giá trị gia tăng số 48/2024/QH15",
+   "article": "Điều 12 khoản 2",
+   "effective": "2025-07-01",
+   "source_url": "https://theleader.vn/nghi-dinh-68-buoc-ngoat-quan-ly-thue-ho-kinh-doanh-d44622.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "hkd_presumptive_tax_ended",
+   "topic": "household_business",
+   "value": {
+    "khoan_allowed": false,
+    "ended_on": "2025-12-31",
+    "replacement": "self-declaration",
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Từ ngày 1/1/2026, hộ kinh doanh không còn nộp thuế khoán mà phải tự kê khai.",
+   "text_en": "Since 1 January 2026 household businesses no longer pay a fixed presumptive tax and must self-declare.",
+   "doc": "Nghị quyết 198/2025/QH15; Nghị định 68/2026/NĐ-CP",
+   "article": "Nghị quyết: Điều 10",
+   "effective": "2026-01-01",
+   "source_url": "https://theleader.vn/nghi-dinh-68-buoc-ngoat-quan-ly-thue-ho-kinh-doanh-d44622.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "base_salary",
+   "topic": "wages",
+   "value": {
+    "month": 2530000,
+    "also_social_insurance_reference_level": true,
+    "previous": 2340000
+   },
+   "text_vi": "Lương cơ sở là 2.530.000 đồng/tháng từ ngày 1/7/2026.",
+   "text_en": "The State base salary is 2,530,000 VND a month from 1 July 2026.",
+   "doc": "Nghị định 161/2026/NĐ-CP",
+   "article": "",
+   "effective": "2026-07-01",
+   "source_url": "https://www.careerlink.vn/cam-nang-viec-lam/luat-lao-dong/muc-dong-bhxh-2027",
+   "confidence": "high"
+  },
+  {
+   "id": "regional_minimum_wage",
+   "topic": "wages",
+   "value": {
+    "month": {
+     "2026": {
+      "region_1": 5310000,
+      "region_2": 4730000,
+      "region_3": 4140000,
+      "region_4": 3700000
+     },
+     "2027": {
+      "region_1": 5700000,
+      "region_2": 5080000,
+      "region_3": 4450000,
+      "region_4": 4040000
+     }
+    },
+    "docs": {
+     "2026": "Nghị định 293/2025/NĐ-CP",
+     "2027": "Nghị định 399/2026/NĐ-CP"
+    }
+   },
+   "text_vi": "Lương tối thiểu vùng I là 5,31 triệu đồng/tháng năm 2026 và 5,70 triệu đồng/tháng từ 1/1/2027.",
+   "text_en": "The Region I minimum wage is 5.31m VND a month in 2026 and 5.70m VND from 1 January 2027.",
+   "doc": "Nghị định 293/2025/NĐ-CP; Nghị định 399/2026/NĐ-CP",
+   "article": "",
+   "effective": "2026-01-01",
+   "source_url": "https://www.careerlink.vn/cam-nang-viec-lam/luat-lao-dong/muc-dong-bhxh-2027",
+   "confidence": "high"
+  },
+  {
+   "id": "si_rates_private",
+   "topic": "social_insurance",
+   "value": {
+    "employee": {
+     "pension": 0.08,
+     "health": 0.015,
+     "unemployment": 0.01,
+     "total": 0.105
+    },
+    "employer": {
+     "pension": 0.14,
+     "sickness_maternity": 0.03,
+     "work_accident": 0.005,
+     "health": 0.03,
+     "unemployment": 0.01,
+     "total": 0.215
+    }
+   },
+   "text_vi": "Người lao động đóng 10,5% lương và doanh nghiệp đóng 21,5% lương cho các loại bảo hiểm bắt buộc.",
+   "text_en": "Employees pay 10.5% of salary and employers pay 21.5% for compulsory insurance.",
+   "doc": "Luật Bảo hiểm xã hội số 41/2024/QH15; Luật Việc làm số 74/2025/QH15; Luật Bảo hiểm y tế (sửa đổi) số 51/2024/QH15",
+   "article": "Luật 41/2024: Điều 33, 34",
+   "effective": "2025-07-01",
+   "source_url": "https://www.careerlink.vn/cam-nang-viec-lam/luat-lao-dong/muc-dong-bhxh-2027",
+   "confidence": "high"
+  },
+  {
+   "id": "si_caps",
+   "topic": "social_insurance",
+   "value": {
+    "pension_and_health_cap_month": 50600000,
+    "unemployment_cap_month": {
+     "2026": {
+      "region_1": 106200000,
+      "region_2": 94600000,
+      "region_3": 82800000,
+      "region_4": 74000000
+     },
+     "2027": {
+      "region_1": 114000000,
+      "region_2": 101600000,
+      "region_3": 89000000,
+      "region_4": 80800000
+     }
+    }
+   },
+   "text_vi": "Lương đóng bảo hiểm xã hội, y tế tối đa 50,6 triệu đồng/tháng, còn bảo hiểm thất nghiệp tối đa 20 lần lương tối thiểu vùng.",
+   "text_en": "Pension and health contributions are capped at a 50.6m VND monthly salary, and unemployment insurance at 20 times the regional minimum wage.",
+   "doc": "Luật 41/2024/QH15; Luật 74/2025/QH15; Nghị định 158/2025/NĐ-CP",
+   "article": "Luật 41/2024: Điều 31; Nghị định 158: Điều 7",
+   "effective": "2026-07-01",
+   "source_url": "https://www.careerlink.vn/cam-nang-viec-lam/luat-lao-dong/muc-dong-bhxh-2027",
+   "confidence": "high"
+  },
+  {
+   "id": "si_rates_civil_servant",
+   "topic": "social_insurance",
+   "value": {
+    "civil_servant": {
+     "employee_total": 0.095,
+     "pension": 0.08,
+     "health": 0.015,
+     "unemployment": 0
+    },
+    "public_employee_on_contract": {
+     "employee_total": 0.105
+    },
+    "state_employer_for_civil_servant": 0.205,
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Cán bộ, công chức đóng 9,5% lương vì không tham gia bảo hiểm thất nghiệp, còn viên chức đóng 10,5%.",
+   "text_en": "Civil servants pay 9.5% because they have no unemployment insurance, while public employees on contracts pay 10.5%.",
+   "doc": "Luật 41/2024/QH15; Luật 74/2025/QH15",
+   "article": "Luật 41/2024: Điều 33, 34",
+   "effective": "2025-07-01",
+   "source_url": "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/cap-nhat-muc-dong-bhxh-2026-cua-tat-ca-cac-doi-tuong-17767.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "union_dues",
+   "topic": "social_insurance",
+   "value": {
+    "member_rate": 0.005,
+    "member_cap_month": 253000,
+    "cap_rule": "10% of base salary",
+    "employer_rate": 0.02
+   },
+   "text_vi": "Đoàn viên công đoàn đóng đoàn phí 0,5% lương đóng bảo hiểm xã hội, tối đa 253.000 đồng/tháng, và doanh nghiệp đóng kinh phí công đoàn 2%.",
+   "text_en": "Union members pay dues of 0.5% of insured salary, at most 253,000 VND a month, and the employer pays a 2% union contribution.",
+   "doc": "Luật Công đoàn 2024; quy định của Tổng Liên đoàn Lao động Việt Nam",
+   "article": "Luật Công đoàn: Điều 29 khoản 1 điểm b",
+   "effective": "",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/quy-dinh-ve-kinh-phi-cong-doan-va-doan-phi-cong-doan-moi-nhat-2026-nhu-the-nao-138094194.html",
+   "confidence": "high"
+  },
+  {
+   "id": "pension_formula",
+   "topic": "social_insurance",
+   "value": {
+    "min_years": 15,
+    "women": {
+     "rate_at_15_years": 0.45,
+     "per_extra_year": 0.02,
+     "max": 0.75,
+     "years_for_max": 30
+    },
+    "men": {
+     "rate_at_15_years": 0.4,
+     "per_year_15_to_20": 0.01,
+     "rate_at_20_years": 0.45,
+     "per_extra_year_after_20": 0.02,
+     "max": 0.75,
+     "years_for_max": 35
+    },
+    "base": "average insured salary over the whole career, inflation adjusted, for private-sector workers",
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Lương hưu cần ít nhất 15 năm đóng bảo hiểm và tối đa bằng 75% mức lương bình quân, đạt sau 30 năm với nữ và 35 năm với nam.",
+   "text_en": "A pension needs at least 15 years of contributions and tops out at 75% of average insured salary after 30 years for women and 35 years for men.",
+   "doc": "Luật Bảo hiểm xã hội số 41/2024/QH15",
+   "article": "Điều 64, 66, 72",
+   "effective": "2025-07-01",
+   "source_url": "https://thuvienphapluat.vn/ma-so-thue/phap-luat-thue/cach-tinh-luong-huu-tro-cap-bhxh-tro-cap-hang-thang-tu-0172026-225681.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "pension_rise_2026",
+   "topic": "social_insurance",
+   "value": {
+    "rise": 0.08,
+    "from": "2026-07-01",
+    "_basis": "matches headlines found 2026-12-25, page not opened"
+   },
+   "text_vi": "Lương hưu tăng 8% từ ngày 1/7/2026.",
+   "text_en": "Pensions rose 8% from 1 July 2026.",
+   "doc": "Nghị định điều chỉnh lương hưu 2026 (chưa xác định số)",
+   "article": "",
+   "effective": "2026-07-01",
+   "source_url": "https://thuvienphapluat.vn/phap-luat/ho-tro-phap-luat/tang-8-luong-huu-va-tro-cap-tu-ngay-0172026-269269.html",
+   "confidence": "high"
+  },
+  {
+   "id": "retirement_age",
+   "topic": "social_insurance",
+   "value": {
+    "men": {
+     "2021": {
+      "years": 60,
+      "months": 3
+     },
+     "2022": {
+      "years": 60,
+      "months": 6
+     },
+     "2023": {
+      "years": 60,
+      "months": 9
+     },
+     "2024": {
+      "years": 61,
+      "months": 0
+     },
+     "2025": {
+      "years": 61,
+      "months": 3
+     },
+     "2026": {
+      "years": 61,
+      "months": 6
+     },
+     "2027": {
+      "years": 61,
+      "months": 9
+     },
+     "2028": {
+      "years": 62,
+      "months": 0
+     }
+    },
+    "women": {
+     "2021": {
+      "years": 55,
+      "months": 4
+     },
+     "2022": {
+      "years": 55,
+      "months": 8
+     },
+     "2023": {
+      "years": 56,
+      "months": 0
+     },
+     "2024": {
+      "years": 56,
+      "months": 4
+     },
+     "2025": {
+      "years": 56,
+      "months": 8
+     },
+     "2026": {
+      "years": 57,
+      "months": 0
+     },
+     "2027": {
+      "years": 57,
+      "months": 4
+     },
+     "2028": {
+      "years": 57,
+      "months": 8
+     },
+     "2029": {
+      "years": 58,
+      "months": 0
+     },
+     "2030": {
+      "years": 58,
+      "months": 4
+     },
+     "2031": {
+      "years": 58,
+      "months": 8
+     },
+     "2032": {
+      "years": 59,
+      "months": 0
+     },
+     "2033": {
+      "years": 59,
+      "months": 4
+     },
+     "2034": {
+      "years": 59,
+      "months": 8
+     },
+     "2035": {
+      "years": 60,
+      "months": 0
+     }
+    },
+    "men_final_from": 2028,
+    "women_final_from": 2035,
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Tuổi nghỉ hưu năm 2026 là 61 tuổi 6 tháng với nam và 57 tuổi với nữ, tăng dần đến 62 tuổi năm 2028 và 60 tuổi năm 2035.",
+   "text_en": "Retirement age in 2026 is 61 years 6 months for men and 57 for women, rising to 62 in 2028 and 60 in 2035.",
+   "doc": "Bộ luật Lao động số 45/2019/QH14; Nghị định 135/2020/NĐ-CP",
+   "article": "Bộ luật: Điều 169; Nghị định: Điều 4",
+   "effective": "2021-01-01",
+   "source_url": "https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Bo-Luat-lao-dong-2019-333670.aspx?anchor_dieu=169",
+   "confidence": "medium"
+  },
+  {
+   "id": "early_retirement",
+   "topic": "social_insurance",
+   "value": {
+    "cut_per_year": 0.02,
+    "part_year_6_to_12_months": 0.01,
+    "part_year_under_6_months": 0,
+    "max_years_early": 10,
+    "no_cut_if": "15 or more years of heavy or hazardous work, up to 5 years early",
+    "requires": "certified loss of work capacity of 61% or more; healthy workers in ordinary jobs cannot choose it",
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Nghỉ hưu sớm do suy giảm khả năng lao động bị trừ 2% lương hưu cho mỗi năm nghỉ trước tuổi.",
+   "text_en": "Early retirement for reduced work capacity cuts the pension by 2 points for each year before normal age.",
+   "doc": "Luật Bảo hiểm xã hội số 41/2024/QH15",
+   "article": "Điều 65, 66",
+   "effective": "2025-07-01",
+   "source_url": "https://thuvienphapluat.vn/lao-dong-tien-luong/chinh-sach-moi-ve-luong-huu-tu-0172026-60837.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "unemployment_benefit",
+   "topic": "social_insurance",
+   "value": {
+    "rate": 0.6,
+    "base": "average insured salary of the last 6 months",
+    "cap_month": {
+     "2026": {
+      "region_1": 26550000,
+      "region_2": 23650000,
+      "region_3": 20700000,
+      "region_4": 18500000
+     },
+     "2027": {
+      "region_1": 28500000,
+      "region_2": 25400000,
+      "region_3": 22250000,
+      "region_4": 20200000
+     }
+    },
+    "min_months_paid": 12,
+    "within_last_months": 24,
+    "months_of_benefit": {
+     "first_12_to_36_months_paid": 3,
+     "per_extra_12_months_paid": 1,
+     "max": 12
+    },
+    "apply_within_months": 3,
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Trợ cấp thất nghiệp bằng 60% lương bình quân 6 tháng cuối, tối đa 5 lần lương tối thiểu vùng, hưởng từ 3 đến 12 tháng.",
+   "text_en": "Unemployment benefit is 60% of the last 6 months' average salary, capped at 5 times the regional minimum wage, for 3 to 12 months.",
+   "doc": "Luật Việc làm số 74/2025/QH15",
+   "article": "Điều 38, 39",
+   "effective": "2026-01-01",
+   "source_url": "https://luatvietnam.vn/tin-van-ban-moi/thay-doi-muc-huong-tro-cap-that-nghiep-tu-01-01-2026-186-102932-article.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "maternity_benefit",
+   "topic": "social_insurance",
+   "value": {
+    "monthly_rate": 1.0,
+    "base": "average insured salary of the last 6 months",
+    "one_off_per_child": 5060000,
+    "min_months_paid_in_last_12": 6,
+    "voluntary_insurance_support_per_child": 2000000,
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Lao động nữ nghỉ thai sản nhận 100% lương bình quân đóng bảo hiểm và trợ cấp một lần 5.060.000 đồng mỗi con.",
+   "text_en": "A mother on maternity leave receives 100% of her average insured salary plus a one-off 5,060,000 VND per child.",
+   "doc": "Luật Bảo hiểm xã hội số 41/2024/QH15",
+   "article": "Điều 50, 58, 59, 94, 95",
+   "effective": "2025-07-01",
+   "source_url": "https://thuvienphapluat.vn/phap-luat/tu-172026-thoi-gian-nghi-thai-san-doi-voi-lao-dong-nu-sinh-con-thu-2-la-07-thang-co-dung-khong-252680.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "sick_leave_benefit",
+   "topic": "social_insurance",
+   "value": {
+    "rate": 0.75,
+    "max_days_year": {
+     "under_15_years": 30,
+     "15_to_30_years": 40,
+     "over_30_years": 60
+    },
+    "day_rate_divisor": 24,
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Người lao động ốm được nghỉ hưởng 75% lương đóng bảo hiểm, tối đa 30, 40 hoặc 60 ngày mỗi năm tùy số năm đóng.",
+   "text_en": "Sick workers get 75% of insured salary for up to 30, 40 or 60 days a year depending on years of contributions.",
+   "doc": "Luật Bảo hiểm xã hội số 41/2024/QH15",
+   "article": "Điều 43, 45",
+   "effective": "2025-07-01",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  {
+   "id": "one_off_withdrawal",
+   "topic": "social_insurance",
+   "value": {
+    "joined_before_2025_07_01": {
+     "allowed": true,
+     "wait_months_after_leaving": 12,
+     "max_years_paid": 20
+    },
+    "joined_from_2025_07_01": {
+     "allowed": false,
+     "exceptions": [
+      "reached retirement age without enough years",
+      "settling abroad",
+      "serious illness",
+      "disability of 81% or more"
+     ]
+    },
+    "amount_in_months_of_average_salary": {
+     "per_year_before_2014": 1.5,
+     "per_year_from_2014": 2
+    },
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Chỉ người bắt đầu đóng bảo hiểm xã hội trước ngày 1/7/2025 mới được rút một lần sau 12 tháng nghỉ việc nếu đóng chưa đủ 20 năm.",
+   "text_en": "Only people who joined social insurance before 1 July 2025 may cash out after 12 months out of work, if they paid in for under 20 years.",
+   "doc": "Luật Bảo hiểm xã hội số 41/2024/QH15",
+   "article": "Điều 70",
+   "effective": "2025-07-01",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  {
+   "id": "voluntary_si",
+   "topic": "social_insurance",
+   "value": {
+    "rate": 0.22,
+    "min_income_base": 1500000,
+    "min_payment_month_2026": 330000,
+    "max_income_base": 50600000
+   },
+   "text_vi": "Bảo hiểm xã hội tự nguyện đóng 22% mức thu nhập tự chọn, thấp nhất 330.000 đồng/tháng năm 2026 trước khi trừ phần Nhà nước hỗ trợ.",
+   "text_en": "Voluntary social insurance costs 22% of an income level you choose, at least 330,000 VND a month in 2026 before State support.",
+   "doc": "Luật 41/2024/QH15; Nghị định 159/2025/NĐ-CP",
+   "article": "",
+   "effective": "2025-07-01",
+   "source_url": "https://www.careerlink.vn/cam-nang-viec-lam/luat-lao-dong/muc-dong-bhxh-2027",
+   "confidence": "high"
+  },
+  {
+   "id": "voluntary_si_state_support",
+   "topic": "social_insurance",
+   "value": {
+    "share_of_minimum_payment": {
+     "poor": 0.5,
+     "near_poor": 0.4,
+     "ethnic_minority": 0.3,
+     "other": 0.2
+    },
+    "max_years": 10,
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Nhà nước hỗ trợ từ 20% đến 50% mức đóng tối thiểu của bảo hiểm xã hội tự nguyện, tối đa 10 năm.",
+   "text_en": "The State pays 20% to 50% of the minimum voluntary contribution for up to 10 years.",
+   "doc": "Nghị định 159/2025/NĐ-CP",
+   "article": "Điều 5",
+   "effective": "2025-07-01",
+   "source_url": "https://www.careerlink.vn/cam-nang-viec-lam/luat-lao-dong/muc-dong-bhxh-2027",
+   "confidence": "medium"
+  },
+  {
+   "id": "social_pension",
+   "topic": "social_insurance",
+   "value": {
+    "month": 540000,
+    "previous": 500000,
+    "age": 75,
+    "age_poor_or_near_poor": 70,
+    "requires": "no pension, or one below 540,000"
+   },
+   "text_vi": "Người từ 75 tuổi không có lương hưu nhận trợ cấp hưu trí xã hội 540.000 đồng/tháng từ 1/7/2026, hộ nghèo và cận nghèo nhận từ 70 tuổi.",
+   "text_en": "People aged 75 or older without a pension get a social pension of 540,000 VND a month from 1 July 2026, and poor or near-poor people get it from 70.",
+   "doc": "Nghị định 335/2026/NĐ-CP (sửa Nghị định 176/2025/NĐ-CP)",
+   "article": "",
+   "effective": "2026-07-01",
+   "source_url": "https://baodautu.vn/nguoi-tu-75-tuoi-khong-co-luong-huu-duoc-huong-540000-dong-moi-thang-d681851.html",
+   "confidence": "high"
+  },
+  {
+   "id": "hi_household",
+   "topic": "health_insurance",
+   "value": {
+    "rate": 0.045,
+    "month_by_member": [
+     113850,
+     79695,
+     68310,
+     56925,
+     45540
+    ],
+    "year_by_member": [
+     1366200,
+     956340,
+     819720,
+     683100,
+     546480
+    ],
+    "note": "5th member onward pays the last amount",
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Bảo hiểm y tế hộ gia đình là 113.850 đồng/tháng cho người thứ nhất, các người sau giảm còn 70%, 60%, 50% và 40%.",
+   "text_en": "Household health insurance costs 113,850 VND a month for the first member, then 70%, 60%, 50% and 40% of that for the next ones.",
+   "doc": "Luật Bảo hiểm y tế; Nghị định 188/2025/NĐ-CP; Nghị định 161/2026/NĐ-CP",
+   "article": "Luật: Điều 13",
+   "effective": "2026-07-01",
+   "source_url": "https://nhandan.vn/ocop/tu-ngay-172026-thay-doi-muc-dong-bao-hiem-y-te-ho-gia-dinh-post963985.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "hi_student",
+   "topic": "health_insurance",
+   "value": {
+    "rate": 0.045,
+    "state_support_min": 0.5,
+    "student_pays_year_max": 683100,
+    "full_price_year": 1366200,
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Học sinh, sinh viên đóng tối đa 683.100 đồng/năm vì Nhà nước hỗ trợ ít nhất 50%.",
+   "text_en": "School and university students pay at most 683,100 VND a year because the State covers at least 50%.",
+   "doc": "Nghị định 188/2025/NĐ-CP",
+   "article": "",
+   "effective": "2026-07-01",
+   "source_url": "https://baohiemxahoi.gov.vn/content/tintuc/Lists/News/Attachments/26926/3016%20CV%20BHYT%20HSSV%202026%20final.pdf",
+   "confidence": "medium"
+  },
+  {
+   "id": "hi_coverage",
+   "topic": "health_insurance",
+   "value": {
+    "general": 0.8,
+    "pensioner": 0.95,
+    "full": [
+     "children under 6",
+     "poor households",
+     "near-poor households",
+     "age 75+ on social pension",
+     "war veterans' and martyrs' families"
+    ],
+    "full_if_visit_cost_below": 379500,
+    "full_after": {
+     "continuous_years": 5,
+     "own_payments_in_year_above": 15180000
+    },
+    "applies_to": "care at the right level or covered walk-in cases",
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Bảo hiểm y tế chi trả 80% chi phí cho người bình thường, 95% cho người hưởng lương hưu và 100% cho các nhóm ưu tiên.",
+   "text_en": "Health insurance pays 80% of covered costs for most people, 95% for pensioners and 100% for priority groups.",
+   "doc": "Luật Bảo hiểm y tế sửa đổi số 51/2024/QH15",
+   "article": "Điều 22",
+   "effective": "2025-07-01",
+   "source_url": "https://luatminhkhue.vn/cac-doi-tuong-duoc-bhyt-chi-tra-100-chi-phi-kham-chua-benh-nam-2026.aspx",
+   "confidence": "medium"
+  },
+  {
+   "id": "hi_full_cover_new_groups",
+   "topic": "health_insurance",
+   "value": {
+    "rate": 1.0,
+    "groups": [
+     "near-poor households",
+     "age 75+ receiving the social pension"
+    ],
+    "_basis": "content read on an opened page; resolution number and start date known before today"
+   },
+   "text_vi": "Hộ cận nghèo và người từ 75 tuổi hưởng trợ cấp hưu trí xã hội được bảo hiểm y tế chi trả 100%.",
+   "text_en": "Near-poor households and people aged 75 or older on the social pension get 100% health insurance cover.",
+   "doc": "Nghị quyết của Quốc hội thông qua ngày 11/12/2025 về chăm sóc sức khỏe nhân dân (số 261/2025/QH15)",
+   "article": "",
+   "effective": "2026-01-01",
+   "source_url": "https://www.sggp.org.vn/quoc-hoi-chot-tang-ty-le-muc-thanh-toan-chi-phi-kham-chua-benh-bao-hiem-y-te-post828068.html",
+   "confidence": "high"
+  },
+  {
+   "id": "hospital_fee_waiver",
+   "topic": "health_insurance",
+   "value": {
+    "universal_free_basic_care_in_2026_2027": false,
+    "roadmap_from": 2030,
+    "_basis": "content read on an opened page; resolution number and start date known before today"
+   },
+   "text_vi": "Việc miễn viện phí ở mức cơ bản cho toàn dân mới là lộ trình đến năm 2030, chưa áp dụng trong năm 2026 và 2027.",
+   "text_en": "Free basic hospital care for everyone is a roadmap for 2030 and does not apply yet in 2026 or 2027.",
+   "doc": "Nghị quyết của Quốc hội thông qua ngày 11/12/2025 về chăm sóc sức khỏe nhân dân (số 261/2025/QH15)",
+   "article": "",
+   "effective": "2026-01-01",
+   "source_url": "https://www.sggp.org.vn/quoc-hoi-chot-tang-ty-le-muc-thanh-toan-chi-phi-kham-chua-benh-bao-hiem-y-te-post828068.html",
+   "confidence": "high"
+  },
+  {
+   "id": "free_health_check",
+   "topic": "health_insurance",
+   "value": {
+    "free_checks_per_year": 1,
+    "from_year": 2026,
+    "_basis": "matches headlines found 2026-12-25, page not opened"
+   },
+   "text_vi": "Từ năm 2026 người dân được khám sức khỏe định kỳ miễn phí mỗi năm một lần.",
+   "text_en": "From 2026 everyone is offered one free health check a year.",
+   "doc": "Nghị quyết 72-NQ/TW; Nghị quyết 261/2025/QH15",
+   "article": "",
+   "effective": "2026-01-01",
+   "source_url": "https://baovanhoa.vn/chuyen-manh-tu-chua-benh-sang-chu-dong-phong-benh-kham-suc-khoe-mien-phi-cho-gan-90-trieu-dan.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "min_working_age",
+   "topic": "labour",
+   "value": {
+    "general": 15,
+    "light_work_from": 13,
+    "under_15_hours": {
+     "day": 4,
+     "week": 20
+    },
+    "age_15_to_17_hours": {
+     "day": 8,
+     "week": 40
+    },
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Tuổi lao động tối thiểu là 15, còn người từ 13 đến dưới 15 tuổi chỉ được làm việc nhẹ.",
+   "text_en": "The minimum working age is 15, and those aged 13 to under 15 may only do light work.",
+   "doc": "Bộ luật Lao động số 45/2019/QH14",
+   "article": "Điều 3, 143, 145, 146",
+   "effective": "2021-01-01",
+   "source_url": "https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Bo-Luat-lao-dong-2019-333670.aspx?anchor_dieu=169",
+   "confidence": "medium"
+  },
+  {
+   "id": "working_hours",
+   "topic": "labour",
+   "value": {
+    "day_max": 8,
+    "week_max": 48,
+    "night": "22:00-06:00",
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Giờ làm việc bình thường không quá 8 giờ/ngày và 48 giờ/tuần.",
+   "text_en": "Normal hours are at most 8 a day and 48 a week.",
+   "doc": "Bộ luật Lao động số 45/2019/QH14",
+   "article": "Điều 105, 106",
+   "effective": "2021-01-01",
+   "source_url": "https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Bo-Luat-lao-dong-2019-333670.aspx?anchor_dieu=169",
+   "confidence": "medium"
+  },
+  {
+   "id": "overtime_pay",
+   "topic": "labour",
+   "value": {
+    "weekday": 1.5,
+    "weekly_day_off": 2.0,
+    "public_holiday": 3.0,
+    "holiday_note": "on top of the normal paid holiday wage",
+    "night_bonus": 0.3,
+    "night_overtime": {
+     "weekday": 2.0,
+     "weekday_after_day_overtime": 2.1,
+     "weekly_day_off": 2.7,
+     "public_holiday": 3.9
+    },
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Làm thêm giờ được trả ít nhất 150% ngày thường, 200% ngày nghỉ hằng tuần và 300% ngày lễ, Tết.",
+   "text_en": "Overtime pays at least 150% on normal days, 200% on weekly days off and 300% on public holidays.",
+   "doc": "Bộ luật Lao động số 45/2019/QH14; Nghị định 145/2020/NĐ-CP",
+   "article": "Bộ luật: Điều 98",
+   "effective": "2021-01-01",
+   "source_url": "https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Bo-Luat-lao-dong-2019-333670.aspx?anchor_dieu=169",
+   "confidence": "medium"
+  },
+  {
+   "id": "overtime_limits",
+   "topic": "labour",
+   "value": {
+    "day_total_hours_max": 12,
+    "month_max": 40,
+    "month_max_extended": 60,
+    "year_max": 200,
+    "year_max_special": 300,
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Làm thêm tối đa 40 giờ/tháng và 200 giờ/năm, một số ngành được đến 60 giờ/tháng và 300 giờ/năm.",
+   "text_en": "Overtime is limited to 40 hours a month and 200 a year, or 60 and 300 in permitted cases.",
+   "doc": "Bộ luật Lao động số 45/2019/QH14; Nghị quyết 17/2022/UBTVQH15",
+   "article": "Bộ luật: Điều 107",
+   "effective": "2022-04-01",
+   "source_url": "https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Bo-Luat-lao-dong-2019-333670.aspx?anchor_dieu=169",
+   "confidence": "medium"
+  },
+  {
+   "id": "annual_leave",
+   "topic": "labour",
+   "value": {
+    "days": 12,
+    "hazardous_or_minor": 14,
+    "very_hazardous": 16,
+    "extra_day_every_years": 5,
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Người lao động đủ 12 tháng làm việc được nghỉ phép 12 ngày/năm và thêm 1 ngày sau mỗi 5 năm.",
+   "text_en": "After 12 months a worker gets 12 paid leave days a year, plus 1 day for every 5 years of service.",
+   "doc": "Bộ luật Lao động số 45/2019/QH14",
+   "article": "Điều 113, 114",
+   "effective": "2021-01-01",
+   "source_url": "https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Bo-Luat-lao-dong-2019-333670.aspx?anchor_dieu=169",
+   "confidence": "medium"
+  },
+  {
+   "id": "public_holidays",
+   "topic": "labour",
+   "value": {
+    "days_2026": 12,
+    "days_from_2027": 13,
+    "list": {
+     "01-01": 1,
+     "lunar_new_year": 5,
+     "hung_kings_day_lunar_03-10": 1,
+     "04-30": 1,
+     "05-01": 1,
+     "national_day_09-02": 2,
+     "culture_day_11-24": {
+      "days": 1,
+      "from": 2026
+     },
+     "war_invalids_martyrs_day_07-27": {
+      "days": 1,
+      "from": 2027
+     }
+    }
+   },
+   "text_vi": "Từ năm 2027 người lao động có 13 ngày nghỉ lễ, Tết hưởng nguyên lương, gồm thêm ngày 27/7 và ngày 24/11.",
+   "text_en": "From 2027 workers have 13 paid public holidays, with 27 July and 24 November added.",
+   "doc": "Bộ luật Lao động số 45/2019/QH14, sửa đổi ngày 21/11/2026",
+   "article": "Điều 112",
+   "effective": "2027-03-01",
+   "source_url": "https://daibieunhandan.vn/quoc-hoi-thong-qua-3-luat-bo-sung-quyen-loi-cho-nguoi-lao-dong-10444433.html",
+   "confidence": "high"
+  },
+  {
+   "id": "probation",
+   "topic": "labour",
+   "value": {
+    "min_pay_share": 0.85,
+    "max_days": {
+     "manager": 180,
+     "college_level_or_higher": 60,
+     "intermediate": 30,
+     "other": 6
+    },
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Lương thử việc ít nhất bằng 85% lương chính thức và thời gian thử việc tối đa 60 ngày với công việc cần trình độ cao đẳng trở lên.",
+   "text_en": "Probation pays at least 85% of the full salary and lasts at most 60 days for jobs needing a college degree or higher.",
+   "doc": "Bộ luật Lao động số 45/2019/QH14",
+   "article": "Điều 25, 26",
+   "effective": "2021-01-01",
+   "source_url": "https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Bo-Luat-lao-dong-2019-333670.aspx?anchor_dieu=169",
+   "confidence": "medium"
+  },
+  {
+   "id": "severance",
+   "topic": "labour",
+   "value": {
+    "severance_months_per_year": 0.5,
+    "min_service_months": 12,
+    "job_loss_months_per_year": 1,
+    "job_loss_min_months": 2,
+    "excludes": "years covered by unemployment insurance",
+    "notice_days": {
+     "open_ended": 45,
+     "12_to_36_months": 30,
+     "under_12_months": 3
+    },
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Trợ cấp thôi việc bằng nửa tháng lương mỗi năm và trợ cấp mất việc bằng một tháng lương mỗi năm, không tính thời gian đã đóng bảo hiểm thất nghiệp.",
+   "text_en": "Severance is half a month's pay per year and job-loss pay is one month per year, not counting years covered by unemployment insurance.",
+   "doc": "Bộ luật Lao động số 45/2019/QH14",
+   "article": "Điều 35, 46, 47",
+   "effective": "2021-01-01",
+   "source_url": "https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Bo-Luat-lao-dong-2019-333670.aspx?anchor_dieu=169",
+   "confidence": "medium"
+  },
+  {
+   "id": "marriage_age",
+   "topic": "family",
+   "value": {
+    "men": 20,
+    "women": 18,
+    "same_sex_marriage": "not recognised by the State, not punished",
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Nam từ đủ 20 tuổi và nữ từ đủ 18 tuổi được đăng ký kết hôn.",
+   "text_en": "Men may marry from 20 and women from 18.",
+   "doc": "Luật Hôn nhân và gia đình số 52/2014/QH13",
+   "article": "Điều 8",
+   "effective": "2015-01-01",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  {
+   "id": "children_number_free",
+   "topic": "family",
+   "value": {
+    "max_children": null,
+    "two_child_rule": false
+   },
+   "text_vi": "Không còn giới hạn hai con, mỗi cặp vợ chồng tự quyết định số con và thời gian sinh.",
+   "text_en": "The two-child limit is gone and each couple decides how many children to have and when.",
+   "doc": "Luật Dân số số 113/2025/QH15",
+   "article": "",
+   "effective": "2026-07-01",
+   "source_url": "https://www.vietnamplus.vn/mot-so-diem-moi-cua-luat-dan-so-co-hieu-luc-tu-ngay-172026-post1121471.vnp",
+   "confidence": "high"
+  },
+  {
+   "id": "maternity_leave",
+   "topic": "family",
+   "value": {
+    "months_first_child": 6,
+    "months_second_child": 7,
+    "extra_month_per_additional_twin": 1,
+    "max_months_before_birth": 2
+   },
+   "text_vi": "Lao động nữ được nghỉ thai sản 6 tháng, riêng khi sinh con thứ hai được nghỉ 7 tháng.",
+   "text_en": "Maternity leave is 6 months, and 7 months for the second child.",
+   "doc": "Luật Dân số số 113/2025/QH15; Bộ luật Lao động số 45/2019/QH14",
+   "article": "Luật Dân số: Điều 14 khoản 1 điểm a; Bộ luật Lao động: Điều 139",
+   "effective": "2026-07-01",
+   "source_url": "https://www.vietnamplus.vn/mot-so-diem-moi-cua-luat-dan-so-co-hieu-luc-tu-ngay-172026-post1121471.vnp",
+   "confidence": "high"
+  },
+  {
+   "id": "paternity_leave",
+   "topic": "family",
+   "value": {
+    "working_days_second_child": 10,
+    "working_days_other_births": {
+     "normal": 5,
+     "c_section_or_under_32_weeks": 7,
+     "twins": 10,
+     "twins_by_c_section": 14
+    },
+    "paid_by": "social insurance",
+    "_basis": "10 days read on an opened page; the split by birth order comes from statute text not reopened today"
+   },
+   "text_vi": "Lao động nam được nghỉ 10 ngày làm việc khi vợ sinh con thứ hai, các lần sinh khác thường là 5 ngày.",
+   "text_en": "Fathers get 10 working days when their wife has a second child, and usually 5 days for other births.",
+   "doc": "Luật Dân số số 113/2025/QH15; Luật Bảo hiểm xã hội số 41/2024/QH15",
+   "article": "Luật Dân số: Điều 14 khoản 1 điểm a; Luật BHXH: Điều 53",
+   "effective": "2026-07-01",
+   "source_url": "https://www.vietnamplus.vn/mot-so-diem-moi-cua-luat-dan-so-co-hieu-luc-tu-ngay-172026-post1121471.vnp",
+   "confidence": "medium"
+  },
+  {
+   "id": "childbirth_cash",
+   "topic": "family",
+   "value": {
+    "min_amount": 2000000,
+    "groups": {
+     "very_small_ethnic_group": "2026-07-01",
+     "province_with_low_birth_rate": "2026-07-01",
+     "two_children_before_age_35": "2027-01-01"
+    },
+    "provinces_may_pay_more": true
+   },
+   "text_vi": "Phụ nữ thuộc diện hỗ trợ nhận ít nhất 2 triệu đồng khi sinh con, và nhóm sinh đủ hai con trước 35 tuổi được nhận từ 1/1/2027.",
+   "text_en": "Eligible women get at least 2m VND at childbirth, and women who have two children before 35 qualify from 1 January 2027.",
+   "doc": "Nghị định 168/2026/NĐ-CP",
+   "article": "",
+   "effective": "2026-07-01",
+   "source_url": "https://www.vietnamplus.vn/mot-so-diem-moi-cua-luat-dan-so-co-hieu-luc-tu-ngay-172026-post1121471.vnp",
+   "confidence": "high"
+  },
+  {
+   "id": "two_child_housing_priority",
+   "topic": "family",
+   "value": {
+    "min_children": 2,
+    "priority": "buy, lease-purchase or rent social housing",
+    "_basis": "rule read on an opened page; article number known before today"
+   },
+   "text_vi": "Người có từ hai con đẻ trở lên được ưu tiên mua, thuê mua hoặc thuê nhà ở xã hội.",
+   "text_en": "People with two or more children get priority for social housing.",
+   "doc": "Luật Dân số số 113/2025/QH15",
+   "article": "Điều 14",
+   "effective": "2026-07-01",
+   "source_url": "https://www.vietnamplus.vn/mot-so-diem-moi-cua-luat-dan-so-co-hieu-luc-tu-ngay-172026-post1121471.vnp",
+   "confidence": "high"
+  },
+  {
+   "id": "divorce_rules",
+   "topic": "family",
+   "value": {
+    "types": [
+     "by mutual consent",
+     "by one spouse"
+    ],
+    "husband_cannot_file_if_wife": "pregnant, has just given birth, or is raising a child under 12 months",
+    "custody_default": {
+     "under_36_months": "mother",
+     "from_7_years": "court asks the child"
+    },
+    "joint_property": "half each in principle, adjusted for contribution and fault",
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Vợ chồng có thể thuận tình ly hôn hoặc một bên xin ly hôn, tài sản chung về nguyên tắc chia đôi và con dưới 36 tháng thường ở với mẹ.",
+   "text_en": "Couples may divorce by consent or at one spouse's request, joint property is split in half in principle, and children under 36 months normally stay with the mother.",
+   "doc": "Luật Hôn nhân và gia đình số 52/2014/QH13",
+   "article": "Điều 51, 55, 56, 59, 81",
+   "effective": "2015-01-01",
+   "source_url": "https://luatvietnam.vn/dan-su/thu-tuc-ly-hon-2019-568-19423-article.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "divorce_court_fee",
+   "topic": "family",
+   "value": {
+    "fixed": 300000,
+    "property_dispute": [
+     {
+      "up_to": 6000000,
+      "fee": 300000
+     },
+     {
+      "up_to": 400000000,
+      "rate": 0.05
+     },
+     {
+      "up_to": 800000000,
+      "base": 20000000,
+      "rate_above_400m": 0.04
+     },
+     {
+      "up_to": 2000000000,
+      "base": 36000000,
+      "rate_above_800m": 0.03
+     },
+     {
+      "up_to": 4000000000,
+      "base": 72000000,
+      "rate_above_2bn": 0.02
+     },
+     {
+      "up_to": null,
+      "base": 112000000,
+      "rate_above_4bn": 0.001
+     }
+    ],
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Án phí ly hôn là 300.000 đồng, nếu tranh chấp tài sản thì nộp thêm theo giá trị phần được chia.",
+   "text_en": "The divorce court fee is 300,000 VND, plus a value-based fee if property is disputed.",
+   "doc": "Nghị quyết 326/2016/UBTVQH14",
+   "article": "Danh mục án phí",
+   "effective": "2017-01-01",
+   "source_url": "https://luatvietnam.vn/dan-su/an-phi-ly-hon-568-28574-article.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "child_support",
+   "topic": "family",
+   "value": {
+    "min_per_child_month": "half of the regional minimum wage",
+    "region_1": {
+     "2026": 2655000,
+     "2027": 2850000
+    },
+    "until_age": 18,
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Nếu không thỏa thuận được, tòa án định mức cấp dưỡng mỗi con ít nhất bằng nửa tháng lương tối thiểu vùng.",
+   "text_en": "Without an agreement, the court sets child support of at least half the regional minimum wage per child each month.",
+   "doc": "Nghị quyết 01/2024/NQ-HĐTP",
+   "article": "Điều 7",
+   "effective": "2024-07-01",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/chu-de/nghia-vu-cap-duong",
+   "confidence": "medium"
+  },
+  {
+   "id": "military_age",
+   "topic": "military",
+   "value": {
+    "min": 18,
+    "max": 25,
+    "max_if_deferred_for_college": 27,
+    "men_register_from": 17,
+    "women": "voluntary"
+   },
+   "text_vi": "Nam công dân được gọi nhập ngũ từ 18 đến hết 25 tuổi, hoặc đến hết 27 tuổi nếu từng tạm hoãn vì học đại học, cao đẳng.",
+   "text_en": "Men can be called up from 18 to 25, or to 27 if deferred earlier for college or university.",
+   "doc": "Luật Nghĩa vụ quân sự số 78/2015/QH13 (văn bản hợp nhất 2026)",
+   "article": "Điều 7, 12, 30",
+   "effective": "2016-01-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/133-vbhn-vpqh.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "military_length",
+   "topic": "military",
+   "value": {
+    "months": 24,
+    "extension_max_months": 6,
+    "call_up": "once a year in February or March"
+   },
+   "text_vi": "Thời gian tại ngũ là 24 tháng, có thể kéo dài thêm tối đa 6 tháng.",
+   "text_en": "Active service lasts 24 months and may be extended by up to 6 months.",
+   "doc": "Luật Nghĩa vụ quân sự số 78/2015/QH13 (văn bản hợp nhất 2026)",
+   "article": "Điều 21, 33",
+   "effective": "2016-01-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/133-vbhn-vpqh.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "military_deferral",
+   "topic": "military",
+   "value": {
+    "reasons": [
+     "full-time university or college student, for one course only",
+     "secondary school student",
+     "not medically fit",
+     "only breadwinner of dependants",
+     "standing militia member"
+    ],
+    "police_service_counts": true
+   },
+   "text_vi": "Sinh viên đại học, cao đẳng chính quy được tạm hoãn nhập ngũ trong một khóa đào tạo.",
+   "text_en": "Full-time university and college students get a deferral for one course of study.",
+   "doc": "Luật Nghĩa vụ quân sự số 78/2015/QH13 (văn bản hợp nhất 2026)",
+   "article": "Điều 4, 41",
+   "effective": "2016-01-01",
+   "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/133-vbhn-vpqh.signed.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "military_allowance",
+   "topic": "military",
+   "value": {
+    "coefficient_of_base_salary": {
+     "private_2nd_class": 0.4,
+     "private_1st_class": 0.45,
+     "corporal": 0.5,
+     "sergeant": 0.6,
+     "senior_sergeant": 0.7
+    },
+    "month": {
+     "private_2nd_class": 1012000,
+     "private_1st_class": 1138500,
+     "corporal": 1265000,
+     "sergeant": 1518000,
+     "senior_sergeant": 1771000
+    },
+    "bonus_from_month_25": 2.5,
+    "food_and_lodging_free": true,
+    "_basis": "250% bonus read on the official consolidated law; amounts computed as coefficient x 2,530,000, coefficients not reopened today"
+   },
+   "text_vi": "Binh nhì được phụ cấp khoảng 1.012.000 đồng/tháng từ 1/7/2026, ăn ở do quân đội lo, từ tháng thứ 25 được thêm 250% phụ cấp quân hàm.",
+   "text_en": "A new private gets about 1,012,000 VND a month from 1 July 2026 with free food and lodging, plus 250% of the rank allowance from month 25.",
+   "doc": "Luật Nghĩa vụ quân sự số 78/2015/QH13 (văn bản hợp nhất 2026); Nghị định 204/2004/NĐ-CP; Nghị định 161/2026/NĐ-CP",
+   "article": "Luật: Điều 50",
+   "effective": "2026-07-01",
+   "source_url": "https://baohatinh.vn/bo-quoc-phong-cong-bo-muc-luong-phu-cap-cu-the-tu-binh-nhi-tro-len-post312466.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "military_discharge",
+   "topic": "military",
+   "value": {
+    "months_of_base_salary_per_year_served": 2,
+    "job_creation_months_of_base_salary": 6,
+    "total_after_24_months": 25300000,
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Xuất ngũ sau 24 tháng nhận khoảng 25,3 triệu đồng gồm trợ cấp xuất ngũ và trợ cấp tạo việc làm.",
+   "text_en": "Discharge after 24 months pays about 25.3m VND in discharge and job-creation allowances.",
+   "doc": "Nghị định 27/2016/NĐ-CP",
+   "article": "Điều 7, 8",
+   "effective": "",
+   "source_url": "https://luatvietnam.vn/linh-vuc-khac/nam-2026-ra-quan-duoc-nhan-bao-nhieu-tien-tro-cap-xuat-ngu-883-107606-article.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "military_evasion",
+   "topic": "military",
+   "value": {
+    "max_fine": 75000000,
+    "refusing_enlistment_fine": [
+     50000000,
+     75000000
+    ],
+    "repeat_after_sanction": "criminal case, up to 2 years in prison in the basic case",
+    "_basis": "75m maximum matches two December 2026 headlines; lower band and criminal rule from statute text not reopened today"
+   },
+   "text_vi": "Không chấp hành lệnh gọi nhập ngũ bị phạt đến 75 triệu đồng, tái phạm có thể bị xử lý hình sự.",
+   "text_en": "Refusing the call-up brings a fine of up to 75m VND, and repeat offenders can face criminal charges.",
+   "doc": "Nghị định 120/2013/NĐ-CP (sửa bởi Nghị định 37/2022 và 218/2025); Bộ luật Hình sự 2015",
+   "article": "Nghị định: Điều 7; Bộ luật: Điều 332",
+   "effective": "2025-08-05",
+   "source_url": "https://tienphong.vn/tron-tranh-nghia-vu-quan-su-co-the-bi-phat-toi-75-trieu-dong-post1903221.tpo",
+   "confidence": "medium"
+  },
+  {
+   "id": "driving_licence",
+   "topic": "everyday",
+   "value": {
+    "min_age": {
+     "moped_under_50cc_no_licence": 16,
+     "A1_motorbike_up_to_125cc": 18,
+     "A_motorbike_over_125cc": 18,
+     "B_car_up_to_8_passenger_seats": 18,
+     "C1_truck_3.5_to_7.5t": 18,
+     "C_truck_over_7.5t": 21,
+     "D1_D2_bus_up_to_29_seats": 24,
+     "D_bus_over_29_seats": 27
+    },
+    "points_per_licence": 12,
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Từ 18 tuổi được thi bằng lái xe máy và ô tô con, xe tải nặng từ 21 tuổi và xe khách lớn từ 27 tuổi.",
+   "text_en": "You can get a motorbike or car licence at 18, a heavy truck licence at 21 and a large bus licence at 27.",
+   "doc": "Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15",
+   "article": "Điều 57, 58, 59",
+   "effective": "2025-01-01",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/16-tuoi-thi-bang-lai-xe-duoc-khong-2026-138106859.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "drink_driving",
+   "topic": "everyday",
+   "value": {
+    "levels": [
+     "up to 50mg/100ml blood or 0.25mg/l breath",
+     "over 50 to 80mg or 0.25 to 0.4mg/l",
+     "over 80mg or 0.4mg/l"
+    ],
+    "motorbike_fine": [
+     [
+      2000000,
+      3000000
+     ],
+     [
+      6000000,
+      8000000
+     ],
+     [
+      8000000,
+      10000000
+     ]
+    ],
+    "car_fine": [
+     [
+      6000000,
+      8000000
+     ],
+     [
+      18000000,
+      20000000
+     ],
+     [
+      30000000,
+      40000000
+     ]
+    ],
+    "licence_points_lost": [
+     4,
+     10,
+     null
+    ],
+    "licence_revoked_months": [
+     null,
+     null,
+     [
+      22,
+      24
+     ]
+    ],
+    "zero_tolerance": true
+   },
+   "text_vi": "Có nồng độ cồn khi lái xe bị phạt 2 đến 10 triệu đồng với xe máy và 6 đến 40 triệu đồng với ô tô, mức cao nhất bị tước bằng 22 đến 24 tháng.",
+   "text_en": "Any alcohol while driving is fined 2m to 10m VND on a motorbike and 6m to 40m VND in a car, and the top level revokes the licence for 22 to 24 months.",
+   "doc": "Nghị định 168/2024/NĐ-CP",
+   "article": "Điều 6, 7",
+   "effective": "2025-01-01",
+   "source_url": "https://luatvietnam.vn/giao-thong/muc-phat-nong-do-con-2025-doi-voi-nguoi-lai-o-to-xe-may-moi-nhat-863-100533-article.html",
+   "confidence": "high"
+  },
+  {
+   "id": "plate_and_child_seat_2026",
+   "topic": "everyday",
+   "value": {
+    "covering_plate_fine": {
+     "motorbike": [
+      4000000,
+      6000000
+     ],
+     "car": [
+      20000000,
+      26000000
+     ]
+    },
+    "no_child_seat": "warning",
+    "child_in_front_row_fine": [
+     800000,
+     1000000
+    ],
+    "child_definition": "under 10 years and under 1.35m"
+   },
+   "text_vi": "Từ 15/8/2026, che biển số xe máy bị phạt 4 đến 6 triệu đồng, còn chở trẻ em thiếu ghế an toàn chỉ bị cảnh cáo.",
+   "text_en": "From 15 August 2026 covering a motorbike plate is fined 4m to 6m VND, while a missing child seat only brings a warning.",
+   "doc": "Nghị định 238/2026/NĐ-CP (sửa Nghị định 168/2024/NĐ-CP)",
+   "article": "",
+   "effective": "2026-08-15",
+   "source_url": "https://tuoitre.vn/tu-15-8-thay-doi-quan-trong-ve-ghe-cho-tre-em-bien-so-xe-va-uu-dai-le-phi-truoc-ba-100260806102327713.htm",
+   "confidence": "high"
+  },
+  {
+   "id": "reg_tax_motorbike",
+   "topic": "everyday",
+   "value": {
+    "first_registration": 0.02,
+    "nationwide": true,
+    "_basis": "matches headlines found 2026-12-25, page not opened"
+   },
+   "text_vi": "Lệ phí trước bạ xe máy mới là 2% giá xe trên toàn quốc.",
+   "text_en": "Registration tax on a new motorbike is 2% of its price nationwide.",
+   "doc": "Nghị định 175/2025/NĐ-CP (sửa Nghị định 10/2022/NĐ-CP)",
+   "article": "",
+   "effective": "2025-07-01",
+   "source_url": "https://thuvienphapluat.vn/ma-so-thue/phap-luat-thue/chinh-thuc-giam-le-phi-truoc-ba-xe-may-con-2-tren-toan-quoc-tu-0172025-207279.html",
+   "confidence": "high"
+  },
+  {
+   "id": "reg_tax_car",
+   "topic": "everyday",
+   "value": {
+    "new_car_default": 0.1,
+    "province_max": 0.15,
+    "hanoi": 0.12,
+    "used_car": 0.02,
+    "used_motorbike": 0.01,
+    "battery_electric_first_registration": {
+     "rate": 0,
+     "until": "2027-02-28"
+    },
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Lệ phí trước bạ ô tô mới từ 10% đến 15% tùy tỉnh, xe cũ 2%, còn ô tô điện chạy pin được miễn đến hết 28/2/2027.",
+   "text_en": "Registration tax on a new car is 10% to 15% depending on the province, 2% on a used car, and zero on battery electric cars until 28 February 2027.",
+   "doc": "Nghị định 10/2022/NĐ-CP; Nghị định 175/2025/NĐ-CP; Nghị định 51/2025/NĐ-CP",
+   "article": "Nghị định 10/2022: Điều 8",
+   "effective": "2025-07-01",
+   "source_url": "https://luatvietnam.vn/thue-phi-le-phi/thue-truoc-ba-565-29287-article.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "reg_tax_vneid_discount",
+   "topic": "everyday",
+   "value": {
+    "used_car_cut": 0.5,
+    "used_motorbike_cut": 1.0,
+    "max_times_per_year": 1,
+    "max_benefit": 12650000,
+    "requires": "VNeID level 2 account with linked records"
+   },
+   "text_vi": "Từ 15/8/2026, người đăng ký sang tên bằng VNeID mức 2 được giảm 50% lệ phí trước bạ ô tô cũ và miễn cho xe máy cũ.",
+   "text_en": "From 15 August 2026 registering a used vehicle through a level 2 VNeID account halves the car registration tax and waives it for motorbikes.",
+   "doc": "Nghị quyết 66.22/2026 của Chính phủ",
+   "article": "",
+   "effective": "2026-08-15",
+   "source_url": "https://tuoitre.vn/tu-15-8-thay-doi-quan-trong-ve-ghe-cho-tre-em-bien-so-xe-va-uu-dai-le-phi-truoc-ba-100260806102327713.htm",
+   "confidence": "high"
+  },
+  {
+   "id": "reg_tax_house",
+   "topic": "everyday",
+   "value": {
+    "rate": 0.005,
+    "cap": 500000000,
+    "paid_by": "buyer",
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Người mua nhà đất nộp lệ phí trước bạ 0,5% giá trị.",
+   "text_en": "Home buyers pay a 0.5% registration tax.",
+   "doc": "Nghị định 10/2022/NĐ-CP",
+   "article": "Điều 8 khoản 1",
+   "effective": "2022-03-01",
+   "source_url": "https://luatvietnam.vn/thue-phi-le-phi/thue-truoc-ba-565-29287-article.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "social_housing_income",
+   "topic": "everyday",
+   "value": {
+    "net_income_max_month": {
+     "single": 25000000,
+     "single_with_minor_children": 35000000,
+     "married_couple_total": 50000000
+    },
+    "provinces_may_raise": true
+   },
+   "text_vi": "Người độc thân thu nhập không quá 25 triệu đồng/tháng, hoặc vợ chồng không quá 50 triệu đồng/tháng, được xét mua nhà ở xã hội.",
+   "text_en": "Singles earning up to 25m VND a month and couples up to 50m VND a month may apply for social housing.",
+   "doc": "Nghị định 136/2026/NĐ-CP (sửa Nghị định 100/2024/NĐ-CP)",
+   "article": "",
+   "effective": "2026-04-07",
+   "source_url": "https://tapchicongthuong.vn/chinh-thuc-nang-muc-tran-thu-nhap-duoc-mua-nha-o-xa-hoi-len-25-trieu-dong-thang-508458.htm",
+   "confidence": "high"
+  },
+  {
+   "id": "social_housing_home_rule",
+   "topic": "everyday",
+   "value": {
+    "no_home_in_province": true,
+    "or_area_per_person_below_m2": 15,
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Người mua nhà ở xã hội phải chưa có nhà trong tỉnh, hoặc có nhưng dưới 15 m2 mỗi người.",
+   "text_en": "Social housing buyers must own no home in the province, or have under 15 square metres per person.",
+   "doc": "Nghị định 100/2024/NĐ-CP",
+   "article": "Điều 29",
+   "effective": "2024-08-01",
+   "source_url": "https://luatvietnam.vn/dat-dai-nha-o/dieu-kien-mua-nha-o-xa-hoi-2026-567-108011-article.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "social_housing_loan_policy_bank",
+   "topic": "everyday",
+   "value": {
+    "rate_year": 0.054,
+    "max_loan_share": 0.8,
+    "max_years": 25,
+    "_basis": "matches headlines found 2026-12-25, page not opened"
+   },
+   "text_vi": "Ngân hàng Chính sách xã hội cho vay mua nhà ở xã hội 5,4%/năm, tối đa 80% giá nhà trong 25 năm.",
+   "text_en": "The Social Policy Bank lends for social housing at 5.4% a year, up to 80% of the price for 25 years.",
+   "doc": "Nghị định 100/2024/NĐ-CP; Nghị định 261/2025/NĐ-CP",
+   "article": "Nghị định 100: Điều 48",
+   "effective": "2025-10-10",
+   "source_url": "https://www.sggp.org.vn/giam-lai-suat-cho-vay-nha-o-xa-hoi-xuong-con-54nam-post817866.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "social_housing_loan_commercial",
+   "topic": "everyday",
+   "value": {
+    "period": [
+     "2026-07-01",
+     "2026-12-31"
+    ],
+    "under_35": {
+     "first_5_years": 0.065,
+     "next_10_years": 0.075
+    },
+    "other_buyers": 0.065,
+    "banks": 9
+   },
+   "text_vi": "Từ 1/7 đến 31/12/2026, người dưới 35 tuổi vay mua nhà ở xã hội tại 9 ngân hàng thương mại trả 6,5%/năm trong 5 năm đầu.",
+   "text_en": "From 1 July to 31 December 2026, under-35s borrowing from nine commercial banks for social housing pay 6.5% a year for the first 5 years.",
+   "doc": "Công văn 5340/NHNN-CSTT và 5341/NHNN-CSTT",
+   "article": "",
+   "effective": "2026-07-01",
+   "source_url": "https://vov.vn/kinh-te/lai-suat-vay-mua-nha-o-xa-hoi-thap-nhat-65nam-tu-ngay-17-post1309857.vov",
+   "confidence": "high"
+  },
+  {
+   "id": "id_card",
+   "topic": "everyday",
+   "value": {
+    "required_from": 14,
+    "optional_under": 14,
+    "renew_at": [
+     14,
+     25,
+     40,
+     60
+    ],
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Thẻ căn cước bắt buộc từ 14 tuổi và phải đổi khi đủ 14, 25, 40 và 60 tuổi.",
+   "text_en": "The ID card is compulsory from 14 and must be renewed at 14, 25, 40 and 60.",
+   "doc": "Luật Căn cước số 26/2023/QH15",
+   "article": "Điều 19, 21",
+   "effective": "2024-07-01",
+   "source_url": "https://baoquocte.vn/4-do-tuoi-phai-doi-the-can-cuoc-trong-nam-2026-350421.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "voting_age",
+   "topic": "everyday",
+   "value": {
+    "vote": 18,
+    "stand_for_election": 21,
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Công dân đủ 18 tuổi được bầu cử và đủ 21 tuổi được ứng cử.",
+   "text_en": "Citizens can vote at 18 and stand for election at 21.",
+   "doc": "Hiến pháp 2013",
+   "article": "Điều 27",
+   "effective": "2014-01-01",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  {
+   "id": "alcohol_age",
+   "topic": "everyday",
+   "value": {
+    "min_age": 18,
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Người dưới 18 tuổi không được uống rượu, bia và cửa hàng không được bán cho họ.",
+   "text_en": "People under 18 may not drink alcohol and shops may not sell it to them.",
+   "doc": "Luật Phòng, chống tác hại của rượu, bia số 44/2019/QH14",
+   "article": "Điều 5",
+   "effective": "2020-01-01",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  {
+   "id": "tobacco_sale_minor",
+   "topic": "everyday",
+   "value": {
+    "min_age": 18,
+    "seller_fine": [
+     3000000,
+     5000000
+    ]
+   },
+   "text_vi": "Bán thuốc lá cho người dưới 18 tuổi bị phạt 3 đến 5 triệu đồng.",
+   "text_en": "Selling tobacco to anyone under 18 is fined 3m to 5m VND.",
+   "doc": "Nghị định 90/2026/NĐ-CP",
+   "article": "Điều 25",
+   "effective": "2026-05-15",
+   "source_url": "https://luatvietnam.vn/tin-van-ban-moi/tu-15-5-2026-nguoi-hut-thuoc-la-dien-tu-bi-phat-den-5-trieu-dong-186-108347-article.html",
+   "confidence": "high"
+  },
+  {
+   "id": "vape_ban",
+   "topic": "everyday",
+   "value": {
+    "legal": false,
+    "banned_since": "2025-01-01",
+    "user_fine": [
+     3000000,
+     5000000
+    ],
+    "host_fine": [
+     5000000,
+     10000000
+    ]
+   },
+   "text_vi": "Thuốc lá điện tử bị cấm, người dùng bị phạt 3 đến 5 triệu đồng và người cho dùng tại chỗ của mình bị phạt 5 đến 10 triệu đồng.",
+   "text_en": "E-cigarettes are banned, users are fined 3m to 5m VND and people who let others vape at their place 5m to 10m VND.",
+   "doc": "Nghị quyết 173/2024/QH15; Nghị định 90/2026/NĐ-CP",
+   "article": "Nghị định: Điều 26",
+   "effective": "2026-05-15",
+   "source_url": "https://luatvietnam.vn/tin-van-ban-moi/tu-15-5-2026-nguoi-hut-thuoc-la-dien-tu-bi-phat-den-5-trieu-dong-186-108347-article.html",
+   "confidence": "high"
+  },
+  {
+   "id": "export_service_fee",
+   "topic": "labour_export",
+   "value": {
+    "max_months_of_wage_per_12_months": 1,
+    "max_total_months_if_36_months_or_more": 3,
+    "seafarer_months_per_12_months": 1.5,
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Công ty đưa người đi làm việc ở nước ngoài được thu tối đa 1 tháng lương cho mỗi 12 tháng hợp đồng và không quá 3 tháng lương.",
+   "text_en": "Agencies may charge at most one month's wage per 12 contract months and no more than three months' wages in total.",
+   "doc": "Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng số 69/2020/QH14",
+   "article": "Điều 23",
+   "effective": "2022-01-01",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  {
+   "id": "export_broker_fee",
+   "topic": "labour_export",
+   "value": {
+    "max_months_of_wage_per_12_months": 0.5,
+    "max_total_months_if_36_months_or_more": 1.5
+   },
+   "text_vi": "Thù lao môi giới tối đa bằng nửa tháng lương cho mỗi 12 tháng làm việc và không quá 1,5 tháng lương.",
+   "text_en": "Broker pay is capped at half a month's wage per 12 working months and 1.5 months' wages in total.",
+   "doc": "Thông tư 09/2026/TT-BNV (sửa Điều 7 Thông tư 21/2021/TT-BLĐTBXH)",
+   "article": "Điều 1 khoản 3",
+   "effective": "2026-06-30",
+   "source_url": "https://english.luatvietnam.vn/legal-updates/maximum-brokerage-service-fees-for-sending-vietnamese-workers-abroad-892-110736-article.html",
+   "confidence": "high"
+  },
+  {
+   "id": "export_korea_eps",
+   "topic": "labour_export",
+   "value": {
+    "worker_cost_usd": 630,
+    "min_income_month_vnd": 40000000,
+    "year": 2026
+   },
+   "text_vi": "Đi Hàn Quốc theo chương trình EPS tốn khoảng 630 USD và lương tối thiểu năm 2026 khoảng 40 triệu đồng/tháng.",
+   "text_en": "Going to South Korea through EPS costs about 630 USD and the 2026 minimum wage there is about 40m VND a month.",
+   "doc": "Chương trình EPS",
+   "article": "",
+   "effective": "2026-01-01",
+   "source_url": "https://nhandan.vn/ocop/mot-so-chuong-trinh-di-lam-viec-nuoc-ngoai-co-dieu-kien-uu-dai-chi-phi-thap-post948739.html",
+   "confidence": "high"
+  },
+  {
+   "id": "export_korea_eps_conditions",
+   "topic": "labour_export",
+   "value": {
+    "age": [
+     18,
+     39
+    ],
+    "test": "EPS-TOPIK Korean test",
+    "contract_max_months": 58,
+    "deposit_vnd": 100000000,
+    "deposit_loan": "Social Policy Bank",
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Người đi theo chương trình EPS phải từ 18 đến 39 tuổi, đỗ kỳ thi tiếng Hàn và ký quỹ 100 triệu đồng.",
+   "text_en": "EPS applicants must be 18 to 39, pass the Korean test and place a 100m VND deposit.",
+   "doc": "Quyết định 16/2023/QĐ-TTg; Chương trình EPS",
+   "article": "",
+   "effective": "2023-06-15",
+   "source_url": "https://nhandan.vn/ocop/nam-2026-tuyen-chon-4200-lao-dong-di-lam-viec-tai-han-quoc-theo-chuong-trinh-eps-post947944.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "export_japan",
+   "topic": "labour_export",
+   "value": {
+    "im_japan_trainee": {
+     "salary_month_yen": [
+      125000,
+      150000
+     ],
+     "years": 3,
+     "bonus_on_return_yen": 600000,
+     "free_training_months": 4
+    },
+    "care_trainee": {
+     "income_month_vnd": 32000000,
+     "free_training_months": 8
+    }
+   },
+   "text_vi": "Thực tập sinh IM Japan có lương cơ bản 125.000 đến 150.000 yên/tháng trong 3 năm và nhận 600.000 yên khi về nước.",
+   "text_en": "IM Japan trainees earn a basic 125,000 to 150,000 yen a month for 3 years and get 600,000 yen on return.",
+   "doc": "Chương trình IM Japan",
+   "article": "",
+   "effective": "2026-01-01",
+   "source_url": "https://nhandan.vn/ocop/mot-so-chuong-trinh-di-lam-viec-nuoc-ngoai-co-dieu-kien-uu-dai-chi-phi-thap-post948739.html",
+   "confidence": "high"
+  },
+  {
+   "id": "export_taiwan",
+   "topic": "labour_export",
+   "value": {
+    "admin_cost_vnd": 11150000,
+    "also_advanced": [
+     "airfare",
+     "visa",
+     "training"
+    ],
+    "refunded_by_employer": true,
+    "base_salary_month_vnd": 27000000
+   },
+   "text_vi": "Đi Đài Loan theo chương trình phi lợi nhuận tạm ứng 11,15 triệu đồng chi phí hành chính, được hoàn lại, lương cơ bản khoảng 27 triệu đồng/tháng.",
+   "text_en": "The non-profit Taiwan route needs 11.15m VND in admin costs, refunded later, for a base salary of about 27m VND a month.",
+   "doc": "Chương trình tuyển dụng trực tiếp Đài Loan",
+   "article": "",
+   "effective": "2026-01-01",
+   "source_url": "https://nhandan.vn/ocop/mot-so-chuong-trinh-di-lam-viec-nuoc-ngoai-co-dieu-kien-uu-dai-chi-phi-thap-post948739.html",
+   "confidence": "high"
+  },
+  {
+   "id": "export_germany_nursing",
+   "topic": "labour_export",
+   "value": {
+    "vivantes": {
+     "income_month_vnd": 90000000,
+     "free_german_training_months": [
+      12,
+      18
+     ]
+    },
+    "hand_in_hand": {
+     "income_month_vnd": 77000000,
+     "free_training_months": 9
+    }
+   },
+   "text_vi": "Điều dưỡng sang Đức được học tiếng miễn phí 9 đến 18 tháng và thu nhập khoảng 77 đến 90 triệu đồng/tháng.",
+   "text_en": "Nurses going to Germany get 9 to 18 months of free language training and earn about 77m to 90m VND a month.",
+   "doc": "Chương trình Vivantes; Chương trình Hand in Hand",
+   "article": "",
+   "effective": "2026-01-01",
+   "source_url": "https://nhandan.vn/ocop/mot-so-chuong-trinh-di-lam-viec-nuoc-ngoai-co-dieu-kien-uu-dai-chi-phi-thap-post948739.html",
+   "confidence": "high"
+  },
+  {
+   "id": "penal_code_switch",
+   "topic": "penal",
+   "value": {
+    "old_code_until": "2027-02-28",
+    "new_code_from": "2027-03-01",
+    "favourable_rules_reference_date": "2026-12-03"
+   },
+   "text_vi": "Bộ luật Hình sự mới áp dụng từ ngày 1/3/2027, trước ngày đó vẫn dùng Bộ luật Hình sự 2015.",
+   "text_en": "The new Penal Code applies from 1 March 2027, and the 2015 Code still governs until then.",
+   "doc": "Bộ luật Hình sự số 36/2026/QH16; Nghị quyết 54/2026/QH16",
+   "article": "",
+   "effective": "2027-03-01",
+   "source_url": "https://tapchitoaan.vn/bo-luat-hinh-su-2026-nang-nguong-dinh-toi-thong-thuong-doi-voi-toi-danh-bac-len-20-trieu-dong16919.html",
+   "confidence": "high"
+  },
+  {
+   "id": "theft_until_feb_2027",
+   "topic": "penal",
+   "value": {
+    "threshold": 2000000,
+    "bands": [
+     {
+      "from": 2000000,
+      "years": [
+       0.5,
+       3
+      ]
+     },
+     {
+      "from": 50000000,
+      "years": [
+       2,
+       7
+      ]
+     },
+     {
+      "from": 200000000,
+      "years": [
+       7,
+       15
+      ]
+     },
+     {
+      "from": 500000000,
+      "years": [
+       12,
+       20
+      ]
+     }
+    ],
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Đến hết 28/2/2027, trộm cắp từ 2 triệu đồng bị xử lý hình sự.",
+   "text_en": "Until 28 February 2027, theft of 2m VND or more is a crime.",
+   "doc": "Bộ luật Hình sự số 100/2015/QH13 (sửa đổi 2017, 2025)",
+   "article": "Điều 173",
+   "effective": "2018-01-01",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/trom-cap-tai-san-tu-bao-nhieu-thi-di-tu-tu-0132027-138115701.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "theft_from_mar_2027",
+   "topic": "penal",
+   "value": {
+    "threshold": 5000000,
+    "bands": [
+     {
+      "from": 5000000,
+      "years": [
+       0.5,
+       3
+      ]
+     },
+     {
+      "from": 100000000,
+      "years": [
+       2,
+       7
+      ]
+     },
+     {
+      "from": 400000000,
+      "years": [
+       7,
+       15
+      ]
+     },
+     {
+      "from": 1000000000,
+      "years": [
+       12,
+       20
+      ]
+     }
+    ],
+    "below_threshold_if": "earlier sanction or conviction, harm to public order, victim's main livelihood, or relics",
+    "extra_fine": [
+     10000000,
+     100000000
+    ]
+   },
+   "text_vi": "Từ 1/3/2027, trộm cắp từ 5 triệu đồng mới bị xử lý hình sự, trừ một số trường hợp như tái phạm.",
+   "text_en": "From 1 March 2027 theft becomes a crime from 5m VND, except in cases such as repeat offending.",
+   "doc": "Bộ luật Hình sự số 36/2026/QH16",
+   "article": "Điều 156",
+   "effective": "2027-03-01",
+   "source_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/trom-cap-tai-san-tu-bao-nhieu-thi-di-tu-tu-0132027-138115701.html",
+   "confidence": "high"
+  },
+  {
+   "id": "fraud_until_feb_2027",
+   "topic": "penal",
+   "value": {
+    "threshold": 2000000,
+    "bands": [
+     {
+      "from": 2000000,
+      "years": [
+       0.5,
+       3
+      ]
+     },
+     {
+      "from": 50000000,
+      "years": [
+       2,
+       7
+      ]
+     },
+     {
+      "from": 200000000,
+      "years": [
+       7,
+       15
+      ]
+     },
+     {
+      "from": 500000000,
+      "years": [
+       12,
+       20
+      ],
+      "or_life": true
+     }
+    ],
+    "online_variant": "Điều 290",
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Đến hết 28/2/2027, lừa đảo chiếm đoạt tài sản từ 2 triệu đồng, kể cả qua mạng, bị xử lý hình sự.",
+   "text_en": "Until 28 February 2027, fraud of 2m VND or more, including online, is a crime.",
+   "doc": "Bộ luật Hình sự số 100/2015/QH13 (sửa đổi 2017, 2025)",
+   "article": "Điều 174, 290",
+   "effective": "2018-01-01",
+   "source_url": "https://www.tapchitoaan.vn/index.php/danh-gia-viec-dieu-chinh-nang-nguong-dinh-luong-dinh-toi-va-tang-muc-phat-tien-doi-voi-cac-toi-xam-pham-so-huu-va-trat-tu-quan-ly-kinh-te-trong-du-thao-bo-luat-hinh-su16505.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "gambling",
+   "topic": "penal",
+   "value": {
+    "threshold_until_2027_02_28": 5000000,
+    "threshold_from_2027_03_01": 20000000,
+    "below_threshold_if": "earlier sanction or conviction for the same act",
+    "basic_penalty_2015_code": {
+     "fine": [
+      20000000,
+      100000000
+     ],
+     "years": [
+      0.5,
+      3
+     ]
+    },
+    "serious_penalty_2015_code": {
+     "from": 50000000,
+     "years": [
+      3,
+      7
+     ]
+    },
+    "_basis": "thresholds read on an opened page; 2015 Code penalties from statute text not reopened today"
+   },
+   "text_vi": "Đánh bạc trái phép bị xử lý hình sự từ 5 triệu đồng, và ngưỡng này tăng lên 20 triệu đồng từ 1/3/2027.",
+   "text_en": "Illegal gambling is a crime from 5m VND, and the threshold rises to 20m VND from 1 March 2027.",
+   "doc": "Bộ luật Hình sự số 100/2015/QH13 (sửa đổi 2017, 2025); Bộ luật Hình sự số 36/2026/QH16",
+   "article": "Bộ luật 2015: Điều 321; Bộ luật 2026: Điều 313",
+   "effective": "2018-01-01",
+   "source_url": "https://tapchitoaan.vn/bo-luat-hinh-su-2026-nang-nguong-dinh-toi-thong-thuong-doi-voi-toi-danh-bac-len-20-trieu-dong16919.html",
+   "confidence": "high"
+  },
+  {
+   "id": "robbery_snatching",
+   "topic": "penal",
+   "value": {
+    "robbery_basic_years": [
+     3,
+     10
+    ],
+    "snatching_basic_years": [
+     1,
+     5
+    ],
+    "threshold": 0,
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Cướp tài sản bị phạt tù từ 3 đến 10 năm và cướp giật từ 1 đến 5 năm ở khung cơ bản, không cần mức giá trị tối thiểu.",
+   "text_en": "Robbery carries 3 to 10 years and bag-snatching 1 to 5 years in the basic band, with no minimum value.",
+   "doc": "Bộ luật Hình sự số 100/2015/QH13 (sửa đổi 2017, 2025)",
+   "article": "Điều 168, 171",
+   "effective": "2018-01-01",
+   "source_url": "https://www.tapchitoaan.vn/index.php/danh-gia-viec-dieu-chinh-nang-nguong-dinh-luong-dinh-toi-va-tang-muc-phat-tien-doi-voi-cac-toi-xam-pham-so-huu-va-trat-tu-quan-ly-kinh-te-trong-du-thao-bo-luat-hinh-su16505.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "corruption",
+   "topic": "penal",
+   "value": {
+    "threshold": 2000000,
+    "embezzle_or_take_bribe_years": [
+     {
+      "from": 2000000,
+      "years": [
+       2,
+       7
+      ]
+     },
+     {
+      "from": 100000000,
+      "years": [
+       7,
+       15
+      ]
+     },
+     {
+      "from": 500000000,
+      "years": [
+       15,
+       20
+      ]
+     },
+     {
+      "from": 1000000000,
+      "years": [
+       20,
+       20
+      ],
+      "or_life": true
+     }
+    ],
+    "give_bribe_basic": {
+     "fine": [
+      20000000,
+      200000000
+     ],
+     "years": [
+      0.5,
+      3
+     ]
+    },
+    "death_penalty": false,
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Tham ô hoặc nhận hối lộ từ 2 triệu đồng bị phạt tù từ 2 năm đến chung thân, án tử hình đã bỏ từ 1/7/2025.",
+   "text_en": "Embezzling or taking bribes of 2m VND or more brings 2 years to life in prison, and the death penalty was dropped from 1 July 2025.",
+   "doc": "Bộ luật Hình sự số 100/2015/QH13 (sửa đổi 2017, 2025); Luật 86/2025/QH15",
+   "article": "Điều 353, 354, 364",
+   "effective": "2025-07-01",
+   "source_url": "https://sbv.gov.vn/documents/20117/1445159/T%C3%A0i%20li%E1%BB%87u%20gi%E1%BB%9Bi%20thi%E1%BB%87u%20Lu%E1%BA%ADt%20s%C4%91%20bs%20B%E1%BB%99%20lu%E1%BA%ADt%20H%C3%ACnh%20s%E1%BB%B1.docx.docx/03e17667-27f3-b10c-30f2-b0cec6df25f0",
+   "confidence": "medium"
+  },
+  {
+   "id": "drugs",
+   "topic": "penal",
+   "value": {
+    "possession_basic_years": [
+     1,
+     5
+    ],
+    "transport_basic_years": [
+     2,
+     7
+    ],
+    "trafficking_basic_years": [
+     2,
+     7
+    ],
+    "trafficking_max": "life or death",
+    "use_while_in_rehab_or_monitoring_years": [
+     2,
+     3
+    ],
+    "first_time_use": "administrative fine and possible rehabilitation",
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Tàng trữ, vận chuyển, mua bán ma túy đều bị phạt tù, riêng mua bán có thể đến chung thân hoặc tử hình.",
+   "text_en": "Possessing, moving or selling drugs all bring prison, and trafficking can reach life or death.",
+   "doc": "Bộ luật Hình sự số 100/2015/QH13 (sửa đổi 2017, 2025); Luật 86/2025/QH15",
+   "article": "Điều 249, 250, 251, 256a",
+   "effective": "2025-07-01",
+   "source_url": "https://sbv.gov.vn/documents/20117/1445159/T%C3%A0i%20li%E1%BB%87u%20gi%E1%BB%9Bi%20thi%E1%BB%87u%20Lu%E1%BA%ADt%20s%C4%91%20bs%20B%E1%BB%99%20lu%E1%BA%ADt%20H%C3%ACnh%20s%E1%BB%B1.docx.docx/03e17667-27f3-b10c-30f2-b0cec6df25f0",
+   "confidence": "medium"
+  },
+  {
+   "id": "criminal_age",
+   "topic": "penal",
+   "value": {
+    "full": 16,
+    "serious_listed_crimes_from": 14,
+    "_basis": "statute text known before 2026-12-25, page not opened today"
+   },
+   "text_vi": "Từ đủ 16 tuổi chịu trách nhiệm hình sự về mọi tội, từ đủ 14 đến dưới 16 tuổi chỉ với một số tội rất nghiêm trọng.",
+   "text_en": "Criminal responsibility is full from 16, and covers only certain very serious crimes from 14 to under 16.",
+   "doc": "Bộ luật Hình sự số 100/2015/QH13 (sửa đổi 2017, 2025)",
+   "article": "Điều 12",
+   "effective": "2018-01-01",
+   "source_url": "",
+   "confidence": "medium"
+  },
+  {
+   "id": "payslip_test_vectors",
+   "topic": "pit",
+   "value": {
+    "setting": "private firm, Region I, 2026 second half, union member",
+    "cases": [
+     {
+      "gross": 15000000,
+      "dependants": 0,
+      "pension": 1200000,
+      "health": 225000,
+      "unemployment": 150000,
+      "taxable": 0,
+      "pit": 0,
+      "union_dues": 75000,
+      "net": 13350000
+     },
+     {
+      "gross": 30000000,
+      "dependants": 1,
+      "pension": 2400000,
+      "health": 450000,
+      "unemployment": 300000,
+      "taxable": 5150000,
+      "pit": 257500,
+      "union_dues": 150000,
+      "net": 26442500
+     },
+     {
+      "gross": 60000000,
+      "dependants": 0,
+      "pension": 4048000,
+      "health": 759000,
+      "unemployment": 600000,
+      "taxable": 39093000,
+      "pit": 4318600,
+      "union_dues": 253000,
+      "net": 50021400
+     },
+     {
+      "gross": 150000000,
+      "dependants": 0,
+      "pension": 4048000,
+      "health": 759000,
+      "unemployment": 1062000,
+      "taxable": 128631000,
+      "pit": 30520850,
+      "union_dues": 253000,
+      "net": 113357150
+     }
+    ]
+   },
+   "text_vi": "Bốn bảng lương mẫu tính từ các quy định trong tệp này để kiểm tra công thức của trò chơi.",
+   "text_en": "Four sample payslips computed from the rules in this file for testing the game's formula.",
+   "doc": "Tính toán từ Luật 109/2025/QH15, Luật 41/2024/QH15, Luật 74/2025/QH15",
+   "article": "",
+   "effective": "2026-07-01",
+   "source_url": "https://thuvienphapluat.vn/van-ban/thue-phi-le-phi/luat-thue-thu-nhap-ca-nhan-2025-so-109-2025-qh15-665870.aspx",
+   "confidence": "high"
+  }
+ ],
+ "unresolved": [
+  {
+   "topic": "health_insurance",
+   "question": "Will the health insurance rate rise from 4.5% to 5.1% in 2027, and will State support for students rise from 50% to 70% from 1/4/2027? Only a Ministry of Health draft (September 2026) was found.",
+   "use_for_now": "Keep 4.5% and 50% support",
+   "lead_url": "https://baolaocai.vn/5-truong-hop-duoc-ho-tro-tang-muc-dong-bao-hiem-y-te-tu-ngay-142027-post909161.html"
+  },
+  {
+   "topic": "pit",
+   "question": "New tax-free lunch allowance limit since 1/7/2026 (Nghị định 253/2026, Điều 8), deduction limits for health and education costs, and the income limit for dependants.",
+   "use_for_now": "Leave lunch allowance out of payslips, or treat it as taxable",
+   "lead_url": ""
+  },
+  {
+   "topic": "pit",
+   "question": "Gold bars: the 0.1% rate is in Luật 109/2025, but the Government sets the threshold and start date and none was found.",
+   "use_for_now": "Do not tax gold sales yet",
+   "lead_url": ""
+  },
+  {
+   "topic": "household_business",
+   "question": "Whether percent-of-revenue VAT applies to all revenue or only the part above 1bn VND.",
+   "use_for_now": "Undecided, check Nghị định 68/2026 as amended by Nghị định 141/2026",
+   "lead_url": ""
+  },
+  {
+   "topic": "tax",
+   "question": "Official numbers of the tax amendment law passed 24/4/2026 and of the 30% tax cut resolution passed 24/8/2026.",
+   "use_for_now": "Cite by date",
+   "lead_url": ""
+  },
+  {
+   "topic": "social_insurance",
+   "question": "Date and decision number that cut union dues from 1% to 0.5% for all sectors. The rate itself was read on a legal site page.",
+   "use_for_now": "Use 0.5%",
+   "lead_url": "https://pbgdpl.cantho.gov.vn/quyet-dinh-61qd-tld-ve-dieu-chinh-giam-muc-dong-doan-phi-cong-doan"
+  },
+  {
+   "topic": "social_insurance",
+   "question": "Minimum voluntary contribution in 2027, which depends on a new poverty line, and the decree number for the 8% pension rise.",
+   "use_for_now": "Keep 330,000 VND a month",
+   "lead_url": ""
+  },
+  {
+   "topic": "family",
+   "question": "Whether the 10-day paternity leave covers every birth or only the second child. One news page does not limit it, the statute text recalled here does.",
+   "use_for_now": "10 days for the second child, 5 for others",
+   "lead_url": ""
+  },
+  {
+   "topic": "military",
+   "question": "No official figure found for the share of eligible men called up each year. Full fine table after the August 2025 increase was not opened.",
+   "use_for_now": "Treat the call-up chance as a game setting and label it as an estimate",
+   "lead_url": "https://luatvietnam.vn/tin-tuc-phap-luat/tang-nang-muc-phat-voi-hanh-vi-vi-pham-ve-nghia-vu-quan-su-tu-05-8-2025-512-103400-article.html"
+  },
+  {
+   "topic": "social_housing",
+   "question": "Ho Chi Minh City appears to have set higher income limits (55m to 60m VND a month per couple, headline of 22/12/2026), and commercial loan rates from 1/1/2027 are not announced in the pages read.",
+   "use_for_now": "Use the national limits",
+   "lead_url": "https://cafef.vn/vo-chong-o-tphcm-thu-nhap-55-60-trieu-dong-thang-duoc-uu-tien-mua-nha-xa-hoi-188261222204212528.chn"
+  },
+  {
+   "topic": "vehicle",
+   "question": "Current car registration tax rate in each province after the mergers, and the rate for battery electric cars after 28/2/2027.",
+   "use_for_now": "10% by default, 12% in Hanoi",
+   "lead_url": ""
+  },
+  {
+   "topic": "labour_export",
+   "question": "Service-fee and deposit caps by market (Japan, Taiwan, Germany) in the circular's appendix, and official salary for commercial Japan and Taiwan routes.",
+   "use_for_now": "Use the general cap of one month's wage per contract year",
+   "lead_url": ""
+  },
+  {
+   "topic": "penal",
+   "question": "In the 2026 Penal Code: fraud threshold, corruption threshold, drug bands, age of criminal responsibility, and how favourable rules apply from 3/12/2026.",
+   "use_for_now": "Use the 2015 Code until 28/2/2027 and recheck",
+   "lead_url": "https://thuviennhadat.vn/vbpl/bo-luat-hinh-su-2026-so-36-2026-qh16-713738.html"
+  },
+  {
+   "topic": "sources",
+   "question": "No page was opened for these facts, so source_url is blank: sick_leave_benefit, one_off_withdrawal, marriage_age, voting_age, alcohol_age, export_service_fee, criminal_age",
+   "use_for_now": "Cite the law and article given",
+   "lead_url": ""
+  },
+  {
+   "topic": "sources",
+   "question": "Effective date not confirmed for: pit_gold_bars, union_dues, military_discharge",
+   "use_for_now": "Treat as in force unless the fact says otherwise",
+   "lead_url": ""
+  }
+ ]
+}

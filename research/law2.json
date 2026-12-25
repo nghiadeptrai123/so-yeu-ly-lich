@@ -1,0 +1,266 @@
+{
+ "facts": [
+  {
+   "id": "embezzlement",
+   "value": {
+    "bands": [
+     {
+      "clause": 1,
+      "range_vnd": [
+       5000000,
+       200000000
+      ],
+      "prison_years": [
+       2,
+       7
+      ]
+     },
+     {
+      "clause": 2,
+      "range_vnd": [
+       200000000,
+       1000000000
+      ],
+      "prison_years": [
+       7,
+       15
+      ]
+     },
+     {
+      "clause": 3,
+      "range_vnd": [
+       1000000000,
+       2000000000
+      ],
+      "prison_years": [
+       15,
+       20
+      ]
+     },
+     {
+      "clause": 4,
+      "min_vnd": 2000000000,
+      "penalty": "20 years or life"
+     }
+    ],
+    "note": "2 to under 5 million VND also counts after prior discipline or conviction",
+    "death_penalty": false
+   },
+   "text_vi": "Tội tham ô tài sản từ 5 triệu đến dưới 200 triệu đồng bị phạt tù 2 đến 7 năm, khung cao nhất (từ 2 tỷ đồng) là 20 năm tù hoặc chung thân.",
+   "text_en": "For embezzlement, 5 million to under 200 million VND carries 2 to 7 years, and 2 billion VND or more carries 20 years or life.",
+   "doc": "Bộ luật Hình sự 36/2026/QH16",
+   "article": "Điều 345",
+   "effective": "2027-03-01",
+   "source_url": "https://thuvienphapluat.vn/banan/tin-tuc/toi-tham-o-nhan-hoi-lo-theo-bo-luat-hinh-su-2026-di-tu-bao-nhieu-nam-tu-0132027-55332.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "bribe_taking",
+   "value": {
+    "bands": [
+     {
+      "clause": 1,
+      "range_vnd": [
+       5000000,
+       200000000
+      ],
+      "prison_years": [
+       2,
+       7
+      ]
+     },
+     {
+      "clause": 2,
+      "range_vnd": [
+       200000000,
+       1000000000
+      ],
+      "prison_years": [
+       7,
+       15
+      ]
+     },
+     {
+      "clause": 3,
+      "range_vnd": [
+       1000000000,
+       2000000000
+      ],
+      "prison_years": [
+       15,
+       20
+      ]
+     },
+     {
+      "clause": 4,
+      "min_vnd": 2000000000,
+      "penalty": "20 years or life"
+     }
+    ],
+    "note": "a non-material benefit also counts",
+    "death_penalty": false
+   },
+   "text_vi": "Tội nhận hối lộ từ 5 triệu đến dưới 200 triệu đồng bị phạt tù 2 đến 7 năm, khung cao nhất (từ 2 tỷ đồng) là 20 năm tù hoặc chung thân.",
+   "text_en": "For taking bribes, 5 million to under 200 million VND carries 2 to 7 years, and 2 billion VND or more carries 20 years or life.",
+   "doc": "Bộ luật Hình sự 36/2026/QH16",
+   "article": "Điều 346",
+   "effective": "2027-03-01",
+   "source_url": "https://thuvienphapluat.vn/banan/tin-tuc/toi-tham-o-nhan-hoi-lo-theo-bo-luat-hinh-su-2026-di-tu-bao-nhieu-nam-tu-0132027-55332.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "bribe_giving_threshold",
+   "value": {
+    "min_vnd": 5000000
+   },
+   "text_vi": "Ngưỡng thông thường để truy cứu tội đưa hối lộ là từ 5.000.000 đồng (một số trường hợp tái phạm có thể thấp hơn).",
+   "text_en": "The ordinary criminal threshold for giving bribes is 5,000,000 VND, with lower amounts punishable in some repeat cases.",
+   "doc": "Bộ luật Hình sự 36/2026/QH16",
+   "article": "Điều 354",
+   "effective": "2027-03-01",
+   "source_url": "https://luatsuhinhsugioi.vn/diem-moi-bo-luat-hinh-su-2026/",
+   "confidence": "low"
+  },
+  {
+   "id": "fraud_threshold",
+   "value": {
+    "min_vnd": 5000000
+   },
+   "text_vi": "Ngưỡng thông thường để truy cứu tội lừa đảo chiếm đoạt tài sản là từ 5.000.000 đồng (một số trường hợp tái phạm có thể thấp hơn).",
+   "text_en": "The ordinary criminal threshold for fraud is 5,000,000 VND, with lower amounts punishable in some repeat cases.",
+   "doc": "Bộ luật Hình sự 36/2026/QH16",
+   "article": "Điều 157",
+   "effective": "2027-03-01",
+   "source_url": "https://vnexpress.net/danh-bac-lua-dao-bao-nhieu-tien-thi-bi-xu-ly-hinh-su-theo-luat-moi-5156040.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "tax_evasion_threshold",
+   "value": {
+    "min_vnd": 300000000
+   },
+   "text_vi": "Ngưỡng thông thường để truy cứu tội trốn thuế là từ 300.000.000 đồng (một số trường hợp tái phạm có thể thấp hơn).",
+   "text_en": "The ordinary criminal threshold for tax evasion is 300,000,000 VND, with lower amounts punishable in some repeat cases.",
+   "doc": "Bộ luật Hình sự 36/2026/QH16",
+   "article": "Điều 183",
+   "effective": "2027-03-01",
+   "source_url": "https://vnexpress.net/danh-bac-lua-dao-bao-nhieu-tien-thi-bi-xu-ly-hinh-su-theo-luat-moi-5156040.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "juvenile_liability_14_16",
+   "value": {
+    "ages": [
+     14,
+     15
+    ],
+    "scope": "only listed very serious and especially serious crimes (25 articles)"
+   },
+   "text_vi": "Người từ đủ 14 đến dưới 16 tuổi chỉ chịu trách nhiệm hình sự về tội rất nghiêm trọng, đặc biệt nghiêm trọng thuộc các điều được liệt kê.",
+   "text_en": "People aged 14 to under 16 are criminally liable only for listed very serious and especially serious crimes.",
+   "doc": "Bộ luật Hình sự 36/2026/QH16",
+   "article": "Điều 12",
+   "effective": "2027-03-01",
+   "source_url": "https://luatsuhinhsugioi.vn/diem-moi-bo-luat-hinh-su-2026/",
+   "confidence": "low"
+  },
+  {
+   "id": "corruption_death_penalty",
+   "value": {
+    "embezzlement": false,
+    "bribe_taking": false,
+    "max": "life imprisonment"
+   },
+   "text_vi": "Từ 1/3/2027, tội tham ô và nhận hối lộ có mức cao nhất là tù chung thân, không còn tử hình.",
+   "text_en": "From 1 March 2027 embezzlement and bribe taking carry at most life imprisonment, not death.",
+   "doc": "Bộ luật Hình sự 36/2026/QH16",
+   "article": "Điều 345, 346",
+   "effective": "2027-03-01",
+   "source_url": "https://thuvienphapluat.vn/banan/tin-tuc/toi-tham-o-nhan-hoi-lo-theo-bo-luat-hinh-su-2026-di-tu-bao-nhieu-nam-tu-0132027-55332.html",
+   "confidence": "high"
+  },
+  {
+   "id": "minimum_wage_2027",
+   "value": {
+    "hourly_vnd": {
+     "I": 27400,
+     "II": 24400,
+     "III": 21400,
+     "IV": 19400
+    },
+    "monthly_vnd": {
+     "I": 5700000,
+     "II": 5080000,
+     "III": 4450000,
+     "IV": 4040000
+    }
+   },
+   "text_vi": "Từ 1/1/2027, lương tối thiểu giờ các vùng I-IV là 27.400, 24.400, 21.400 và 19.400 đồng.",
+   "text_en": "From 1 January 2027 the hourly minimum wage in regions I to IV is 27,400, 24,400, 21,400 and 19,400 VND.",
+   "doc": "Nghị định 399/2026/NĐ-CP",
+   "article": "",
+   "effective": "2027-01-01",
+   "source_url": "https://www.vietnamplus.vn/luong-toi-thieu-chinh-thuc-tang-tu-dau-nam-2027-muc-thap-nhat-la-404-trieu-dong-post1145853.amp",
+   "confidence": "high"
+  },
+  {
+   "id": "dependant_income_limit",
+   "value": {
+    "max_avg_monthly_income_vnd": 3000000,
+    "previous_vnd": 1000000
+   },
+   "text_vi": "Từ 1/7/2026, người phụ thuộc xét theo thu nhập phải có thu nhập bình quân tháng từ mọi nguồn không quá 3 triệu đồng.",
+   "text_en": "From 1 July 2026 an income-tested dependant may average no more than 3 million VND a month from all sources.",
+   "doc": "Thông tư 87/2026/TT-BTC",
+   "article": "Điều 3 khoản 1",
+   "effective": "2026-07-01",
+   "source_url": "https://thuvienphapluat.vn/lao-dong-tien-luong/chot-nang-nguong-thu-nhap-cua-nguoi-phu-thuoc-len-3000000-dongthang-tu-0172026-62347.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "dependant_categories",
+   "value": {
+    "categories": [
+     "child under 18 (biological, adopted, step)",
+     "adult child without civil capacity, disabled or unable to work",
+     "child 18+ in university/college/vocational study (or waiting June-September in grade 12), income within limit",
+     "spouse, parents, step/adoptive parents, parents-in-law: working age must be unable to work and within income limit; above working age within income limit",
+     "other unsupported relatives the taxpayer must support, living with taxpayer, same conditions"
+    ]
+   },
+   "text_vi": "Người phụ thuộc gồm con, vợ hoặc chồng, cha mẹ (kể cả bên vợ/chồng) và người thân không nơi nương tựa phải trực tiếp nuôi dưỡng, kèm điều kiện.",
+   "text_en": "Dependants are children, spouse, parents including in-laws, and unsupported relatives the taxpayer must support, each with conditions.",
+   "doc": "Nghị định 253/2026/NĐ-CP",
+   "article": "Điều 47",
+   "effective": "2026-07-01",
+   "source_url": "https://thuvienphapluat.vn/lao-dong-tien-luong/huong-dan-xac-dinh-nguoi-phu-thuoc-tu-ngay-0172026-62301.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "household_vat_base",
+   "value": {
+    "exempt_if_revenue_lte_vnd": 1000000000,
+    "base_when_above": "all revenue",
+    "formula": "rate x revenue"
+   },
+   "text_vi": "Hộ kinh doanh có doanh thu trên 1 tỷ đồng/năm nộp thuế GTGT theo tỷ lệ % trên toàn bộ doanh thu, không chỉ phần vượt.",
+   "text_en": "A household business above 1 billion VND a year pays percentage VAT on all its revenue, not only the excess.",
+   "doc": "Nghị định 68/2026/NĐ-CP, sửa bởi 141/2026/NĐ-CP",
+   "article": "Điều 3",
+   "effective": "2026-01-01",
+   "source_url": "https://theleader.vn/tinh-thue-vat-ho-kinh-doanh-co-doanh-thu-tren-1-ty-lieu-co-hop-ly-d47754.html",
+   "confidence": "medium"
+  }
+ ],
+ "unresolved": [
+  "BLHS 2026: basic penalties for giving bribes (Điều 354), fraud (157) and tax evasion (183)",
+  "BLHS 2026: evading military service - article, conditions, penalty",
+  "BLHS 2026: fake degrees - only Điều 333 (fake seals/documents) identified; degree use and penalty unconfirmed",
+  "BLHS 2026: age of full criminal responsibility not read in any 2026 source",
+  "BLHS 2026: self-reporting leniency, including for bribe givers; only Điều 57 (voluntary admission) seen",
+  "BLHS 2026 figures come from press/commentary; official full text not read. Resolution 54/2026 applies some higher thresholds before 1/3/2027 (one source says from 3/12/2026)",
+  "Dependant rules: whether the 3,000,000 VND limit applies to the whole 2026 tax year or only from 1/7/2026",
+  "VAT on all revenue: rests on an author's reading in theleader.vn citing the decrees; decree text not read; effective date 2026-01-01 taken from search headlines",
+  "Health insurance rate 2027: only proposals found (5.1%, 5.4%, roadmap to 6%); no issued decree found"
+ ]
+}
