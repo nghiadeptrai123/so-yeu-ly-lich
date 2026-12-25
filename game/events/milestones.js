@@ -38,7 +38,8 @@
       const p = a < 21 || a > 65 || S.fl.record ? 0 : lead >= 5 ? 0.85 : lead >= 3 ? 0.4 : S.st.rep >= 72 ? 0.1 : 0;
       if (chance(S, p)) SY.enqueue(S, 'm_ungcu', { w: lead >= 5 || (lead >= 4 && S.st.rep > 75) ? 'q' : lead >= 3 || S.st.rep > 88 ? 'p' : 'x' });
     }
-    if (S.fl.retake && a >= 19 && !S.edu.uni && !S.edu.voc && !S.mil) { S.fl.retake = 0; SY.sitExam(S); SY.enqueue(S, 'm_diemthi'); }
+    if (S.fl.retake && a >= 19 && !S.edu.uni && !S.edu.voc && !S.mil) { S.fl.retake = 0; SY.examDay(S, 1); }
+    SY.turnYear(S, g);
     if (a >= LAW.retire[S.me.sex] && !S.ret && !S.job && !S.biz && !S.abroad) SY.retireCheck(S);
   };
 
@@ -58,7 +59,7 @@
   const share10 = P => P.vi === 'Hà Nội' ? 0.60 : P.big ? 0.78 : 0.85;
   const cut10 = s => 54 - (s < 0.7 ? 4 : s < 0.8 ? 11.5 : 16);
   const lg = (x, k) => 1 / (1 + Math.exp(-x / k));
-  SY.odds10 = (S, k) => k === 'gifted' ? clamp(lg(S.st.iq - 76, 3.4), 0.01, 0.97) : clamp(lg(S.st.iq - cut10(share10(SY.D.prov[S.me.bp])), 3.6), 0.03, 0.99);
+  SY.odds10 = (S, k, b) => k === 'gifted' ? clamp(lg(S.st.iq + (b || 0) - 76, 3.4), 0.01, 0.97) : clamp(lg(S.st.iq + (b || 0) - cut10(share10(SY.D.prov[S.me.bp])), 3.6), 0.03, 0.99);
   const pct = p => Math.round(p * 100) + '%';
   function toHigh(S, ty, nm) { S.edu.lv = 'high'; S.edu.grade = 10; S.edu.ty = ty; S.edu.hs = nm; }
   E({ id: 'm_lop10', cat: 'edu', t: ['Sau lớp 9', 'After grade 9'],
@@ -70,19 +71,22 @@
     d: (S, g, p) => X('Bạn học xong trung học cơ sở. Kỳ thi lớp 10 lấy điểm Toán, Ngữ văn và Tiếng Anh. Không phải ai cũng có chỗ ở trường công.', 'You finish lower secondary school. The grade 10 exam covers maths, literature and English, and not everyone gets a public place.'),
     c: [
       { l: (S, g, p) => ['Thi ' + p.g.n, 'Try for ' + p.g.en], s: S => X('Khả năng đỗ {p}, trượt vẫn còn trường công', 'Chance {p}; a public school is the fallback', { p: pct(SY.odds10(S, 'gifted')) }), if: (S, g, p) => !!p.g && S.st.iq > 58,
-        f: (S, g, p) => {
-          if (g.chance(SY.odds10(S, 'gifted'))) { toHigh(S, 'gifted', [p.g.n, p.g.en]); g.fx({ joy: 10, rep: 4 }); return X('Bạn đỗ {s}. Tối đó cả xóm biết.', 'You get into {s}. The whole street knows by evening.', { s: S.edu.hs }); }
-          return pub(S, g, p, ['Bạn trượt trường chuyên. ', 'You miss the gifted school. ']);
-        } },
-      { l: ['Thi trường công lập', 'Sit for a public school'], s: S => X('Khả năng đỗ {p}', 'Chance {p}', { p: pct(SY.odds10(S, 'pub')) }), f: (S, g, p) => pub(S, g, p, ['', '']) },
+        f: (S, g, p) => SY.ask10(S, 'gifted', p) },
+      { l: ['Thi trường công lập', 'Sit for a public school'], s: S => X('Khả năng đỗ {p}', 'Chance {p}', { p: pct(SY.odds10(S, 'pub')) }), f: (S, g, p) => SY.ask10(S, 'pub', p) },
       { l: ['Học trường tư', 'Go to a private school'], s: ['Học phí khoảng 36 triệu một năm (ước tính)', 'Fees about 36m a year (estimate)'], if: S => S.fam.q >= 3, f: (S, g) => { toHigh(S, 'private', ['trường THPT tư thục', 'a private high school']); S.fl.extra = 1; g.fx({ joy: 2 }); return ['Bạn vào lớp 10 trường tư. Bố mẹ xem lại sổ chi tiêu.', 'You start grade 10 at a private school. Your parents reopen the household accounts.']; } },
       { l: ['Học trung cấp nghề', 'Take a vocational course'], s: ['Tốt nghiệp THCS học trung cấp không phải đóng học phí', 'No tuition for lower-secondary graduates'], f: (S, g, p) => {
         S.edu.lv = 'voc'; S.edu.grade = 0; S.edu.voc = { lv: 'tc', y: 0, len: 3, t: 0, f: p.c.f, n: [p.c.v, p.c.ve], sn: [p.c.n, p.c.en] };
         return X('Bạn vào học {n} ở {s}, vừa học nghề vừa học văn hóa.', 'You enrol in {n} at {s}, learning a trade alongside school subjects.', { n: [p.c.v.toLowerCase(), p.c.ve.toLowerCase()], s: [p.c.n, p.c.en] }); } },
       { l: ['Nghỉ học, đi làm', 'Leave school and work'], s: ['Từ 15 tuổi được ký hợp đồng lao động', 'You can sign a labour contract from 15'], f: (S, g) => { S.edu.lv = 'out'; S.edu.grade = 0; g.fx({ joy: -4 }); g.bond('mother', -5).bond('father', -5); return ['Bạn nghỉ học. Mẹ cất chồng vở vào thùng, không vứt.', 'You leave school. Your mother puts the notebooks in a box and does not throw them away.']; } }
     ] });
-  function pub(S, g, p, pre) {
-    if (g.chance(SY.odds10(S, 'pub'))) {
+  /* kết quả thi lớp 10; b là phần cộng hoặc trừ của câu quyết định */
+  SY.lop10 = function (S, g, k, p, b) {
+    if (k !== 'gifted') return pub(S, g, p, ['', ''], b);
+    if (g.chance(SY.odds10(S, 'gifted', b))) { toHigh(S, 'gifted', [p.g.n, p.g.en]); g.fx({ joy: 10, rep: 4 }); return X('Bạn đỗ {s}. Tối đó cả xóm biết.', 'You get into {s}. The whole street knows by evening.', { s: S.edu.hs }); }
+    return pub(S, g, p, ['Bạn trượt trường chuyên. ', 'You miss the gifted school. '], b);
+  };
+  function pub(S, g, p, pre, b) {
+    if (g.chance(SY.odds10(S, 'pub', b))) {
       toHigh(S, 'public', p.h ? [p.h, p.h] : X('một trường THPT công lập ở {p}', 'a public high school in {p}', { p: [SY.D.prov[S.me.bp].vi, SY.D.prov[S.me.bp].en] }));
       g.fx({ joy: 5 }); return X('{x}Bạn đỗ {s}.', '{x}You get into {s}.', { x: pre, s: S.edu.hs });
     }

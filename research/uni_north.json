@@ -5689,6 +5689,48 @@
      "years": 4,
      "tuition_vnd_per_year": null,
      "note": ""
+    },
+    {
+     "code": null,
+     "name_vi": "An ninh mạng và phòng, chống tội phạm công nghệ cao (nam, miền Nam)",
+     "name_en": "Cybersecurity and High-tech Crime Prevention (male, South)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "X26",
+      "X27",
+      "X28"
+     ],
+     "cutoff2026": 21.33,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    },
+    {
+     "code": null,
+     "name_vi": "An ninh mạng và phòng, chống tội phạm công nghệ cao (nữ, miền Nam)",
+     "name_en": "Cybersecurity and High-tech Crime Prevention (female, South)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "X26",
+      "X27",
+      "X28"
+     ],
+     "cutoff2026": 23.07,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
     }
    ]
   },

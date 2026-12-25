@@ -66,14 +66,17 @@
     else if (at === 11) { e.lv = 'sec'; e.grade = 6; log(S, ['Bạn lên lớp 6, vào trường trung học cơ sở.', 'You move up to grade 6 at lower secondary school.'], 'edu'); }
     else if (at >= 12 && at <= 14) e.grade = at - 5;
     else if (at === 15 && e.lv === 'sec') { e.grade = 9; SY.enqueue(S, 'm_lop10'); }
-    else if ((at === 16 || at === 17) && e.lv === 'high') { e.grade = at - 5; if (at === 17) SY.enqueue(S, 'm_monthi'); }
-    else if (at === 18 && e.lv === 'high') { SY.sitExam(S); SY.enqueue(S, 'm_diemthi'); }
+    else if ((at === 16 || at === 17) && e.lv === 'high') { e.grade = at - 5; if (at === 17) { SY.enqueue(S, 'm_monthi'); SY.enqueue(S, 'm_sotuyen'); } }
+    else if (at === 18 && e.lv === 'high') SY.examDay(S);
   };
 
   /* ---------- the national graduation exam ---------- */
   /* học lực 58 điểm ở tuổi 18 ứng với điểm trung bình cả nước của từng môn */
   const examBase = S => (S.st.iq - 59.5) / 14.5;
   SY.examBase = examBase;
+  /* điểm xét tốt nghiệp: 50% điểm thi, 50% học bạ */
+  const gradScore = e => { const g = (e.subs.reduce((x, s) => x + e.sc[s], 0) / 4 + e.hb) / 2; e.grad = Math.round(g * 100) / 100; e.pass = g >= 5 && e.subs.every(s => e.sc[s] > 1); return e; };
+  SY.gradScore = gradScore;
   function sitExam(S) {
     const e = S.edu, D = SY.D;
     const subs = ['toan', 'van'].concat(e.subs || ['anh', 'su']);
@@ -86,9 +89,7 @@
       sc[s] = Math.round(clamp(v, 0, 10) * 20) / 20;
     }
     const hb = e.hb.slice(-3), ahb = hb.length ? hb.reduce((x, y) => x + y, 0) / hb.length : 6;
-    const four = subs.reduce((x, s) => x + sc[s], 0);
-    const grad = (four / 4 + ahb) / 2;              // 50% điểm thi, 50% học bạ
-    e.exam = { sc, subs, hb: Math.round(ahb * 100) / 100, grad: Math.round(grad * 100) / 100, pass: grad >= 5 && subs.every(s => sc[s] > 1), y: S.year };
+    e.exam = gradScore({ sc, subs, hb: Math.round(ahb * 100) / 100, y: S.year });
     e.lv = 'done12'; e.grade = 0;
     return e.exam;
   }
@@ -105,8 +106,8 @@
       const any = /^(Toán|Văn) \+ 2/.exec(c);          // "Toán + 2 môn bất kì"
       if (any) { const h = any[1] === 'Toán' ? 'toan' : 'van'; ss = [h].concat(Object.keys(sc).filter(s => s !== h).sort((a, b) => sc[b] - sc[a]).slice(0, 2)); }
       if (!ss || !ss.every(s => sc[s] !== undefined)) continue;
-      const raw = ss.reduce((x, s) => x + sc[s], 0) + Math.min(REG.bonusCap, S.fl.bonus || 0);
-      const tot = Math.min(30, raw + priority(S, raw));
+      const pol = m.f === 'police' && S.edu.bca, raw = ss.reduce((x, s) => x + sc[s], 0) + (pol ? 0 : Math.min(REG.bonusCap, S.fl.bonus || 0));
+      const tot = pol ? SY.policeTot(S, raw) : Math.min(30, raw + priority(S, raw));
       const cut = m.by && m.by[c] !== undefined ? m.by[c] : m.c30, gap = tot - (cut || 0);
       if (!best || gap > best.gap) best = { c, raw, cut, gap, tot: Math.round(tot * 100) / 100 };
     }
@@ -116,6 +117,10 @@
   SY.HSG = HSG;
   /* trạng thái của một ngành đối với thí sinh */
   function chanceOf(S, u, m) {
+    if (SY.cadet(u, m)) {                            // trường công an, quân đội: đúng giới tính, vùng tuyển, đạt sơ tuyển năm nay
+      if (!SY.mine(S, m)) return { how: 'none', ok: false };
+      const k = m.f === 'police' ? 'police' : 'army', s = S.edu.st; if (!s || s.k !== k || S.age - s.a > 1 || (k === 'police' && !S.edu.bca)) return { how: 'scr', k, ok: false };
+    }
     if (S.fl.hsg && (HSG[S.fl.hsg.s] || []).includes(m.f) && u.ty === 'public') return { how: 'direct', ok: true };
     if (SY.hol(u)) {                                 // trường tự xét hồ sơ và phỏng vấn: phải nộp hồ sơ trước
       const o = SY.holApp(S, u); return !o ? { how: 'apply', ok: null } : o.ok && u.maj[o.m] === m ? { how: 'offer', ok: true, sch: o.sch, live: o.live } : { how: 'no', ok: false, bad: !o.ok };
@@ -152,8 +157,8 @@
   const tuit = m => m.t ? Math.round((m.t[0] + m.t[1]) / 2) : null;
   function enrol(S, ui, mi, sch, live) {
     const D = SY.D, u = D.uni[ui], m = u.maj[mi], g = SY.G(S);
-    const free = u.ty === 'armed', teach = m.f === 'education' && u.ty === 'public';
-    S.edu.uni = { u: ui, m: mi, y: 0, len: Math.ceil(m.y || 4), gs: [], sch: sch || 0, free: free || teach, stip: teach ? 3.63e6 * 10 : free ? 2.4e6 * 12 : 0, pt: 0 };
+    const free = SY.cadet(u, m), teach = m.f === 'education' && u.ty === 'public';
+    S.edu.uni = { u: ui, m: mi, y: 0, len: Math.ceil(m.y || 4), gs: [], sch: sch || 0, free: free || teach, stip: teach ? 3.63e6 * 10 : 0, pt: 0 };
     if (live) S.edu.uni.live = 1;
     if (!free && SY.stemOk(S, m)) S.edu.uni.stem = SY.stemPay(m, 'dh');
     S.edu.lv = 'uni';
@@ -163,6 +168,7 @@
     log(S, X('Bạn trúng tuyển ngành {m}, {u}.', 'You are admitted to {m} at {u}.', { m: [m.vi, m.en], u: [u.vi, u.en] }), 'edu',
       { k: 'admit', u: ui, m: mi, tot: w ? w.tot : null, cb: w ? w.cb : null, how: w ? w.how : 'file', sch: sch || 0 });
     if (S.edu.uni.stem) log(S, X('Ngành của bạn thuộc diện học bổng STEM: {v} một tháng, mười tháng một năm.', 'Your major comes with the STEM scholarship: {v} a month, ten months a year.', { v: M(S.edu.uni.stem) }), 'edu');
+    if (free) log(S, X('Học viên không đóng học phí, được lo ăn ở, quân trang và nhận phụ cấp {v} một tháng ở năm đầu.', 'Cadets pay no tuition, get food, lodging and uniforms, and receive {v} a month in the first year.', { v: M(SY.cadetPay(0)) }), 'edu');
     if (sch >= 1) g.ach('hocbong');
     /* gia đình lo được bao nhiêu? */
     const need = uniCost(S), cap = famCap(S);
@@ -178,6 +184,7 @@
   const schOf = u => Math.max(u.sch || 0, (SY.hol(SY.D.uni[u.u]) || { base: 0 }).base);
   SY.schOf = schOf;
   function uniCost(S) {
+    if (SY.isCadet(S)) return 0;                     // nhà trường lo học phí, ăn ở, quân trang
     const u = S.edu.uni, m = SY.D.uni[u.u].maj[u.m];
     return (u.free ? 0 : Math.round((tuit(m) || 25e6) * (1 - schOf(u)))) + (u.live ? 0 : stuLiving(S)) - (u.stip || 0) - SY.stemYear(u);
   }
@@ -201,7 +208,7 @@
     S.st.iq = clamp(S.st.iq + [-0.3, 0.3, 0.8][S.eff] + rn(S) * 0.4);
     S.eng = (S.eng || 0) + (S.eff === 2 ? 0.3 : 0.12);
     const cost = costs, fam = Math.max(0, Math.min(cost, famCap(S))), hourly = LAW.minHour[SY.prov(S).zone - 1];
-    const pt = u.pt ? Math.round(hourly * 1.1 * [0, 12, 22][u.pt] * 46) : 0;
+    const pt = u.pt && !SY.isCadet(S) ? Math.round(hourly * 1.1 * [0, 12, 22][u.pt] * 46) : 0;
     let bal = fam + pt - cost, borrowed = 0;
     S.tot.edu += u.free ? 0 : Math.round((tuit(m) || 25e6) * (1 - schOf(u)));
     if (bal < 0) {
@@ -209,8 +216,9 @@
       if (bal < 0 && u.loan) { const cap = u.loan === 'stem' ? (tuit(m) || 25e6) + 60e6 : 40e6; borrowed = Math.min(-bal, cap); const ex = S.loans.find(l => l.k === u.loan); if (ex) { ex.bal += borrowed; ex.yrs = Math.max(ex.yrs, u.len); } else SY.borrow(S, u.loan, borrowed, u.len); bal += borrowed; }
       if (bal < -3e6) { S.st.joy = clamp(S.st.joy - 6); S.st.hp = clamp(S.st.hp - 2); u.short = (u.short || 0) + 1; }
     } else S.cash += Math.round(bal);
-    const parts = { y: u.y, g: num(gp, 2), c: M(cost) };
-    log(S, borrowed > 1e6 ? X('Hết năm {y} đại học: GPA {g}/4. Cả năm tốn {c}, bạn vay {b}.', 'University year {y} done: GPA {g}/4. The year costs {c} and you borrow {b}.', Object.assign(parts, { b: M(borrowed) }))
+    const parts = { y: u.y, g: num(gp, 2), c: M(cost) }, cad = SY.isCadet(S) ? SY.cadetPay(u.y - 1) : 0;
+    if (cad) S.cash += cad * 12;
+    log(S, cad ? X('Hết năm {y} ở học viện: GPA {g}/4. Ăn ở, quân trang được lo hết, phụ cấp {v} một tháng.', 'Academy year {y} done: GPA {g}/4. Food, lodging and uniforms are covered, and you receive {v} a month.', Object.assign(parts, { v: M(cad) })) : borrowed > 1e6 ? X('Hết năm {y} đại học: GPA {g}/4. Cả năm tốn {c}, bạn vay {b}.', 'University year {y} done: GPA {g}/4. The year costs {c} and you borrow {b}.', Object.assign(parts, { b: M(borrowed) }))
       : X('Hết năm {y} đại học: GPA {g}/4. Cả năm tốn {c}.', 'University year {y} done: GPA {g}/4. The year costs {c}.', parts), 'edu');
     if (stem) u.stemGot = (u.stemGot || 0) + stem;
     if (u.stem && !u.gone && SY.gpa(u) < SY.D.stem.gpa) { u.gone = 1; log(S, ['GPA tích lũy dưới loại khá, học bổng STEM tạm dừng tới khi bạn kéo điểm lên.', 'Your overall GPA drops below "good", so the STEM scholarship stops until you raise it.'], 'edu'); } else if (u.gone && SY.gpa(u) >= SY.D.stem.gpa) u.gone = 0;
@@ -234,7 +242,7 @@
     g.fx({ joy: 12, rep: 3 });
     log(S, X('Bạn tốt nghiệp {m}, {u}, loại {x} (GPA {g}).', 'You graduate in {m} from {u}: {x} (GPA {g}).', { m: [m.vi, m.en], u: [U.vi, U.en], x: xl, g: num(gp, 2) }), 'edu', { k: 'grad', u: u.u, m: u.m, gpa: gp, xl });
     if (gp >= 3.6) g.ach('thukhoa');
-    if (U.ty === 'armed') SY.enqueue(S, 'm_lucluong', { k: m.f === 'police' ? 'police' : 'army' });
+    if (SY.cadet(U, m)) SY.enqueue(S, 'm_lucluong', { k: m.f === 'police' ? 'police' : 'army' });
     else if (!S.job) SY.enqueue(S, 'm_ratruong');
   }
   SY.prestige = (u, m) => m.c30 ? clamp((m.c30 - 15) / 14.5, 0, 1) : u.ty === 'private' ? 0.72 : 0.5;

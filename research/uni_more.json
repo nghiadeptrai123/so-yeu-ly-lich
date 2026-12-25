@@ -2336,6 +2336,334 @@
      "tuition_estimate": true
     }
    ]
+  },
+  {
+   "id": "CSS",
+   "name_vi": "Trường Đại học Cảnh sát nhân dân",
+   "name_en": "People's Police University",
+   "short": "ĐHCSND",
+   "type": "armed",
+   "province": "TP. Hồ Chí Minh",
+   "cutoff_source": "https://baoquocte.vn/chi-tiet-diem-chuan-vao-cac-truong-hoc-vien-cong-an-nhan-dan-nam-2026-431101.html",
+   "tuition_source": null,
+   "tuition_note": "No tuition for cadets. Combinations are assumed to match the other police academies; the cutoff page does not list them.",
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Nhóm ngành Nghiệp vụ Cảnh sát (nam, miền Nam)",
+     "name_en": "Police Operations (male, South)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "X02",
+      "X03",
+      "X04"
+     ],
+     "cutoff2026": 20.85,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    },
+    {
+     "code": null,
+     "name_vi": "Nhóm ngành Nghiệp vụ Cảnh sát (nữ, miền Nam)",
+     "name_en": "Police Operations (female, South)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "X02",
+      "X03",
+      "X04"
+     ],
+     "cutoff2026": 22.95,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    }
+   ]
+  },
+  {
+   "id": "ANS",
+   "name_vi": "Trường Đại học An ninh nhân dân",
+   "name_en": "People's Security University",
+   "short": "ĐHANND",
+   "type": "armed",
+   "province": "TP. Hồ Chí Minh",
+   "cutoff_source": "https://baoquocte.vn/chi-tiet-diem-chuan-vao-cac-truong-hoc-vien-cong-an-nhan-dan-nam-2026-431101.html",
+   "tuition_source": null,
+   "tuition_note": "No tuition for cadets. Combinations are assumed to match the other police academies; the cutoff page does not list them.",
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Nhóm ngành Nghiệp vụ An ninh (nam, miền Nam)",
+     "name_en": "Security Operations (male, South)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "X02",
+      "X03",
+      "X04"
+     ],
+     "cutoff2026": 20.69,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    },
+    {
+     "code": null,
+     "name_vi": "Nhóm ngành Nghiệp vụ An ninh (nữ, miền Nam)",
+     "name_en": "Security Operations (female, South)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "X02",
+      "X03",
+      "X04"
+     ],
+     "cutoff2026": 23.87,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    }
+   ]
+  },
+  {
+   "id": "PCH",
+   "name_vi": "Học viện Phòng cháy chữa cháy và Cứu nạn cứu hộ",
+   "name_en": "Fire Prevention, Fighting and Rescue Academy",
+   "short": "HVPCCC",
+   "type": "armed",
+   "province": "Hà Nội",
+   "cutoff_source": "https://baoquocte.vn/chi-tiet-diem-chuan-vao-cac-truong-hoc-vien-cong-an-nhan-dan-nam-2026-431101.html",
+   "tuition_source": null,
+   "tuition_note": "No tuition for cadets. Combinations are assumed to match the other police academies; the cutoff page does not list them.",
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Phòng cháy chữa cháy và cứu nạn cứu hộ (nam, miền Bắc)",
+     "name_en": "Fire Fighting and Rescue (male, North)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "X02",
+      "X03",
+      "X04"
+     ],
+     "cutoff2026": 21.48,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    },
+    {
+     "code": null,
+     "name_vi": "Phòng cháy chữa cháy và cứu nạn cứu hộ (nữ, miền Bắc)",
+     "name_en": "Fire Fighting and Rescue (female, North)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "X02",
+      "X03",
+      "X04"
+     ],
+     "cutoff2026": 24,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    },
+    {
+     "code": null,
+     "name_vi": "Phòng cháy chữa cháy và cứu nạn cứu hộ (nam, miền Nam)",
+     "name_en": "Fire Fighting and Rescue (male, South)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "X02",
+      "X03",
+      "X04"
+     ],
+     "cutoff2026": 20.28,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    },
+    {
+     "code": null,
+     "name_vi": "Phòng cháy chữa cháy và cứu nạn cứu hộ (nữ, miền Nam)",
+     "name_en": "Fire Fighting and Rescue (female, South)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "X02",
+      "X03",
+      "X04"
+     ],
+     "cutoff2026": 22.65,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    }
+   ]
+  },
+  {
+   "id": "HCA",
+   "name_vi": "Học viện Chính trị Công an nhân dân",
+   "name_en": "People's Public Security Political Academy",
+   "short": "HVCTCAND",
+   "type": "armed",
+   "province": "Hà Nội",
+   "cutoff_source": "https://baoquocte.vn/chi-tiet-diem-chuan-vao-cac-truong-hoc-vien-cong-an-nhan-dan-nam-2026-431101.html",
+   "tuition_source": null,
+   "tuition_note": "No tuition for cadets. Combinations are assumed to match the other police academies; the cutoff page does not list them.",
+   "majors": [
+    {
+     "code": null,
+     "name_vi": "Xây dựng Đảng và chính quyền nhà nước (nam, miền Bắc)",
+     "name_en": "Party and State Building (male, North)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "X02",
+      "X03",
+      "X04"
+     ],
+     "cutoff2026": 22.07,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    },
+    {
+     "code": null,
+     "name_vi": "Xây dựng Đảng và chính quyền nhà nước (nữ, miền Bắc)",
+     "name_en": "Party and State Building (female, North)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "X02",
+      "X03",
+      "X04"
+     ],
+     "cutoff2026": 24.28,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    },
+    {
+     "code": null,
+     "name_vi": "Xây dựng Đảng và chính quyền nhà nước (nam, miền Nam)",
+     "name_en": "Party and State Building (male, South)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "X02",
+      "X03",
+      "X04"
+     ],
+     "cutoff2026": 20.46,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    },
+    {
+     "code": null,
+     "name_vi": "Xây dựng Đảng và chính quyền nhà nước (nữ, miền Nam)",
+     "name_en": "Party and State Building (female, South)",
+     "field": "police",
+     "combos": [
+      "A00",
+      "A01",
+      "C03",
+      "D01",
+      "X02",
+      "X03",
+      "X04"
+     ],
+     "cutoff2026": 22.86,
+     "scale": 30,
+     "years": 4,
+     "tuition_vnd_per_year": [
+      0,
+      0
+     ],
+     "note": "Score = 2/5 THPT exam + 3/5 Ministry of Public Security assessment, plus priority points."
+    }
+   ]
   }
  ],
  "tuition_fixes": [

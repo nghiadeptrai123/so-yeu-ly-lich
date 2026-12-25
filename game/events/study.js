@@ -98,7 +98,7 @@
   /* ---------- merit scholarship at every other university ---------- */
   /* Nhóm 10% đầu: GPA năm từ TOP10 trở lên, là bách phân vị 90 của sinh viên trong trò chơi (ước tính). Mức 1, 1,2 và 1,5 lần học phí theo quy định của Đại học Bách khoa Hà Nội */
   SY.TOP10 = 3.36;
-  SY.merit = (S, gp) => { const U = SY.D.uni[S.edu.uni.u]; if (U.ty === 'armed' || SY.hol(U) || gp < SY.TOP10) return 0; return gp >= 3.6 ? 1.5 : gp >= 3.2 ? 1.2 : 1; };
+  SY.merit = (S, gp) => { const U = SY.D.uni[S.edu.uni.u]; if (SY.isCadet(S) || SY.hol(U) || gp < SY.TOP10) return 0; return gp >= 3.6 ? 1.5 : gp >= 3.2 ? 1.2 : 1; };
 
   /* ---------- STEM scholarship, Decree 179/2026 ---------- */
   const T = () => SY.D.stem;

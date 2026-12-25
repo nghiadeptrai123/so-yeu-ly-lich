@@ -92,7 +92,7 @@
     const v = f => typeof f === 'function' ? f(S, g, p) : f;
     if (ev.ui) return { ui: ev.ui, id: q.id, p, title: v(ev.t), text: v(ev.d) };
     const cs = v(ev.c).filter(c => !c.if || c.if(S, g, p));
-    return { id: q.id, p, cat: ev.cat, title: v(ev.t), text: v(ev.d), law: v(ev.law), choices: cs.map(c => ({ label: (l => /\{/.test(l[0] + l[1]) ? SY.X(l[0], l[1], p) : l)(v(c.l)), sub: v(c.s), off: c.off ? c.off(S, g, p) : false })), _c: cs };
+    return { id: q.id, p, cat: ev.cat, turn: !!ev.turn, quiet: !!ev.quiet, title: v(ev.t), text: v(ev.d), law: v(ev.law), choices: cs.map(c => ({ label: (l => /\{/.test(l[0] + l[1]) ? SY.X(l[0], l[1], p) : l)(v(c.l)), sub: v(c.s), off: c.off ? c.off(S, g, p) : false })), _c: cs };
   }
   function choose(S, i) {
     const v = view(S);
@@ -101,7 +101,7 @@
     S.q.shift(); S.d = {};
     const r = c.f ? c.f(S, g, v.p) : null;
     const d = S.d; S.d = null;
-    if (r) log(S, r, v.cat || 'life');
+    if (r && !v.quiet) log(S, r, v.cat || 'life');
     return { text: r, delta: d, title: v.title };
   }
   function enqueue(S, id, p) {
@@ -288,11 +288,15 @@
     { id: 'giaothong', t: ['tai nạn giao thông', 'a traffic accident'], w: a => a < 15 ? 2 : a < 50 ? 6 : 1.3 },
     { id: 'gia', t: ['tuổi già, ra đi trong giấc ngủ', 'old age, asleep at home'], w: a => a > 78 ? (a - 74) * 0.9 : 0 }
   ];
+  SY.ACC = 0.25;
+  const NEAR = [['Một vụ va chạm suýt lấy mạng bạn. Mũ bảo hiểm vỡ đôi, còn bạn thì không.', 'A crash nearly kills you. Your helmet splits in two. You do not.'], ['Xe tải mất phanh dừng cách bạn nửa mét. Bạn ngồi bên đường mười phút mới đứng dậy được.', 'A truck with no brakes stops half a metre away. It takes you ten minutes to stand up again.'], ['Bạn trượt xe ngày mưa, xây xát và lành lại. Từ đó bạn đi chậm hơn hẳn.', 'You skid in the rain, get scraped and heal. After that you ride a good deal slower.']];
   function mortality(S) {
     if (S.age < 6) return;                      // trò chơi không mô phỏng tử vong dưới 6 tuổi
     const k = clamp(Math.exp((expHp(S.age) - S.st.hp) / 17), 0.3, 9);
     if (chance(S, Math.min(0.95, qAge(S.age, S.me.sex) * SY.MORT[S.me.sex] * k))) {
       const c = wpick(S, CAUSE, x => x.w(S.age) * (x.id === 'phoi' && S.fl.smoke ? 3 : x.id === 'gan' && S.fl.drink ? 3 : 1));
+      /* phần lớn tai nạn đáng ra chết người chỉ còn là một lần thoát nạn: trò chơi cố ý để đời người dài hơn */
+      if (c.id === 'giaothong' && !chance(S, SY.ACC)) { S.st.hp = clamp(S.st.hp - 5, 1); S.st.joy = clamp(S.st.joy - 4); log(S, pick(S, NEAR), 'hp'); return; }
       SY.die(S, c.t);
     }
   }
@@ -305,7 +309,7 @@
 
   /* ---------- random events ---------- */
   function eligible(S, ev, g) {
-    if (ev.milestone || ev.chain || !ev.a) return false;
+    if (ev.milestone || ev.chain || ev.turn || !ev.a) return false;
     if (S.age < ev.a[0] || S.age > ev.a[1]) return false;
     if (ev.once !== false && S.seen[ev.id] && !ev.cd) return false;
     if (ev.cd && S.last[ev.id] !== undefined && S.age - S.last[ev.id] < ev.cd) return false;

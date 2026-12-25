@@ -110,7 +110,7 @@
       <button type="button" class="stamp" ${at('age')}><b>+1</b><span>${L('tuổi', 'year')}</span></button></div></nav>`;
   }
   function askSheet(v) {
-    return UI.sheet(`<div class="in ask"><h2>${t(v.title)}</h2><p>${t(v.text)}</p>${v.law ? `<p class="lawnote">${t(v.law)}</p>` : ''}${v.choices.map((c, i) => `<button type="button" class="opt" ${at('pick', i)}${c.off ? ' disabled' : ''}>${t(c.label)}${c.sub ? `<small>${t(c.sub)}</small>` : ''}</button>`).join('')}</div>`);
+    return UI.sheet(`<div class="in ask">${v.turn ? `<p><span class="tag">${L('Bước ngoặt', 'Turning point')}</span></p>` : ''}<h2>${t(v.title)}</h2><p>${t(v.text)}</p>${v.law ? `<p class="lawnote">${t(v.law)}</p>` : ''}${v.choices.map((c, i) => `<button type="button" class="opt" ${at('pick', i)}${c.off ? ' disabled' : ''}>${t(c.label)}${c.sub ? `<small>${t(c.sub)}</small>` : ''}</button>`).join('')}</div>`);
   }
   const resultSheet = r => UI.sheet(`<div class="in ask"><h2>${t(r.title)}</h2><p>${t(r.text)}</p>${chips(r.delta)}</div><div class="foot">${btn('ok', undefined, L('Tiếp', 'Continue'), 'w')}</div>`);
 
