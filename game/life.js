@@ -35,7 +35,7 @@
           if (k === 'cash') { S.cash = Math.round(S.cash + o.cash); S.d.cash = (S.d.cash || 0) + Math.round(o.cash); }
           else if (S.st[k] !== undefined) {
             /* càng gần trần càng khó tăng */
-            const b = S.st[k], top = { joy: 70, rep: 60 }[k], up = o[k] > 0 && top && b > top ? o[k] * Math.max(0.1, (100 - b) / (100 - top)) : o[k];
+            const b = S.st[k], top = { joy: 66, rep: 57, iq: 60 }[k], up = o[k] > 0 && top && b > top ? o[k] * Math.max(0.05, Math.pow((100 - b) / (100 - top), 2)) : o[k];
             S.st[k] = clamp(b + up, k === 'hp' ? 1 : 0, 100);
             S.d[k] = (S.d[k] || 0) + (S.st[k] - b);
           }
@@ -85,8 +85,9 @@
     const q = S.q[0];
     if (!q) return null;
     const ev = SY.EV[q.id];
-    if (!ev) { S.q.shift(); return view(S); }
     const g = G(S), p = q.p || {};
+    /* hoàn cảnh đã đổi trong lúc chờ (vừa mất việc, vừa chia tay): bỏ qua sự kiện không còn hợp */
+    if (!ev || (ev.when && !ev.when(S, g))) { S.q.shift(); return view(S); }
     const v = f => typeof f === 'function' ? f(S, g, p) : f;
     if (ev.ui) return { ui: ev.ui, id: q.id, p, title: v(ev.t), text: v(ev.d) };
     const cs = v(ev.c).filter(c => !c.if || c.if(S, g, p));
@@ -119,7 +120,7 @@
   }
   SY.qAge = qAge;
   /* bảng tử vong của Liên hợp quốc cho nữ sống lâu hơn số liệu Cục Thống kê; hệ số này kéo tuổi thọ của nhân vật về gần 72,3 và 77,3 */
-  SY.MORT = { M: 1.35, F: 1.65 };
+  SY.MORT = { M: 1.2, F: 1.62 };
 
   function agePeople(S) {
     const g = G(S);
@@ -189,7 +190,7 @@
   SY.costs = costs;
 
   function moneyYear(S) {
-    const g = G(S), adult = S.age >= 19 && !S.edu.uni && !S.mil && S.edu.lv !== 'voc' && (S.job || S.biz || S.ret || S.fl.moved || S.age >= 23 || g.spouse);
+    const g = G(S), adult = S.age >= 19 && !S.edu.uni && !S.mil && !S.jail && S.edu.lv !== 'voc' && (S.job || S.biz || S.ret || S.fl.moved || S.age >= 23 || g.spouse);
     const led = { inc: 0, out: 0, items: [] };
     /* lợi suất tài sản tài chính, giá thực */
     if (S.inv.dep > 0) S.inv.dep = Math.round(S.inv.dep * (1 + real(ECO.depNom)));
@@ -266,7 +267,7 @@
     const tj = 56 + (cl - 58) * 0.22 + (g.partner ? 4 : S.age > 27 ? -3 : 0) + (g.kids.length ? 3 : 0) + [-6, 0, 5][S.life - 1] * (S.age >= 22 ? 1 : 0)
       - (S.eff === 2 ? 6 : 0) + (S.eff === 0 ? 3 : 0) - (S.fl.broke ? 9 : 0) + (S.st.hp - 60) * 0.12 + (S.job && S.age > 21 ? 2 : S.age > 24 && S.age < 60 && !S.biz && !S.edu.uni ? -8 : 0);
     S.st.joy = clamp(S.st.joy + (tj - S.st.joy) * 0.3 + rn(S) * 4);
-    S.st.rep = clamp(S.st.rep + (50 - S.st.rep) * 0.05);
+    S.st.rep = clamp(S.st.rep + (50 - S.st.rep) * 0.065);
     if (S.age > 45) S.st.iq = clamp(S.st.iq - (S.age > 68 ? 0.7 : 0.15));
   }
 
@@ -312,7 +313,7 @@
       for (const f of due) { const ev = SY.EV[f.id]; if (ev && (!ev.when || ev.when(S, g))) enqueue(S, f.id, f.p); }
     }
     const room = 2 - S.q.length;
-    if (room <= 0) return;
+    if (room <= 0 || S.jail) return;
     const pool = Object.values(SY.EV).filter(ev => eligible(S, ev, g));
     const act = pool.filter(e => e.c), pas = pool.filter(e => !e.c && e.f);
     let n = wpick(S, [[0, 14], [1, 62], [2, 24]], x => x[1])[0];

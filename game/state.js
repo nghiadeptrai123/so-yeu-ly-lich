@@ -389,7 +389,7 @@
     const j = S.job; j.ry++;
     S.xp['_arms'] = (S.xp['_arms'] || 0) + 1;
     const need = SQ[j.r][3], gen = j.r >= 7;
-    if (j.ry >= need && r >= 3 && j.r < 11 && chance(S, gen ? 0.05 + (S.st.rep - 60) / 300 : j.r >= 5 ? 0.6 : 0.88)) {
+    if (j.ry >= need && r >= 3 && j.r < 11 && chance(S, gen ? Math.max(0.003, 0.012 + (S.st.rep - 60) / 900) : j.r >= 5 ? 0.6 : 0.88)) {
       j.r++; j.ry = 0; g.fx({ joy: 6, rep: 3 }); S.d = null;
       log(S, X('Bạn được thăng quân hàm {r}, hệ số {h}.', 'You are promoted to {r}, coefficient {h}.', { r: [SQ[j.r][0], SQ[j.r][1].toLowerCase()], h: num(SQ[j.r][2], 2) }), 'gov');
       if (j.r >= 8) g.ach('tuong');

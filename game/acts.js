@@ -89,7 +89,7 @@
     const g = SY.G(S);
     return A.filter(a => S.age >= a.a[0] && S.age <= a.a[1] && (!a.if || a.if(S, g))).map(a => {
       const c = val(a.cost, S, g) || 0, poor = c && !(a.fam && kid(S)) && S.cash + S.inv.dep < c, done = !!S.yr['a_' + a.id];
-      const off = done ? ['Đã làm năm nay', 'Done this year'] : S.mil || S.abroad ? (a.cat === 'pap' || a.cat === 'edu' ? ['Không làm được lúc này', 'Not possible right now'] : null) : null;
+      const off = done ? ['Đã làm năm nay', 'Done this year'] : S.jail ? ['Không làm được lúc này', 'Not possible right now'] : S.mil || S.abroad ? (a.cat === 'pap' || a.cat === 'edu' ? ['Không làm được lúc này', 'Not possible right now'] : null) : null;
       return { id: a.id, cat: a.cat, l: val(a.l, S, g), s: val(a.s, S, g), cost: c, free: !!a.free, opts: a.opts || null, off: off || (poor ? ['Không đủ tiền', 'Not enough money'] : !a.free && SY.actsLeft(S) <= 0 ? ['Hết lượt trong năm', 'No free time left this year'] : null) };
     });
   };
@@ -189,7 +189,7 @@
 
   /* ---------- working abroad and business, as offers ---------- */
   SY.abroadList = function (S) {
-    if (S.abroad || S.mil || S.edu.uni || S.edu.voc || S.age < 18) return [];
+    if (S.abroad || S.mil || S.jail || S.edu.uni || S.edu.voc || S.age < 18) return [];
     return Object.keys(SY.ABROAD).map(c => { const D = SY.ABROAD[c], why = [];
       if (S.age < D.min || S.age > D.max) why.push(X('Tuổi từ {a} đến {b}', 'Ages {a} to {b}', { a: D.min, b: D.max }));
       if (D.f && !S.edu.deg.some(d => D.f.includes(d.f))) why.push(['Cần bằng điều dưỡng', 'Needs a nursing degree']);
@@ -209,7 +209,7 @@
     if (S.age < 18) why.push(['Cần đủ 18 tuổi', 'You must be 18']);
     if (S.biz) why.push(['Bạn đang có cơ sở kinh doanh', 'You already run a business']);
     if (S.job && ['civil', 'army', 'police'].includes(S.job.k)) why.push(['Công chức, sĩ quan không được thành lập, quản lý doanh nghiệp', 'Civil servants and officers may not set up or run a business']);
-    if (S.edu.uni || S.edu.voc || S.mil || S.abroad) why.push(['Không làm được lúc này', 'Not possible right now']);
+    if (S.edu.uni || S.edu.voc || S.mil || S.abroad || S.jail) why.push(['Không làm được lúc này', 'Not possible right now']);
     return L.map((t, i) => { const cap = Math.round(t.cap * (0.7 + 0.3 * k) / 1e6) * 1e6, w = why.slice(); if (S.cash + S.inv.dep < cap * 0.4) w.push(X('Cần ít nhất {v} vốn tự có', 'Needs at least {v} of your own money', { v: M(cap * 0.4) })); return { i, t, cap, why: w }; });
   };
 })(globalThis.SY = globalThis.SY || {});

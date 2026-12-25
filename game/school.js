@@ -72,7 +72,7 @@
 
   /* ---------- the national graduation exam ---------- */
   /* học lực 58 điểm ở tuổi 18 ứng với điểm trung bình cả nước của từng môn */
-  const examBase = S => (S.st.iq - 58) / 14.5;
+  const examBase = S => (S.st.iq - 59.5) / 14.5;
   SY.examBase = examBase;
   function sitExam(S) {
     const e = S.edu, D = SY.D;

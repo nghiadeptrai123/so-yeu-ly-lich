@@ -1,4 +1,20 @@
 <!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sơ Yếu Lý Lịch</title>
+<meta name="claude:search" content="Sơ Yếu Lý Lịch: a Vietnamese life simulator game. Pick real universities and majors, work for real companies, take the civil service exam, pay real 2026-2027 taxes and insurance, raise a family, retire. Vietnamese and English.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Trò chơi mô phỏng cuộc đời ở Việt Nam: chọn trường, chọn nghề, đóng thuế, lập gia đình, nghỉ hưu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playwrite+VN:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"></div>
+<div id="over"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="law.js"></script>
 <script src="core.js"></script>
 <script src="life.js"></script>
@@ -9,3 +25,22 @@
 <script src="index.js"></script>
 <script src="acts.js"></script>
 <script src="events/milestones.js"></script>
+<script src="events/kit.js"></script>
+<script src="events/youth.js"></script>
+<script src="events/work.js"></script>
+<script src="events/home.js"></script>
+<script src="endings.js"></script>
+<script src="method.js"></script>
+<script src="ui-face.js"></script>
+<script src="ui.js"></script>
+<script src="ui-tabs.js"></script>
+<script src="ui-big.js"></script>
+<script>
+  (function () {
+    var h = window.claude && window.claude.hot, start = function (d) { SY.ui.boot(d); };
+    if (h && h.snapshot) h.snapshot(function () { return { S: SY.ui.S }; });
+    if (h && h.ready) h.ready(start); else start(h && h.data ? h.data : {});
+  })();
+</script>
+</body>
+</html>

@@ -101,7 +101,8 @@
     /* khu vực ưu tiên tuyển sinh */
     const kv = P.city ? wpick(S, [['KV3', 55], ['KV2', 35], ['KV2-NT', 6], ['KV1', 4]], x => x[1])[0]
       : wpick(S, [['KV2', 25], ['KV2-NT', 45], ['KV1', 30]], x => x[1])[0];
-    S.me = { n: name, sex, bp: prov, p: prov, kv,
+    const com = opt.com || (P.com && P.com.length ? pick(S, P.com) : '');
+    S.me = { n: name, sex, bp: prov, p: prov, com, kv,
       look: { skin: ri(S, 0, 3), hair: ri(S, 0, 4), face: ri(S, 0, 2), brow: ri(S, 0, 2), glass: chance(S, 0.33) ? ri(S, 9, 22) : 99, nose: ri(S, 0, 1) } };
     S.fam = { q, inc: 0, size: 4 };
     S.st = { hp: clamp(78 + rn(S) * 9, 35, 98), joy: clamp(72 + rn(S) * 9, 30, 98), iq: clamp(50 + rn(S) * 15 + (q - 3) * 2, 12, 95), rep: 50 };
@@ -119,8 +120,8 @@
     S.fam.inc = SY.famIncome(S);
     const mom = S.rel[1], dad = S.rel[0];
     S.log.push({ a: 0, y: S.year, i: [] });
-    log(S, X('Bạn chào đời ở {p}, là {s} của ông {f} ({fj}) và bà {m} ({mj}).', 'You are born in {p}, {s} of {f} ({fj}) and {m} ({mj}).', {
-      p: [P.vi, P.en], s: sex === 'M' ? ['con trai', 'a son'] : ['con gái', 'a daughter'], f: dad.n, fj: dad.job, m: mom.n, mj: mom.job }), 'life');
+    log(S, X('Bạn chào đời ở {c}{p}, là {s} của ông {f} ({fj}) và bà {m} ({mj}).', 'You are born in {c}{p}, {s} of {f} ({fj}) and {m} ({mj}).', {
+      c: com ? com + ', ' : '', p: [P.vi, P.en], s: sex === 'M' ? ['con trai', 'a son'] : ['con gái', 'a daughter'], f: dad.n, fj: dad.job, m: mom.n, mj: mom.job }), 'life');
     log(S, X('Nhà có {n} người, thu nhập khoảng {i} một tháng, thuộc nhóm {q} trên 5 của cả nước (5 là khá giả nhất).', 'A household of {n}, earning about {i} a month: income group {q} of 5 nationally (5 is best off).', {
       n: S.fam.size, i: M(S.fam.inc), q }), 'money');
     if (P.cv) log(S, [P.cv, P.ce], 'place');

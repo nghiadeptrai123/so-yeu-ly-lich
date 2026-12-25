@@ -16,7 +16,7 @@
     if (a === 25 || a === 40 || a === 60) log(S, X('Đủ {a} tuổi, bạn đi đổi thẻ căn cước.', 'At {a} you renew your ID card.', { a }), 'gov');
 
     /* nghĩa vụ quân sự: nam 18 đến 25 tuổi, tới 27 nếu từng tạm hoãn vì đi học. Tỷ lệ gọi 4% một năm là thông số trò chơi */
-    if (male && a >= 18 && a <= (S.fl.defer ? 27 : 25) && !S.mil && !arms && !S.fl.vet && !S.abroad) {
+    if (male && a >= 18 && a <= (S.fl.defer ? 27 : 25) && !S.mil && !arms && !S.fl.vet && !S.abroad && !S.jail) {
       if (S.edu.uni || S.edu.voc) S.fl.defer = 1;
       else if (S.st.hp > 45 && a > 18 && chance(S, 0.04)) SY.enqueue(S, 'm_nghiavu');
     }

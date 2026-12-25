@@ -41,9 +41,9 @@
   const NEAR = { it: ['electronics', 'science'], electronics: ['it', 'engineering'], finance: ['business'], business: ['finance', 'logistics'] };
 
   /* đang học toàn thời gian, tại ngũ hoặc ở nước ngoài thì không nhận việc trong nước */
-  SY.canWork = S => S.alive && S.age >= 15 && !S.edu.uni && !S.edu.voc && !S.mil && !S.abroad && S.edu.lv !== 'high' && S.edu.lv !== 'sec';
+  SY.canWork = S => S.alive && S.age >= 15 && !S.edu.uni && !S.edu.voc && !S.mil && !S.abroad && !S.jail && S.edu.lv !== 'high' && S.edu.lv !== 'sec';
   /* tin tuyển dụng thường ghi cao hơn lương thực trả: hệ số 0,85 là ước tính, chọn để lương trung vị gần với thống kê lao động */
-  const PAYK = 0.85; SY.PAYK = PAYK;
+  const PAYK = 0.78; SY.PAYK = PAYK;
   /* hệ số lương theo địa phương so với Hà Nội và TP.HCM, nơi lấy số liệu tuyển dụng (ước tính) */
   SY.payK = P => P.big ? 1 : P.city ? 0.82 : 0.7;
   /* Bảng tuyển dụng của năm */
@@ -154,6 +154,10 @@
     if (S.fl.vsi && !S.job && !S.biz && !S.ret && !S.mil) {
       const v = Math.round((S.fl.vsi * LAW.voluntary - ((S.fl.vsiY || 0) < 10 ? LAW.voluntaryMin * LAW.voluntary * LAW.voluntaryAid : 0)) * 12);
       S.cash -= v; S.tot.ins += v; S.fl.vsiY = (S.fl.vsiY || 0) + 1; SY.siAdd(S, S.fl.vsi, 1, 0);
+    }
+    if (S.jail) {
+      if (--S.jail.left <= 0) { S.jail = null; g.fx({ joy: 12 }); S.d = null; log(S, ['Bạn chấp hành xong án phạt tù và trở về. Người nhà ra đón từ sáng sớm.', 'You finish your sentence and come home. Your family has been waiting since dawn.'], 'gov'); }
+      else { g.fx({ joy: -6, hp: -2 }); S.d = null; log(S, ['Một năm trong trại giam. Bạn học đóng bàn ghế và đếm ngày.', 'A year in prison. You learn to make furniture and count days.'], 'gov'); return; }
     }
     if (S.mil) return milYear(S, g);
     if (S.abroad) return abroadYear(S, g);
@@ -361,6 +365,16 @@
       g.fx({ joy: 9, rep: 2 }); S.d = null;
     }
   }
+
+  /* ---------- prison ---------- */
+  SY.jail = function (S, yrs, why) {
+    const g = SY.G(S); S.fl.record = S.age;
+    if (S.job) SY.leaveJob(S, 'jail'); if (S.biz) SY.closeBiz(S);
+    if (S.edu.uni) { S.edu.uni = null; S.edu.lv = 'done'; } S.edu.pg = null; if (S.party) S.party = null; S.dep = null;
+    S.jail = { left: yrs }; g.fx({ joy: -30, rep: -25 });
+    for (const r of S.rel) if (r.alive && ['spouse', 'partner', 'friend'].includes(r.role)) r.c = clamp(r.c - 15);
+    return X('Tòa tuyên phạt bạn {n} năm tù vì {w}.', 'The court sentences you to {n} years in prison for {w}.', { n: yrs, w: why });
+  };
 
   /* ---------- military service ---------- */
   /* phụ cấp quân hàm: 6 tháng binh nhì, 6 tháng binh nhất, năm hai hạ sĩ rồi trung sĩ */

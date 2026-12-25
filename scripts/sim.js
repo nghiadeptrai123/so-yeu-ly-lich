@@ -40,6 +40,8 @@ function play(seed, mode, opt) {
       if (!live.length) throw new Error('no choice in ' + v.id);
       v.choices.forEach(c => { checkText(c.label, v.id + '.l'); checkText(c.sub, v.id + '.s'); });
       let i = live[pickI(live.length)];
+      /* outside random mode, illegal or plainly unwise choices are mostly avoided */
+      if (mode !== 'random' && v._c[i].x && R() < 0.93) { const l = live.filter(j => !v._c[j].x); if (l.length) i = l[pickI(l.length)]; }
       if (mode !== 'random') { if (['m_nghihuu', 'm_bonhiem', 'm_ungcu', 'm_nghiavu', 'm_lydi'].includes(v.id)) i = live[0]; if (v.id === 'm_lop10') i = live[R() < 0.9 ? Math.min(live.length - 1, v.choices.length > 4 && S.st.iq > 70 ? 0 : live.length > 4 && S.st.iq > 58 ? 1 : 0) : pickI(live.length)]; if (v.id === 'm_ratruong' || v.id === 'm_truotdh') i = live[R() < 0.7 ? (v.id === 'm_ratruong' ? 0 : pickI(3)) : pickI(live.length)]; if (v.id === 'm_thieutien') i = live[pickI(2)]; }
       const r = SY.choose(S, i); if (!r) throw new Error('choice failed in ' + v.id + ' #' + i); checkText(r.text, v.id + '.r' + i);
       stat.ch[v.id + '#' + v.choices[i].label[1]] = 1;
@@ -54,13 +56,13 @@ function play(seed, mode, opt) {
       if (!S.job && R() < 0.3) { const l = SY.civilBoard(S); if (l.length) { SY.startCivil(S, pickI(l.length)); drain(); } }
       if (!S.job && R() < 0.6) for (let i = 0; i < SY.unitBoard(S).length && !S.job; i++) { const r = SY.applyUnit(S, i); if (r) checkText(r.t, 'unit'); drain(); }
       if (!S.job) { const t = SY.autoJob(S); checkText(t, 'autoJob'); }
-      if (!S.job && mode === 'random') for (const k of ['hkd', 'cty']) { const l = SY.bizList(S, k).filter(x => !x.why.length); if (l.length && R() < 0.2 && !S.biz) SY.openBiz(S, k, l[pickI(l.length)].i); }
+      if (!S.job && (mode === 'random' || R() < 0.12)) for (const k of ['hkd', 'cty']) { const l = SY.bizList(S, k).filter(x => !x.why.length); if (l.length && R() < 0.2 && !S.biz) SY.openBiz(S, k, l[pickI(l.length)].i); }
       if (!S.job && !S.biz && R() < 0.15) { const l = SY.abroadList(S).filter(x => !x.why.length); if (l.length) SY.applyAbroad(S, l[pickI(l.length)].c); }
     }
     if (mode === 'civil' && S.job && S.job.k !== 'civil' && S.age < 32) for (let i = 0; i < SY.civilBoard(S).length && S.job.k !== 'civil'; i++) { SY.startCivil(S, i); drain(); }
     if (S.job && S.job.k === 'civil') for (const a of SY.civilActs(S)) if (!a.off && (mode === 'civil' || R() < 0.3)) SY.doCivil(S, a.id);
     /* activities */
-    const list = SY.acts(S).filter(a => !a.off && a.id !== 'nghiviec' && !(mode !== 'random' && ['nhapngu', 'caodang', 'thilai', 'hocthem'].includes(a.id) && R() < 0.93));
+    const list = SY.acts(S).filter(a => !a.off && a.id !== 'nghiviec' && !(mode !== 'random' && ['nhapngu', 'caodang', 'thilai', 'hocthem', 'tiensi', 'thacsi'].includes(a.id) && R() < 0.93));
     SY.acts(S).forEach(a => { checkText(a.l, a.id); checkText(a.s, a.id); });
     const want = mode === 'civil' ? ['camtinh', 'ketnap', 'tinhnguyen', 'onthicc', 'thacsi', 'sach'] : [];
     for (const w of want) if (list.some(a => a.id === w)) { SY.doAct(S, w); drain(); }
@@ -79,6 +81,7 @@ function play(seed, mode, opt) {
     if (S.assets.length && R() < 0.03) checkText((SY.sell(S, pickI(S.assets.length)) || {}).t, 'sell');
     if (S.age >= 18 && R() < 0.05) S.life = 1 + pickI(3);
     if (S.age >= 6 && R() < 0.1) S.eff = pickI(3);
+    checkText(SY.nowLine(S), 'nowLine');
     checkNum(Object.assign({}, S, { log: S.log.slice(-1) }), 'S');
     if (!stat.pay) stat.pay = {};
     if (S.job && !['army', 'police'].includes(S.job.k)) (stat.pays = stat.pays || []).push([S.age, SY.grossMonth(S), S.job.k, S.job.o, S.job.lv, S.me.p]);
@@ -89,6 +92,7 @@ function play(seed, mode, opt) {
     if (S.age === 45) stat.hp45 = S.st.hp;
   }
   S.log.forEach(y => y.i.forEach(i => checkText(i.t, 'log')));
+  SY.formLines(S).forEach(l => { checkText(l[0], 'form'); checkText(l[1], 'form'); }); const en = SY.ending(S); checkText(en.t, 'ending'); stat.end = en.id;
   if (JSON.stringify(JSON.parse(JSON.stringify(S))).length > 900000) throw new Error('save too big');
   stat.size = JSON.stringify(S).length;
   return { S, stat };
@@ -99,7 +103,7 @@ function record(i, mode) {
   const { S, stat } = r, w = S.edu.wish && S.edu.wish.hit;
   return { i, age: S.age, sex: S.me.sex, exam: !!S.edu.exam, pass: !!(S.edu.exam && S.edu.exam.pass), uni: !!w, hust: !!w && w.u === 0 && w.m === 1,
     deg: SY.hasDeg(S, 'dh'), civil: S.hist.some(h => h.k === 'civil'), rec: !!stat.record, dep: S.posts.some(p => p.k === 'dep_q'), wed: !!S.fl.weds, posts: S.posts.map(p => p.k),
-    pen: S.age > 63 ? (S.ret && S.ret.pen ? 1 : 0) : null, ev: stat.ev, ch: stat.ch, pays: (stat.pays || []).map(p => p[1]), iq15: stat.iq15, nw: stat.nw, kids: stat.kids, joy: stat.joy, hp: stat.hp45, size: stat.size, self: !!S.fl.selfWin };
+    pen: S.age > 63 ? (S.ret && S.ret.pen ? 1 : 0) : null, ev: stat.ev, ch: stat.ch, pays: (stat.pays || []).map(p => p[1]), iq15: stat.iq15, nw: stat.nw, kids: stat.kids, joy: stat.joy, hp: stat.hp45, size: stat.size, end: stat.end, ach: S.ach };
 }
 module.exports = { SY, play, checkText, record };
 
@@ -110,7 +114,7 @@ if (!WT.isMainThread && WT.workerData && WT.workerData.sim) {
   WT.parentPort.postMessage(out);
 } else if (require.main === module) {
   const N = +process.argv[2] || 1000, mode = process.argv[3] || 'average', from = +process.argv[4] || 1, t0 = Date.now();
-  const K = Math.max(1, Math.min(10, require('os').cpus().length - 4));
+  const K = Math.max(1, Math.min(+process.env.SIMW || 10, require('os').cpus().length - 4));
   Promise.all(Array.from({ length: K }, (_, k) => new Promise((ok, no) => new WT.Worker(__filename, { workerData: { sim: 1, from: from + k, to: from + N, step: K, mode } }).on('message', ok).on('error', no)))).then(x => report(x.flat(), N, mode, Date.now() - t0));
 }
 function report(all, N, mode, ms) {
@@ -129,6 +133,7 @@ function report(all, N, mode, ms) {
   console.log('civil', n(r => r.civil), 'record', n(r => r.rec), 'NA deputies', n(r => r.dep), 'married', pc(n(r => r.wed), N), 'pension of 63+', (mean(got(r => r.pen)) * 100).toFixed(0) + '%');
   console.log('posts', JSON.stringify(posts));
   console.log('iq15', q(got(r => r.iq15), [.1, .5, .9]).map(Math.round), 'hp45', mean(got(r => r.hp)).toFixed(0), 'networth60 m', q(got(r => r.nw), [.1, .5, .9]).map(m), 'kids', mean(got(r => r.kids)).toFixed(2), 'joy60', mean(got(r => r.joy)).toFixed(0), 'save KB max', Math.round(Math.max(...got(r => r.size)) / 1024));
+  const ends = {}, ach = {}; L.forEach(r => { ends[r.end] = (ends[r.end] || 0) + 1; r.ach.forEach(a => { ach[a] = (ach[a] || 0) + 1; }); }); console.log('endings', JSON.stringify(ends), 'unseen', SY.ENDINGS.filter(e => !ends[e.id]).map(e => e.id).join(' ')); console.log('achievements', JSON.stringify(ach), 'unnamed', Object.keys(ach).filter(a => !SY.ACH[a]).join(' '));
   const ids = Object.keys(SY.EV); console.log('events', ids.length, 'with choices never seen:', ids.filter(k => !evs[k] && SY.EV[k].c).join(' '));
   if (process.argv.includes('-e')) console.log(Object.entries(evs).sort((a, b) => a[1] - b[1]).slice(0, 40).map(x => x.join(':')).join(' '));
 }
