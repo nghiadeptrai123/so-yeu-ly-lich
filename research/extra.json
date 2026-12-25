@@ -18,6 +18,14 @@
    "confidence": "high"
   },
   {
+   "id": "inherit_refuse",
+   "text_vi": "Người thừa kế có quyền từ chối nhận di sản, trừ khi để trốn tránh nghĩa vụ tài sản của mình. Việc từ chối phải lập thành văn bản và phải làm trước khi di sản được chia.",
+   "text_en": "An heir may refuse an inheritance, unless it is to dodge their own obligations. The refusal must be in writing and made before the estate is divided.",
+   "doc": "Bộ luật Dân sự 91/2015/QH13, Điều 620",
+   "source_url": "https://www.wipo.int/wipolex/edocs/lexdocs/laws/vi/vn/vn079vi.pdf",
+   "confidence": "high"
+  },
+  {
    "id": "inherit_debts",
    "text_vi": "Chi phí mai táng và nợ được trả từ di sản trước khi chia. Người thừa kế chỉ trả nợ trong phạm vi di sản, không phải bù phần vượt. Không còn người thừa kế thì tài sản thuộc về Nhà nước.",
    "text_en": "Funeral costs and debts are paid from the estate before it is divided. Heirs owe no more than the estate is worth. With no heirs, the property goes to the State.",

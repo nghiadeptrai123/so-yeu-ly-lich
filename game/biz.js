@@ -119,6 +119,7 @@
     const net = profit - tax - si, kept = net > 0 ? Math.round(net * [0, 0.3, 0.7][b.kp]) : 0;
     /* có người cùng góp vốn thì chia theo tỷ lệ; cổ tức nộp 5% */
     let mine = net > 0 ? Math.round((net - kept) * b.own) : b.ls ? 0 : net, dt = 0;
+    if (b.by !== undefined && mine > 0) mine = Math.round(mine / 2);
     if (b.own < 1 && mine > 0) { dt = Math.round(mine * 0.05); mine -= dt; }
     S.cash += mine; S.tot.gross += Math.max(0, Math.round(profit * b.own)); S.tot.tax += Math.round((tax + sct) * b.own) + dt; S.tot.ins += si;
     b.eq += kept + (b.ls && net < 0 ? net : 0); b.acc += net; b.np = b.np.concat(profit - tax).slice(-2);
@@ -156,9 +157,12 @@
     return s.net;
   };
   /* nghỉ hưu, vào cơ quan nhà nước, đi tù: bán hết cơ sở đang điều hành; cổ phần công ty niêm yết thì giữ như một khoản đầu tư */
+  /* đã hẹn một người con nối nghiệp (S.fl.succ) thì khi nghỉ hưu người đó trông tiếp và hưởng nửa phần lãi, không bán */
   SY.leaveBiz = function (S, f) {
-    for (const b of SY.allBiz(S)) { if (b.off) continue; if (b.ls) { b.off = 1; const h = S.hist[b.h]; if (h && h.z === null) h.z = S.age; } else { b.off = 1; SY.sellBiz(S, b, f); } }
+    const kid = f === undefined && !S.job && S.fl.succ !== undefined && S.rel.find(r => r.id === S.fl.succ && r.alive) || null, given = [];
+    for (const b of SY.allBiz(S)) { if (b.off) continue; if (b.ls || kid) { if (!b.ls) { b.by = kid.id; given.push(low(SY.bizName(b))); } b.off = 1; const h = S.hist[b.h]; if (h && h.z === null) h.z = S.age; } else { b.off = 1; SY.sellBiz(S, b, f); } }
     if (S.biz && S.biz.off) { (S.more = S.more || []).unshift(S.biz); S.biz = null; }
+    if (given.length) log(S, X('Bạn giao {b} lại cho {n}. Từ nay {n} điều hành và hưởng nửa phần lãi.', 'You hand the {b} over to {n}, who now runs it and keeps half the profit.', { b: [0, 1].map(k => given.map(x => x[k]).join(', ')), n: SY.short(kid.n) }), 'work');
   };
 
   /* ---------- owner's actions, once a year each ---------- */

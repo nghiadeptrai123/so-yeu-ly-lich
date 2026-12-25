@@ -88,7 +88,7 @@
     const ev = SY.EV[q.id];
     const g = G(S), p = q.p || {};
     /* hoàn cảnh đã đổi trong lúc chờ (vừa mất việc, vừa chia tay): bỏ qua sự kiện không còn hợp */
-    if (!ev || (ev.when && !ev.when(S, g))) { S.q.shift(); return view(S); }
+    if (!ev || (ev.when && !ev.when(S, g, p))) { S.q.shift(); return view(S); }
     const v = f => typeof f === 'function' ? f(S, g, p) : f;
     if (ev.ui) return { ui: ev.ui, id: q.id, p, title: v(ev.t), text: v(ev.d) };
     const cs = v(ev.c).filter(c => !c.if || c.if(S, g, p));
@@ -146,16 +146,18 @@
     S.st.joy = clamp(S.st.joy - deep * (0.5 + r.c / 200));
     log(S, X('{w}, {n}, qua đời ở tuổi {a}.', '{w}, {n}, passes away at {a}.', { w, n: r.n, a: r.age }), 'loss');
     /* nối tiếp đời trước thì biết cha hoặc mẹ còn lại giữ bao nhiêu (est); không thì ước theo thu nhập gia đình */
-    const kept = S.rel.reduce((s, x) => s + (!x.alive && x.est || 0), 0);
+    let got = 0; const kept = S.rel.reduce((s, x) => s + (!x.alive && x.est || 0), 0);
     if ((r.role === 'father' || r.role === 'mother') && (S.age >= 18 || kept) && !g.parent()) {
       const heirs = 1 + S.rel.filter(x => x.alive && x.role === 'sib').length;
       const est = Math.round((kept ? kept * (0.55 + rnd(S) * 0.4) / heirs : 0) / 1e6) * 1e6 || Math.round(S.fam.inc * (10 + S.fam.q * 14) * (0.6 + rnd(S) * 0.8) / heirs / 1e6) * 1e6;
       if (est > 5e6) {
+        got = est;
         if (S.age < 18) S.inv.dep += est; else S.cash += est;
         log(S, X('Bạn nhận phần thừa kế {v}. Thừa kế giữa cha mẹ và con được miễn thuế thu nhập cá nhân đối với nhà đất.', 'You inherit {v}. Property inherited between parents and children is exempt from personal income tax.', { v: M(est) }), 'money');
       }
     }
     if (r.role === 'spouse') S.fl.widow = S.age;
+    SY.mourn(S, r, got);
   }
 
   /* ---------- money ---------- */
@@ -303,7 +305,7 @@
 
   /* ---------- random events ---------- */
   function eligible(S, ev, g) {
-    if (ev.milestone || !ev.a) return false;
+    if (ev.milestone || ev.chain || !ev.a) return false;
     if (S.age < ev.a[0] || S.age > ev.a[1]) return false;
     if (ev.once !== false && S.seen[ev.id] && !ev.cd) return false;
     if (ev.cd && S.last[ev.id] !== undefined && S.age - S.last[ev.id] < ev.cd) return false;
@@ -317,7 +319,9 @@
     /* sự kiện đã hẹn trước */
     if (S.fut && S.fut.length) {
       const due = S.fut.filter(f => f.a <= S.age); S.fut = S.fut.filter(f => f.a > S.age);
-      for (const f of due) { const ev = SY.EV[f.id]; if (ev && (!ev.when || ev.when(S, g))) enqueue(S, f.id, f.p); }
+      /* đang ở tù, đi lính, ở nước ngoài thì chuyện nhà chờ sang năm; mỗi năm một chuyện hẹn trước */
+      const away = S.jail || S.mil || S.abroad; let told = 0;
+      for (const f of due) { const ev = SY.EV[f.id]; if (!ev || (ev.a && S.age > ev.a[1])) continue; if (away || told) { S.fut.push(Object.assign(f, { a: S.age + 1 })); continue; } if (!ev.when || ev.when(S, g, f.p)) { enqueue(S, f.id, f.p); told = 1; } }
     }
     const room = 2 - S.q.length;
     if (room <= 0 || S.jail) return;

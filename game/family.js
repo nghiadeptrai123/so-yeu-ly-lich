@@ -113,8 +113,8 @@
           log(S, uni ? X('{n} đỗ đại học. Bạn khoe khéo cả tuần.', '{n} gets into university. You mention it to everyone for a week.', { n: short(r.n) }) : X('{n} đi học nghề rồi đi làm.', '{n} takes a short vocational course and goes to work.', { n: short(r.n) }), 'love');
         }
         if (r.age === 22 && r.stu) { r.stu = 0; r.indep = 1; const j = SY.rollJob(S, 22, 2, 1); r.job = j.t; r.o = j.o; log(S, X('{n} ra trường, đi làm {j}.', '{n} graduates and starts work as a {j}.', { n: short(r.n), j: j.t }), 'love'); }
-        if (r.age >= 26 && !r.wed && chance(S, 0.1)) { r.wed = 1; const w = SY.mate(S, r); log(S, X('{n} lập gia đình với {w}. Bạn ngồi mâm trên, cười mỏi miệng.', '{n} marries {w}. You sit at the head table and smile until it hurts.', { n: short(r.n), w: w.n }), 'love'); g.fx({ joy: 5 }); S.d = null; }
-        if (r.wed && r.age >= 27 && (r.sex === 'F' || !r.sp ? r.age : r.sp.age) <= 42 && (r.gk || 0) < 2 && chance(S, 0.22)) { r.gk = (r.gk || 0) + 1; const b = SY.grandkid(S, r); S.fl.gk = (S.fl.gk || 0) + 1; log(S, X('Bạn có cháu {s}, con của {n}: {b}.', 'You have a grandchild, {b}, born to {n}.', { s: r.sex === 'M' ? 'nội' : 'ngoại', n: short(r.n), b: b.n }), 'love'); g.fx({ joy: 7 }); S.d = null; if (S.fl.gk === 1) g.ach('ongba'); }
+        if (r.age >= 26 && !r.wed && !r.same && chance(S, 0.1)) { r.wed = 1; const w = SY.mate(S, r); log(S, X('{n} lập gia đình với {w}. Bạn ngồi mâm trên, cười mỏi miệng.', '{n} marries {w}. You sit at the head table and smile until it hurts.', { n: short(r.n), w: w.n }), 'love'); g.fx({ joy: 5 }); S.d = null; }
+        if (r.wed && !r.same && r.age >= 27 && (r.sex === 'F' || !r.sp ? r.age : r.sp.age) <= 42 && (r.gk || 0) < 2 && chance(S, 0.22)) { r.gk = (r.gk || 0) + 1; const b = SY.grandkid(S, r); S.fl.gk = (S.fl.gk || 0) + 1; log(S, X('Bạn có cháu {s}, con của {n}: {b}.', 'You have a grandchild, {b}, born to {n}.', { s: r.sex === 'M' ? 'nội' : 'ngoại', n: short(r.n), b: b.n }), 'love'); g.fx({ joy: 7 }); S.d = null; if (S.fl.gk === 1) g.ach('ongba'); }
       }
     }
     if (S.fl.alimony) {

@@ -194,21 +194,22 @@
     N.fam.size = 1 + N.rel.filter(x => x.alive && (isPa(x) || x.age < 18)).length; N.fam.inc = SY.famIncome(N);
 
     school(N); career(N, me);
-    const sp = me.sp && a >= LAW.marry[N.me.sex] ? add('spouse', me.sp, { look: lookAs(S, me.sp), wed: Math.max(20, Math.min(a, 26)), reg: true }) : null;
+    const sp = me.sp && a >= LAW.marry[N.me.sex] ? add('spouse', me.sp, { look: lookAs(S, me.sp), wed: Math.max(20, Math.min(a, 26)), reg: me.sp.sex !== N.me.sex }) : null;
     if (sp) { const j = SY.rollJob(N, Math.max(22, sp.age), 1); sp.job = j.t; sp.gross = j.g; if (sp.age >= LAW.retire[sp.sex]) { sp.ret = 1; sp.gross = Math.round(j.g * 0.55); sp.job = ['hưu trí', 'retired']; } sp.net = sp.ret ? sp.gross * 12 : SY.netYear(N, sp.gross); N.fl.weds = 1; }
     for (const x of me.gc || []) { const c = add('child', x, { look: lookAs(S, x, 1), iq: clamp(50 + (iq - 50) * 0.45 + rn(N) * 13), bp: N.me.p, co: sp ? sp.id : undefined }); if (x.age >= 18) { const u = chance(N, 0.45); if (x.age < 22 && u) { c.stu = 1; c.job = ['sinh viên', 'student']; } else { c.indep = 1; c.job = ['lao động', 'worker']; if (u) { const j = SY.rollJob(N, x.age, 2, 1); c.job = j.t; c.o = j.o; } } } }
     if (a >= 18 && !N.edu.uni && (sp || N.me.p !== bp || !g.parent() || a >= 30)) N.fl.moved = 1;
 
     /* thị trường đi tiếp từ chỗ cũ */
     if (S.ex) N.ex = Object.assign(JSON.parse(JSON.stringify(S.ex)), { h: {}, dv: 0 });
-    const row = E && E.rows.find(x => x.key === h.key), take = [], nm = []; let left = row ? row.v - row.tax : 0; const got = left;
+    const row = E && E.rows.find(x => x.key === h.key), take = [], nm = []; let owe = 0, left = row ? row.v - row.tax : 0; const got = left;
     if (left) {
       N.tot.tax += row.tax;
-      for (const b of S.assets.filter(SY.isProp).sort((x, y) => y.v - x.v)) if (b.v <= left) { left -= b.v; N.assets.push(JSON.parse(JSON.stringify(b))); take.push(b.n); }
-      if (a >= 18) for (const b of SY.allBiz(S).filter(b => !b.off || b.ls).sort((x, y) => y.val - x.val)) if (b.val > 0 && b.val <= left) {
-        left -= b.val; const z = JSON.parse(JSON.stringify(b)); N.hist.push({ k: z.k, b: z.i, a, z: null }); z.h = N.hist.length - 1; z.y = Math.max(1, z.y); if (z.ls) z.off = z.off || 0; if (z.off) N.hist[z.h].z = a;
-        if (N.biz || z.off && N.biz) (N.more = N.more || []).push(z); else N.biz = z; take.push(SY.low(SY.bizName(z)));
+      /* người lớn nhận cơ sở kinh doanh trước, rồi mới tới nhà đất. Phần của mình đủ từ 60% giá trị cơ sở lớn nhất thì vay thêm để trả phần cho những người thừa kế khác (thiết kế của trò chơi) */
+      if (a >= 18) for (const b of SY.allBiz(S).filter(b => !b.off || b.ls || b.by !== undefined).sort((x, y) => y.val - x.val)) if (b.val > 0 && (b.val <= left || !N.biz && !b.ls && b.val * 0.6 <= left)) {
+        left -= b.val; if (left < 0) { owe = Math.round(-left); SY.borrow(N, 'biz', owe, 12); left = 0; } const z = JSON.parse(JSON.stringify(b)); N.hist.push({ k: z.k, b: z.i, a, z: null }); z.h = N.hist.length - 1; z.y = Math.max(1, z.y); if (z.ls) z.off = z.off || 0; else { z.off = 0; delete z.by; } if (z.off) N.hist[z.h].z = a;
+        if (N.biz || z.off && N.biz) (N.more = N.more || []).push(z); else N.biz = z; z.hr = 1; take.push(SY.low(SY.bizName(z)));
       }
+      for (const b of S.assets.filter(SY.isProp).sort((x, y) => y.v - x.v)) if (b.v <= left) { left -= b.v; N.assets.push(JSON.parse(JSON.stringify(b))); take.push(b.n); }
       if (a >= 18) N.cash += Math.round(left); else N.inv.dep += Math.round(left);
     }
 
@@ -220,8 +221,15 @@
     const k = g.kids.length, now = SY.nowLine(N), lw = sp ? k ? X(' Bạn đã lập gia đình với {n}, có {k} con.', ' You are married to {n} with {k} {w}.', { n: sp.n, k, w: k > 1 ? ['con', 'children'] : ['con', 'child'] }) : X(' Bạn đã lập gia đình với {n}.', ' You are married to {n}.', { n: sp.n }) : ['', ''];
     log(N, X('Năm nay bạn {a} tuổi. {j}.{l}', 'You are {a} this year. {j}.{l}', { a, j: now, l: lw }), 'life');
     g.ach('noitiep');
+    /* chuyện nhà của đời mới: những gì vừa nhận sẽ còn quay lại */
+    const mates = E ? E.rows.filter(x => x.i === null && x.key !== h.key && S.rel.find(q => q.id === x.id).role === 'child').map(x => x.v) : [], mine = row ? row.v : 0;
+    N.got = { v: got, h: N.assets.length ? 1 : 0, less: S.will && kid && mates.length && mine < 0.6 * Math.max(...mates) ? 1 : 0, more: S.will && kid && mates.length && mine > 1.6 * Math.min(...mates) ? 1 : 0 };
+    SY.mourn(N, N.rel.find(x => x.bl && !x.alive) || null, got);
     return N;
   };
+
+  /* cơ sở nhận từ đời trước, còn đang chạy */
+  SY.heirBiz = S => SY.allBiz(S).find(b => b.hr && !b.off) || null;
 
   /* ---------- the tree ---------- */
   const node = (x, rel, o) => Object.assign({ n: x.n, sex: x.sex, b: x.b, d: x.d, look: x.look, rel, sp: [], k: [] }, o);
