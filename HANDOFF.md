@@ -31,6 +31,7 @@ Working title: *Sơ Yếu Lý Lịch* (the CV form every Vietnamese job seeker f
 | `family.js` | Partner, wedding, children, divorce, `relActs / doRel` |
 | `heir.js` | Wills, `estate(S)` by the 2015 Civil Code, `heirs / heirLife` to carry on as a child or grandchild, `tree(S)`. Screens in `ui-family.js` |
 | `events/clan.js` | Family stories: 68 questions, 33 of them sequels. A sequel has `chain: 1`, is never drawn at random, and is booked with `go: [years, id]` in a choice or `g.later`. `p.id` is the person it is about and must still be alive. `SY.mourn` books what a death sets in motion. `S.fl.succ` is the child who takes over the shop at retirement (`b.by`) |
+| `scripts/stamp.js` | Run by the deploy workflow on its own copy of `game/`: adds `?v=<fingerprint>` to every script, style and data address, so a browser never mixes old and new files. Do not run it on `game/` and commit the result. `SY.mend(S)` in `heir.js` repairs saves that were hurt by such a mix |
 | `state.js` | Civil service exam, ranks, leadership ladder with condition checklist, public teachers and doctors, officers, elections |
 | to write | `index.js`, `events/*.js`, `acts.js`, `ui.js`, `index.html` |
 

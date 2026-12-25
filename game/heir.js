@@ -84,7 +84,21 @@
   /* bản lưu cũ chỉ đếm số cháu: đặt tên cho đủ */
   SY.mate = function (S, r) { const sex = r.sex === 'M' ? 'F' : 'M'; return r.sp = { n: SY.fullname(S, sex), sex, age: Math.max(LAW.marry[sex], r.age + ri(S, -4, 4)) }; };
   SY.grandkid = function (S, r, age) { const sex = chance(S, SY.BOY) ? 'M' : 'F', dad = r.sex === 'M' || !r.sp ? r.n : r.sp.n, g = { n: SY.kidName(S, dad.split(' ')[0], sex), sex, age: age || 0 }; (r.gc = r.gc || []).push(g); return g; };
+  /* Sửa bản lưu từng chạy lẫn tệp cũ với tệp mới sau một lần cập nhật: chuyện nối tiếp hiện ra khi chưa có nhân vật, để lại chữ {n} và người không tên không tuổi */
+  const HOLE = /\{\w+\}|undefined|\bNaN\b/, torn = t => !!t && HOLE.test(t[0] + t[1]);
+  SY.mend = function (S) {
+    const g = SY.G(S); let n = 0;
+    const keep = (l, f) => { const k = l.filter(f); n += l.length - k.length; return k; };
+    const whole = q => { const e = SY.EV[q.id]; return !e || !e.chain || !torn(e.t(S, g, q.p || {})) && !torn(e.d(S, g, q.p || {})); };
+    S.rel = keep(S.rel, r => !!r.n && Number.isFinite(r.age));
+    S.q = keep(S.q, whole); if (S.fut) S.fut = keep(S.fut, whole);
+    for (const y of S.log) y.i = keep(y.i, x => !torn(x.t));
+    if (!Number.isFinite(S.cash)) { S.cash = 0; n++; }
+    if (n) { for (const id in S.seen) if (SY.EV[id] && SY.EV[id].chain) delete S.seen[id]; if (S.fl.half && !S.rel.some(r => r.id === S.fl.half)) delete S.fl.half; }
+    return n;
+  };
   SY.kinFix = function (S) {
+    SY.mend(S);
     for (const r of of(S, 'child')) { if (r.wed && !r.sp) SY.mate(S, r); while ((r.gc || []).length < (r.gk || 0)) SY.grandkid(S, r, Math.max(0, r.age - 28 - 3 * (r.gc || []).length)); }
   };
 

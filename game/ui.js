@@ -144,7 +144,8 @@
   UI.boot = async function (saved) {
     const set = store.get('set') || {}; UI.k = set.k ? 1 : 0; UI.th = set.th; if (UI.th) document.documentElement.dataset.theme = UI.th;
     try {
-      const raw = Object.fromEntries(await Promise.all(SY.FILES.map(async f => { const r = await fetch('data/' + f + '.json'); if (!r.ok) throw new Error(f + ' ' + r.status); return [f, await r.json()]; })));
+      const ver = document.documentElement.dataset.v;   // scripts/stamp.js puts it there when the game is deployed
+      const raw = Object.fromEntries(await Promise.all(SY.FILES.map(async f => { const r = await fetch('data/' + f + '.json' + (ver ? '?v=' + ver : '')); if (!r.ok) throw new Error(f + ' ' + r.status); return [f, await r.json()]; })));
       SY.init(SY.build(raw));
     } catch (e) { app().innerHTML = `<main class="start grid"><div class="cover"><h1>Sơ Yếu Lý Lịch</h1><p>${L('Không tải được dữ liệu. Kiểm tra mạng rồi thử lại.', 'The data did not load. Check your connection and try again.')}</p>${btn('reload', undefined, L('Tải lại', 'Reload'))}</div></main>`; on.reload = () => location.reload(); return; }
     if (saved && saved.S && saved.S.v === 1) { UI.S = saved.S; SY.kinFix(UI.S); }
