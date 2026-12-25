@@ -2,6 +2,38 @@
  "_note": "Facts looked up on 2026-12-25 while finishing the game. Search summaries, original legal texts not opened.",
  "facts": [
   {
+   "id": "inherit_ranks",
+   "text_vi": "Không có di chúc thì di sản chia theo pháp luật. Hàng thừa kế thứ nhất gồm vợ, chồng, cha mẹ và con, mỗi người một phần bằng nhau; hàng sau chỉ hưởng khi hàng trước không còn ai. Con mất trước thì các cháu hưởng phần của cha hoặc mẹ mình.",
+   "text_en": "Without a will the estate is divided by law. The first rank is the spouse, parents and children, in equal shares; a later rank inherits only if nobody is left in the one before. If a child died earlier, the grandchildren take that share.",
+   "doc": "Bộ luật Dân sự 91/2015/QH13, Điều 650, 651, 652",
+   "source_url": "https://www.wipo.int/wipolex/edocs/lexdocs/laws/vi/vn/vn079vi.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "inherit_two_thirds",
+   "text_vi": "Dù di chúc viết gì, cha, mẹ, vợ, chồng, con chưa thành niên và con đã thành niên không có khả năng lao động vẫn được ít nhất hai phần ba một suất chia theo pháp luật.",
+   "text_en": "Whatever the will says, parents, the spouse, minor children and adult children unable to work still get at least two thirds of an equal legal share.",
+   "doc": "Bộ luật Dân sự 91/2015/QH13, Điều 644",
+   "source_url": "https://www.wipo.int/wipolex/edocs/lexdocs/laws/vi/vn/vn079vi.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "inherit_debts",
+   "text_vi": "Chi phí mai táng và nợ được trả từ di sản trước khi chia. Người thừa kế chỉ trả nợ trong phạm vi di sản, không phải bù phần vượt. Không còn người thừa kế thì tài sản thuộc về Nhà nước.",
+   "text_en": "Funeral costs and debts are paid from the estate before it is divided. Heirs owe no more than the estate is worth. With no heirs, the property goes to the State.",
+   "doc": "Bộ luật Dân sự 91/2015/QH13, Điều 615, 622, 658",
+   "source_url": "https://www.wipo.int/wipolex/edocs/lexdocs/laws/vi/vn/vn079vi.pdf",
+   "confidence": "high"
+  },
+  {
+   "id": "inherit_joint_property",
+   "text_vi": "Khi một bên vợ, chồng qua đời, tài sản chung được chia đôi, trừ khi có thỏa thuận khác. Nửa của người mất mới là di sản để chia thừa kế.",
+   "text_en": "When a spouse dies, joint property is split in half unless they agreed otherwise. Only the half of the person who died is inherited.",
+   "doc": "Luật Hôn nhân và gia đình 52/2014/QH13, Điều 66",
+   "source_url": "https://danchuphapluat.vn/chia-tai-san-chung-cua-vo-chong-trong-truong-hop-mot-ben-vo-chong-chet-hoac-co-quyet-dinh-cua-toa-an-tuyen-bo-la-da-chet-3013.html",
+   "confidence": "medium"
+  },
+  {
    "id": "ielts_fee",
    "text_vi": "Lệ phí thi IELTS tại Việt Nam năm 2026 là 4.664.000 đồng.",
    "text_en": "The IELTS test fee in Vietnam in 2026 is 4,664,000 VND.",

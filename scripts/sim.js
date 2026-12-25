@@ -22,7 +22,7 @@ function wishes(S, R) {
 }
 function play(seed, mode, opt) {
   let s = (seed * 7919 + 13) >>> 0; const R = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
-  const S = SY.create(Object.assign({ seed }, opt)), stat = { ev: {}, ch: {} };
+  const S = opt && opt.S || SY.create(Object.assign({ seed }, opt)), stat = { ev: {}, ch: {} };
   let guard = 0;
   const pickI = n => Math.floor(R() * n);
   const drain = () => {
@@ -47,6 +47,7 @@ function play(seed, mode, opt) {
       stat.ch[v.id + '#' + v.choices[i].label[1]] = 1;
     }
   };
+  drain();
   while (S.alive && guard++ < 130) {
     SY.ageUp(S); drain(); if (!S.alive) break;
     const g = SY.G(S);
@@ -92,6 +93,7 @@ function play(seed, mode, opt) {
       if (R() < 0.02) SY.sellBiz(S, b);
     }
     if (S.biz && S.age < 60 && SY.allBiz(S).length < 3 && R() < 0.1) for (const k of ['cty', 'hkd']) { const l = SY.bizList(S, k).filter(x => !x.why.length); if (l.length) { SY.openBiz(S, k, l[pickI(l.length)].i); stat.multi = 1; break; } }
+    if (S.age >= 25 && R() < 0.02) { const w = SY.willWho(S), p = {}; let left = 100; for (const r of w) if (R() < 0.4) { const v = Math.min(left, pickI(11) * 10); p[r.id] = v; left -= v; } checkText((SY.setWill(S, { p, ch: R() < 0.2 ? left : 0 }) || {}).t, 'will'); }
     if (S.assets.length && R() < 0.03) checkText((SY.sell(S, pickI(S.assets.length)) || {}).t, 'sell');
     if (S.age >= 18 && R() < 0.05) S.life = 1 + pickI(3);
     if (S.age >= 6 && R() < 0.1) S.eff = pickI(3);
@@ -119,7 +121,24 @@ function record(i, mode) {
     deg: SY.hasDeg(S, 'dh'), civil: S.hist.some(h => h.k === 'civil'), rec: !!stat.record, dep: S.posts.some(p => p.k === 'dep_q'), wed: !!S.fl.weds, posts: S.posts.map(p => p.k),
     pen: S.age > 63 ? (S.ret && S.ret.pen ? 1 : 0) : null, ev: stat.ev, ch: stat.ch, pays: (stat.pays || []).map(p => p[1]), iq15: stat.iq15, nw: stat.nw, kids: stat.kids, joy: stat.joy, hp: stat.hp45, size: stat.size, end: stat.end, ach: S.ach, bz: S.hist.filter(h => h.k === 'hkd' || h.k === 'cty').length, tr: stat.tr || 0, ipo: stat.ipo, multi: stat.multi, up: stat.z_up, inv: stat.z_inv, br: stat.z_br, dead: S.age };
 }
-module.exports = { SY, play, checkText, record };
+/* a family: play a life, divide the estate, carry on as an heir from the reloaded save, up to n generations */
+function family(seed, mode, n) {
+  let S = play(seed, mode).S, s = seed * 31 + 7; const out = [S];
+  const R = k => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s % k; };
+  while (out.length < n) {
+    checkEstate(S); const h = SY.heirs(S); if (!h.length) break;
+    S = JSON.parse(JSON.stringify(S)); const N = SY.heirLife(S, h[R(h.length)].key); checkNum(N, 'heir'); checkTree(N); N.log[0].i.forEach(i => checkText(i.t, 'heir log'));
+    S = play(seed + out.length * 1e6, mode, { S: JSON.parse(JSON.stringify(N)) }).S; checkTree(S); out.push(S);
+  }
+  return out;
+}
+function checkTree(S) { let me = 0; const T = SY.tree(S); (function walk(x) { checkText(x.rel, 'tree'); if (!x.n) throw new Error('nameless in tree'); me += x.me ? 1 : 0; x.sp.forEach(walk); x.k.forEach(walk); })(T.root); if (me !== 1) throw new Error('player is in the tree ' + me + ' times'); }
+function checkEstate(S) {
+  const E = SY.estate(S); if (!E) return; checkNum(E, 'estate'); const tot = E.rows.reduce((s, x) => s + x.v, 0) + E.ch + E.st;
+  if (Math.abs(tot - Math.max(0, E.net)) > 10) throw new Error('estate adds up to ' + tot + ', not ' + E.net);
+  if (E.rows.some(x => x.v < 0 || x.tax < 0 || x.tax > x.v * 0.1 + 1)) throw new Error('bad share');
+}
+module.exports = { SY, play, checkText, record, family };
 
 const WT = require('worker_threads');
 if (!WT.isMainThread && WT.workerData && WT.workerData.sim) {

@@ -42,7 +42,7 @@
     hsg: ['Giải học sinh giỏi quốc gia', 'National olympiad prize'], thukhoa: ['Tốt nghiệp loại xuất sắc', 'Graduated with highest honours'], tiensi: ['Bảo vệ luận án tiến sĩ', 'Earned a doctorate'],
     xuatngu: ['Hoàn thành nghĩa vụ quân sự', 'Completed military service'], congchuc: ['Đỗ công chức', 'Passed the civil service exam'], lanhdao: ['Giữ chức vụ lãnh đạo', 'Held a leadership post'], caocap: ['Cán bộ cấp cao', 'Reached the top tier of government'],
     daibieu: ['Trúng cử đại biểu', 'Elected as a deputy'], tuong: ['Lên hàm tướng', 'Promoted to general'], quanly: ['Lên quản lý', 'Became a manager'], doanhnhan: ['Công ty vượt 30 tỷ doanh thu', 'Company revenue above 30bn'],
-    nha: ['Mua được nhà', 'Bought a home'], docdac: ['Trúng giải đặc biệt', 'Won the lottery top prize'], ket_hon: ['Làm đám cưới', 'Held a wedding'], lambome: ['Lên chức bố mẹ', 'Became a parent'], ongba: ['Lên chức ông bà', 'Became a grandparent'], codong: ['Danh mục chứng khoán trên 10 tỷ', 'Share portfolio above 10bn'], chuoi: ['Mở năm chi nhánh', 'Opened five branches'], lensan: ['Đưa công ty lên sàn', 'Took a company public'], luonghuu: ['Cầm sổ hưu', 'Drew a pension']
+    noitiep: ['Nối tiếp một đời', 'Carried on the family'], nha: ['Mua được nhà', 'Bought a home'], docdac: ['Trúng giải đặc biệt', 'Won the lottery top prize'], ket_hon: ['Làm đám cưới', 'Held a wedding'], lambome: ['Lên chức bố mẹ', 'Became a parent'], ongba: ['Lên chức ông bà', 'Became a grandparent'], codong: ['Danh mục chứng khoán trên 10 tỷ', 'Share portfolio above 10bn'], chuoi: ['Mở năm chi nhánh', 'Opened five branches'], lensan: ['Đưa công ty lên sàn', 'Took a company public'], luonghuu: ['Cầm sổ hưu', 'Drew a pension']
   };
 
   /* ---------- describing where someone is in life ---------- */
@@ -84,12 +84,12 @@
   const mapj = (a, k) => a.map(x => x[k]).join('; ') || ['Không', 'None'][k];
   /* các dòng của bản sơ yếu lý lịch: [nhãn, nội dung], mỗi ô là một cặp Việt Anh */
   SY.formLines = function (S) {
-    const P = SY.D.prov[S.me.bp], R = [], M = SY.M, add = (vi, en, v) => R.push([[vi, en], v]), names = f => S.rel.filter(f).map(r => r.n).join(', ');
+    const P = SY.D.prov[S.me.bp], R = [], M = SY.M, add = (vi, en, v) => R.push([[vi, en], v]), names = f => S.rel.filter(f).map(r => r.n).join(', '), pa = k => { const n = names(r => r.role === k); return n ? [n, n] : ['Không ghi', 'Not recorded']; };
     add('Họ và tên', 'Full name', [S.me.n, S.me.n]);
     add('Giới tính', 'Sex', S.me.sex === 'M' ? ['Nam', 'Male'] : ['Nữ', 'Female']);
     add('Sinh năm, mất năm', 'Born, died', S.alive ? [String(S.year - S.age), String(S.year - S.age)] : X('{a} đến {b}, thọ {n} tuổi', '{a} to {b}, aged {n}', { a: S.year - S.age, b: S.year, n: S.age }));
     add('Nơi sinh', 'Place of birth', [(S.me.com ? S.me.com + ', ' : '') + P.vi, (S.me.com ? S.me.com + ', ' : '') + P.en]);
-    add('Cha', 'Father', [names(r => r.role === 'father'), names(r => r.role === 'father')]); add('Mẹ', 'Mother', [names(r => r.role === 'mother'), names(r => r.role === 'mother')]);
+    add('Cha', 'Father', pa('father')); add('Mẹ', 'Mother', pa('mother'));
     const E = []; if (S.edu.hs) E.push(cap(S.edu.hs));
     for (const d of S.edu.deg) { const t = SY.degName(d); if (d.u !== undefined && d.m !== undefined && d.lv === 'dh') { const n = SY.uniName(d); E.push([`${t[0]} ngành ${n.m[0]}, ${n.u[0]}, loại ${d.xl[0].toLowerCase()} (GPA ${SY.num(d.gpa, 2)[0]})`, `${t[1]} in ${n.m[1]}, ${n.u[1]}, ${d.xl[1].toLowerCase()} (GPA ${d.gpa})`]); } else E.push(d.n && d.sn ? [`${t[0]} ngành ${d.n[0]}, ${d.sn[0]}`, `${t[1]} in ${d.n[1]}, ${d.sn[1]}`] : t); }
     add('Trình độ, trường lớp', 'Education', [mapj(E, 0), mapj(E, 1)]);
@@ -101,7 +101,7 @@
     add('Con', 'Children', ch ? [ch, ch] : ['Không', 'None']);
     if (S.party && S.party.st === 'ct') add('Ngày vào Đảng', 'Joined the Party', X('năm {a} tuổi', 'at {a}', { a: S.party.a }));
     add('Tổng thu nhập cả đời', 'Lifetime earnings', M(S.tot.gross)); add('Tổng thuế đã nộp', 'Lifetime tax paid', M(S.tot.tax)); add('Tổng bảo hiểm đã đóng', 'Lifetime insurance paid', M(S.tot.ins)); if (S.tot.pens) add('Lương hưu, trợ cấp đã nhận', 'Pensions received', M(S.tot.pens));
-    add('Tài sản để lại', 'Estate', M(SY.netWorth(S)));
+    add('Tài sản để lại', 'Estate', M(SY.netWorth(S))); if (S.gen > 1) add('Đời thứ', 'Generation', [String(S.gen), String(S.gen)]);
     add('Kỷ luật, án tích', 'Discipline, criminal record', S.fl.record ? ['Có', 'Yes'] : S.fl.dismissed ? ['Từng bị buộc thôi việc', 'Once dismissed'] : ['Không', 'None']);
     if (S.cause) add('Lý do kết thúc hồ sơ', 'Reason file closed', cap(S.cause));
     return R;

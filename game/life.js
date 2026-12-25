@@ -126,6 +126,7 @@
   function agePeople(S) {
     const g = G(S);
     for (const r of S.rel) {
+      if (r.sp) r.sp.age++; for (const x of r.gc || []) x.age++;
       if (!r.alive) continue;
       r.age++;
       const mine = r.role === 'father' || r.role === 'mother' || r.role === 'spouse';
@@ -138,17 +139,19 @@
     }
   }
   function relDies(S, r, g) {
-    r.alive = false;
+    r.alive = false; r.dy = S.year;
     if (r.role === 'ex') return;
     const w = { father: ['Bố bạn', 'Your father'], mother: ['Mẹ bạn', 'Your mother'], spouse: S.me.sex === 'M' ? ['Vợ bạn', 'Your wife'] : ['Chồng bạn', 'Your husband'], sib: r.sex === 'M' ? ['Anh em trai của bạn', 'Your brother'] : ['Chị em gái của bạn', 'Your sister'], partner: ['Người yêu bạn', 'Your partner'], friend: ['Bạn thân của bạn', 'Your close friend'], child: ['Con của bạn', 'Your child'] }[r.role];
     const deep = r.role === 'spouse' || r.role === 'child' ? 28 : r.role === 'father' || r.role === 'mother' ? 22 : 10;
     S.st.joy = clamp(S.st.joy - deep * (0.5 + r.c / 200));
     log(S, X('{w}, {n}, qua đời ở tuổi {a}.', '{w}, {n}, passes away at {a}.', { w, n: r.n, a: r.age }), 'loss');
-    if ((r.role === 'father' || r.role === 'mother') && S.age >= 18 && !g.parent()) {
+    /* nối tiếp đời trước thì biết cha hoặc mẹ còn lại giữ bao nhiêu (est); không thì ước theo thu nhập gia đình */
+    const kept = S.rel.reduce((s, x) => s + (!x.alive && x.est || 0), 0);
+    if ((r.role === 'father' || r.role === 'mother') && (S.age >= 18 || kept) && !g.parent()) {
       const heirs = 1 + S.rel.filter(x => x.alive && x.role === 'sib').length;
-      const est = Math.round(S.fam.inc * (10 + S.fam.q * 14) * (0.6 + rnd(S) * 0.8) / heirs / 1e6) * 1e6;
+      const est = Math.round((kept ? kept * (0.55 + rnd(S) * 0.4) / heirs : 0) / 1e6) * 1e6 || Math.round(S.fam.inc * (10 + S.fam.q * 14) * (0.6 + rnd(S) * 0.8) / heirs / 1e6) * 1e6;
       if (est > 5e6) {
-        S.cash += est;
+        if (S.age < 18) S.inv.dep += est; else S.cash += est;
         log(S, X('Bạn nhận phần thừa kế {v}. Thừa kế giữa cha mẹ và con được miễn thuế thu nhập cá nhân đối với nhà đất.', 'You inherit {v}. Property inherited between parents and children is exempt from personal income tax.', { v: M(est) }), 'money');
       }
     }

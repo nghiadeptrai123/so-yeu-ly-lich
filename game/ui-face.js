@@ -93,5 +93,5 @@
   SY.myFace = S => face({ sex: S.me.sex, age: S.age, look: S.me.look, out: outfit(S), joy: S.st.joy });
   /* other people get a stable look derived from their id and the player's skin tone */
   SY.relFace = (S, r) => { const n = (r.id * 2654435761) >>> 0, a = r.age; return face({ sex: r.sex, age: a, joy: 40 + r.c * 0.4, out: a < 3 ? 'baby' : a < 6 ? 'tee' : a < 9 ? 'white' : a < 15 ? 'scarf' : a < 18 ? 'white' : a >= 60 ? 'old' : ['polo', 'white', 'suit', 'hoodie', 'polo'][n % 5],
-    look: { skin: ['father', 'mother', 'sib', 'child'].includes(r.role) ? S.me.look.skin : (n >>> 3) % 4, hair: (n >>> 5) % 5, face: (n >>> 8) % 3, brow: (n >>> 11) % 3, glass: (n >>> 13) % 4 ? 99 : 14, nose: (n >>> 17) % 2 } }); };
+    look: SY.relLook(S, r) }); };
 })(globalThis.SY = globalThis.SY || {});

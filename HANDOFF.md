@@ -29,6 +29,7 @@ Working title: *Sơ Yếu Lý Lịch* (the CV form every Vietnamese job seeker f
 | `school.js` | School years, national exam, `chanceOf`, `submitWishes`, university, college, postgraduate |
 | `work.js` | Job board, pay, promotion, layoffs, business and its taxes, working abroad, military service, retirement |
 | `family.js` | Partner, wedding, children, divorce, `relActs / doRel` |
+| `heir.js` | Wills, `estate(S)` by the 2015 Civil Code, `heirs / heirLife` to carry on as a child or grandchild, `tree(S)`. Screens in `ui-family.js` |
 | `state.js` | Civil service exam, ranks, leadership ladder with condition checklist, public teachers and doctors, officers, elections |
 | to write | `index.js`, `events/*.js`, `acts.js`, `ui.js`, `index.html` |
 

@@ -12,11 +12,12 @@
   SY.kin = r => typeof KIN[r.role] === 'function' ? KIN[r.role](r) : KIN[r.role];
 
   /* nghề và lương của người khác */
-  SY.rollJob = function (S, age, lvl) {
-    const occ = SY.D.occ.filter(o => !o.gig && (lvl >= 2 ? ['university', 'college', 'medical'].includes(o.ed) : ['none', 'thpt', 'vocational', 'college'].includes(o.ed)));
+  SY.rollJob = function (S, age, lvl, kid) {
+    /* con cái ra trường năm 22 tuổi nên chưa thể là bác sĩ; phi công thì quá hiếm */
+    const occ = SY.D.occ.filter(o => !o.gig && !(kid && (o.ed === 'medical' || o.id === 'pilot')) && (lvl >= 2 ? ['university', 'college', 'medical'].includes(o.ed) : ['none', 'thpt', 'vocational', 'college'].includes(o.ed)));
     const o = pick(S, occ.length ? occ : SY.D.occ), lv = Math.min(3, SY.lvOf(Math.max(0, age - (lvl >= 2 ? 22 : 19))));
     const r = o.pay[SY.LVS[lv]] || o.pay.junior || o.pay.fresher || [8e6, 12e6], P = SY.prov(S);
-    return { t: [o.vi.toLowerCase(), o.en.toLowerCase()], g: Math.round((r[0] + (r[1] - r[0]) * rnd(S)) * (P.big ? 1 : 0.85) / 1e5) * 1e5 };
+    return { o: SY.D.occ.indexOf(o), t: [o.vi.toLowerCase(), o.en.toLowerCase()], g: Math.round((r[0] + (r[1] - r[0]) * rnd(S)) * (P.big ? 1 : 0.85) / 1e5) * 1e5 };
   };
   SY.netYear = (S, gross, bonus) => { const s = law.payslip({ si: gross, zone: SY.prov(S).zone, deps: 0 }); return Math.round(s.net * (12 + (bonus === undefined ? 1 : bonus))); };
 
@@ -49,13 +50,18 @@
     g.ach('ket_hon');
   };
   /* Nghỉ sinh: mẹ 6 tháng, riêng con thứ hai 7 tháng, sinh đôi thêm 1 tháng; cha 10 ngày làm việc khi sinh con thứ hai hoặc sinh đôi, còn lại 5 ngày */
+  /* con cháu không đặt trùng tên người trong nhà */
+  SY.kidName = function (S, sur, sex) {
+    const used = new Set([short(S.me.n)]); for (const r of S.rel) if (!['friend', 'ex', 'partner'].includes(r.role)) { used.add(short(r.n)); if (r.sp) used.add(short(r.sp.n)); for (const x of r.gc || []) used.add(short(x.n)); }
+    let n; for (let i = 0; i < 12; i++) { n = SY.given(S, sex); if (!used.has(short(n))) break; } return sur + ' ' + n;
+  };
   SY.birthLeave = (sex, nth, n) => sex === 'F' ? (nth - n + 1 === 2 ? 7 : 6) + (n - 1) : (nth - n + 1 === 2 || n > 1 ? 10 : 5);
   SY.baby = function (S, twin) {
     const g = SY.G(S), sp = g.spouse || g.partner, dad = S.me.sex === 'M' ? S.me.n : sp && sp.sex === 'M' ? sp.n : S.me.n;
     const n = twin ? 2 : 1, names = [];
     for (let i = 0; i < n; i++) {
       const sex = chance(S, SY.BOY) ? 'M' : 'F';
-      const c = person(S, 'child', { n: dad.split(' ')[0] + ' ' + SY.given(S, sex), sex, age: 0, c: ri(S, 78, 95), iq: clamp(50 + (S.st.iq - 50) * 0.45 + rn(S) * 13) });
+      const c = person(S, 'child', { n: SY.kidName(S, dad.split(' ')[0], sex), sex, age: 0, c: ri(S, 78, 95), bp: S.me.p, co: sp ? sp.id : undefined, iq: clamp(50 + (S.st.iq - 50) * 0.45 + rn(S) * 13) });
       S.rel.push(c); names.push(c.n);
     }
     const nth = S.rel.filter(r => r.role === 'child').length, once = LAW.ref * 2 * n;
@@ -89,7 +95,7 @@
   };
 
   SY.familyYear = function (S) {
-    const g = SY.G(S);
+    const g = SY.G(S); SY.kinFix(S);
     if (S.fl.preg) SY.baby(S, chance(S, 0.015));
     for (const r of S.rel) {
       if (!r.alive) continue;
@@ -106,9 +112,9 @@
           if (!uni) r.indep = 1;
           log(S, uni ? X('{n} đỗ đại học. Bạn khoe khéo cả tuần.', '{n} gets into university. You mention it to everyone for a week.', { n: short(r.n) }) : X('{n} đi học nghề rồi đi làm.', '{n} takes a short vocational course and goes to work.', { n: short(r.n) }), 'love');
         }
-        if (r.age === 22 && r.stu) { r.stu = 0; r.indep = 1; const j = SY.rollJob(S, 22, 2); r.job = j.t; log(S, X('{n} ra trường, đi làm {j}.', '{n} graduates and starts work as a {j}.', { n: short(r.n), j: j.t }), 'love'); }
-        if (r.age >= 26 && !r.wed && chance(S, 0.1)) { r.wed = 1; log(S, X('{n} lập gia đình. Bạn ngồi mâm trên, cười mỏi miệng.', '{n} gets married. You sit at the head table and smile until it hurts.', { n: short(r.n) }), 'love'); g.fx({ joy: 5 }); S.d = null; }
-        if (r.wed && r.age >= 27 && (r.gk || 0) < 2 && chance(S, 0.22)) { r.gk = (r.gk || 0) + 1; S.fl.gk = (S.fl.gk || 0) + 1; log(S, X('Bạn có cháu {s}, con của {n}.', 'You have a grandchild, born to {n}.', { s: r.sex === 'M' ? 'nội' : 'ngoại', n: short(r.n) }), 'love'); g.fx({ joy: 7 }); S.d = null; if (S.fl.gk === 1) g.ach('ongba'); }
+        if (r.age === 22 && r.stu) { r.stu = 0; r.indep = 1; const j = SY.rollJob(S, 22, 2, 1); r.job = j.t; r.o = j.o; log(S, X('{n} ra trường, đi làm {j}.', '{n} graduates and starts work as a {j}.', { n: short(r.n), j: j.t }), 'love'); }
+        if (r.age >= 26 && !r.wed && chance(S, 0.1)) { r.wed = 1; const w = SY.mate(S, r); log(S, X('{n} lập gia đình với {w}. Bạn ngồi mâm trên, cười mỏi miệng.', '{n} marries {w}. You sit at the head table and smile until it hurts.', { n: short(r.n), w: w.n }), 'love'); g.fx({ joy: 5 }); S.d = null; }
+        if (r.wed && r.age >= 27 && (r.sex === 'F' || !r.sp ? r.age : r.sp.age) <= 42 && (r.gk || 0) < 2 && chance(S, 0.22)) { r.gk = (r.gk || 0) + 1; const b = SY.grandkid(S, r); S.fl.gk = (S.fl.gk || 0) + 1; log(S, X('Bạn có cháu {s}, con của {n}: {b}.', 'You have a grandchild, {b}, born to {n}.', { s: r.sex === 'M' ? 'nội' : 'ngoại', n: short(r.n), b: b.n }), 'love'); g.fx({ joy: 7 }); S.d = null; if (S.fl.gk === 1) g.ach('ongba'); }
       }
     }
     if (S.fl.alimony) {

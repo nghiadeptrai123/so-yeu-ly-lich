@@ -118,10 +118,12 @@
   const evs = () => Object.assign({ n: 0, e: {} }, store.get('ev') || {});
   function noted(S) { const v = evs(); let ch = 0; for (const id in S.seen) { const e = SY.EV[id]; if (e && !e.milestone && v.e[id] !== v.n) { v.e[id] = v.n; ch = 1; } } if (ch) store.set('ev', v); }
   function fresh() { const v = evs(), old = {}; v.n++; for (const id in v.e) if (v.n - v.e[id] <= 3) old[id] = v.n - v.e[id]; store.set('ev', v); return old; }
-  function begin(o) { UI.S = SY.create(Object.assign({ old: fresh() }, o)); UI.pan = UI.res = null; UI.allYears = false; UI.scr = {}; UI.w = null; lastMain = ''; UI.save(); UI.draw(); }
+  const begin = o => UI.start(SY.create(Object.assign({ old: fresh() }, o)));
+  UI.fresh = fresh;
+  UI.start = S => { UI.S = S; UI.wl = null; UI.pan = UI.res = null; UI.allYears = false; UI.scr = {}; UI.w = null; lastMain = ''; UI.save(); UI.draw(); };
   const settle = () => { const S = UI.S; if (S) noted(S); if (S && !S.alive) { bury(S); UI.pan = null; } UI.save(); UI.draw(); if (S && S.alive) { const l = document.querySelector('.feed .yr:last-child'); if (l) { const y = l.getBoundingClientRect().top + window.scrollY - document.querySelector('.top').offsetHeight - 4; window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } } };
   Object.assign(on, {
-    rand: () => begin({}), cont: () => { UI.S = store.get('save'); UI.draw(); },
+    rand: () => begin({}), cont: () => { UI.S = store.get('save'); if (UI.S) SY.kinFix(UI.S); UI.draw(); },
     fsex: v => { UI.form.sex = v; UI.draw(); }, fq: v => { UI.form.q = +v; UI.draw(); },
     born: () => { const f = UI.form, nm = f.name.trim().replace(/\s+/g, ' '); begin({ custom: true, sex: f.sex, prov: f.prov, com: f.com || undefined, q: f.q, name: nm ? (nm.includes(' ') ? nm : 'Nguyễn ' + nm) : undefined }); },
     lang: () => { UI.k = 1 - UI.k; store.set('set', { k: UI.k, th: UI.th }); UI.draw(); },
@@ -145,7 +147,7 @@
       const raw = Object.fromEntries(await Promise.all(SY.FILES.map(async f => { const r = await fetch('data/' + f + '.json'); if (!r.ok) throw new Error(f + ' ' + r.status); return [f, await r.json()]; })));
       SY.init(SY.build(raw));
     } catch (e) { app().innerHTML = `<main class="start grid"><div class="cover"><h1>Sơ Yếu Lý Lịch</h1><p>${L('Không tải được dữ liệu. Kiểm tra mạng rồi thử lại.', 'The data did not load. Check your connection and try again.')}</p>${btn('reload', undefined, L('Tải lại', 'Reload'))}</div></main>`; on.reload = () => location.reload(); return; }
-    if (saved && saved.S && saved.S.v === 1) UI.S = saved.S;
+    if (saved && saved.S && saved.S.v === 1) { UI.S = saved.S; SY.kinFix(UI.S); }
     UI.draw();
   };
   document.addEventListener('click', e => {
