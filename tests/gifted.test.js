@@ -24,12 +24,19 @@ test('class students compete in their own subject, others choose', () => {
 test('third prize is enough: direct entry whatever the marks, at public and private schools, for matching majors only', () => {
   const S = at(7, 18); S.edu.lv = 'done12'; S.edu.exam = { sc: { toan: 5, van: 5, ly: 5, anh: 5 }, subs: ['toan', 'van', 'ly', 'anh'], hb: 6, grad: 5.5, pass: true }; S.fl.hsg = { s: 'toan', g: 3, a: 17 };
   const d = all((u, m) => SY.chanceOf(S, u, m).how === 'direct'); eq(d.length, SY.directCount(S)); assert.ok(d.length > 40); assert.ok(d.some(x => x[0].ty === 'private') && d.some(x => x[0].id === 'BKA'));
-  assert.ok(d.every(([u, m]) => !/sư phạm (ngữ văn|tiếng|lịch)|^ngôn ngữ|^luật/i.test(m.vi) && !SY.hol(u) && !SY.cadet(u, m))); assert.ok(d.some(x => /Sư phạm Toán/.test(x[1].vi)));
+  assert.ok(d.every(([u, m]) => !/sư phạm (ngữ văn|tiếng|lịch|h)/i.test(m.vi) && !SY.hol(u) && !SY.cadet(u, m))); assert.ok(d.some(x => /Sư phạm Toán/.test(x[1].vi)));
   const best = d.sort((a, b) => (b[1].c30 || 0) - (a[1].c30 || 0))[0], ui = D.uni.indexOf(best[0]), mi = best[0].maj.indexOf(best[1]); S.q = [{ id: 'm_nguyenvong', p: {} }]; const r = SY.doWishes(S, [{ u: ui, m: mi }]); assert.ok(r.hit); eq(S.edu.uni.u, ui); assert.match(S.log.at(-1).i.map(x => x.t[0]).join(), /tuyển thẳng/);
 });
 test('the prize runs out after three years; old saves keep theirs', () => { const S = at(8, 20); S.fl.hsg = { s: 'hoa', g: 3, a: 17 }; eq(SY.hsgOk(S), true); S.age = 21; eq(SY.hsgOk(S), false); delete S.fl.hsg.a; eq(SY.hsgOk(S), true); });
 test('every olympiad subject opens something, and languages open their own language', () => {
   for (const s of ['toan', 'tin', 'ly', 'hoa', 'sinh', 'van', 'su', 'dia', 'anh', 'trung', 'nhat', 'phap', 'nga']) assert.ok(all((u, m) => SY.hsgFit(s, u, m)).length >= 1, s);
-  assert.ok(!all((u, m) => SY.hsgFit('trung', u, m)).some(x => /Ngôn ngữ (Anh|Nhật|Hàn)/.test(x[1].vi))); assert.ok(!all((u, m) => SY.hsgFit('van', u, m)).some(x => x[1].f === 'medicine'));
-  assert.ok(!all((u, m) => u.id !== 'QSC' && SY.hsgFit('hoa', u, m)).some(x => ['it', 'electronics', 'logistics', 'publicadmin'].includes(x[1].f)), 'khoa học is not hóa học');
+  assert.ok(!all((u, m) => SY.hsgFit('trung', u, m)).some(x => /Ngôn ngữ (Anh|Nhật|Hàn)/.test(x[1].vi)));
+});
+test('natural sciences and informatics open every university; social subjects open economics but not technology or medicine', () => {
+  const open = D.uni.filter(u => !SY.hol(u) && u.maj.some(m => !SY.cadet(u, m)));
+  for (const s of ['toan', 'tin', 'ly', 'hoa', 'sinh']) { for (const u of open) assert.ok(u.maj.some(m => SY.hsgFit(s, u, m)), s + ' ' + u.id); for (const f of ['medicine', 'it', 'business', 'law']) assert.ok(all((u, m) => m.f === f && !SY.hol(u)).every(x => SY.hsgFit(s, x[0], x[1])), s + ' ' + f); }
+  for (const s of ['van', 'su', 'dia', 'anh', 'trung', 'nhat', 'phap', 'nga']) {
+    assert.ok(all((u, m) => ['business', 'finance'].includes(m.f) && !SY.hol(u)).every(x => SY.hsgFit(s, x[0], x[1])), s);
+    assert.ok(!all((u, m) => SY.hsgFit(s, u, m)).some(x => ['it', 'electronics', 'engineering', 'construction', 'medicine', 'pharmacy', 'nursing'].includes(x[1].f)), s); for (const id of ['KHA', 'NTH', 'KSA', 'TMU']) assert.ok(D.uni.find(u => u.id === id).maj.some(m => SY.hsgFit(s, 0 || D.uni.find(u => u.id === id), m)));
+  }
 });
