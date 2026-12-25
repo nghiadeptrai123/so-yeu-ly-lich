@@ -58,6 +58,7 @@
     if (a >= 7 && a <= 19 && e.grade) {
       const v = yearMark(S), t = titleOf(v);
       S.st.iq = clamp(S.st.iq + [-0.6, 0.35, 1.15][S.eff] + (e.ty === 'gifted' ? 0.6 : 0) + (S.fl.extra ? 0.35 : 0) + rn(S) * 0.7);
+      if (e.cl) S.eng = (S.eng || 0) + (e.cl === 'anh' ? 0.4 : 0);
       if (e.grade > 1 || a === 7) log(S, X('Hết lớp {g}: điểm trung bình {v}, {t}.', 'End of grade {g}: average {v}, {t}.', { g: e.grade, v: num(v), t }), 'edu');
       if (v < 4.2 && e.grade < 12 && !S.fl.repeat && chance(S, 0.5)) { S.fl.repeat = 1; S.fl.lag = (S.fl.lag || 0) + 1; log(S, X('Bạn phải học lại lớp {g}.', 'You have to repeat grade {g}.', { g: e.grade }), 'edu'); S.st.joy = clamp(S.st.joy - 8); return; }
     }
@@ -84,7 +85,7 @@
     const sc = {};
     for (const s of subs) {
       const st = (D.exam && D.exam[s]) || EXFALL[s];
-      let v = st[0] + st[1] * (0.88 * base + S.tal[TAL[s]] + prep + rn(S) * 0.3);
+      let v = st[0] + st[1] * (0.88 * base + S.tal[TAL[s]] + (e.cl === s ? 0.3 : 0) + prep + rn(S) * 0.3);
       if (v > 8.6) v = 8.6 + 1.4 * (1 - Math.exp(-(v - 8.6) / 1.35));
       sc[s] = Math.round(clamp(v, 0, 10) * 20) / 20;
     }
@@ -113,15 +114,13 @@
     }
     return best;
   }
-  const HSG = { toan: ['science', 'it', 'finance', 'education', 'electronics', 'engineering'], tin: ['it', 'electronics', 'science'], ly: ['science', 'electronics', 'engineering', 'it'], hoa: ['science', 'pharmacy', 'engineering', 'medicine'], sinh: ['science', 'medicine', 'pharmacy', 'agri', 'nursing'], van: ['media', 'law', 'education', 'social'], su: ['social', 'law', 'education', 'diplomacy'], dia: ['social', 'education', 'tourism', 'agri'], anh: ['language', 'diplomacy', 'business', 'education', 'media'] };
-  SY.HSG = HSG;
   /* trạng thái của một ngành đối với thí sinh */
   function chanceOf(S, u, m) {
     if (SY.cadet(u, m)) {                            // trường công an, quân đội: đúng giới tính, vùng tuyển, đạt sơ tuyển năm nay
       if (!SY.mine(S, m)) return { how: 'none', ok: false };
       const k = m.f === 'police' ? 'police' : 'army', s = S.edu.st; if (!s || s.k !== k || S.age - s.a > 1 || (k === 'police' && !S.edu.bca)) return { how: 'scr', k, ok: false };
     }
-    if (S.fl.hsg && (HSG[S.fl.hsg.s] || []).includes(m.f) && u.ty === 'public') return { how: 'direct', ok: true };
+    if (SY.hsgOk(S) && SY.hsgFit(S.fl.hsg.s, u, m)) return { how: 'direct', ok: true };
     if (SY.hol(u)) {                                 // trường tự xét hồ sơ và phỏng vấn: phải nộp hồ sơ trước
       const o = SY.holApp(S, u); return !o ? { how: 'apply', ok: null } : o.ok && u.maj[o.m] === m ? { how: 'offer', ok: true, sch: o.sch, live: o.live } : { how: 'no', ok: false, bad: !o.ok };
     }
@@ -165,7 +164,7 @@
     if (u.prov !== undefined && u.prov !== null && u.prov !== S.me.p) { S.me.p = u.prov; S.fl.moved = 1; }
     g.fx({ joy: 10, rep: 2 });
     const e = S.edu.exam, w = S.edu.wish && S.edu.wish.list.find(x => x.u === ui && x.m === mi);
-    log(S, X('Bạn trúng tuyển ngành {m}, {u}.', 'You are admitted to {m} at {u}.', { m: [m.vi, m.en], u: [u.vi, u.en] }), 'edu',
+    log(S, w && w.how === 'direct' ? X('Nhờ giải {k} học sinh giỏi quốc gia môn {s}, bạn được tuyển thẳng vào ngành {m}, {u}.', 'Your {k} prize in the national {s} olympiad gives you direct entry to {m} at {u}.', { k: SY.PRIZE[S.fl.hsg.g], s: SY.low(SY.sname(S.fl.hsg.s)), m: [m.vi, m.en], u: [u.vi, u.en] }) : X('Bạn trúng tuyển ngành {m}, {u}.', 'You are admitted to {m} at {u}.', { m: [m.vi, m.en], u: [u.vi, u.en] }), 'edu',
       { k: 'admit', u: ui, m: mi, tot: w ? w.tot : null, cb: w ? w.cb : null, how: w ? w.how : 'file', sch: sch || 0 });
     if (S.edu.uni.stem) log(S, X('Ngành của bạn thuộc diện học bổng STEM: {v} một tháng, mười tháng một năm.', 'Your major comes with the STEM scholarship: {v} a month, ten months a year.', { v: M(S.edu.uni.stem) }), 'edu');
     if (free) log(S, X('Học viên không đóng học phí, được lo ăn ở, quân trang và nhận phụ cấp {v} một tháng ở năm đầu.', 'Cadets pay no tuition, get food, lodging and uniforms, and receive {v} a month in the first year.', { v: M(SY.cadetPay(0)) }), 'edu');

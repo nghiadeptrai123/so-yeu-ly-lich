@@ -66,12 +66,12 @@
     p: (S, g) => {
       const D = SY.D, G = D.gif.filter(x => x.p === S.me.bp), H = D.high.filter(x => x.p === S.me.bp), P = D.prov[S.me.bp];
       const near = D.col.filter(c => P.reg === D.prov[c.p].reg), pool = near.length ? near : D.col, c = pick(S, pool), pr = pick(S, c.pr);
-      return { g: G.length ? pick(S, G) : null, h: H.length ? pick(S, H).n : null, c: { n: c.n, en: c.en, v: pr[0], ve: pr[1], f: pr[2] } };
+      return { G, g: G.length ? pick(S, G) : null, h: H.length ? pick(S, H).n : null, c: { n: c.n, en: c.en, v: pr[0], ve: pr[1], f: pr[2] } };
     },
     d: (S, g, p) => X('Bạn học xong trung học cơ sở. Kỳ thi lớp 10 lấy điểm Toán, Ngữ văn và Tiếng Anh. Không phải ai cũng có chỗ ở trường công.', 'You finish lower secondary school. The grade 10 exam covers maths, literature and English, and not everyone gets a public place.'),
     c: [
-      { l: (S, g, p) => ['Thi ' + p.g.n, 'Try for ' + p.g.en], s: S => X('Khả năng đỗ {p}, trượt vẫn còn trường công', 'Chance {p}; a public school is the fallback', { p: pct(SY.odds10(S, 'gifted')) }), if: (S, g, p) => !!p.g && S.st.iq > 58,
-        f: (S, g, p) => SY.ask10(S, 'gifted', p) },
+      { l: (S, g, p) => p.G && p.G.length > 1 ? ['Thi trường chuyên', 'Try for a gifted school'] : ['Thi ' + p.g.n, 'Try for ' + p.g.en], s: S => X('Khả năng đỗ khoảng {p}, tùy lớp chuyên. Trượt vẫn còn trường công', 'About {p}, depending on the class; a public school is the fallback', { p: pct(SY.odds10(S, 'gifted')) }), if: (S, g, p) => !!p.g && S.st.iq > 58,
+        f: (S, g, p) => SY.goGifted(S, p) },
       { l: ['Thi trường công lập', 'Sit for a public school'], s: S => X('Khả năng đỗ {p}', 'Chance {p}', { p: pct(SY.odds10(S, 'pub')) }), f: (S, g, p) => SY.ask10(S, 'pub', p) },
       { l: ['Học trường tư', 'Go to a private school'], s: ['Học phí khoảng 36 triệu một năm (ước tính)', 'Fees about 36m a year (estimate)'], if: S => S.fam.q >= 3, f: (S, g) => { toHigh(S, 'private', ['trường THPT tư thục', 'a private high school']); S.fl.extra = 1; g.fx({ joy: 2 }); return ['Bạn vào lớp 10 trường tư. Bố mẹ xem lại sổ chi tiêu.', 'You start grade 10 at a private school. Your parents reopen the household accounts.']; } },
       { l: ['Học trung cấp nghề', 'Take a vocational course'], s: ['Tốt nghiệp THCS học trung cấp không phải đóng học phí', 'No tuition for lower-secondary graduates'], f: (S, g, p) => {
@@ -82,7 +82,11 @@
   /* kết quả thi lớp 10; b là phần cộng hoặc trừ của câu quyết định */
   SY.lop10 = function (S, g, k, p, b) {
     if (k !== 'gifted') return pub(S, g, p, ['', ''], b);
-    if (g.chance(SY.odds10(S, 'gifted', b))) { toHigh(S, 'gifted', [p.g.n, p.g.en]); g.fx({ joy: 10, rep: 4 }); return X('Bạn đỗ {s}. Tối đó cả xóm biết.', 'You get into {s}. The whole street knows by evening.', { s: S.edu.hs }); }
+    const cl = p.s ? SY.drawCl(S, p, b) : null;
+    if (cl || (!p.s && g.chance(SY.odds10(S, 'gifted', b)))) {
+      toHigh(S, 'gifted', [p.g.n, p.g.en]); if (cl) S.edu.cl = cl; g.fx({ joy: 10, rep: 4 });
+      return cl && cl !== p.s ? X('Bạn trượt {a} nhưng đỗ nguyện vọng hai: {c}, {s}.', 'You miss {a} but your second choice takes you: {c}, {s}.', { a: SY.clName(p.s), c: SY.clName(cl), s: S.edu.hs }) : cl ? X('Bạn đỗ {c}, {s}. Tối đó cả xóm biết.', 'You get into {c} at {s}. The whole street knows by evening.', { c: SY.clName(cl), s: S.edu.hs }) : X('Bạn đỗ {s}. Tối đó cả xóm biết.', 'You get into {s}. The whole street knows by evening.', { s: S.edu.hs });
+    }
     return pub(S, g, p, ['Bạn trượt trường chuyên. ', 'You miss the gifted school. '], b);
   };
   function pub(S, g, p, pre, b) {
@@ -107,7 +111,7 @@
     return true;
   };
   /* điểm dự kiến khi chọn môn: năng lực thật cộng sai số, không tiết lộ điểm thi */
-  SY.guess = (S, s) => { const st = SY.D.exam[s], T = { toan: 'toan', van: 'van', anh: 'anh', ly: 'tn', hoa: 'tn', sinh: 'tn', tin: 'toan', cncn: 'tn', cnnn: 'tn', su: 'xh', dia: 'xh', ktpl: 'xh' }; return clamp(st[0] + st[1] * (0.88 * SY.examBase(S) + S.tal[T[s]]), 0.5, 9.8); };
+  SY.guess = (S, s) => { const st = SY.D.exam[s], T = { toan: 'toan', van: 'van', anh: 'anh', ly: 'tn', hoa: 'tn', sinh: 'tn', tin: 'toan', cncn: 'tn', cnnn: 'tn', su: 'xh', dia: 'xh', ktpl: 'xh' }; return clamp(st[0] + st[1] * (0.88 * SY.examBase(S) + S.tal[T[s]] + (S.edu.cl === s ? 0.3 : 0)), 0.5, 9.8); };
   E({ id: 'm_diemthi', ui: 'exam', cat: 'edu', t: ['Phiếu báo điểm', 'Exam results'], d: ['Điểm thi tốt nghiệp THPT đã có.', 'Your high school graduation exam results are in.'] });
   SY.closeExam = function (S) {
     if (!S.q[0] || S.q[0].id !== 'm_diemthi') return;

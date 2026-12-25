@@ -113,8 +113,8 @@
   };
 
   /* ---------- the grade 10 exam ---------- */
-  SY.ask10 = (S, k, p) => { S.q.unshift({ id: 'm_cau10', p: { k, p, q: one(S, 'l10') } }); return null; };
-  E({ id: 'm_cau10', cat: 'edu', turn: 1, when: (S, g, p) => !!p.q, t: ['Thi vào lớp 10', 'The grade 10 exam'], d: (S, g, p) => X('Câu quyết định. {q}', 'The deciding question. {q}', { q: BANK.l10[p.q.n][0] }),
+  SY.ask10 = (S, k, p, b) => { S.q.unshift({ id: 'm_cau10', p: { k, p, q: one(S, b || 'l10') } }); return null; };
+  E({ id: 'm_cau10', cat: 'edu', turn: 1, when: (S, g, p) => !!p.q, t: (S, g, p) => p.p.s && p.k === 'gifted' ? ['Thi vào lớp 10: bài thi chuyên', 'Grade 10 exam: the specialised paper'] : ['Thi vào lớp 10', 'The grade 10 exam'], d: (S, g, p) => X('Câu quyết định. {q}', 'The deciding question. {q}', { q: BANK[p.q.s][p.q.n][0] }),
     c: (S, g, p) => opts(p.q, (S, g, p, ok) => X('{a} {b}', '{a} {b}', { a: said(p.q, ok), b: SY.lop10(S, g, p.k, p.p, ok ? 2.5 : -1.2) })) });
 
   /* ---------- screening for police and military schools ---------- */

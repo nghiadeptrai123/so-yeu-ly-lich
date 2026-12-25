@@ -4,20 +4,62 @@
    "name_vi": "Trường THPT chuyên Hà Nội - Amsterdam",
    "name_en": "Hanoi - Amsterdam High School for the Gifted",
    "province": "Hà Nội",
-   "source_url": "https://en.wikipedia.org/wiki/List_of_high_schools_for_the_gifted_in_Vietnam"
+   "source_url": "https://en.wikipedia.org/wiki/List_of_high_schools_for_the_gifted_in_Vietnam",
+   "classes": [
+    "toan",
+    "tin",
+    "ly",
+    "hoa",
+    "sinh",
+    "van",
+    "su",
+    "dia",
+    "anh",
+    "nga"
+   ],
+   "classes_source": "https://anninhthudo.vn/cao-ngat-nguong-ty-le-choi-chuyen-tieng-anh-tieng-trung-post648824.antd",
+   "classes_note": "The source confirms the foreign language class; the nine common classes are assumed."
   },
   {
    "name_vi": "Trường THPT chuyên Nguyễn Huệ",
    "name_en": "Nguyễn Huệ High School for the Gifted",
    "province": "Hà Nội",
-   "source_url": "https://en.wikipedia.org/wiki/List_of_high_schools_for_the_gifted_in_Vietnam"
+   "source_url": "https://en.wikipedia.org/wiki/List_of_high_schools_for_the_gifted_in_Vietnam",
+   "classes": [
+    "toan",
+    "tin",
+    "ly",
+    "hoa",
+    "sinh",
+    "van",
+    "su",
+    "dia",
+    "anh",
+    "nga"
+   ],
+   "classes_source": "https://anninhthudo.vn/cao-ngat-nguong-ty-le-choi-chuyen-tieng-anh-tieng-trung-post648824.antd",
+   "classes_note": "The source confirms the foreign language class; the nine common classes are assumed."
   },
   {
    "name_vi": "Trường THPT Chu Văn An",
    "name_en": "Chu Van An High School",
    "province": "Hà Nội",
    "source_url": "https://en.wikipedia.org/wiki/List_of_high_schools_for_the_gifted_in_Vietnam",
-   "note": "Ordinary public school that also runs gifted classes"
+   "note": "Ordinary public school that also runs gifted classes",
+   "classes": [
+    "toan",
+    "tin",
+    "ly",
+    "hoa",
+    "sinh",
+    "van",
+    "su",
+    "dia",
+    "anh",
+    "trung"
+   ],
+   "classes_source": "https://anninhthudo.vn/cao-ngat-nguong-ty-le-choi-chuyen-tieng-anh-tieng-trung-post648824.antd",
+   "classes_note": "The source confirms the foreign language class; the nine common classes are assumed."
   },
   {
    "name_vi": "Trường THPT chuyên Quốc Học - Huế",
@@ -316,20 +358,60 @@
    "name_vi": "Trường THPT chuyên Lê Hồng Phong",
    "name_en": "Lê Hồng Phong High School for the Gifted",
    "province": "TP.HCM",
-   "source_url": "https://en.wikipedia.org/wiki/List_of_high_schools_for_the_gifted_in_Vietnam"
+   "source_url": "https://en.wikipedia.org/wiki/List_of_high_schools_for_the_gifted_in_Vietnam",
+   "classes": [
+    "toan",
+    "tin",
+    "ly",
+    "hoa",
+    "sinh",
+    "van",
+    "su",
+    "dia",
+    "anh",
+    "nhat",
+    "phap",
+    "trung"
+   ],
+   "classes_source": "https://znews.vn/chi-tieu-tuyen-sinh-nam-2026-cua-4-truong-chuyen-tai-tphcm-post1643773.html"
   },
   {
    "name_vi": "Trường THPT chuyên Trần Đại Nghĩa",
    "name_en": "Trần Đại Nghĩa High School for the Gifted",
    "province": "TP.HCM",
-   "source_url": "https://en.wikipedia.org/wiki/List_of_high_schools_for_the_gifted_in_Vietnam"
+   "source_url": "https://en.wikipedia.org/wiki/List_of_high_schools_for_the_gifted_in_Vietnam",
+   "classes": [
+    "toan",
+    "tin",
+    "ly",
+    "hoa",
+    "sinh",
+    "van",
+    "su",
+    "dia",
+    "anh"
+   ],
+   "classes_source": "https://znews.vn/chi-tieu-tuyen-sinh-nam-2026-cua-4-truong-chuyen-tai-tphcm-post1643773.html"
   },
   {
    "name_vi": "Trường THPT chuyên Hùng Vương",
    "name_en": "Hùng Vương High School for the Gifted",
    "province": "TP.HCM",
    "source_url": "https://en.wikipedia.org/wiki/List_of_high_schools_for_the_gifted_in_Vietnam",
-   "note": "Former Bình Dương province"
+   "note": "Former Bình Dương province",
+   "classes": [
+    "toan",
+    "tin",
+    "ly",
+    "hoa",
+    "sinh",
+    "van",
+    "su",
+    "dia",
+    "anh",
+    "nhat"
+   ],
+   "classes_source": "https://znews.vn/chi-tieu-tuyen-sinh-nam-2026-cua-4-truong-chuyen-tai-tphcm-post1643773.html"
   },
   {
    "name_vi": "Trường THPT chuyên Lương Thế Vinh",
@@ -461,7 +543,15 @@
    "province": "Hà Nội",
    "source_url": "https://en.wikipedia.org/wiki/List_of_high_schools_for_the_gifted_in_Vietnam",
    "run_by_university": true,
-   "note": "VNU University of Science"
+   "note": "VNU University of Science",
+   "classes": [
+    "toan",
+    "tin",
+    "ly",
+    "hoa",
+    "sinh"
+   ],
+   "classes_source": "https://nhandan.vn/post-951698.html"
   },
   {
    "name_vi": "Trường THPT chuyên Đại học Sư phạm",
@@ -469,7 +559,18 @@
    "province": "Hà Nội",
    "source_url": "https://en.wikipedia.org/wiki/List_of_high_schools_for_the_gifted_in_Vietnam",
    "run_by_university": true,
-   "note": "Hanoi National University of Education"
+   "note": "Hanoi National University of Education",
+   "classes": [
+    "toan",
+    "tin",
+    "ly",
+    "hoa",
+    "sinh",
+    "van",
+    "dia",
+    "anh"
+   ],
+   "classes_source": "https://nhandan.vn/ocop/truong-chuyen-dai-hoc-su-pham-tang-chi-tieu-tuyen-vao-lop-10-post951230.html"
   },
   {
    "name_vi": "Trường THPT chuyên Ngoại ngữ",
@@ -477,7 +578,17 @@
    "province": "Hà Nội",
    "source_url": "https://en.wikipedia.org/wiki/List_of_high_schools_for_the_gifted_in_Vietnam",
    "run_by_university": true,
-   "note": "VNU University of Languages and International Studies"
+   "note": "VNU University of Languages and International Studies",
+   "classes": [
+    "anh",
+    "trung",
+    "nhat",
+    "duc",
+    "han",
+    "phap",
+    "nga"
+   ],
+   "classes_source": "https://nhandan.vn/post-951698.html"
   },
   {
    "name_vi": "Trường THPT chuyên Khoa học Xã hội và Nhân văn",
@@ -485,7 +596,13 @@
    "province": "Hà Nội",
    "source_url": "https://en.wikipedia.org/wiki/List_of_high_schools_for_the_gifted_in_Vietnam",
    "run_by_university": true,
-   "note": "VNU University of Social Sciences and Humanities"
+   "note": "VNU University of Social Sciences and Humanities",
+   "classes": [
+    "van",
+    "su",
+    "dia"
+   ],
+   "classes_source": "https://nhandan.vn/post-951698.html"
   },
   {
    "name_vi": "Trường Phổ thông Năng khiếu",
@@ -510,6 +627,24 @@
    "source_url": "https://en.wikipedia.org/wiki/List_of_high_schools_for_the_gifted_in_Vietnam",
    "run_by_university": true,
    "note": "University of Sciences, Hue University"
+  },
+  {
+   "name_vi": "Trường THPT chuyên Lê Quý Đôn",
+   "name_en": "Lê Quý Đôn High School for the Gifted",
+   "province": "TP.HCM",
+   "source_url": "https://znews.vn/chi-tieu-tuyen-sinh-nam-2026-cua-4-truong-chuyen-tai-tphcm-post1643773.html",
+   "classes": [
+    "toan",
+    "tin",
+    "ly",
+    "hoa",
+    "sinh",
+    "van",
+    "su",
+    "dia",
+    "anh"
+   ],
+   "classes_source": "https://znews.vn/chi-tieu-tuyen-sinh-nam-2026-cua-4-truong-chuyen-tai-tphcm-post1643773.html"
   }
  ],
  "public_high": [

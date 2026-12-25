@@ -67,7 +67,7 @@
     if (e.uni) { const n = SY.uniName(e.uni); return [n.m[0] + ' · ' + n.u[0], n.m[1] + ' · ' + n.u[1]]; }
     if (e.voc) return [e.voc.n[0] + ' · ' + e.voc.sn[0], e.voc.n[1] + ' · ' + e.voc.sn[1]];
     if (S.age < 3) return ['Ở nhà với gia đình', 'At home with the family']; if (S.age < 6) return ['Học mầm non', 'At nursery school'];
-    if (e.grade) return e.hs && e.lv === 'high' ? X('Lớp {g} · {s}', 'Grade {g} · {s}', { g: e.grade, s: cap(e.hs) }) : X('Học sinh lớp {g}', 'Grade {g} pupil', { g: e.grade });
+    if (e.grade) return e.hs && e.lv === 'high' ? X('Lớp {g}{c} · {s}', 'Grade {g}{c} · {s}', { g: e.grade, c: e.cl ? [' ' + SY.clName(e.cl)[0], ', ' + SY.SPEC[e.cl].n[1]] : '', s: cap(e.hs) }) : X('Học sinh lớp {g}', 'Grade {g} pupil', { g: e.grade });
     if (S.ret) return S.ret.pen ? ['Hưu trí', 'Retired'] : ['Nghỉ làm', 'No longer working'];
     if (S.age <= 18 && S.edu.exam) return ['Vừa học xong lớp 12', 'Just finished grade 12'];
     return ['Chưa có việc làm', 'Not working'];
@@ -90,7 +90,7 @@
     add('Sinh năm, mất năm', 'Born, died', S.alive ? [String(S.year - S.age), String(S.year - S.age)] : X('{a} đến {b}, thọ {n} tuổi', '{a} to {b}, aged {n}', { a: S.year - S.age, b: S.year, n: S.age }));
     add('Nơi sinh', 'Place of birth', [(S.me.com ? S.me.com + ', ' : '') + P.vi, (S.me.com ? S.me.com + ', ' : '') + P.en]);
     add('Cha', 'Father', pa('father')); add('Mẹ', 'Mother', pa('mother'));
-    const E = []; if (S.edu.hs) E.push(cap(S.edu.hs));
+    const E = []; if (S.edu.hs) E.push(S.edu.cl ? X('{h}, {c}', '{h}, {c}', { h: cap(S.edu.hs), c: SY.clName(S.edu.cl) }) : cap(S.edu.hs));
     for (const d of S.edu.deg) { const t = SY.degName(d); if (d.u !== undefined && d.m !== undefined && d.lv === 'dh') { const n = SY.uniName(d); E.push([`${t[0]} ngành ${n.m[0]}, ${n.u[0]}, loại ${d.xl[0].toLowerCase()} (GPA ${SY.num(d.gpa, 2)[0]})`, `${t[1]} in ${n.m[1]}, ${n.u[1]}, ${d.xl[1].toLowerCase()} (GPA ${d.gpa})`]); } else E.push(d.n && d.sn ? [`${t[0]} ngành ${d.n[0]}, ${d.sn[0]}`, `${t[1]} in ${d.n[1]}, ${d.sn[1]}`] : t); }
     add('Trình độ, trường lớp', 'Education', [mapj(E, 0), mapj(E, 1)]);
     const H = S.hist.map(h => { const l = SY.histLine(h), z = h.z === null || h.z === undefined ? S.age : h.z; return [0, 1].map(k => `${h.a}-${z} ${['tuổi', 'yrs'][k]}: ${l[0][k]}, ${l[1][k]}`); });
