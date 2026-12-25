@@ -205,7 +205,7 @@
     if (lets) { const t = Math.max(0, lets - 1e9) * 0.05; S.cash += Math.round(lets - t); S.tot.tax += Math.round(t); led.inc += lets; }
     if (S.inv.gold > 0) S.inv.gold = Math.round(S.inv.gold * (1 + rg));
     for (const a of S.assets) {
-      if (a.k === 'home') a.v = Math.round(a.v * (1 + 0.018 + 0.06 * rn(S)));
+      if (SY.isProp(a)) a.v = Math.round(a.v * (1 + 0.018 + 0.06 * rn(S)));
       else a.v = Math.round(a.v * (a.k === 'car' ? 0.87 : 0.88));
       a.y = (a.y || 0) + 1;
     }
@@ -240,7 +240,7 @@
         S.fl.broke = (S.fl.broke || 0) + 1;
         /* hết cửa vay: bán xe, rồi bán nhà để trả nợ */
         const cap = Math.max(40e6, 0.5 * led.inc + 6 * (S.job ? SY.grossMonth(S) : 0));
-        for (const k of ['car', 'home']) if (S.cash < 0 && debt - S.cash > cap) { const i = S.assets.findIndex(a => a.k === k); if (i >= 0 && SY.sell) SY.sell(S, i); }
+        for (const k of ['car', 'land', 'home']) if (S.cash < 0 && debt - S.cash > cap) { const i = S.assets.findIndex(a => a.k === k); if (i >= 0 && SY.sell) SY.sell(S, i); }
         if (S.cash > 0) for (const l of S.loans.filter(l => l.k === 'cons')) { const t = Math.min(l.bal, S.cash); l.bal -= t; S.cash -= t; }
         S.loans = S.loans.filter(l => l.bal >= 1000);
         const can = clamp(cap - consDebt(), 0, Math.max(0, -S.cash));

@@ -105,6 +105,60 @@
    "doc": "Nghị định 40/2018/NĐ-CP; từ 1/7/2026 là Nghị định 137/2026/NĐ-CP",
    "source_url": "https://vcci.com.vn/van-ban-phap-luat/nghi-dinh-402018nd-cp-ve-quan-ly-hoat-dong-kinh-doanh-theo-phuong-thuc-da-cap",
    "confidence": "medium"
+  },
+  {
+   "id": "house_price_hanoi",
+   "t": "stat",
+   "text_vi": "Giá nhà đất rao bán bình quân ở Hà Nội, tháng 12/2026, theo quận cũ: Hoàn Kiếm 579 triệu đồng/m², Ba Đình 207, Cầu Giấy 214, Hà Đông 114, Đông Anh 41,8.",
+   "text_en": "Average asking price for houses in Hanoi by old district, December 2026: Hoàn Kiếm 579 million VND/m², Ba Đình 207, Cầu Giấy 214, Hà Đông 114, Đông Anh 41.8.",
+   "doc": "Mogi, bảng giá nhà đất tháng 12/2026",
+   "source_url": "https://mogi.vn/gia-nha-dat",
+   "confidence": "medium"
+  },
+  {
+   "id": "house_price_hcmc",
+   "t": "stat",
+   "text_vi": "Giá nhà đất rao bán bình quân ở TP.HCM, tháng 12/2026, theo quận cũ: Quận 1 406 triệu đồng/m², Quận 3 257, Bình Thạnh 138, Quận 7 89,6, Bình Chánh 20,2.",
+   "text_en": "Average asking price for houses in Ho Chi Minh City by old district, December 2026: District 1 406 million VND/m², District 3 257, Bình Thạnh 138, District 7 89.6, Bình Chánh 20.2.",
+   "doc": "Mogi, bảng giá nhà đất tháng 12/2026",
+   "source_url": "https://mogi.vn/gia-nha-dat",
+   "confidence": "medium"
+  },
+  {
+   "id": "flat_price_hcmc_districts",
+   "t": "stat",
+   "text_vi": "Trung vị giá rao căn hộ đã bàn giao ở TP.HCM, tháng 11/2026: Quận 12, Bình Tân, Bình Chánh 41 đến 46 triệu đồng/m²; Quận 7 71 triệu; Quận 4, Bình Thạnh, Quận 1 từ 91 đến 190 triệu.",
+   "text_en": "Median asking price for completed flats in Ho Chi Minh City, November 2026: District 12, Bình Tân and Bình Chánh 41 to 46 million VND/m²; District 7 71 million; District 4, Bình Thạnh and District 1 91 to 190 million.",
+   "doc": "Chợ Tốt, Baselify tổng hợp tháng 12/2026",
+   "source_url": "https://www.baselify.vn/blog/thu-nhap-bao-nhieu-mua-duoc-nha-tphcm",
+   "confidence": "medium"
+  },
+  {
+   "id": "flat_price_hanoi_rings",
+   "t": "stat",
+   "text_vi": "Căn hộ mới ở Hà Nội cuối 2025: nội thành 90 đến 100 triệu đồng/m², vùng ven 50 đến 60 triệu (CBRE).",
+   "text_en": "New flats in Hanoi at the end of 2025: 90 to 100 million VND/m² in the inner city, 50 to 60 million on the outskirts (CBRE).",
+   "doc": "CBRE Việt Nam, theo Tuổi Trẻ",
+   "source_url": "https://tuoitre.vn/ha-noi-gia-ban-chung-cu-noi-do-gap-doi-vung-ven-20260114134004093.htm",
+   "confidence": "medium"
+  },
+  {
+   "id": "flat_price_danang",
+   "t": "stat",
+   "text_vi": "Giá bán bình quân căn hộ ở Đà Nẵng quý III/2026 khoảng 68,9 triệu đồng/m² (VARS).",
+   "text_en": "The average flat price in Da Nang was about 68.9 million VND/m² in Q3 2026 (VARS).",
+   "doc": "Hội Môi giới Bất động sản Việt Nam, quý III/2026",
+   "source_url": "https://vietbao.vn/bat-dong-san-da-nang-gia-can-ho-di-ngang-nhieu-du-an-hut-khach-613408.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "house_price_street",
+   "t": "stat",
+   "text_vi": "Giá rao nhà mặt phố ở TP.HCM quý II/2026 bình quân 197 triệu đồng/m², nhà riêng 116 triệu, tức gấp khoảng 1,7 lần.",
+   "text_en": "Street-front houses in Ho Chi Minh City averaged 197 million VND/m² in Q2 2026 against 116 million for other houses, about 1.7 times as much.",
+   "doc": "MOSO, quý II/2026",
+   "source_url": "https://moso.vn/nha-rieng-nha-pho-tphcm-giam-gia-co-hoi-mua-hay-gia-ao-szj6fc",
+   "confidence": "medium"
   }
  ],
  "cutoff_spot_check": {
@@ -126,5 +180,138 @@
    "QSQ Quốc tế"
   ],
   "note": "QSX Tâm lý học is 87 for exam plus transcript and 86.3 with a competency test; the game uses 87."
+ },
+ "property": {
+  "_note": "Đơn vị triệu đồng/m². Giá rao, không phải giá giao dịch. Tên quận, huyện theo địa giới cũ vì nguồn giá còn chia theo cách đó. house = giá nhà đất bình quân từng quận trên Mogi, tháng 12/2026. flat = căn hộ đã bàn giao; flat_est = 1 nếu là số suy ra.",
+  "zones": {
+   "Hà Nội": [
+    {
+     "vi": "Trung tâm",
+     "en": "Centre",
+     "house": {
+      "Hoàn Kiếm": 579,
+      "Ba Đình": 207
+     },
+     "flat": 110,
+     "flat_est": 1,
+     "flat_note": "Ước tính trong khoảng rao 80 đến 200 triệu ở Ba Đình, tháng 10/2026"
+    },
+    {
+     "vi": "Nội thành",
+     "en": "Inner city",
+     "house": {
+      "Đống Đa": 192,
+      "Hai Bà Trưng": 214,
+      "Cầu Giấy": 214,
+      "Tây Hồ": 213,
+      "Thanh Xuân": 165
+     },
+     "flat": 71,
+     "flat_est": 1,
+     "flat_note": "60 x 102/86: giá thứ cấp toàn thành phố nhân tỷ lệ giá sơ cấp nội đô trên toàn thành phố, CBRE quý III/2026"
+    },
+    {
+     "vi": "Ven đô",
+     "en": "Outer city",
+     "house": {
+      "Hà Đông": 114,
+      "Long Biên": 114,
+      "Hoàng Mai": 112,
+      "Nam Từ Liêm": 113,
+      "Bắc Từ Liêm": 91.7
+     },
+     "flat": 60,
+     "flat_est": 0,
+     "flat_note": "Bằng giá thứ cấp bình quân toàn thành phố, CBRE quý III/2026"
+    },
+    {
+     "vi": "Ngoại thành",
+     "en": "Suburbs",
+     "house": {
+      "Gia Lâm": 56.1,
+      "Đông Anh": 41.8,
+      "Hoài Đức": 65.2,
+      "Thanh Trì": 86.3
+     },
+     "flat": 42,
+     "flat_est": 1,
+     "flat_note": "60 x 55/78: tỷ lệ giá sơ cấp vùng ven trên toàn thành phố, CBRE quý IV/2025"
+    }
+   ],
+   "TP. Hồ Chí Minh": [
+    {
+     "vi": "Trung tâm",
+     "en": "Centre",
+     "house": {
+      "Quận 1": 406,
+      "Quận 3": 257
+     },
+     "flat": 190,
+     "flat_est": 0,
+     "flat_note": "Trung vị Quận 1, mức cao nhất trong bảng 12 quận, tháng 11/2026"
+    },
+    {
+     "vi": "Nội thành",
+     "en": "Inner city",
+     "house": {
+      "Quận 5": 258,
+      "Quận 10": 228,
+      "Phú Nhuận": 175,
+      "Bình Thạnh": 138
+     },
+     "flat": 91,
+     "flat_est": 0,
+     "flat_note": "Mức thấp của nhóm Quận 4, Bình Thạnh, Quận 1"
+    },
+    {
+     "vi": "Ven đô",
+     "en": "Outer city",
+     "house": {
+      "Quận 7": 89.6,
+      "Thủ Đức": 71.1,
+      "Gò Vấp": 102,
+      "Tân Phú": 98.8
+     },
+     "flat": 60,
+     "flat_est": 0,
+     "flat_note": "Bình quân Quận 7 (71), Thủ Đức, Tân Phú (55 đến 63), Gò Vấp (48)"
+    },
+    {
+     "vi": "Ngoại thành",
+     "en": "Suburbs",
+     "house": {
+      "Quận 12": 56.7,
+      "Bình Tân": 78.9,
+      "Bình Chánh": 20.2
+     },
+     "flat": 44,
+     "flat_est": 0,
+     "flat_note": "Quận 12, Bình Tân, Bình Chánh: 41 đến 46"
+    }
+   ]
+  },
+  "flat_avg": {
+   "Đà Nẵng": 68.9,
+   "Đồng Nai": 42,
+   "Tây Ninh": 38
+  },
+  "flat_avg_note": "Đà Nẵng: VARS quý III/2026. Đồng Nai, Tây Ninh: giá sơ cấp DKRA tháng 8/2026 (52 và 48) nhân 60/75, tỷ lệ thứ cấp trên sơ cấp ở TP.HCM.",
+  "house_avg": {
+   "Đà Nẵng": 85.6,
+   "Hải Phòng": 71.4
+  },
+  "house_avg_note": "Giá rao bình quân trên Chợ Tốt, tháng 11/2026, đọc qua kết quả tìm kiếm. Tỉnh khác: 1,4 lần giá căn hộ, ước tính.",
+  "other_k": {
+   "flat": [
+    1.25,
+    0.75
+   ],
+   "house": [
+    1.5,
+    0.6
+   ]
+  },
+  "street_k": 1.7,
+  "land_k": 0.8
  }
 }
