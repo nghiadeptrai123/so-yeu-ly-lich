@@ -37,7 +37,7 @@
   SY.wed = function (S, r, style) {
     const g = SY.G(S), ok = SY.marryOK(S, r), k = SY.costK(S.me.p);
     const cost = Math.round([30e6, 180e6, 480e6][style] * k / 1e6) * 1e6, gift = Math.round(cost * [0.25, 0.72, 0.85][style] * (0.8 + rnd(S) * 0.4) / 1e6) * 1e6;
-    const fam = g.parent() ? Math.round(S.fam.inc * [1, 3, 6][style] * (S.fam.q / 4) / 1e6) * 1e6 : 0;
+    const fam = g.parent() ? Math.round(S.fam.inc * [1, 3, 6][style] * (Math.min(S.fam.q, 6) / 4) / 1e6) * 1e6 : 0;
     g.pay(Math.max(0, cost - gift - fam)); S.d = null;
     r.role = 'spouse'; r.c = clamp(r.c + 12); r.wed = S.age; r.reg = !ok.same;
     if (!r.gross) { const j = SY.rollJob(S, Math.max(22, r.age), r.lvl || 1); r.job = j.t; r.gross = j.g; }

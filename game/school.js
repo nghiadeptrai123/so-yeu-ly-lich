@@ -160,7 +160,7 @@
     const need = uniCost(S), cap = famCap(S);
     if (need - cap > 8e6 && !S.edu.uni.free) SY.enqueue(S, 'm_vay', { need, cap });
   }
-  const famCap = S => { const g = SY.G(S); return g.parent() ? S.fam.inc * 12 * [0.2, 0.24, 0.3, 0.38, 0.5][S.fam.q - 1] : 0; };
+  const famCap = S => { const g = SY.G(S); return g.parent() ? S.fam.inc * 12 * [0.2, 0.24, 0.3, 0.38, 0.5, 0.55, 0.6, 0.6][S.fam.q - 1] : 0; };
   function stuLiving(S) {
     const p = SY.prov(S);
     const b = p.big ? ECO.stuBudget[0] : p.city ? ECO.stuBudget[1] : ECO.stuBudget[2];

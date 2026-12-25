@@ -72,7 +72,21 @@
     [['công nhân may', 'garment worker'], ['chạy xe ôm công nghệ', 'ride-hailing driver'], ['bảo vệ', 'security guard'], ['bán rau ngoài chợ', 'market vegetable seller'], ['nuôi tôm', 'shrimp farmer']],
     [['công nhân nhà máy điện tử', 'electronics factory worker'], ['thợ điện', 'electrician'], ['bán tạp hóa', 'corner-shop owner'], ['tài xế xe tải', 'truck driver'], ['nhân viên y tế xã', 'commune health worker']],
     [['giáo viên', 'teacher'], ['kế toán', 'accountant'], ['công chức', 'civil servant'], ['chủ quán ăn', 'restaurant owner'], ['kỹ sư', 'engineer'], ['điều dưỡng', 'nurse']],
-    [['bác sĩ', 'doctor'], ['chủ doanh nghiệp', 'business owner'], ['trưởng phòng ngân hàng', 'bank manager'], ['quản lý công ty nước ngoài', 'manager at a foreign firm'], ['giảng viên đại học', 'university lecturer']]
+    [['bác sĩ', 'doctor'], ['chủ doanh nghiệp', 'business owner'], ['trưởng phòng ngân hàng', 'bank manager'], ['quản lý công ty nước ngoài', 'manager at a foreign firm'], ['giảng viên đại học', 'university lecturer']],
+    [['giám đốc chi nhánh', 'branch director'], ['chủ phòng khám', 'clinic owner'], ['chủ xưởng gỗ', 'furniture workshop owner'], ['luật sư điều hành', 'managing lawyer'], ['phi công', 'airline pilot']],
+    [['chủ công ty xây dựng', 'construction company owner'], ['chủ chuỗi nhà hàng', 'restaurant chain owner'], ['giám đốc công ty xuất khẩu', 'export company director'], ['nhà đầu tư nhà đất', 'property investor']],
+    [['chủ tập đoàn gia đình', 'head of a family group of companies'], ['chủ hệ thống nhà máy', 'owner of several factories'], ['cổ đông lớn của một công ty niêm yết', 'major shareholder in a listed company']]
+  ];
+  /* mức sống của gia đình: 1 đến 5 là năm nhóm thu nhập của Cục Thống kê, 6 đến 8 tách từ phần cao nhất (ước tính). t: tên, d: thuộc nhóm nào, est: ước tính */
+  SY.CLASS = [
+    { t: ['Khó khăn', 'Struggling'], d: ['20% có thu nhập thấp nhất', 'the lowest-earning 20%'] },
+    { t: ['Chật vật', 'Getting by'], d: ['20% thứ hai, tính từ dưới lên', 'the second 20% from the bottom'] },
+    { t: ['Trung bình', 'Average'], d: ['20% chính giữa', 'the middle 20%'] },
+    { t: ['Ổn định', 'Comfortable'], d: ['20% thứ hai, tính từ trên xuống', 'the second 20% from the top'] },
+    { t: ['Trung lưu', 'Middle class'], d: ['20% có thu nhập cao nhất', 'the highest-earning 20%'] },
+    { t: ['Khá giả', 'Well off'], d: ['khoảng 5% cao nhất, chưa tới 1%', 'about the top 5%, below the top 1%'], est: 1 },
+    { t: ['Giàu', 'Rich'], d: ['khoảng 1% cao nhất', 'about the top 1%'], est: 1 },
+    { t: ['Rất giàu', 'Very rich'], d: ['khoảng 0,1% cao nhất', 'about the top 0.1%'], est: 1 }
   ];
 
   let uid = 1;
@@ -97,7 +111,8 @@
     S.seed = S.r;
     const sex = opt.sex || (chance(S, SY.BOY) ? 'M' : 'F');
     const prov = opt.prov !== undefined && opt.prov !== null ? opt.prov : D.prov.indexOf(wpick(S, D.prov, p => p.pop));
-    const q = opt.q || ri(S, 1, 5);
+    let q = opt.q || ri(S, 1, 5);
+    if (!opt.q && q === 5) { const x = SY.rnd(S); q = x < 0.005 ? 8 : x < 0.05 ? 7 : x < 0.25 ? 6 : 5; }   // 0,1%, 0,9% và 4% dân số
     const sur = opt.sur || surname(S);
     const name = opt.name || sur + ' ' + given(S, sex);
     const P = D.prov[prov];
@@ -108,8 +123,8 @@
     S.me = { n: name, sex, bp: prov, p: prov, com, kv,
       look: { skin: ri(S, 0, 3), hair: ri(S, 0, 4), face: ri(S, 0, 2), brow: ri(S, 0, 2), glass: chance(S, 0.33) ? ri(S, 9, 22) : 99, nose: ri(S, 0, 1) } };
     S.fam = { q, inc: 0, size: 4 };
-    S.st = { hp: clamp(78 + rn(S) * 9, 35, 98), joy: clamp(72 + rn(S) * 9, 30, 98), iq: clamp(50 + rn(S) * 15 + (q - 3) * 2, 12, 95), rep: 50 };
-    S.tal = { toan: rn(S) * 0.35, van: rn(S) * 0.35, anh: rn(S) * 0.4 + (q - 3) * 0.12, tn: rn(S) * 0.35, xh: rn(S) * 0.35 };
+    S.st = { hp: clamp(78 + rn(S) * 9, 35, 98), joy: clamp(72 + rn(S) * 9, 30, 98), iq: clamp(50 + rn(S) * 15 + (Math.min(q, 6) - 3) * 2, 12, 95), rep: 50 };
+    S.tal = { toan: rn(S) * 0.35, van: rn(S) * 0.35, anh: rn(S) * 0.4 + (Math.min(q, 6) - 3) * 0.12, tn: rn(S) * 0.35, xh: rn(S) * 0.35 };
     const mAge = Math.round(L.cl(27.5 + rn(S) * 4.2, 19, 42)), fAge = Math.round(L.cl(mAge + 3 + rn(S) * 2.5, 21, 55));
     const pj = PJOB[q - 1];
     S.rel.push(person(S, 'father', { n: (sex && name.split(' ')[0]) + ' ' + given(S, 'M', true), sex: 'M', age: fAge, c: ri(S, 60, 88), job: pick(S, pj) }));
@@ -125,8 +140,8 @@
     S.log.push({ a: 0, y: S.year, i: [] });
     log(S, X('Bạn chào đời ở {c}{p}, là {s} của ông {f} ({fj}) và bà {m} ({mj}).', 'You are born in {c}{p}, {s} of {f} ({fj}) and {m} ({mj}).', {
       c: com ? com + ', ' : '', p: [P.vi, P.en], s: sex === 'M' ? ['con trai', 'a son'] : ['con gái', 'a daughter'], f: dad.n, fj: dad.job, m: mom.n, mj: mom.job }), 'life');
-    log(S, X('Nhà có {n} người, thu nhập khoảng {i} một tháng, thuộc nhóm {q} trên 5 của cả nước (5 là khá giả nhất).', 'A household of {n}, earning about {i} a month: income group {q} of 5 nationally (5 is best off).', {
-      n: S.fam.size, i: M(S.fam.inc), q }), 'money');
+    log(S, X('Nhà có {n} người, tổng thu nhập khoảng {i} một tháng. Mức sống: {q}, thuộc {d} trong tỉnh, thành phố.', 'A household of {n}, earning about {i} a month in total. Living standard: {q}, {d} in the province or city.', {
+      n: S.fam.size, i: M(S.fam.inc), q: SY.CLASS[q - 1].t.map(x => x.toLowerCase()), d: SY.CLASS[q - 1].d }), 'money');
     if (P.cv) log(S, [P.cv, P.ce], 'place');
     return S;
   }

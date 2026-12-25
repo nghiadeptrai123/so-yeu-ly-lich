@@ -5,7 +5,7 @@
 
   /* Economy levels in constant end-2026 prices; overwritten from data by SY.index() */
   const ECO = {
-    q: [2.13e6, 3.84e6, 5.27e6, 6.97e6, 11.82e6],   // thu nhập đầu người/tháng theo nhóm ngũ phân vị
+    q: [2.13e6, 3.84e6, 5.27e6, 6.97e6, 11.82e6, 25e6, 67e6, 341e6],   // thu nhập đầu người/tháng theo mức sống, xem SY.CLASS
     natInc: 6.01e6, infl: 0.035,
     depNom: 0.0569, homeNom: 0.13, nhxhNom: 0.054, stuNom: 0.066, stemNom: 0.048, consNom: 0.18,
     stock: [0.012, 0.22],                     // chỉ số chứng khoán: xu hướng thực mỗi năm, độ lệch chuẩn
@@ -19,10 +19,10 @@
   SY.prov = S => SY.D.prov[S.me.p];
   /* hệ số giá sinh hoạt theo địa phương */
   SY.costK = i => { const p = SY.D.prov[i]; return p.big ? 1.25 : p.city ? 1.02 : 0.85; };
-  SY.famIncome = S => {
-    const p = SY.D.prov[S.me.bp], k = Math.pow((p.inc || ECO.natInc) / ECO.natInc, 0.6);
-    return Math.round(ECO.q[S.fam.q - 1] * S.fam.size * k * (0.9 + rnd(S) * 0.2) / 1e5) * 1e5;
-  };
+  /* thu nhập một người một tháng của mức sống q ở tỉnh i. Lấy số cả nước nhân tỷ lệ thu nhập của tỉnh: nhóm cao nhất ở Hà Nội ra 16,5 triệu, số khảo sát là 16,1 */
+  SY.provInc = i => (SY.D.prov[i].inc || ECO.natInc) / ECO.natInc;
+  SY.famPer = (q, i) => ECO.q[q - 1] * SY.provInc(i);
+  SY.famIncome = S => Math.round(SY.famPer(S.fam.q, S.me.bp) * S.fam.size * (0.9 + rnd(S) * 0.2) / 1e5) * 1e5;
 
   /* ---------- event helper object ---------- */
   function G(S) {

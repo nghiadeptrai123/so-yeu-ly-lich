@@ -165,7 +165,7 @@
   /* mức sống của gia đình một đứa trẻ, từ thu nhập của người còn lại */
   function group(S) {
     const sp = S.rel.find(r => r.alive && r.role === 'spouse'), inc = (sp ? sp.gross || 0 : 0) + (S.lastPay ? S.lastPay.y.gross / 12 * (sp ? 0.5 : 1) : 0) + Math.max(0, SY.netWorth(S)) * 0.002, per = inc / (2 + of(S, 'child').filter(r => r.alive && r.age < 18).length);
-    return 1 + [0, 1, 2, 3].filter(i => per > (SY.ECO.q[i] + SY.ECO.q[i + 1]) / 2).length;
+    return 1 + SY.ECO.q.slice(1).filter((x, i) => per > (SY.ECO.q[i] + x) / 2 * SY.provInc(S.me.p)).length;
   }
 
   /* ---------- family records ---------- */

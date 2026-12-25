@@ -12,7 +12,7 @@ function checkNum(o, p) {
   for (const k in o) { const v = o[k]; if (typeof v === 'number' && !Number.isFinite(v)) throw new Error('bad number at ' + p + '.' + k); if (typeof v === 'function') throw new Error('function in state at ' + p + '.' + k); if (v && typeof v === 'object') checkNum(v, p + '.' + k); }
 }
 function wishes(S, R) {
-  if (R() < [0.38, 0.3, 0.22, 0.14, 0.06][S.fam.q - 1]) return [];   // goes to work or college instead of applying
+  if (R() < [0.38, 0.3, 0.22, 0.14, 0.06, 0.04, 0.04, 0.04][S.fam.q - 1]) return [];   // goes to work or college instead of applying
   const D = SY.D, ok = [];
   for (const r of D.rows) { const c = SY.chanceOf(S, D.uni[r.u], D.uni[r.u].maj[r.m]); if (c.how === 'direct' || (c.how === 'score' && c.gap > -1.2)) ok.push([r, c.how === 'direct' ? 9 : c.gap]); }
   const near = ok.filter(x => x[1] > -1.2 && x[1] < 3);

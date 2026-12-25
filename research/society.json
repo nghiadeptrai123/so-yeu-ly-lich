@@ -1308,8 +1308,8 @@
      "q5": 10410370
     }
    },
-   "text_vi": "Thu nhập bình quân 2025: 6,0 triệu đồng/người/tháng; nhóm nghèo nhất 2,13 triệu, nhóm giàu nhất 11,82 triệu (sơ bộ). Vùng trong bảng này theo cách chia cũ.",
-   "text_en": "Average income in 2025 was 6.0 million VND per person per month; poorest fifth 2.13 million, richest fifth 11.82 million (preliminary). This table uses the older region grouping.",
+   "text_vi": "Thu nhập bình quân 2025: 6,0 triệu đồng/người/tháng; nhóm nghèo nhất 2,13 triệu, nhóm giàu nhất 11,82 triệu (sơ bộ). Con số chia đều cho mọi người trong nhà, kể cả trẻ em và người già.",
+   "text_en": "Average income in 2025 was 6.0 million VND per person per month; poorest fifth 2.13 million, richest fifth 11.82 million (preliminary). Household income is shared by everyone at home, children and the elderly included.",
    "source_url": "https://github.com/akitaonrails/worldreports/tree/HEAD/countries/vietnam/data/social/income_quintiles.csv",
    "year": 2025,
    "confidence": "high"

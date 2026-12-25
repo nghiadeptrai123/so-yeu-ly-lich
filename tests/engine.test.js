@@ -98,7 +98,7 @@ test('Computer Science at HUST: 29.27, open to top marks only', () => {
   const S = life({}, 18); S.me.kv = 'KV3'; S.edu.exam = { sc: { toan: 9.8, ly: 9.75, hoa: 9.75, van: 8 } }; eq(SY.chanceOf(S, U, m).ok, true);
   S.edu.exam.sc = { toan: 6, ly: 6, hoa: 6, van: 7 }; eq(SY.chanceOf(S, U, m).ok, false);
 });
-test('18. economy and births', () => { const E = SY.ECO; assert.deepEqual(E.q.map(x => Math.round(x / 1e4)), [213, 384, 527, 697, 1182]); eq(E.depNom.toFixed(4), '0.0569'); eq(E.homeNom, 0.13); eq(E.nhxhNom, 0.054); eq(SY.BOY, 0.523); });
+test('18. economy and births', () => { const E = SY.ECO; assert.deepEqual(E.q.map(x => Math.round(x / 1e4)), [213, 384, 527, 697, 1182, 2500, 6700, 34000]); eq(E.depNom.toFixed(4), '0.0569'); eq(E.homeNom, 0.13); eq(E.nhxhNom, 0.054); eq(SY.BOY, 0.523); });
 test('19. birth leave and the two-child payment', () => {
   eq(SY.birthLeave('F', 1, 1), 6); eq(SY.birthLeave('F', 2, 1), 7); eq(SY.birthLeave('F', 3, 1), 6); eq(SY.birthLeave('F', 2, 2), 7);
   eq(SY.birthLeave('M', 1, 1), 5); eq(SY.birthLeave('M', 2, 1), 10); eq(SY.birthLeave('M', 3, 1), 5); eq(LAW.twoKids, 2000000);

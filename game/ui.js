@@ -84,13 +84,15 @@
   }
   UI.form = null;
   UI.panels.custom = function () {
-    const f = UI.form = UI.form || { sex: 'M', prov: 0, com: '', q: 3, name: '' }, D = SY.D, c = D.prov[f.prov].com || [];
+    const f = UI.form = UI.form || { sex: 'M', prov: 0, com: '', q: 3, name: '' }, D = SY.D, c = D.prov[f.prov].com || [], k = SY.CLASS[f.q - 1], per = SY.famPer(f.q, f.prov), big = per > 25e6 ? 1e7 : 1e6;
     return UI.sheet(UI.head(L('Tự khai lý lịch', 'Choose your own start')) + `<div class="in">
       <label class="field"><span>${L('Họ và tên', 'Full name')}</span><input type="text" maxlength="40" autocomplete="off" data-i="fname" value="${esc(f.name)}" placeholder="${L('Để trống thì bố mẹ đặt', 'Leave blank and your parents choose')}"></label>
       <div class="field"><span>${L('Giới tính', 'Sex')}</span>${seg('fsex', [['M', L('Nam', 'Male')], ['F', L('Nữ', 'Female')]], f.sex)}</div>
       <label class="field"><span>${L('Tỉnh, thành phố', 'Province or city')}</span><select data-i="fprov">${D.prov.map((p, i) => `<option value="${i}"${i === f.prov ? ' selected' : ''}>${esc(UI.k ? p.en : p.vi)}</option>`).join('')}</select></label>
       <label class="field"><span>${L('Xã, phường', 'Commune or ward')}</span><select data-i="fcom"><option value="">${L('Ngẫu nhiên', 'Random')}</option>${c.map(x => `<option${x === f.com ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
-      <div class="field"><span>${L('Mức sống gia đình (nhóm thu nhập)', 'Family income group')}</span>${seg('fq', [1, 2, 3, 4, 5].map(q => [q, q]), f.q)}<p class="sm mut" style="margin-top:6px">${L('Thu nhập bình quân nhóm này cả nước: ', 'National average for this group: ')}${m(SY.ECO.q[f.q - 1])} ${L('một người một tháng', 'per person a month')}</p></div>
+      <div class="field"><label class="field"><span>${L('Mức sống gia đình', 'Family living standard')}</span><select data-i="fq">${SY.CLASS.map((x, i) => `<option value="${i + 1}"${i + 1 === f.q ? ' selected' : ''}>${t(x.t)}</option>`).join('')}</select></label>
+        <p style="margin-top:8px">${L('Nhà 4 người: khoảng ', 'A family of four: about ')}<b class="num">${m(Math.round(per * 4 / big) * big)}</b> ${L('một tháng', 'a month')}</p>
+        <p class="sm mut">${L('Chia đều cả trẻ em và người già: ', 'Shared by everyone, children and elderly included: ')}${m(Math.round(per / (k.est ? 1e6 : 1e5)) * (k.est ? 1e6 : 1e5))} ${L('một người', 'per person')}. ${L('Ở ', 'In ')}${esc(UI.k ? D.prov[f.prov].en : D.prov[f.prov].vi)}${L(', nhà bạn thuộc ', ' this is ')}${t(k.d)}. ${k.est || D.prov[f.prov].incE ? L('Số ước tính.', 'Estimated figures.') : L('Số liệu dựa trên khảo sát mức sống 2025.', 'Worked out from the 2025 living standards survey.')}</p></div>
       </div><div class="foot">${btn('born', undefined, L('Khai sinh', 'Register the birth'), 'red w')}</div>`);
   };
 
@@ -124,7 +126,7 @@
   const settle = () => { const S = UI.S; if (S) noted(S); if (S && !S.alive) { bury(S); UI.pan = null; } UI.save(); UI.draw(); if (S && S.alive) { const l = document.querySelector('.feed .yr:last-child'); if (l) { const y = l.getBoundingClientRect().top + window.scrollY - document.querySelector('.top').offsetHeight - 4; window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } } };
   Object.assign(on, {
     rand: () => begin({}), cont: () => { UI.S = store.get('save'); if (UI.S) SY.kinFix(UI.S); UI.draw(); },
-    fsex: v => { UI.form.sex = v; UI.draw(); }, fq: v => { UI.form.q = +v; UI.draw(); },
+    fsex: v => { UI.form.sex = v; UI.draw(); },
     born: () => { const f = UI.form, nm = f.name.trim().replace(/\s+/g, ' '); begin({ custom: true, sex: f.sex, prov: f.prov, com: f.com || undefined, q: f.q, name: nm ? (nm.includes(' ') ? nm : 'Nguyễn ' + nm) : undefined }); },
     lang: () => { UI.k = 1 - UI.k; store.set('set', { k: UI.k, th: UI.th }); UI.draw(); },
     theme: () => { const dark = getComputedStyle(document.documentElement).colorScheme === 'dark'; UI.th = dark ? 'light' : 'dark'; document.documentElement.dataset.theme = UI.th; store.set('set', { k: UI.k, th: UI.th }); },
@@ -137,7 +139,7 @@
   UI.panels.menu = S => UI.sheet(UI.head(L('Trình đơn', 'Menu')) + `<div class="in">${[['lang', '', UI.k ? 'Tiếng Việt' : 'English'], ['theme', '', L('Đổi nền sáng, tối', 'Switch light or dark')], ['open', 'gallery', L('Bộ sưu tập', 'Collection')], ['open', 'method', L('Phương pháp và ước tính', 'Method and estimates')], ['open', 'sources', L('Nguồn số liệu', 'Sources')], ['home', '', L('Về trang bìa (đã tự lưu)', 'Back to the cover (saved)')]].map(x => `<button type="button" class="opt" ${at(x[0], x[1])}>${x[2]}</button>`).join('')}<button type="button" class="opt bad" ${at('open', 'quit')}>${L('Bỏ cuộc đời này', 'Abandon this life')}</button></div>`);
   UI.panels.quit = S => UI.sheet(UI.head(L('Bỏ cuộc đời này?', 'Abandon this life?'), 1) + `<div class="in"><p>${L('Bản lưu của ', 'The save for ')}${esc(S.me.n)}${L(' sẽ bị xóa và không vào bộ sưu tập.', ' will be deleted and will not enter the collection.')}</p></div><div class="foot">${btn('giveup', undefined, L('Xóa và về trang bìa', 'Delete and go to the cover'), 'red w')}${btn('back', undefined, L('Chơi tiếp', 'Keep playing'), 'alt w')}</div>`);
   UI.input = {
-    fname: v => { UI.form.name = v; }, fprov: v => { UI.form.prov = +v; UI.form.com = ''; UI.draw(); }, fcom: v => { UI.form.com = v; }
+    fname: v => { UI.form.name = v; }, fprov: v => { UI.form.prov = +v; UI.form.com = ''; UI.draw(); }, fcom: v => { UI.form.com = v; }, fq: v => { UI.form.q = +v; UI.draw(); }
   };
 
   /* ---------- boot ---------- */

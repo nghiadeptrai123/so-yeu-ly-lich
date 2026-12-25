@@ -2,6 +2,25 @@
  "_note": "Facts looked up on 2026-12-25 while finishing the game. Search summaries, original legal texts not opened.",
  "facts": [
   {
+   "id": "income_top",
+   "t": "stat",
+   "value": {"top1": 15.74, "top10": 43.75, "year": 2018},
+   "text_vi": "Nhóm 1% thu nhập cao nhất nhận khoảng 15,7% tổng thu nhập trước thuế, nhóm 10% cao nhất khoảng 43,8% (năm 2018, số mới nhất cho Việt Nam). Trò chơi dùng hai tỷ lệ này để ước tính ba mức sống Khá giả, Giàu và Rất giàu.",
+   "text_en": "The top 1% receive about 15.7% of all pre-tax income and the top 10% about 43.8% (2018, the latest figures for Vietnam). The game uses these two shares to estimate its Well off, Rich and Very rich families.",
+   "doc": "World Inequality Database, qua Our World in Data",
+   "source_url": "https://ourworldindata.org/grapher/income-share-top-1-before-tax-wid",
+   "confidence": "medium"
+  },
+  {
+   "id": "income_provinces",
+   "t": "stat",
+   "text_vi": "Thu nhập bình quân một người một tháng năm 2025: Hà Nội 8,374 triệu, TP.HCM 8,064 triệu; thấp nhất là Điện Biên 2,583, Cao Bằng 2,690, Lai Châu 2,920, Sơn La 3,052 và Tuyên Quang 3,306 triệu. Nhóm 20% cao nhất ở Hà Nội: 16,085 triệu.",
+   "text_en": "Average monthly income per person in 2025: Hanoi 8.374 million, Ho Chi Minh City 8.064 million; the lowest are Điện Biên 2.583, Cao Bằng 2.690, Lai Châu 2.920, Sơn La 3.052 and Tuyên Quang 3.306 million. Top 20% in Hanoi: 16.085 million.",
+   "doc": "Khảo sát mức sống dân cư 2025, Cục Thống kê, theo báo Znews",
+   "source_url": "https://znews.vn/nguoi-viet-kiem-nhieu-tien-hon-nhung-khoang-cach-giau-ngheo-van-lon-post1668320.html",
+   "confidence": "high"
+  },
+  {
    "id": "inherit_ranks",
    "text_vi": "Không có di chúc thì di sản chia theo pháp luật. Hàng thừa kế thứ nhất gồm vợ, chồng, cha mẹ và con, mỗi người một phần bằng nhau; hàng sau chỉ hưởng khi hàng trước không còn ai. Con mất trước thì các cháu hưởng phần của cha hoặc mẹ mình.",
    "text_en": "Without a will the estate is divided by law. The first rank is the spouse, parents and children, in equal shares; a later rank inherits only if nobody is left in the one before. If a child died earlier, the grandchildren take that share.",
@@ -417,6 +436,9 @@
   "street_k": 1.7,
   "land_k": 0.8
  },
+ "prov_income": {"Tuyên Quang": 3306000, "Sơn La": 3052000, "Lai Châu": 2920000, "Cao Bằng": 2690000, "Điện Biên": 2583000},
+ "prov_income_note": "KSMS 2025, Cục Thống kê, bảng 10 tỉnh trên Znews 11/7/2026. Tỉnh chưa có số ở hai vùng dưới đây: lấy số bình quân vùng trừ phần các tỉnh đã biết, theo dân số (ước tính).",
+ "region_income": {"Trung du và miền núi phía Bắc": 4200000, "Đông Nam Bộ": 7500000},
  "employers": [
   {"name": "Walt Disney Việt Nam", "name_en": "Walt Disney Vietnam", "kind": "fdi", "sector": "giải trí, hàng tiêu dùng", "hq_province": "TP. Hồ Chí Minh", "occupations": ["marketing", "ecommerce", "production_supervisor"], "note": "Disney Careers lists a Ho Chi Minh City opening (Quality Assurance Analyst, Consumer Products, dated 11 Nov 2026) and earlier a retail and commercial marketing internship. The mapping to game occupations is a design choice.", "source_url": "https://www.disneycareers.com/en/location/ho-chi-minh-city-ho-chi-minh-vietnam-jobs/391/1562822-1580578-1566083/4"}
  ]
