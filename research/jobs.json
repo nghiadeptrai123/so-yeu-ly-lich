@@ -18,21 +18,21 @@
      20000000
     ],
     "middle": [
-     20000000,
-     30000000
+     28000000,
+     28000000
     ],
     "senior": [
-     29650000,
-     41050000
+     40000000,
+     40000000
     ],
     "manager": [
      50000000,
-     68421000
+     55000000
     ]
    },
-   "source_url": "https://vietnamnet.vn/chi-tiet-muc-luong-cua-cac-nganh-nghe-hot-nhat-nam-2026-2587189.html",
+   "source_url": "https://itviec.com/blog/bao-cao-luong-it",
    "source_year": 2026,
-   "note": "JobOKO row 'IT - Phần mềm'; manager = median top pay for team leads to median top pay for managers (JobOKO 2025). ITviec 2026 gross medians for back-end: 15 (<1 year), 20 (1-2), 28 (3-4), 40 (5-8), 47.5 (>8) million.",
+   "note": "Fresher and junior = JobOKO 2026 row 'IT - Phần mềm' (postings); middle and senior = ITviec 2026 gross medians for back-end; manager = ITviec Tech Lead medians, any stack. ITviec back-end medians: 15 (<1 year), 20 (1-2), 28 (3-4), 40 (5-8), 47.5 (>8) million. The JobOKO ranges sit below the ITviec medians, so they are not discounted either. Replaced JobOKO bands: middle 20-30, senior 29.65-41.05, manager 50-68.4 (2025).",
    "all_levels_vnd": [
     13000000,
     30000000
@@ -42,10 +42,17 @@
    "band_sources": {
     "fresher": "joboko26",
     "junior": "joboko26",
-    "middle": "joboko26",
-    "senior": "joboko26",
-    "manager": "joboko25"
-   }
+    "middle": "itviec26",
+    "senior": "itviec26",
+    "manager": "itviec26"
+   },
+   "no_ad_discount": [
+    "fresher",
+    "junior",
+    "middle",
+    "senior",
+    "manager"
+   ]
   },
   {
    "id": "ai_data",
@@ -90,7 +97,21 @@
     "middle": "itviec26",
     "senior": "itviec26",
     "manager": "itviec26"
-   }
+   },
+   "estimate_bands": {
+    "fresher": [
+     10000000,
+     18000000
+    ]
+   },
+   "estimate_note": "No survey gives AI pay under 1 year. Career and job sites say 8-15 (hr1tech.com), 10-18 (CareerViet), 12-22 (vieclam24h.vn) and 15-25 (dinhhuongnghe.edu.vn) million; 10-18 is the game's estimate. Read as search summaries on 2026-12-25.",
+   "no_ad_discount": [
+    "fresher",
+    "junior",
+    "middle",
+    "senior",
+    "manager"
+   ]
   },
   {
    "id": "data_analyst",
@@ -165,7 +186,12 @@
     "middle": "itviec26",
     "senior": "itviec26",
     "manager": "itviec26"
-   }
+   },
+   "no_ad_discount": [
+    "middle",
+    "senior",
+    "manager"
+   ]
   },
   {
    "id": "it_support",
@@ -250,7 +276,13 @@
     "middle": "itviec26",
     "senior": "itviec26",
     "manager": "itviec26"
-   }
+   },
+   "no_ad_discount": [
+    "junior",
+    "middle",
+    "senior",
+    "manager"
+   ]
   },
   {
    "id": "it_project_manager",

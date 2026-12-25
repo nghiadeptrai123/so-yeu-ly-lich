@@ -44,6 +44,8 @@
   SY.canWork = S => S.alive && S.age >= 15 && !S.edu.uni && !S.edu.voc && !S.mil && !S.abroad && !S.jail && S.edu.lv !== 'high' && S.edu.lv !== 'sec';
   /* tin tuyển dụng thường ghi cao hơn lương thực trả: hệ số 0,85 là ước tính, chọn để lương trung vị gần với thống kê lao động */
   const PAYK = 0.78; SY.PAYK = PAYK;
+  /* bậc lương lấy từ khảo sát người đi làm (o.sv) không phải mức ghi trên tin tuyển nên không nhân hệ số này */
+  const adK = (o, lv) => (o.sv || []).includes(lv) ? 1 : PAYK; SY.adK = adK;
   /* hệ số lương theo địa phương so với Hà Nội và TP.HCM, nơi lấy số liệu tuyển dụng (ước tính) */
   SY.payK = P => P.big ? 1 : P.city ? 0.82 : 0.7;
   /* một tin tuyển: nghề o ở doanh nghiệp e (null là cơ sở địa phương) */
@@ -55,10 +57,10 @@
     const [lo, hi] = rg.r, k = e === null ? 0.95 : { fdi: 1.05, private: 1, soe: 0.97 }[D.emp[e].k] || 1;
     const pr = deg && deg.pr !== undefined && lv <= 1 ? 0.94 + deg.pr * 0.14 : 1;
     const rp = e === null ? 1 : D.emp[e].rp || 1, est = (o.est || []).includes(rg.lv) || (e !== null && !!D.emp[e].gk) || rp !== 1;
-    let gross = (lo + (hi - lo) * (0.05 + rnd(S) * 0.55)) * PAYK * k * pr * rp * (SY.payK(P));
+    let gross = (lo + (hi - lo) * (0.05 + rnd(S) * 0.55)) * adK(o, rg.lv) * k * pr * rp * (SY.payK(P));
     gross = Math.max(LAW.minWage[P.zone - 1] * (['none', 'thpt'].includes(o.ed) ? 1.02 : 1.12), gross);
     gross = Math.round(gross / 1e5) * 1e5;
-    const diff = (gross / PAYK / pr / k / rp - lo) / Math.max(1, hi - lo);
+    const diff = (gross / adK(o, rg.lv) / pr / k / rp - lo) / Math.max(1, hi - lo);
     return { o: D.occ.indexOf(o), e, prov: loc, lv: rg.lv, gross, est, rp, diff: clamp(diff, 0, 1), k: e === null ? 'private' : D.emp[e].k };
   }
   /* Bảng tuyển dụng của năm */
@@ -210,7 +212,7 @@
       const need = [0, 42, 47, 53, 62][j.lv + 1];
       if (j.perf >= need && chance(S, [0, 0.7, 0.3, 0.1, clamp(0.035 + (S.st.rep - 50) / 700 + (j.perf - 62) / 700, 0.01, 0.12)][j.lv + 1])) {
         j.lv++; S.top[o.id] = Math.max(S.top[o.id], j.lv);
-        const rg = range(o, j.lv).r, P2 = SY.prov(S), want = (rg[0] + (rg[1] - rg[0]) * (0.1 + rnd(S) * 0.3)) * PAYK * SY.payK(P2);
+        const rg = range(o, j.lv).r, P2 = SY.prov(S), want = (rg[0] + (rg[1] - rg[0]) * (0.1 + rnd(S) * 0.3)) * adK(o, j.lv) * SY.payK(P2);
         j.gross = Math.round(Math.max(j.gross * 1.1, want) / 1e5) * 1e5;
         g.fx({ joy: 7, rep: 3 });
         log(S, X('Bạn được lên {l} {o} ở {e}. Lương mới: {g} một tháng.', 'You are promoted to {l} {o} at {e}. New salary: {g} a month.', { l: [SY.lvName(o, j.lv)[0].toLowerCase(), SY.lvName(o, j.lv)[1].toLowerCase()], o: [o.vi.toLowerCase(), o.en.toLowerCase()], e: SY.empName(j), g: M(j.gross) }), 'work', { k: 'pay', s: law.payslip(SY.payOf(S).p), o: j.o, e: j.e });

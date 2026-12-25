@@ -2,6 +2,16 @@
  "_note": "Facts looked up on 2026-12-25 while finishing the game. Search summaries, original legal texts not opened.",
  "facts": [
   {
+   "id": "intern_pay",
+   "t": "stat",
+   "value": {"it": 5000000, "ai": 7000000, "other": 3500000},
+   "text_vi": "Thực tập sinh ngành công nghệ thông tin được trả khoảng 5 triệu đồng một tháng (2026). Trò chơi dùng 7 triệu cho ngành trí tuệ nhân tạo và khoa học dữ liệu, 3,5 triệu cho các ngành khác; hai mức này là ước tính từ tin tuyển dụng.",
+   "text_en": "IT interns are paid about 5m VND a month (2026). The game uses 7m for artificial intelligence and data science students and 3.5m for all other majors; those two figures are estimates based on job ads.",
+   "doc": "TopCV, Vietnam Workforce Outlook 2026-2027, qua VnExpress",
+   "source_url": "https://e.vnexpress.net/news/tech/vietnam-innovation/it-salary-survey-finds-experienced-workers-gain-managers-lose-5159327.html",
+   "confidence": "medium"
+  },
+  {
    "id": "income_top",
    "t": "stat",
    "value": {"top1": 15.74, "top10": 43.75, "year": 2018},

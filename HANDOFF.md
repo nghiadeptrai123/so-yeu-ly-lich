@@ -33,6 +33,7 @@ Working title: *Sơ Yếu Lý Lịch* (the CV form every Vietnamese job seeker f
 | `events/clan.js` | Family stories: 68 questions, 33 of them sequels. A sequel has `chain: 1`, is never drawn at random, and is booked with `go: [years, id]` in a choice or `g.later`. `p.id` is the person it is about and must still be alive. `SY.mourn` books what a death sets in motion. `S.fl.succ` is the child who takes over the shop at retirement (`b.by`) |
 | `events/rich.js` | 8 questions for families with `S.fam.q` 6 to 8. `S.fam.q` runs from 1 to 8, named in `SY.CLASS` (core.js): 1 to 5 are the official income fifths, 6 to 8 are estimates from top income shares. Any list indexed by `S.fam.q` needs 8 entries |
 | `scripts/stamp.js` | Run by the deploy workflow on its own copy of `game/`: adds `?v=<fingerprint>` to every script, style and data address, so a browser never mixes old and new files. Do not run it on `game/` and commit the result. `SY.mend(S)` in `heir.js` repairs saves that were hurt by such a mix |
+| pay data | In `research/jobs.json`, `no_ad_discount` lists the levels that skip the 0.78 job-ad factor (`SY.adK`), because the figure comes from what workers say they earn. `estimate_bands` holds the game's own estimate for a level with no survey. Internship pay per major is the fact `intern_pay` in `research/extra.json`, read as `SY.ECO.intern` |
 | `state.js` | Civil service exam, ranks, leadership ladder with condition checklist, public teachers and doctors, officers, elections |
 | to write | `index.js`, `events/*.js`, `acts.js`, `ui.js`, `index.html` |
 
