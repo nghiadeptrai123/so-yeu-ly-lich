@@ -35,6 +35,7 @@
     /* hair behind */
     if (long) P(`M${60 - w - 5} ${cy - 8}C${60 - w - 9} ${cy + 26} ${60 - w - 6} ${cy + 46} ${60 - w + 2} ${cy + (kid ? 38 : 54)}L${60 + w - 2} ${cy + (kid ? 38 : 54)}C${60 + w + 6} ${cy + 46} ${60 + w + 9} ${cy + 26} ${60 + w + 5} ${cy - 8}Z`, hc);
     else if (F && old) E(60, top - 1, 11, 9, hc);
+    else if (!F && !baby && !(a > 66 && L.hair % 5 < 2)) P(`M${60 - w - 1} ${cy - 4}A${w + 1} ${h} 0 0 1 ${60 + w + 1} ${cy - 4}Z`, hc);
     /* neck and body */
     b.push(`<rect x="${baby ? 53 : 50}" y="${cy + h - 12}" width="${baby ? 14 : 20}" height="26" rx="7" fill="${sk[1]}"/>`);
     const wd = baby ? 30 : kid ? 38 : F ? 43 : 48, body = c => P(`M${60 - wd} 162C${60 - wd} ${sho + 22} ${60 - wd * 0.7} ${sho + 10} 49 ${sho + 3}Q60 ${sho + 13} 71 ${sho + 3}C${60 + wd * 0.7} ${sho + 10} ${60 + wd} ${sho + 22} ${60 + wd} 162Z`, c);
@@ -92,5 +93,5 @@
   SY.myFace = S => face({ sex: S.me.sex, age: S.age, look: S.me.look, out: outfit(S), joy: S.st.joy });
   /* other people get a stable look derived from their id and the player's skin tone */
   SY.relFace = (S, r) => { const n = (r.id * 2654435761) >>> 0, a = r.age; return face({ sex: r.sex, age: a, joy: 40 + r.c * 0.4, out: a < 3 ? 'baby' : a < 6 ? 'tee' : a < 9 ? 'white' : a < 15 ? 'scarf' : a < 18 ? 'white' : a >= 60 ? 'old' : ['polo', 'white', 'suit', 'hoodie', 'polo'][n % 5],
-    look: { skin: ['father', 'mother', 'sib', 'child'].includes(r.role) ? S.me.look.skin : (n >> 3) % 4, hair: (n >> 5) % 5, face: (n >> 8) % 3, brow: (n >> 11) % 3, glass: (n >> 13) % 4 ? 99 : 14, nose: (n >> 17) % 2 } }); };
+    look: { skin: ['father', 'mother', 'sib', 'child'].includes(r.role) ? S.me.look.skin : (n >>> 3) % 4, hair: (n >>> 5) % 5, face: (n >>> 8) % 3, brow: (n >>> 11) % 3, glass: (n >>> 13) % 4 ? 99 : 14, nose: (n >>> 17) % 2 } }); };
 })(globalThis.SY = globalThis.SY || {});

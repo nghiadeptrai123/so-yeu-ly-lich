@@ -95,12 +95,14 @@
   };
 
   /* ---------- life ---------- */
+  /* a nudge, so that nobody drifts through life without noticing the job board */
+  const idle = S => S.q.length || S.age < 18 || S.job || S.biz || S.ret || !SY.canWork(S) || S.age >= SY.LAW.retire[S.me.sex] ? '' : `<div class="idle"><p>${L('Bạn đang không có việc làm.', 'You have no job right now.')}</p>${btn('open', 'jobs|emp', L('Xem bảng tuyển dụng', 'See the job board'), 's')}</div>`;
   function lifeScreen(S) {
     const nw = S.cash, all = UI.allYears ? S.log : S.log.slice(-24);
     return `<header class="top"><div class="wrap"><div class="id"><div class="photo">${SY.myFace(S)}</div><div><h1>${esc(S.me.n)}, ${S.age} ${L('tuổi', '')}</h1><p>${t(SY.nowLine(S))}</p><div class="cash num ${nw < 0 ? 'bad' : ''}">${m(nw)}</div></div><button type="button" class="icon" ${at('open', 'menu')} aria-label="${L('Trình đơn', 'Menu')}">${ic('menu')}</button></div>
       <div class="stats">${['hp', 'joy', 'iq', 'rep'].map(k => `<div class="stat"><span>${t(ST[k])} <b>${Math.round(S.st[k])}</b></span><i class="bar" style="--c:var(--${k})"><i style="width:${Math.round(S.st[k])}%"></i></i></div>`).join('')}</div></div></header>
       <main class="wrap grid feed">${all.length < S.log.length ? `<div style="padding-top:14px">${btn('older', undefined, L('Xem những năm trước', 'Show earlier years'), 'alt s')}</div>` : ''}
-      ${all.map(y => `<section class="yr"><h2><span class="hand">${y.a === 0 ? L('Mới sinh', 'Newborn') : L(y.a + ' tuổi', 'Age ' + y.a)}</span><small class="num">${y.y}</small></h2><ul>${y.i.map((i, n) => `<li class="k-${i.k}">${t(i.t)}${i.s && UI.big.logs[i.s.k] ? `<button type="button" class="see" ${at('log', y.a + ',' + n)}>${t(UI.big.logs[i.s.k])}</button>` : ''}</li>`).join('')}</ul></section>`).join('')}</main>
+      ${all.map(y => `<section class="yr"><h2><span class="hand">${y.a === 0 ? L('Mới sinh', 'Newborn') : L(y.a + ' tuổi', 'Age ' + y.a)}</span><small class="num">${y.y}</small></h2><ul>${y.i.map((i, n) => `<li class="k-${i.k}">${t(i.t)}${i.s && UI.big.logs[i.s.k] ? `<button type="button" class="see" ${at('log', y.a + ',' + n)}>${t(UI.big.logs[i.s.k])}</button>` : ''}</li>`).join('')}</ul></section>`).join('')}${idle(S)}</main>
       <button type="button" class="skip" ${at('skip')}>${ic('skip')}${L('Tua nhanh', 'Skip ahead')}</button>
       <nav class="nav"><div class="wrap">${[['work', 'work', L('Học và việc', 'School, work')], ['money', 'money', L('Tài sản', 'Assets')], 0, ['rel', 'rel', L('Quan hệ', 'People')], ['act', 'act', L('Hoạt động', 'Activities')]].map(x => x ? `<button type="button" class="tab" ${at('open', x[0])}>${ic(x[1])}${x[2]}</button>` : '<span></span>').join('')}
       <button type="button" class="stamp" ${at('age')}><b>+1</b><span>${L('tuổi', 'year')}</span></button></div></nav>`;
@@ -152,6 +154,6 @@
   document.addEventListener('change', e => { if (e.target.tagName === 'SELECT' || e.target.type === 'checkbox') inp(e); });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && UI.pan && !UI.res && !(UI.S && UI.S.q.length)) on.close();
-    if (e.key === 'Tab' && over().firstElementChild) { const f = [...over().querySelectorAll('button:not(:disabled), input, select, a[href]')]; if (!f.length) return; const a = document.activeElement, out = !over().contains(a); if (e.shiftKey && (a === f[0] || out)) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && (a === f[f.length - 1] || out)) { e.preventDefault(); f[0].focus(); } }
+    if (e.key === 'Tab' && over().firstElementChild) { const f = [...over().querySelectorAll('button:not(:disabled), input, select, a[href]')]; if (!f.length) return; const a = document.activeElement, out = !over().contains(a); if (e.shiftKey && (a === f[0] || out)) { e.preventDefault(); f[f.length - 1].focus({ preventScroll: true }); } else if (!e.shiftKey && (a === f[f.length - 1] || out)) { e.preventDefault(); f[0].focus({ preventScroll: true }); } }
   });
 })(globalThis.SY = globalThis.SY || {});

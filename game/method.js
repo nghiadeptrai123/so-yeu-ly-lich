@@ -7,6 +7,7 @@
       ['Trẻ dưới 6 tuổi không chết trong trò chơi, và con của nhân vật không mất trước 40 tuổi.', 'Children under 6 do not die in the game, and the player\'s own children do not die before 40.'],
       ['Khả năng tử vong lấy từ bảng sống của Liên hợp quốc, chỉnh theo sức khỏe và nhân hệ số để người đã qua 6 tuổi thọ trung bình gần số liệu Cục Thống kê năm 2025: nam 72,3, nữ 77,3.', 'Death rates come from the UN life table, adjusted for health and scaled so that people who reach 6 live on average close to the 2025 official figures: men 72.3, women 77.3.'],
       ['Bốn chỉ số sức khỏe, tinh thần, học lực, uy tín và 4 lượt hoạt động mỗi năm là quy ước trò chơi.', 'The four scores (health, mood, learning, standing) and four activities a year are game conventions.'],
+      ['Số tiền và xác suất trong các tình huống ngẫu nhiên là ước tính của trò chơi. Mức phạt và ngưỡng hình sự lấy theo quy định đã ghi trong tình huống; số năm tù là một mức nằm trong khung.', 'Amounts and odds in random events are the game\'s own estimates. Fines and criminal thresholds follow the rules quoted in the event; prison terms are one value within the legal range.'],
       ['Tên người là ngẫu nhiên. Trò chơi không nhắc tên quan chức có thật.', 'Names are random. The game never names real officials.']
     ]],
     [['Trường học', 'School'], [

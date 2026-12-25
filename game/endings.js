@@ -68,6 +68,7 @@
     if (S.age < 3) return ['Ở nhà với gia đình', 'At home with the family']; if (S.age < 6) return ['Học mầm non', 'At nursery school'];
     if (e.grade) return e.hs && e.lv === 'high' ? X('Lớp {g} · {s}', 'Grade {g} · {s}', { g: e.grade, s: cap(e.hs) }) : X('Học sinh lớp {g}', 'Grade {g} pupil', { g: e.grade });
     if (S.ret) return S.ret.pen ? ['Hưu trí', 'Retired'] : ['Nghỉ làm', 'No longer working'];
+    if (S.age <= 18 && S.edu.exam) return ['Vừa học xong lớp 12', 'Just finished grade 12'];
     return ['Chưa có việc làm', 'Not working'];
   };
   /* một dòng trong quá trình công tác */

@@ -47,6 +47,64 @@
    "doc": "Nghị định 202/2026/NĐ-CP",
    "source_url": "https://vov.vn/kinh-te/o-to-dien-duoc-ap-dung-le-phi-truoc-ba-lan-dau-0-den-het-nam-2030-post1304726.vov",
    "confidence": "medium"
+  },
+  {
+   "id": "tutoring_rule",
+   "text_vi": "Giáo viên không được dạy thêm ngoài trường có thu tiền với học sinh mình đang được phân công dạy, và phải báo cáo hiệu trưởng khi dạy thêm ngoài trường.",
+   "text_en": "Teachers may not charge for outside tutoring of pupils they are assigned to teach, and must report outside tutoring to the head.",
+   "value": {
+    "own_pupils_paid_outside": false,
+    "report_to_head": true
+   },
+   "doc": "Văn bản hợp nhất 04/VBHN-BGDĐT (2026), Thông tư 29/2024/TT-BGDĐT, Thông tư 19/2026/TT-BGDĐT",
+   "source_url": "https://luatvietnam.vn/giao-duc/van-ban-hop-nhat-04-vbhn-bgddt-2026-quy-dinh-ve-day-them-hoc-them-433095-d5.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "interest_cap",
+   "text_vi": "Lãi suất vay do các bên tự thỏa thuận không quá 20% một năm, trừ khi luật khác quy định khác; cho vay lãi từ gấp 5 lần mức đó có thể bị xử lý hình sự.",
+   "text_en": "Interest agreed between parties may not exceed 20% a year unless another law says otherwise; charging five times that or more can be a crime.",
+   "value": {
+    "max_year": 0.2,
+    "criminal_multiple_2015_code": 5
+   },
+   "doc": "Điều 468 Bộ luật Dân sự 2015, Điều 201 Bộ luật Hình sự 2015",
+   "source_url": "https://luatvietnam.vn/tin-phap-luat/toi-cho-vay-nang-lai-230-31808-article.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "young_workers",
+   "text_vi": "Người từ đủ 15 đến dưới 18 tuổi làm việc không quá 8 giờ một ngày và 40 giờ một tuần.",
+   "text_en": "People aged 15 to under 18 may work at most 8 hours a day and 40 a week.",
+   "value": {
+    "day": 8,
+    "week": 40
+   },
+   "doc": "Điều 146 Bộ luật Lao động 2019",
+   "source_url": "https://thuvienphapluat.vn/lao-dong-tien-luong/lao-dong-duoi-18-tuoi-duoc-lam-toi-da-bao-nhieu-gio-59023.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "refuse_danger",
+   "text_vi": "Người lao động có quyền từ chối làm việc nếu có nguy cơ rõ ràng đe dọa trực tiếp đến tính mạng, sức khỏe.",
+   "text_en": "Workers may refuse work that poses a clear and direct danger to their life or health.",
+   "value": {
+    "right": true
+   },
+   "doc": "Điều 5 Bộ luật Lao động 2019",
+   "source_url": "https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Bo-Luat-lao-dong-2019-333670.aspx",
+   "confidence": "medium"
+  },
+  {
+   "id": "mlm_rule",
+   "text_vi": "Doanh nghiệp bán hàng đa cấp phải có giấy chứng nhận đăng ký và không được bắt người tham gia đặt cọc, nộp tiền hay mua hàng.",
+   "text_en": "Multi-level sellers need a registration certificate and may not make people pay a deposit, pay money or buy goods to join.",
+   "value": {
+    "deposit_to_join": false
+   },
+   "doc": "Nghị định 40/2018/NĐ-CP; từ 1/7/2026 là Nghị định 137/2026/NĐ-CP",
+   "source_url": "https://vcci.com.vn/van-ban-phap-luat/nghi-dinh-402018nd-cp-ve-quan-ly-hoat-dong-kinh-doanh-theo-phuong-thuc-da-cap",
+   "confidence": "medium"
   }
  ],
  "cutoff_spot_check": {
