@@ -5,7 +5,7 @@ R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D=R+'/research/';
 os.makedirs(O,exist_ok=True)
 L=lambda f: json.load(open(D+f,encoding='utf-8'))
 soc,jobs,sch,st,st2,law,law2=[L(f+'.json') for f in ['society','jobs','schools','state','state2','law','law2']]
-com=L('communes.json')
+com=L('communes.json'); extra=L('extra.json')
 def pn(s):
     if not s: return None
     s=s.strip()
@@ -53,6 +53,13 @@ for f in ['uni_north','uni_south','uni_more']:
                     if q:
                         for c in q.group(1).split(','): by[c.strip()]=round(min(29.95,float(q.group(2).rstrip('.'))/sc*30),2)
                 if len(set(by.values()))>1: o['by']=by
+            # the southern research files use four field names the engine does not know
+            v=m['name_vi']
+            if o['f']=='health': o['f']='medicine' if re.search('Y khoa|Răng',v) else 'pharmacy' if v=='Dược' else 'nursing'
+            o['f']={'agriculture':'agri','transport':'logistics','design':'arts'}.get(o['f'],o['f'])
+            if m['field']=='health' and not m.get('years'): o['y']=YR.get(o['f'],4)
+            if m['field']=='health' and est:
+                b=TE.get(o['f'],28e6)*(1.6 if u['type']=='private' else 1); o['t']=[int(b),int(b)]
             if u['type']=='armed': o['f']='police' if u['id'] in('CSH','ANH') else 'military'
             maj.append(o)
         x=dict(id=u['id'],vi=nm,en=u['name_en'],sh=u.get('short') or u['id'],ty=u['type'],prov=P(u['province']),src=u.get('cutoff_source'),tsrc=u.get('tuition_source'),maj=maj)
@@ -93,6 +100,7 @@ for o in jobs['occupations']:
     if i in('welder','electrician'): f=['electronics','engineering','construction']
     if i=='seafarer': f=['logistics','engineering']
     x=dict(id=i,vi=o['name_vi'],en=o['name_en'],f=f,ed=e,pay=pay,src=o.get('source_url'))
+    if i in('doctor','dentist'): x['med']=1
     if est: x['est']=[LV.index(k) for k in est]
     if i in('delivery_driver','farmer','fisher'): x['gig']=1
     occ.append(x)
@@ -141,9 +149,9 @@ for c in sch['colleges']:
         pr.append([p['name_vi'],p['name_en'],p['field'],math.ceil(p.get('years') or 3),int(sum(t)/2),e])
     col.append(dict(n=c['name_vi'],en=c['name_en'],p=P(c['province']),pr=pr))
 F={}
-for d,t in((law,'law'),(st,'state'),(st2,'state'),(law2,'law'),(soc,'stat'),(sch,'school')):
+for d,t in((law,'law'),(st,'state'),(st2,'state'),(law2,'law'),(soc,'stat'),(sch,'school'),(extra,'law')):
     for f in d['facts']: F[f['id']]=dict(f,_t=t)
-WANT='pit_brackets pit_deductions pit_lottery pit_family_exemption pit_real_estate_sale pit_only_home_exemption pit_shares pit_savings_interest base_salary regional_minimum_wage minimum_wage_2027 si_rates_private si_caps si_rates_civil_servant pension_formula retirement_age unemployment_benefit maternity_leave maternity_benefit paternity_leave childbirth_cash one_off_withdrawal social_pension hi_coverage hkd_threshold hkd_pit_rates hkd_vat_rates cit_rates cit_micro_exemption marriage_age children_number_free divorce_rules child_support military_age military_length military_deferral military_discharge drink_driving vape_ban driving_licence id_card social_housing_income social_housing_loan_policy_bank reg_tax_motorbike reg_tax_car export_korea_eps export_japan export_taiwan export_germany_nursing penal_code_switch bribe_taking gambling gov_structure_2026 province_departments commune_structure central_cities recruit_conditions_art19 priority_points exam_round1 exam_round2 exam_ranking no_probation excellent_graduates salary_formula step_years over_frame public_duty_allowance_commune public_duty_allowance_other_levels leader_term leader_general_conditions title_standards post_rank_match commune_allowances allowance_province allowance_ministry_vu state_leader_salary ubnd_election ubnd_approval ministers_appointment pm_election senior_rank_no_fixed_years party_age_education party_admission_2026 election_ages na_election_2026_outsiders election_consultations election_votes_needed gift_rules asset_declaration no_private_business discipline_forms_2025 teacher_pay_scale_2026 teacher_allowance_by_level health_pay_scale medical_allowance_ordinary_ward officer_rank_pay army_promotion_years army_age_limits police_age_limits life_expectancy sex_ratio_birth income_quintiles admission_rules stem_loan apartment_price deposit_rate mortgage_floating vnindex gold direct_hsg_quoc_gia medical_practice_months phd_rule master_rule grade10_hanoi_2026 grade10_hcm_2026 voc_free_trung_cap'.split()
+WANT='pit_brackets pit_deductions pit_lottery pit_family_exemption pit_real_estate_sale pit_only_home_exemption pit_shares pit_savings_interest base_salary regional_minimum_wage minimum_wage_2027 si_rates_private si_caps si_rates_civil_servant pension_formula retirement_age unemployment_benefit maternity_leave maternity_benefit paternity_leave childbirth_cash one_off_withdrawal social_pension hi_coverage hkd_threshold hkd_pit_rates hkd_vat_rates household_vat_base cit_rates cit_micro_exemption marriage_age children_number_free divorce_rules child_support military_age military_length military_deferral military_evasion ielts_fee lottery_south noxh_resale ev_registration military_discharge military_allowance drink_driving vape_ban driving_licence id_card social_housing_income social_housing_loan_policy_bank reg_tax_motorbike reg_tax_car export_korea_eps export_korea_eps_conditions export_japan export_taiwan export_germany_nursing penal_code_switch bribe_taking bribe_giving_threshold fraud_threshold tax_evasion_threshold theft_from_mar_2027 gambling gov_structure_2026 province_departments commune_structure central_cities recruit_conditions_art19 priority_points exam_round1 exam_round2 exam_ranking no_probation excellent_graduates salary_formula step_years over_frame public_duty_allowance_commune public_duty_allowance_other_levels leader_term leader_general_conditions title_standards post_rank_match commune_allowances allowance_province allowance_ministry_vu state_leader_salary ubnd_election ubnd_approval ministers_appointment pm_election senior_rank_no_fixed_years party_age_education party_admission_2026 election_ages na_election_2026_outsiders election_consultations election_votes_needed gift_rules asset_declaration no_private_business discipline_forms_2025 teacher_pay_scale_2026 teacher_allowance_by_level health_pay_scale medical_allowance_ordinary_ward officer_rank_pay army_promotion_years army_age_limits police_age_limits voluntary_si dependant_income_limit social_housing_home_rule reg_tax_house soldier_rank_allowance lecturer_pay_scale_2026 medical_allowance_2026 discipline_pay_step_delay life_expectancy sex_ratio_birth income_quintiles admission_rules stem_loan apartment_price deposit_rate mortgage_floating vnindex gold direct_hsg_quoc_gia medical_practice_months medical_licence_exam phd_rule master_rule grade10_hanoi_2026 grade10_hcm_2026 voc_free_trung_cap'.split()
 src=[]
 for w in WANT:
     if w not in F: print('missing fact',w); continue
@@ -152,7 +160,9 @@ quiz=[[q['q_vi'],q['q_en'],q['options'],q['answer'],q['why_vi'],q['why_en']] for
 def dump(n,a):
     with open(O+n,'w',encoding='utf-8',newline='\n') as f: f.write('[\n'+',\n'.join(json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in a)+'\n]\n')
 dump('uni.json',unis);dump('occ.json',occ);dump('emp.json',emp);dump('prov.json',prov);dump('quiz.json',quiz);dump('sources.json',src);dump('schools.json',[dict(gif=gif),dict(high=high),dict(col=col)])
-dump('misc.json',[dict(names=names),dict(mort=mort),dict(exam=ex),dict(state=state)])
+SF={f['id']:f['value'] for f in soc['facts']}; nat=SF['income_quintiles']['national']
+eco=dict(q=[nat['q%d'%i] for i in range(1,6)],natInc=nat['average'],depNom=SF['deposit_rate']['counter_12m_mean']/100,homeNom=SF['mortgage_floating']['pct_year'][0]/100)
+dump('misc.json',[dict(names=names),dict(mort=mort),dict(exam=ex),dict(state=state),dict(eco=eco)])
 print(len(unis),sum(len(u['maj']) for u in unis),len(occ),len(emp),len(src),len(gif),len(high),len(col))
 for o in occ:
     if o['id'] in('software','it_support','ui_ux_designer','factory_worker','ai_data','pilot','doctor','garment_worker','hr'): print(o['id'],{k:[a/1e6 for a in v] for k,v in o['pay'].items()},o.get('est'))

@@ -7,14 +7,17 @@
   const LVS = ['fresher', 'junior', 'middle', 'senior', 'manager'];
   const LVN = [['Nhân viên mới', 'Entry level'], ['Nhân viên', 'Associate'], ['Nhân viên kinh nghiệm', 'Experienced'], ['Trưởng nhóm', 'Senior, team lead'], ['Quản lý', 'Manager']];
   const HAND = [['Học việc', 'Trainee'], ['Thợ', 'Worker'], ['Thợ lành nghề', 'Skilled worker'], ['Tổ trưởng', 'Crew leader'], ['Quản đốc', 'Foreman']];
-  const KIND = { private: ['Doanh nghiệp tư nhân', 'Private company'], fdi: ['Doanh nghiệp nước ngoài', 'Foreign-invested company'], soe: ['Doanh nghiệp nhà nước', 'State-owned enterprise'], unit: ['Đơn vị sự nghiệp công lập', 'Public service unit'], civil: ['Cơ quan nhà nước', 'Government agency'], army: ['Quân đội nhân dân', "People's Army"], police: ['Công an nhân dân', "People's Public Security"], gig: ['Lao động tự do', 'Self-employed'] };
+  const KIND = { private: ['Doanh nghiệp tư nhân', 'Private company'], fdi: ['Doanh nghiệp nước ngoài', 'Foreign-invested company'], soe: ['Doanh nghiệp có vốn nhà nước', 'State-invested company'], unit: ['Đơn vị sự nghiệp công lập', 'Public service unit'], civil: ['Cơ quan nhà nước', 'Government agency'], army: ['Quân đội nhân dân', "People's Army"], police: ['Công an nhân dân', "People's Public Security"], gig: ['Lao động tự do', 'Self-employed'] };
   Object.assign(SY, { LVS, LVN, KIND });
   SY.lvName = (o, lv) => (['none', 'thpt', 'vocational'].includes(o.ed) ? HAND : LVN)[lv];
 
-  const lvOf = y => y < 1 ? 0 : y < 3 ? 1 : y < 6 ? 2 : y < 10 ? 3 : 4;
+  const lvOf = y => y < 1 ? 0 : y < 3 ? 1 : y < 7 ? 2 : y < 12 ? 3 : 4;
   SY.lvOf = lvOf;
 
   /* ---------- who can apply for what ---------- */
+  SY.isDental = d => d.u !== undefined && d.m !== undefined && /Răng/.test(SY.D.uni[d.u].maj[d.m].vi);
+  const MEDIC = ['doctor', 'dentist', 'nurse', 'medical_technician', 'physiotherapist'];
+  SY.medEmp = e => /y tế|bệnh viện/.test(e.sec || '');
   function qualifies(S, o) {
     const E = S.edu, has = (lvs) => E.deg.some(d => lvs.includes(d.lv) && (!o.f.length || o.f.includes(d.f)));
     const any = (lvs) => E.deg.some(d => lvs.includes(d.lv));
@@ -24,7 +27,7 @@
       case 'thpt': return S.age >= 18 && (!!(E.exam && E.exam.pass) || any(['tc', 'cd', 'dh']) || xp);
       case 'vocational': return S.age >= 18 && (has(['tc', 'cd', 'dh']) || xp);
       case 'college': return has(['cd', 'dh', 'ths', 'ts']) || xp;
-      case 'medical': return has(['cd', 'dh']) && (!S.fl.pract || true);
+      case 'medical': return !!S.fl.lic && E.deg.some(d => d.f === 'medicine' && SY.isDental(d) === (o.id === 'dentist'));
       default: return o.f.length ? has(['dh', 'ths', 'ts']) : any(['dh', 'ths', 'ts']);
     }
   }
@@ -37,8 +40,15 @@
   }
   const NEAR = { it: ['electronics', 'science'], electronics: ['it', 'engineering'], finance: ['business'], business: ['finance', 'logistics'] };
 
+  /* đang học toàn thời gian, tại ngũ hoặc ở nước ngoài thì không nhận việc trong nước */
+  SY.canWork = S => S.alive && S.age >= 15 && !S.edu.uni && !S.edu.voc && !S.mil && !S.abroad && S.edu.lv !== 'high' && S.edu.lv !== 'sec';
+  /* tin tuyển dụng thường ghi cao hơn lương thực trả: hệ số 0,85 là ước tính, chọn để lương trung vị gần với thống kê lao động */
+  const PAYK = 0.85; SY.PAYK = PAYK;
+  /* hệ số lương theo địa phương so với Hà Nội và TP.HCM, nơi lấy số liệu tuyển dụng (ước tính) */
+  SY.payK = P => P.big ? 1 : P.city ? 0.82 : 0.7;
   /* Bảng tuyển dụng của năm */
   SY.makeBoard = function (S) {
+    if (!SY.canWork(S)) return [];
     if (S.board && S.board.y === S.age) return S.board.l;
     const D = SY.D, out = [], occs = D.occ.filter(o => !o.off && o.id !== 'farmer' && qualifies(S, o));
     const deg = SY.topDeg(S), used = {};
@@ -54,18 +64,19 @@
     while (out.length < 9 && guard++ < 80 && occs.length) {
       const o = wpick(S, occs, wt); if (!o) break;
       const emps = D.empBy[o.id] || [];
-      const e = emps.length ? wpick(S, emps, i => { const x = D.emp[i]; if (x.k === 'unit') return 0; const here = x.prov === S.me.p, home = x.prov === S.me.bp; return (here ? 5 : home ? 3 : D.prov[x.prov] && D.prov[x.prov].big ? 1.6 : 0.6) * (out.some(b => b.e === i) ? 0.1 : 1); }) : null;
+      const e = emps.length ? wpick(S, emps, i => { const x = D.emp[i]; if (x.k === 'unit' || (MEDIC.includes(o.id) && !SY.medEmp(x))) return 0; const here = x.prov === S.me.p, home = x.prov === S.me.bp; return (here ? 5 : home ? 3 : D.prov[x.prov] && D.prov[x.prov].big ? 1.6 : 0.6) * (out.some(b => b.e === i) ? 0.1 : 1); }) : null;
       const loc = e === null ? S.me.p : D.emp[e].prov;
       const P = D.prov[loc];
-      const lv = lvOf(S.xp[o.id] || 0), rg = range(o, lv); if (!rg) { guard += 3; continue; }
+      const lv = Math.min(lvOf(S.xp[o.id] || 0), (S.top || {})[o.id] === undefined ? 1 : S.top[o.id]), rg = range(o, lv); if (!rg) { guard += 3; continue; }
       const [lo, hi] = rg.r, k = e === null ? 0.95 : { fdi: 1.05, private: 1, soe: 0.97 }[D.emp[e].k] || 1;
       const pr = deg && deg.pr !== undefined && lv <= 1 ? 0.94 + deg.pr * 0.14 : 1;
-      let gross = (lo + (hi - lo) * (0.1 + rnd(S) * 0.75)) * k * pr * (P.big ? 1 : P.city ? 0.92 : 0.84);
+      const rp = e === null ? 1 : D.emp[e].rp || 1, est = (o.est || []).includes(rg.lv) || (e !== null && !!D.emp[e].gk) || rp !== 1;
+      let gross = (lo + (hi - lo) * (0.05 + rnd(S) * 0.55)) * PAYK * k * pr * rp * (SY.payK(P));
       gross = Math.max(LAW.minWage[P.zone - 1] * (['none', 'thpt'].includes(o.ed) ? 1.02 : 1.12), gross);
       gross = Math.round(gross / 1e5) * 1e5;
-      const diff = (gross / pr / k - lo) / Math.max(1, hi - lo);
+      const diff = (gross / PAYK / pr / k / rp - lo) / Math.max(1, hi - lo);
       used[o.id] = (used[o.id] || 0) + 1;
-      out.push({ o: D.occ.indexOf(o), e, prov: loc, lv: rg.lv, gross, diff: clamp(diff, 0, 1), k: e === null ? 'private' : D.emp[e].k });
+      out.push({ o: D.occ.indexOf(o), e, prov: loc, lv: rg.lv, gross, est, rp, diff: clamp(diff, 0, 1), k: e === null ? 'private' : D.emp[e].k });
     }
     S.board = { y: S.age, l: out.sort((a, b) => b.gross - a.gross) };
     return S.board.l;
@@ -81,10 +92,13 @@
     if (S.fl.record) p -= 0.25;
     if (S.age > 45 && b.lv < 3) p -= 0.2;
     if (['none', 'thpt'].includes(o.ed)) p += 0.2;
+    if (b.rp > 1) p -= (b.rp - 1) * 0.7;            // nơi có tiếng thì đông người nộp
+    if (o.id === 'pilot') return clamp(p * 0.05, 0.005, 0.04);
+    if (o.id === 'flight_attendant') p -= 0.35;
     return clamp(p, 0.05, 0.96);
   };
   SY.applyJob = function (S, i) {
-    const b = SY.makeBoard(S)[i]; if (!b || b.done) return null;
+    const b = SY.makeBoard(S)[i]; if (!b || b.done || S.q.length) return null;
     S.yr.app = (S.yr.app || 0) + 1; b.done = true;
     const o = SY.D.occ[b.o], en = SY.empName(b);
     if (!chance(S, SY.jobOdds(S, b))) {
@@ -136,9 +150,18 @@
 
   SY.workYear = function (S) {
     const g = SY.G(S);
+    /* bảo hiểm xã hội tự nguyện: 22% mức thu nhập tự chọn, Nhà nước hỗ trợ 20% mức đóng tối thiểu, tối đa 10 năm */
+    if (S.fl.vsi && !S.job && !S.biz && !S.ret && !S.mil) {
+      const v = Math.round((S.fl.vsi * LAW.voluntary - ((S.fl.vsiY || 0) < 10 ? LAW.voluntaryMin * LAW.voluntary * LAW.voluntaryAid : 0)) * 12);
+      S.cash -= v; S.tot.ins += v; S.fl.vsiY = (S.fl.vsiY || 0) + 1; SY.siAdd(S, S.fl.vsi, 1, 0);
+    }
     if (S.mil) return milYear(S, g);
     if (S.abroad) return abroadYear(S, g);
     if (S.ret) { const v = S.ret.pen * 12; if (v) { S.cash += v; S.tot.pens += v; } }
+    if (S.age >= LAW.socialAge && !(S.ret && S.ret.pen >= LAW.socialPension)) {
+      const v = LAW.socialPension * 12; S.cash += v; S.tot.pens += v;
+      if (!S.fl.social) { S.fl.social = S.age; log(S, X('Đủ 75 tuổi và không có lương hưu, bạn được nhận trợ cấp hưu trí xã hội {v} một tháng.', 'At 75 with no pension, you start to receive the social pension of {v} a month.', { v: M(LAW.socialPension) }), 'money'); }
+    }
     if (S.biz) bizYear(S, g);
     const j = S.job; if (!j) { if (S.dole) S.dole = null; return; }
     /* lương của năm vừa qua */
@@ -152,20 +175,20 @@
     if (['civil', 'army', 'police'].includes(j.k) || (j.k === 'unit' && j.hs !== undefined)) return SY.stateYear(S, g);
 
     const o = SY.D.occ[j.o], before = lvOf(S.xp[o.id] || 0);
-    S.xp[o.id] = (S.xp[o.id] || 0) + 1;
+    S.xp[o.id] = (S.xp[o.id] || 0) + 1; (S.top = S.top || {})[o.id] = Math.max(S.top[o.id] || 0, j.lv);
     const cap = lvOf(S.xp[o.id]);
     if (j.k === 'gig') { j.gross = Math.round(j.gross * (0.94 + rnd(S) * 0.13) / 1e5) * 1e5; return; }
     /* tăng lương thực tế */
     let r = -0.005 + (j.perf - 45) / 900 + rnd(S) * 0.02;
-    const top = range(o, j.lv).r[1] * 1.25;
+    const top = range(o, j.lv).r[1] * 0.95;
     if (j.gross > top) r = Math.min(r, 0);
     j.gross = Math.round(j.gross * (1 + r) / 1e5) * 1e5;
     /* thăng tiến */
     if (cap > j.lv && o.pay[LVS[j.lv + 1]]) {
       const need = [0, 42, 47, 53, 62][j.lv + 1];
-      if (j.perf >= need && chance(S, j.lv + 1 === 4 ? 0.3 + (S.st.rep - 50) / 120 : 0.75)) {
-        j.lv++;
-        const rg = range(o, j.lv).r, P2 = SY.prov(S), want = (rg[0] + (rg[1] - rg[0]) * (0.1 + rnd(S) * 0.3)) * (P2.big ? 1 : P2.city ? 0.92 : 0.84);
+      if (j.perf >= need && chance(S, [0, 0.7, 0.3, 0.1, clamp(0.035 + (S.st.rep - 50) / 700 + (j.perf - 62) / 700, 0.01, 0.12)][j.lv + 1])) {
+        j.lv++; S.top[o.id] = Math.max(S.top[o.id], j.lv);
+        const rg = range(o, j.lv).r, P2 = SY.prov(S), want = (rg[0] + (rg[1] - rg[0]) * (0.1 + rnd(S) * 0.3)) * PAYK * SY.payK(P2);
         j.gross = Math.round(Math.max(j.gross * 1.1, want) / 1e5) * 1e5;
         g.fx({ joy: 7, rep: 3 });
         log(S, X('Bạn được lên {l} {o} ở {e}. Lương mới: {g} một tháng.', 'You are promoted to {l} {o} at {e}. New salary: {g} a month.', { l: [SY.lvName(o, j.lv)[0].toLowerCase(), SY.lvName(o, j.lv)[1].toLowerCase()], o: [o.vi.toLowerCase(), o.en.toLowerCase()], e: SY.empName(j), g: M(j.gross) }), 'work', { k: 'pay', s: law.payslip(SY.payOf(S).p), o: j.o, e: j.e });
@@ -201,7 +224,7 @@
   /* ---------- retirement ---------- */
   SY.retireCheck = function (S) {
     const lim = LAW.retire[S.me.sex];
-    if (S.age >= lim && !S.ret && !S.q.some(q => q.id === 'm_nghihuu')) SY.enqueue(S, 'm_nghihuu');
+    if (S.age >= lim && !S.ret && !(S.fl.workOn && S.age < S.fl.workOn + 3) && !S.q.some(q => q.id === 'm_nghihuu')) SY.enqueue(S, 'm_nghihuu');
   };
   SY.pensionCalc = function (S) {
     const y = Math.floor(S.si.y), avg = S.si.y ? S.si.sum / S.si.y : 0, rate = law.pensionRate(S.me.sex, y);
@@ -306,40 +329,48 @@
   /* ---------- working abroad ---------- */
   SY.goAbroad = function (S, c) {
     const D = SY.ABROAD[c], g = SY.G(S);
-    g.pay(D.fee); S.d = null;
+    if (D.fee) g.pay(D.fee);
+    let dep = D.dep;
+    if (dep) { if (g.can(dep)) g.pay(dep); else { SY.borrow(S, 'policy', dep, D.yrs); } }
+    S.d = null;
     if (S.job) SY.leaveJob(S, 'switch');
-    S.abroad = { c, left: D.yrs, y: 0 };
+    S.abroad = { c, left: D.yrs, y: 0, dep };
     S.hist.push({ k: 'abroad', c, a: S.age, z: null });
-    log(S, X('Bạn sang {n} làm việc theo hợp đồng {y} năm, chi phí trước khi đi {f}.', 'You leave for {n} on a {y}-year contract. Costs before departure: {f}.', { n: D.t, y: D.yrs, f: M(D.fee) }), 'work');
+    log(S, X('Bạn sang {n} làm việc theo hợp đồng {y} năm, chi phí trước khi đi {f}{q}.', 'You leave for {n} on a {y}-year contract. Costs before departure: {f}{q}.', { n: D.t, y: D.yrs, f: M(D.fee), q: D.dep ? X(', ký quỹ hoặc tạm ứng {d}', ', plus a refundable {d}', { d: M(D.dep) }) : ['', ''] }), 'work');
     S.fl.moved = 1;
   };
   SY.ABROAD = {
-    jp: { t: ['Nhật Bản', 'Japan'], fee: 120e6, pay: 30e6, save: 0.52, yrs: 3, min: 18, max: 35 },
-    kr: { t: ['Hàn Quốc', 'South Korea'], fee: 30e6, pay: 42e6, save: 0.6, yrs: 4, min: 18, max: 39 },
-    tw: { t: ['Đài Loan', 'Taiwan'], fee: 85e6, pay: 24e6, save: 0.52, yrs: 3, min: 18, max: 40 },
-    de: { t: ['Đức (điều dưỡng)', 'Germany (nursing)'], fee: 180e6, pay: 72e6, save: 0.38, yrs: 5, min: 18, max: 38, f: ['nursing', 'medicine'] }
+    /* fee: chi phí mất đi; dep: ký quỹ hoặc tạm ứng được trả lại; bonus: nhận khi về nước. Quy đổi 1 yên = 170 đ, 1 USD = 26.400 đ là ước tính.
+       save (phần để dành được) và tuổi trần của Nhật, Đài Loan, Đức là thông số trò chơi. */
+    jp: { t: ['Nhật Bản', 'Japan'], pg: ['Thực tập sinh IM Japan', 'IM Japan trainee'], fee: 15e6, dep: 0, pay: 23.4e6, bonus: 102e6, save: 0.5, yrs: 3, min: 18, max: 30, pass: 0.5 },
+    kr: { t: ['Hàn Quốc', 'South Korea'], pg: ['Chương trình EPS', 'EPS programme'], fee: 16.6e6, dep: 100e6, pay: 40e6, bonus: 0, save: 0.55, yrs: 5, min: 18, max: 39, pass: 0.4 },
+    tw: { t: ['Đài Loan', 'Taiwan'], pg: ['Tuyển dụng trực tiếp phi lợi nhuận', 'Non-profit direct hiring'], fee: 0, dep: 11.15e6, pay: 27e6, bonus: 0, save: 0.5, yrs: 3, min: 18, max: 40, pass: 0.6 },
+    de: { t: ['Đức', 'Germany'], pg: ['Điều dưỡng, học tiếng miễn phí', 'Nursing, with free language training'], fee: 10e6, dep: 0, pay: 80e6, bonus: 0, save: 0.35, yrs: 5, min: 18, max: 38, pass: 0.6, f: ['nursing'] }
   };
   function abroadYear(S, g) {
     const a = S.abroad, D = SY.ABROAD[a.c];
     const sv = Math.round(D.pay * D.save * 12 * (0.85 + rnd(S) * 0.3) / 1e6) * 1e6;
-    S.cash += sv; S.tot.gross += D.pay * 12; a.left--; a.y++;
+    S.cash += sv; S.tot.gross += D.pay * 12; S.fl.abroadYrs = (S.fl.abroadYrs || 0) + 1; a.left--; a.y++;
     g.fx({ joy: -4, hp: -1 }); S.d = null;
     log(S, X('Một năm ở {n}: bạn gửi về được {v}.', 'A year in {n}: you save and send home {v}.', { n: D.t, v: M(sv) }), 'work');
     if (a.left <= 0) {
       const h = S.hist[S.hist.length - 1]; if (h && h.z === null) h.z = S.age;
+      const back = (a.dep || 0) + D.bonus; S.cash += back;
       S.abroad = null; S.fl.back = a.c; S.me.p = S.me.bp; S.fl.lang = a.c;
-      log(S, X('Hết hợp đồng, bạn về nước.', 'The contract ends and you come home.'), 'work');
+      log(S, back ? X('Hết hợp đồng, bạn về nước và nhận {b} tiền hoàn ký quỹ hoặc hỗ trợ về nước.', 'The contract ends and you come home, with {b} back from your deposit or as a return bonus.', { b: M(back) }) : ['Hết hợp đồng, bạn về nước.', 'The contract ends and you come home.'], 'work');
       g.fx({ joy: 9, rep: 2 }); S.d = null;
     }
   }
 
   /* ---------- military service ---------- */
+  /* phụ cấp quân hàm: 6 tháng binh nhì, 6 tháng binh nhất, năm hai hạ sĩ rồi trung sĩ */
+  SY.soldierPay = y => { const c = LAW.soldier; return Math.round(LAW.ref * 6 * (y <= 1 ? c[0] + c[1] : c[2] + c[3])); };
   function milYear(S, g) {
     S.mil.y++;
-    S.cash += 1.2e6 * 12 * 0.6;
+    S.cash += Math.round(SY.soldierPay(S.mil.y));
     g.fx({ hp: 4, joy: -2 }); S.d = null;
     if (S.mil.y >= 2) {
-      const end = Math.round(LAW.ref * 2 * 2);
+      const end = LAW.ref * LAW.discharge;
       S.cash += end; S.fl.vet = 1; S.mil = null;
       log(S, X('Bạn hoàn thành nghĩa vụ quân sự, xuất ngũ với {v} trợ cấp một lần và thẻ học nghề.', 'You finish military service and are discharged with a {v} lump sum and a vocational training card.', { v: M(end) }), 'gov');
       g.fx({ joy: 7, rep: 4 }); S.d = null; g.ach('xuatngu');

@@ -34,7 +34,8 @@
   Object.assign(SY, { SUBJ, COMBO, FIELD, DEFCB });
 
   /* Đợt xét tuyển: thông số quy chế, ghi đè từ dữ liệu */
-  const REG = { maxWish: 15, bonusCap: 1.5, kv: { KV1: 0.75, 'KV2-NT': 0.5, KV2: 0.25, KV3: 0 } };
+  /* điểm cộng tối đa 3; điểm cộng cho giải thưởng bỏ hẳn từ 2028 nên chỉ còn chứng chỉ ngoại ngữ */
+  const REG = { maxWish: 15, maxTeach: 5, bonusCap: 3, kv: { KV1: 0.75, 'KV2-NT': 0.5, KV2: 0.25, KV3: 0 } };
   SY.REG = REG;
 
   /* ---------- school years ---------- */
@@ -54,7 +55,7 @@
     if (S.mil) return;
     if (a === 6) { e.lv = 'pri'; e.grade = 1; log(S, ['Bạn vào lớp 1, tập viết nét móc bằng mực tím.', 'You start grade 1 and practise hooks and loops in purple ink.'], 'edu'); return; }
     if (e.lv === 'none' || e.lv === 'out' || e.lv === 'done') return;
-    if (a >= 7 && a <= 18 && e.grade) {
+    if (a >= 7 && a <= 19 && e.grade) {
       const v = yearMark(S), t = titleOf(v);
       S.st.iq = clamp(S.st.iq + [-0.6, 0.35, 1.15][S.eff] + (e.ty === 'gifted' ? 0.6 : 0) + (S.fl.extra ? 0.35 : 0) + rn(S) * 0.7);
       if (e.grade > 1 || a === 7) log(S, X('Hết lớp {g}: điểm trung bình {v}, {t}.', 'End of grade {g}: average {v}, {t}.', { g: e.grade, v: num(v), t }), 'edu');
@@ -70,10 +71,13 @@
   };
 
   /* ---------- the national graduation exam ---------- */
+  /* học lực 58 điểm ở tuổi 18 ứng với điểm trung bình cả nước của từng môn */
+  const examBase = S => (S.st.iq - 58) / 14.5;
+  SY.examBase = examBase;
   function sitExam(S) {
     const e = S.edu, D = SY.D;
     const subs = ['toan', 'van'].concat(e.subs || ['anh', 'su']);
-    const base = (S.st.iq - 50) / 15, prep = (S.fl.prep || 0) + [-0.25, 0, 0.3][S.eff] + (S.fl.extra ? 0.1 : 0);
+    const base = examBase(S), prep = (S.fl.prep || 0) + [-0.25, 0, 0.3][S.eff] + (S.fl.extra ? 0.1 : 0);
     const sc = {};
     for (const s of subs) {
       const st = (D.exam && D.exam[s]) || EXFALL[s];
@@ -97,10 +101,14 @@
     let best = null;
     const codes = m.cb && m.cb.length ? m.cb : DEFCB[m.f] || ['D01'];
     for (const c of codes) {
-      const ss = COMBO[c]; if (!ss || !ss.every(s => sc[s] !== undefined)) continue;
+      let ss = COMBO[c];
+      const any = /^(Toán|Văn) \+ 2/.exec(c);          // "Toán + 2 môn bất kì"
+      if (any) { const h = any[1] === 'Toán' ? 'toan' : 'van'; ss = [h].concat(Object.keys(sc).filter(s => s !== h).sort((a, b) => sc[b] - sc[a]).slice(0, 2)); }
+      if (!ss || !ss.every(s => sc[s] !== undefined)) continue;
       const raw = ss.reduce((x, s) => x + sc[s], 0) + Math.min(REG.bonusCap, S.fl.bonus || 0);
       const tot = Math.min(30, raw + priority(S, raw));
-      if (!best || tot > best.tot) best = { c, raw, tot: Math.round(tot * 100) / 100 };
+      const cut = m.by && m.by[c] !== undefined ? m.by[c] : m.c30, gap = tot - (cut || 0);
+      if (!best || gap > best.gap) best = { c, raw, cut, gap, tot: Math.round(tot * 100) / 100 };
     }
     return best;
   }
@@ -115,14 +123,16 @@
     }
     const b = bestCombo(S, m);
     if (!b) return { how: 'none', ok: false };
-    return { how: 'score', b, ok: b.tot + 1e-9 >= m.c30, gap: Math.round((b.tot - m.c30) * 100) / 100 };
+    return { how: 'score', b, ok: b.tot + 1e-9 >= b.cut, gap: Math.round((b.tot - b.cut) * 100) / 100 };
   }
   /* Xét tuyển: đỗ nguyện vọng cao nhất đủ điều kiện, đúng cách hệ thống của Bộ GD&ĐT lọc nguyện vọng */
   function submitWishes(S, list) {
     const D = SY.D, res = [];
-    let hit = null;
+    let hit = null, teach = 0;
     for (const w of list.slice(0, REG.maxWish)) {
-      const u = D.uni[w.u], m = u.maj[w.m], c = chanceOf(S, u, m);
+      const u = D.uni[w.u], m = u.maj[w.m];
+      if (m.f === 'education' && ++teach > REG.maxTeach) continue;
+      const c = chanceOf(S, u, m);
       const ok = c.how === 'file' ? chance(S, c.p) : c.ok;
       res.push({ u: w.u, m: w.m, ok: !!ok, how: c.how, tot: c.b ? c.b.tot : null, cb: c.b ? c.b.c : null });
       if (ok && !hit) hit = { u: w.u, m: w.m };

@@ -1,0 +1,72 @@
+{
+ "_note": "Facts looked up on 2026-12-25 while finishing the game. Search summaries, original legal texts not opened.",
+ "facts": [
+  {
+   "id": "ielts_fee",
+   "text_vi": "Lệ phí thi IELTS tại Việt Nam năm 2026 là 4.664.000 đồng.",
+   "text_en": "The IELTS test fee in Vietnam in 2026 is 4,664,000 VND.",
+   "value": {
+    "vnd": 4664000
+   },
+   "doc": "IDP Việt Nam, biểu phí thi IELTS",
+   "source_url": "https://ielts.idp.com/vietnam/ielts-fees?lang=vi",
+   "confidence": "high"
+  },
+  {
+   "id": "lottery_south",
+   "text_vi": "Vé số miền Nam giá 10.000 đồng, mỗi tỉnh phát hành 1.000.000 vé 6 chữ số, giải đặc biệt 2 tỷ đồng, 10.000 giải tám trị giá 100.000 đồng. Các giải ở giữa trong trò chơi lấy theo kiến thức chung.",
+   "text_en": "A southern lottery ticket costs 10,000 VND. Each province issues 1,000,000 six-digit tickets with one 2 billion VND top prize and 10,000 prizes of 100,000 VND. The prizes in between come from general knowledge.",
+   "value": {
+    "ticket": 10000,
+    "tickets": 1000000,
+    "top": 2000000000
+   },
+   "doc": "",
+   "source_url": "https://vtcnews.vn/xsmn-2-12-xo-so-mien-nam-ngay-2-12-2026-ar1054898.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "noxh_resale",
+   "text_vi": "Người mua nhà ở xã hội không được bán lại trong ít nhất 5 năm kể từ khi trả đủ tiền mua nhà.",
+   "text_en": "Buyers of social housing may not resell for at least 5 years after paying in full.",
+   "value": {
+    "min_years": 5
+   },
+   "doc": "Luật Nhà ở số 27/2023/QH15, Điều 89",
+   "source_url": "https://luatvietnam.vn/dat-dai-nha-o/thoi-han-ban-nha-o-xa-hoi-567-89717-article.html",
+   "confidence": "medium"
+  },
+  {
+   "id": "ev_registration",
+   "text_vi": "Ô tô điện chạy pin đăng ký lần đầu được miễn lệ phí trước bạ đến hết năm 2030. Nhân vật sinh năm 2026 mua xe sau thời điểm đó nên trò chơi tính như xe thường.",
+   "text_en": "Battery electric cars are exempt from the first registration fee until the end of 2030. A character born in 2026 buys a car after that, so the game charges the normal rate.",
+   "value": {
+    "rate": 0,
+    "until": "2030-12-31"
+   },
+   "doc": "Nghị định 202/2026/NĐ-CP",
+   "source_url": "https://vov.vn/kinh-te/o-to-dien-duoc-ap-dung-le-phi-truoc-ba-lan-dau-0-den-het-nam-2030-post1304726.vov",
+   "confidence": "medium"
+  }
+ ],
+ "cutoff_spot_check": {
+  "date": "2026-12-25",
+  "matched": [
+   "BKA IT1 29.27",
+   "YHB Y khoa 28.5",
+   "KHA Kiểm toán 28.84",
+   "NTH Kinh tế đối ngoại 28.75",
+   "KSA Logistics 97/100",
+   "YDS Y khoa 27.95",
+   "QSX Truyền thông đa phương tiện 88.8/100",
+   "QSB Khoa học máy tính tiếng Anh 84.23/100",
+   "DTT scale is 100"
+  ],
+  "mismatch": [],
+  "unconfirmed": [
+   "QSA An Giang",
+   "QSQ Quốc tế"
+  ],
+  "note": "QSX Tâm lý học is 87 for exam plus transcript and 86.3 with a competency test; the game uses 87."
+ }
+}

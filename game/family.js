@@ -48,22 +48,29 @@
       : X('Bạn và {n} đăng ký kết hôn tại UBND cấp xã. Đám cưới hết {c}, tiền mừng {t}.', 'You and {n} register your marriage at the commune People\'s Committee. The wedding costs {c}; the envelopes bring in {t}.', { n: r.n, c: M(cost), t: M(gift) }), 'love', { k: 'wed', a: S.me.n, b: r.n, same: ok.same });
     g.ach('ket_hon');
   };
+  /* Nghỉ sinh: mẹ 6 tháng, riêng con thứ hai 7 tháng, sinh đôi thêm 1 tháng; cha 10 ngày làm việc khi sinh con thứ hai hoặc sinh đôi, còn lại 5 ngày */
+  SY.birthLeave = (sex, nth, n) => sex === 'F' ? (nth - n + 1 === 2 ? 7 : 6) + (n - 1) : (nth - n + 1 === 2 || n > 1 ? 10 : 5);
   SY.baby = function (S, twin) {
     const g = SY.G(S), sp = g.spouse || g.partner, dad = S.me.sex === 'M' ? S.me.n : sp && sp.sex === 'M' ? sp.n : S.me.n;
     const n = twin ? 2 : 1, names = [];
     for (let i = 0; i < n; i++) {
-      const sex = chance(S, 0.527) ? 'M' : 'F';
+      const sex = chance(S, SY.BOY) ? 'M' : 'F';
       const c = person(S, 'child', { n: dad.split(' ')[0] + ' ' + SY.given(S, sex), sex, age: 0, c: ri(S, 78, 95), iq: clamp(50 + (S.st.iq - 50) * 0.45 + rn(S) * 13) });
       S.rel.push(c); names.push(c.n);
     }
-    const nth = g.rels('child').length, once = LAW.ref * 2 * n;
+    const nth = S.rel.filter(r => r.role === 'child').length, once = LAW.ref * 2 * n;
     S.fl.preg = 0; S.cash += once;
+    /* từ 1/1/2027: phụ nữ sinh đủ hai con trước 35 tuổi được hỗ trợ ít nhất 2 triệu đồng */
+    const mum = S.me.sex === 'F' ? S.age : sp && sp.sex === 'F' ? sp.age : 99, two = nth >= 2 && nth - n < 2 && mum < 35 ? LAW.twoKids : 0;
+    S.cash += two;
     g.fx({ joy: 13 }); S.d = null;
+    const lv = SY.birthLeave(S.me.sex, nth, n);
     const wk = S.me.sex === 'F'
-      ? (nth >= 2 ? ['Bạn được nghỉ thai sản 7 tháng vì đây là con thứ hai trở đi.', 'You get seven months of maternity leave because this is a second or later child.'] : ['Bạn được nghỉ thai sản 6 tháng, hưởng 100% bình quân lương đóng bảo hiểm.', 'You take six months of maternity leave at 100% of your average insured salary.'])
-      : ['Bạn được nghỉ thai sản theo chế độ dành cho chồng.', 'You take paternity leave under the social insurance scheme.'];
-    log(S, X('{n} chào đời. Trợ cấp một lần khi sinh con: {v}. {w}', '{n} is born. One-off birth allowance: {v}. {w}', { n: names.join(', '), v: M(once), w: S.job && ['private', 'fdi', 'soe', 'unit', 'civil'].includes(S.job.k) ? wk : ['', ''] }), 'love');
-    if (nth === 1) g.ach('lambome');
+      ? X('Bạn được nghỉ thai sản {m} tháng, hưởng 100% bình quân lương đóng bảo hiểm.', 'You take {m} months of maternity leave at 100% of your average insured salary.', { m: lv })
+      : X('Bạn được nghỉ {d} ngày làm việc khi vợ sinh.', 'You take {d} working days of paternity leave.', { d: lv });
+    log(S, X('{n} chào đời. Trợ cấp một lần khi sinh con: {v}.{h} {w}', '{n} born. One-off birth allowance: {v}.{h} {w}', { n: [names.join(', '), names.join(' and ') + (n > 1 ? ' are' : ' is')], v: M(once),
+      h: two ? X(' Sinh đủ hai con trước 35 tuổi nên được hỗ trợ thêm {v}.', ' Two children before the mother turns 35 brings another {v}.', { v: M(two) }) : ['', ''], w: S.job && ['private', 'fdi', 'soe', 'unit', 'civil'].includes(S.job.k) ? wk : ['', ''] }), 'love');
+    if (nth === n) g.ach('lambome');
   };
   SY.divorce = function (S, by) {
     const g = SY.G(S), sp = g.spouse; if (!sp) return;
@@ -71,8 +78,8 @@
     if (sp.reg !== false) {
       S.cash = S.cash > 0 ? half(S.cash) : S.cash;
       for (const k of ['dep', 'stock', 'gold']) S.inv[k] = half(S.inv[k]);
-      const h = SY.ownHome(S);
-      if (h) { const debt = S.loans.filter(l => l.k === 'home' || l.k === 'noxh').reduce((s, l) => s + l.bal, 0); S.cash += half(Math.max(0, h.v - debt)); S.assets = S.assets.filter(a => a !== h); S.loans = S.loans.filter(l => l.k !== 'home' && l.k !== 'noxh'); }
+      const hs = S.assets.filter(a => a.k === 'home');
+      if (hs.length) { const debt = S.loans.filter(l => l.k === 'home' || l.k === 'noxh').reduce((s, l) => s + l.bal, 0); S.cash += half(hs.reduce((s, h) => s + h.v, 0) - debt); S.assets = S.assets.filter(a => a.k !== 'home'); S.loans = S.loans.filter(l => l.k !== 'home' && l.k !== 'noxh'); }
     }
     sp.role = 'ex'; sp.c = 15; S.fl.divorced = S.age;
     const minors = g.kids.filter(c => c.age < 18);
@@ -101,7 +108,7 @@
         }
         if (r.age === 22 && r.stu) { r.stu = 0; r.indep = 1; const j = SY.rollJob(S, 22, 2); r.job = j.t; log(S, X('{n} ra trường, đi làm {j}.', '{n} graduates and starts work as a {j}.', { n: short(r.n), j: j.t }), 'love'); }
         if (r.age >= 26 && !r.wed && chance(S, 0.1)) { r.wed = 1; log(S, X('{n} lập gia đình. Bạn ngồi mâm trên, cười mỏi miệng.', '{n} gets married. You sit at the head table and smile until it hurts.', { n: short(r.n) }), 'love'); g.fx({ joy: 5 }); S.d = null; }
-        if (r.wed && r.age >= 27 && (r.gk || 0) < 2 && chance(S, 0.22)) { r.gk = (r.gk || 0) + 1; S.fl.gk = (S.fl.gk || 0) + 1; log(S, X('Bạn có cháu {s}, con của {n}.', 'You have a grandchild, born to {n}.', { s: chance(S, 0.5) ? 'nội/ngoại' : 'đầu lòng', n: short(r.n) }), 'love'); g.fx({ joy: 7 }); S.d = null; if (S.fl.gk === 1) g.ach('ongba'); }
+        if (r.wed && r.age >= 27 && (r.gk || 0) < 2 && chance(S, 0.22)) { r.gk = (r.gk || 0) + 1; S.fl.gk = (S.fl.gk || 0) + 1; log(S, X('Bạn có cháu {s}, con của {n}.', 'You have a grandchild, born to {n}.', { s: r.sex === 'M' ? 'nội' : 'ngoại', n: short(r.n) }), 'love'); g.fx({ joy: 7 }); S.d = null; if (S.fl.gk === 1) g.ach('ongba'); }
       }
     }
     if (S.fl.alimony) {

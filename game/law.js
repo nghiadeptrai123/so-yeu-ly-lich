@@ -14,11 +14,18 @@
     self: 15500000, dep: 6200000,       // giảm trừ gia cảnh theo tháng
     pit: [[10e6, 0.05], [30e6, 0.10], [60e6, 0.20], [100e6, 0.30], [Infinity, 0.35]],
     prizeFree: 20e6, prizeRate: 0.10,   // trúng thưởng, thừa kế, quà tặng
-    landRate: 0.02, stockRate: 0.001, goldRate: 0.001,
+    landRate: 0.02, stockRate: 0.001, goldRate: 0,  // thuế vàng miếng 0,1% chưa có ngưỡng và ngày áp dụng
+    houseReg: 0.005, carReg: 0.10, carRegHN: 0.12, motoReg: 0.02, usedCarReg: 0.02, usedMotoReg: 0.01,
+    noxhSingle: 25e6, noxhParent: 35e6, noxhCouple: 50e6, noxhHold: 5,
+    studyHI: 683100, voluntaryAid: 0.20, voluntaryMin: 1500000,
     freelance: 0.10,                    // khấu trừ tại nguồn khi không có hợp đồng lao động
     voluntary: 0.22,                    // BHXH tự nguyện
     marry: { M: 20, F: 18 },
-    retire: { M: 62, F: 60 }
+    retire: { M: 62, F: 60 },
+    twoKids: 2000000,                   // sinh đủ hai con trước 35 tuổi, từ 1/1/2027
+    socialPension: 540000, socialAge: 75, // trợ cấp hưu trí xã hội, từ 1/7/2026
+    soldier: [0.40, 0.45, 0.50, 0.60],  // phụ cấp quân hàm: binh nhì, binh nhất, hạ sĩ, trung sĩ (x lương cơ sở)
+    discharge: 10                       // xuất ngũ sau 24 tháng: 2 x 2 + 6 tháng lương cơ sở
   };
 
   const cl = (x, a, b) => Math.max(a, Math.min(b, x));

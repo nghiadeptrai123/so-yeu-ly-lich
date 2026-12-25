@@ -3,6 +3,7 @@
   'use strict';
   const L = SY.law;
   SY.D = null;
+  SY.BOY = 0.523;           // 109 to 110 boys per 100 girls at birth
   SY.EV = {};               // event library, filled by events/*.js
   SY.init = d => { SY.D = d; if (SY.index) SY.index(); };
 
@@ -91,7 +92,7 @@
       rel: [], fl: {}, seen: {}, last: {}, yr: {}, log: [], q: [], board: null,
       tot: { gross: 0, tax: 0, ins: 0, pens: 0, edu: 0 }, ach: [] };
     S.seed = S.r;
-    const sex = opt.sex || (chance(S, 0.527) ? 'M' : 'F');
+    const sex = opt.sex || (chance(S, SY.BOY) ? 'M' : 'F');
     const prov = opt.prov !== undefined && opt.prov !== null ? opt.prov : D.prov.indexOf(wpick(S, D.prov, p => p.pop));
     const q = opt.q || ri(S, 1, 5);
     const sur = opt.sur || surname(S);
@@ -111,7 +112,7 @@
     S.rel.push(person(S, 'mother', { n: fullname(S, 'F', null, true), sex: 'F', age: mAge, c: ri(S, 68, 95), job: pick(S, pj) }));
     const older = wpick(S, [[0, 50], [1, 38], [2, 12]], x => x[1])[0];
     for (let i = 0; i < older; i++) {
-      const sx = chance(S, 0.52) ? 'M' : 'F', a = ri(S, 2 + i * 3, 4 + i * 3);
+      const sx = chance(S, SY.BOY) ? 'M' : 'F', a = ri(S, 2 + i * 3, 4 + i * 3);
       if (mAge - a >= 18) S.rel.push(person(S, 'sib', { n: name.split(' ')[0] + ' ' + given(S, sx), sex: sx, age: a, c: ri(S, 45, 80) }));
     }
     S.fam.size = 3 + S.rel.filter(r => r.role === 'sib').length;

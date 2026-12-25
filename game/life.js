@@ -5,10 +5,10 @@
 
   /* Economy levels in constant end-2026 prices; overwritten from data by SY.index() */
   const ECO = {
-    q: [1.75e6, 3.3e6, 4.8e6, 7.0e6, 13.5e6],   // thu nhập đầu người/tháng theo nhóm ngũ phân vị
-    natInc: 5.9e6, infl: 0.035,
-    depNom: 0.065, homeNom: 0.095, consNom: 0.16,
-    stock: [0.065, 0.26], gold: [0.03, 0.14],   // lợi suất thực, độ lệch chuẩn
+    q: [2.13e6, 3.84e6, 5.27e6, 6.97e6, 11.82e6],   // thu nhập đầu người/tháng theo nhóm ngũ phân vị
+    natInc: 6.01e6, infl: 0.035,
+    depNom: 0.0569, homeNom: 0.13, nhxhNom: 0.054, stuNom: 0.066, stemNom: 0.048, consNom: 0.18,
+    stock: [0.05, 0.26], gold: [0.03, 0.14],   // lợi suất thực, độ lệch chuẩn
     stuBudget: [6.0e6, 4.5e6, 3.5e6],
     live: [3.6e6, 6.2e6, 12.5e6]                // chi tiêu một người lớn/tháng: tằn tiện, vừa phải, thoải mái
   };
@@ -34,7 +34,9 @@
           if (!o[k]) continue;
           if (k === 'cash') { S.cash = Math.round(S.cash + o.cash); S.d.cash = (S.d.cash || 0) + Math.round(o.cash); }
           else if (S.st[k] !== undefined) {
-            const b = S.st[k]; S.st[k] = clamp(b + o[k], k === 'hp' ? 1 : 0, 100);
+            /* càng gần trần càng khó tăng */
+            const b = S.st[k], top = { joy: 70, rep: 60 }[k], up = o[k] > 0 && top && b > top ? o[k] * Math.max(0.1, (100 - b) / (100 - top)) : o[k];
+            S.st[k] = clamp(b + up, k === 'hp' ? 1 : 0, 100);
             S.d[k] = (S.d[k] || 0) + (S.st[k] - b);
           }
         }
@@ -116,6 +118,8 @@
     return Math.min(0.6, 0.3 + (age - 100) * 0.05);
   }
   SY.qAge = qAge;
+  /* bảng tử vong của Liên hợp quốc cho nữ sống lâu hơn số liệu Cục Thống kê; hệ số này kéo tuổi thọ của nhân vật về gần 72,3 và 77,3 */
+  SY.MORT = { M: 1.35, F: 1.65 };
 
   function agePeople(S) {
     const g = G(S);
@@ -133,6 +137,7 @@
   }
   function relDies(S, r, g) {
     r.alive = false;
+    if (r.role === 'ex') return;
     const w = { father: ['Bố bạn', 'Your father'], mother: ['Mẹ bạn', 'Your mother'], spouse: S.me.sex === 'M' ? ['Vợ bạn', 'Your wife'] : ['Chồng bạn', 'Your husband'], sib: r.sex === 'M' ? ['Anh em trai của bạn', 'Your brother'] : ['Chị em gái của bạn', 'Your sister'], partner: ['Người yêu bạn', 'Your partner'], friend: ['Bạn thân của bạn', 'Your close friend'], child: ['Con của bạn', 'Your child'] }[r.role];
     const deep = r.role === 'spouse' || r.role === 'child' ? 28 : r.role === 'father' || r.role === 'mother' ? 22 : 10;
     S.st.joy = clamp(S.st.joy - deep * (0.5 + r.c / 200));
@@ -149,13 +154,14 @@
   }
 
   /* ---------- money ---------- */
+  SY.rateOf = k => ({ cons: real(ECO.consNom), home: real(ECO.homeNom), noxh: real(ECO.nhxhNom), stu: Math.max(0, real(ECO.stuNom)), stem: Math.max(0.005, real(ECO.stemNom)), biz: real(ECO.consNom - 0.05), policy: Math.max(0.005, real(0.066)), car: real(ECO.homeNom + 0.01) }[k] || 0.08);
   SY.borrow = function (S, k, amt, yrs, why) {
     amt = Math.round(amt);
     if (amt <= 0) return;
-    const rate = { cons: real(ECO.consNom), home: real(ECO.homeNom), noxh: real(ECO.nhxhNom || 0.054), stu: Math.max(0, real(ECO.stuNom || 0.066)), stem: Math.max(0.005, real(0.048)), biz: real(ECO.consNom - 0.05), car: real(ECO.homeNom + 0.01) }[k] || 0.08;
+    const rate = SY.rateOf(k);
     S.loans.push({ k, bal: amt, rate, yrs, why: why || null });
   };
-  const LOAN = { cons: ['Vay tiêu dùng', 'Consumer loan'], home: ['Vay mua nhà', 'Home loan'], noxh: ['Vay nhà ở xã hội', 'Social housing loan'], stu: ['Vay sinh viên', 'Student loan'], stem: ['Vay sinh viên STEM', 'STEM student loan'], biz: ['Vay kinh doanh', 'Business loan'], car: ['Vay mua xe', 'Car loan'] };
+  const LOAN = { cons: ['Vay tiêu dùng', 'Consumer loan'], home: ['Vay mua nhà', 'Home loan'], noxh: ['Vay nhà ở xã hội', 'Social housing loan'], stu: ['Vay sinh viên', 'Student loan'], stem: ['Vay sinh viên STEM', 'STEM student loan'], biz: ['Vay kinh doanh', 'Business loan'], policy: ['Vay Ngân hàng Chính sách', 'Policy bank loan'], car: ['Vay mua xe', 'Car loan'] };
   SY.LOAN = LOAN;
 
   function rentMonth(S) {
@@ -193,6 +199,9 @@
       S.inv.stock = Math.round(S.inv.stock * (1 + rs));
       if (S.inv.stock > 2e7 && Math.abs(rs) > 0.3) log(S, rs > 0 ? X('Chứng khoán thăng hoa: danh mục của bạn tăng {p}% trong một năm.', 'A roaring market: your portfolio is up {p}% in a year.', { p: Math.round(rs * 100) }) : X('Chứng khoán lao dốc: danh mục của bạn mất {p}%.', 'The market tanks: your portfolio loses {p}%.', { p: Math.round(-rs * 100) }), 'money');
     }
+    /* cho thuê căn nhà thứ hai trở đi: 3% giá trị mỗi năm (ước tính); tiền thuê tới 1 tỷ một năm không phải nộp thuế thu nhập */
+    const lets = S.assets.filter(a => a.k === 'home').slice(1).reduce((s, a) => s + a.v, 0) * 0.03;
+    if (lets) { const t = Math.max(0, lets - 1e9) * 0.05; S.cash += Math.round(lets - t); S.tot.tax += Math.round(t); led.inc += lets; }
     if (S.inv.gold > 0) S.inv.gold = Math.round(S.inv.gold * (1 + rg));
     for (const a of S.assets) {
       if (a.k === 'home') a.v = Math.round(a.v * (1 + 0.018 + 0.06 * rn(S)));
@@ -226,11 +235,19 @@
       const help = g.parent() && S.fam.q >= 3 && S.age < 40 ? Math.min(lack, S.fam.inc * (S.fam.q - 1) * 0.5) : 0;
       if (help > 1e6) { S.cash += Math.round(help); if (!S.yr.help) { S.yr.help = 1; log(S, X('Bố mẹ gửi thêm {v} để bạn trang trải.', 'Your parents send {v} to help you get by.', { v: M(help) }), 'money'); } }
       if (S.cash < 0) {
-        const debt = S.loans.filter(l => l.k === 'cons').reduce((s, l) => s + l.bal, 0);
-        SY.borrow(S, 'cons', -S.cash, 3); S.cash = 0; S.fl.broke = (S.fl.broke || 0) + 1;
-        S.st.joy = clamp(S.st.joy - 6);
-        log(S, X('Chi vượt thu, bạn phải vay thêm {v}.', 'You spend more than you earn and borrow {v}.', { v: M(lack - Math.max(0, help)) }), 'money');
-        if (debt > 60e6 && S.fl.broke >= 3) SY.enqueue(S, 'm_vono');
+        const consDebt = () => S.loans.filter(l => l.k === 'cons').reduce((s, l) => s + l.bal, 0), debt = consDebt();
+        S.fl.broke = (S.fl.broke || 0) + 1;
+        /* hết cửa vay: bán xe, rồi bán nhà để trả nợ */
+        const cap = Math.max(40e6, 0.5 * led.inc + 6 * (S.job ? SY.grossMonth(S) : 0));
+        for (const k of ['car', 'home']) if (S.cash < 0 && debt - S.cash > cap) { const i = S.assets.findIndex(a => a.k === k); if (i >= 0 && SY.sell) SY.sell(S, i); }
+        if (S.cash > 0) for (const l of S.loans.filter(l => l.k === 'cons')) { const t = Math.min(l.bal, S.cash); l.bal -= t; S.cash -= t; }
+        S.loans = S.loans.filter(l => l.bal >= 1000);
+        const can = clamp(cap - consDebt(), 0, Math.max(0, -S.cash));
+        if (can > 0) { SY.borrow(S, 'cons', can, 3); S.st.joy = clamp(S.st.joy - 6); log(S, X('Chi vượt thu, bạn phải vay thêm {v}.', 'You spend more than you earn and borrow {v}.', { v: M(can) }), 'money'); }
+        /* phần không ai cho vay nữa thì phải nhịn */
+        if (S.cash + can < -1e6) { S.life = 1; S.st.joy = clamp(S.st.joy - 5); S.st.hp = clamp(S.st.hp - 2, 1); log(S, X('Không ai cho vay thêm. Bạn cắt mọi khoản chi, năm nay thiếu hụt {v}.', 'Nobody will lend you more. You cut everything and still go {v} short this year.', { v: M(-S.cash - can) }), 'money'); }
+        S.cash = Math.max(0, S.cash);
+        if (consDebt() > 60e6 && S.fl.broke >= 3) SY.enqueue(S, 'm_vono');
       }
     } else if (S.fl.broke) S.fl.broke = Math.max(0, S.fl.broke - 1);
   }
@@ -241,7 +258,7 @@
   SY.expHp = expHp;
   function healthYear(S) {
     const f = S.fl;
-    const t = expHp(S.age) + (f.gym ? 6 : 0) - (f.smoke ? 9 : 0) - (f.drink ? 5 : 0) - (S.eff === 2 && (S.job || S.biz) ? 3 : 0) - (f.chronic ? 7 : 0) + (S.life === 3 ? 1 : S.life === 1 ? -2 : 0);
+    const t = expHp(S.age) + (f.gym ? 6 : 0) - (f.smoke ? 9 : 0) - (f.drink ? 5 : 0) - (S.eff === 2 && (S.job || S.biz) ? 3 : 0) - (f.chronic ? (f.treat ? 3 : 9) : 0) + (S.life === 3 ? 1 : S.life === 1 ? -2 : 0);
     S.st.hp = clamp(S.st.hp + (t - S.st.hp) * 0.22 + rn(S) * 2, 1);
     const g = G(S);
     const fam = S.rel.filter(r => r.alive && r.role !== 'friend');
@@ -266,7 +283,7 @@
   function mortality(S) {
     if (S.age < 6) return;                      // trò chơi không mô phỏng tử vong dưới 6 tuổi
     const k = clamp(Math.exp((expHp(S.age) - S.st.hp) / 17), 0.3, 9);
-    if (chance(S, Math.min(0.95, qAge(S.age, S.me.sex) * k))) {
+    if (chance(S, Math.min(0.95, qAge(S.age, S.me.sex) * SY.MORT[S.me.sex] * k))) {
       const c = wpick(S, CAUSE, x => x.w(S.age) * (x.id === 'phoi' && S.fl.smoke ? 3 : x.id === 'gan' && S.fl.drink ? 3 : 1));
       SY.die(S, c.t);
     }
@@ -346,18 +363,18 @@
     if (!mom || !mom.alive || mom.age > 42 || n >= 3) return;
     const p = [0.17, 0.05, 0.015][n] * (S.age <= 7 ? 1 : 0.45);
     if (S.age >= 2 && chance(S, p)) {
-      const sx = chance(S, 0.527) ? 'M' : 'F', r = person(S, 'sib', { n: S.me.n.split(' ')[0] + ' ' + SY.given(S, sx), sex: sx, age: 0, c: 65 });
+      const sx = chance(S, SY.BOY) ? 'M' : 'F', r = person(S, 'sib', { n: S.me.n.split(' ')[0] + ' ' + SY.given(S, sx), sex: sx, age: 0, c: 65 });
       S.rel.push(r); S.fam.size++;
       log(S, X('Mẹ sinh thêm {s}, đặt tên là {n}. Bạn lên chức {t}.', 'Your mother has {s}, named {n}. You are now a big {t}.', { s: sx === 'M' ? ['em trai', 'a baby boy'] : ['em gái', 'a baby girl'], n: r.n, t: S.me.sex === 'M' ? ['anh', 'brother'] : ['chị', 'sister'] }), 'love');
     }
   };
   const QUIET = [
-    [['Một năm êm ả. Cả nhà đủ bữa cơm tối.', 'A quiet year. Everyone makes it to dinner.'], 0, 99],
-    [['Năm nay chẳng có gì đáng ghi vào sổ, và thế là may.', 'Nothing worth writing down this year, which is a kind of luck.'], 10, 99],
+    [['Một năm êm ả. Cả nhà đủ bữa cơm tối.', 'A quiet year. Everyone makes it to dinner.'], 0, 200],
+    [['Năm nay chẳng có gì đáng ghi vào sổ, và thế là may.', 'Nothing worth writing down this year, which is a kind of luck.'], 10, 200],
     [['Bạn cao thêm vài phân, quần lại ngắn.', 'You grow a few centimetres and your trousers are short again.'], 5, 16],
     [['Bạn thuộc thêm mấy bài đồng dao.', 'You learn a few more nursery rhymes.'], 2, 6],
     [['Ngày nào cũng giống ngày nào, trừ ngày lĩnh lương.', 'Every day looks like the last, except payday.'], 22, 60],
-    [['Bạn trồng thêm mấy chậu cây ngoài hiên.', 'You put a few more plants on the porch.'], 50, 99]
+    [['Bạn trồng thêm mấy chậu cây ngoài hiên.', 'You put a few more plants on the porch.'], 50, 200]
   ];
   SY.quiet = S => pick(S, QUIET.filter(q => S.age >= q[1] && S.age <= q[2]))[0];
 

@@ -6,8 +6,9 @@
   /* Bảng lương theo Nghị định 204/2004/NĐ-CP, còn áp dụng tới hết 2026 */
   const A1 = [2.34, 2.67, 3.00, 3.33, 3.66, 3.99, 4.32, 4.65, 4.98];
   const A21 = [4.40, 4.74, 5.08, 5.42, 5.76, 6.10, 6.44, 6.78];
+  const A22 = [4.00, 4.34, 4.68, 5.02, 5.36, 5.70, 6.04, 6.38];
   const A31 = [6.20, 6.56, 6.92, 7.28, 7.64, 8.00];
-  const A0 = [2.10, 2.41, 2.72, 3.03, 3.34, 3.65, 3.96, 4.27];
+  const A0 = [2.10, 2.41, 2.72, 3.03, 3.34, 3.65, 3.96, 4.27, 4.58, 4.89];
   const NG = {
     cs: { t: ['Cán sự', 'Cán sự (junior officer)'], c: A0, y: 3 },
     cv: { t: ['Chuyên viên', 'Chuyên viên (specialist)'], c: A1, y: 3 },
@@ -45,8 +46,13 @@
     ['Thiếu tá', 'Major', 6.00, 4], ['Trung tá', 'Lieutenant colonel', 6.60, 4], ['Thượng tá', 'Senior lieutenant colonel', 7.30, 4], ['Đại tá', 'Colonel', 8.00, 4],
     ['Thiếu tướng', 'Major general', 8.60, 4], ['Trung tướng', 'Lieutenant general', 9.20, 4], ['Thượng tướng', 'Senior lieutenant general', 9.80, 4], ['Đại tướng', 'General', 10.40, 99]
   ];
-  const SQAGE = { army: [50, 50, 50, 50, 52, 54, 56, 58, 60, 60, 60, 60], police: [55, 55, 55, 55, 57, 60, 61, 62, 62, 62, 62, 62] };
-  Object.assign(SY, { NG, POL, POST, SQ, SQAGE, CIVLV: LV });
+  /* hạn tuổi phục vụ cao nhất theo quân hàm; công an có mức riêng cho nam và nữ */
+  const ARMY = [50, 50, 50, 50, 52, 54, 56, 58, 60, 60, 60, 60];
+  const SQAGE = { army: { M: ARMY, F: ARMY }, police: { M: [55, 55, 55, 55, 57, 57, 60, 62, 62, 62, 62, 62], F: [55, 55, 55, 55, 55, 55, 58, 60, 60, 60, 60, 60] } };
+  /* những con số là thông số trò chơi chứ không phải luật */
+  const PACE = { cvc: 9, cvcc: 6 };
+  Object.assign(SY, { NG, POL, POST, SQ, SQAGE, PACE, CIVLV: LV });
+  for (const k of ['pct_xa', 'ct_xa', 'pct_tinh', 'ct_tinh']) POST[k].asm = 1;   // tiêu chuẩn riêng không có trong Nghị định 334/2025, điều kiện ở đây là giả định
 
   /* ngành đào tạo phù hợp với từng cơ quan */
   const BF = {
@@ -62,9 +68,10 @@
 
   /* ---------- openings ---------- */
   SY.civilBoard = function (S) {
+    if (!SY.canWork(S) || S.ret || S.age > 57) return [];
     if (S.cboard && S.cboard.y === S.age) return S.cboard.l;
     const D = SY.D, l = [], deg = S.edu.deg.filter(d => ['dh', 'ths', 'ts'].includes(d.lv)), fs = deg.map(d => d.f);
-    if (!deg.length) return [];
+    if (!deg.length || S.fl.record || (S.fl.dismissed && S.age - S.fl.dismissed < 1)) return [];
     const fit = n => bodyFields(n).some(f => fs.includes(f));
     const cent = D.state.min.filter(m => !m[0].includes('Quốc phòng') && !m[0].includes('Công an'));
     const cf = cent.filter(m => fit(m[0]));
@@ -125,17 +132,18 @@
   /* ---------- public employees: teachers, doctors, nurses, lecturers ---------- */
   const UNIT = {
     gv_th: { t: ['Giáo viên tiểu học', 'Primary school teacher'], f: ['education', 'language', 'arts'], at: ['Trường tiểu học công lập', 'Public primary school'], c: A1, s: 1, pc: 0.45, occ: 'teacher' },
-    gv_cs: { t: ['Giáo viên THCS', 'Lower secondary teacher'], f: ['education', 'science', 'language', 'it'], at: ['Trường THCS công lập', 'Public lower secondary school'], c: A1, s: 1, pc: 0.35, occ: 'teacher' },
-    gv_pt: { t: ['Giáo viên THPT', 'Upper secondary teacher'], f: ['education', 'science', 'language', 'it'], at: ['Trường THPT công lập', 'Public upper secondary school'], c: A1, s: 1, pc: 0.35, occ: 'teacher' },
+    gv_cs: { t: ['Giáo viên THCS', 'Lower secondary teacher'], f: ['education', 'science', 'language', 'it'], at: ['Trường THCS công lập', 'Public lower secondary school'], c: A1, s: 1, pc: 0.40, occ: 'teacher' },
+    gv_pt: { t: ['Giáo viên THPT', 'Upper secondary teacher'], f: ['education', 'science', 'language', 'it'], at: ['Trường THPT công lập', 'Public upper secondary school'], c: A1, s: 1, pc: 0.40, occ: 'teacher' },
     gvdh: { t: ['Giảng viên đại học', 'University lecturer'], f: null, need: 'ths', at: null, c: A1, s: 1, pc: 0.25, occ: 'lecturer' },
-    bs: { t: ['Bác sĩ', 'Doctor'], f: ['medicine'], at: ['Bệnh viện đa khoa tỉnh', 'Provincial general hospital'], c: A1, s: 2, pc: 0.50, occ: 'doctor', add: [0.35, 1.4] },
-    ds: { t: ['Dược sĩ', 'Pharmacist'], f: ['pharmacy'], at: ['Bệnh viện đa khoa tỉnh', 'Provincial general hospital'], c: A1, s: 2, pc: 0.30, occ: 'pharmacist', add: [0.2, 0.8] },
+    bs: { t: ['Bác sĩ', 'Doctor'], f: ['medicine'], at: ['Bệnh viện đa khoa tỉnh', 'Provincial general hospital'], c: A1, s: 2, pc: 0.40, occ: 'doctor', add: [0.35, 1.4] },
+    ds: { t: ['Dược sĩ', 'Pharmacist'], f: ['pharmacy'], at: ['Bệnh viện đa khoa tỉnh', 'Provincial general hospital'], c: A1, s: 2, pc: 0.40, occ: 'pharmacist', add: [0.2, 0.8] },
     dd: { t: ['Điều dưỡng', 'Nurse'], f: ['nursing'], at: ['Bệnh viện đa khoa tỉnh', 'Provincial general hospital'], c: A1, s: 1, pc: 0.40, occ: 'nurse', add: [0.2, 0.7] },
     ncv: { t: ['Nghiên cứu viên', 'Researcher'], f: ['science', 'agri', 'engineering', 'electronics', 'social'], at: ['Viện nghiên cứu công lập', 'Public research institute'], c: A1, s: 1, pc: 0, occ: 'researcher', add: [0.2, 0.9] },
     pv: { t: ['Phóng viên', 'Reporter'], f: ['media', 'language', 'social'], at: ['Báo và đài phát thanh, truyền hình tỉnh', 'Provincial newspaper and broadcaster'], c: A1, s: 1, pc: 0, occ: 'journalist', add: [0.4, 1.2] }
   };
   SY.UNIT = UNIT;
   SY.unitBoard = function (S) {
+    if (!SY.canWork(S) || S.ret || S.fl.record || S.age > 57) return [];
     if (S.uboard && S.uboard.y === S.age) return S.uboard.l;
     const D = SY.D, fs = S.edu.deg.filter(d => ['cd', 'dh', 'ths', 'ts'].includes(d.lv)).map(d => d.f), l = [];
     for (const k in UNIT) {
@@ -158,7 +166,7 @@
   };
   SY.unitOdds = (S, b) => { const d = SY.topDeg(S); return clamp(0.46 + (S.st.iq - 60) / 120 + (d && d.gpa ? (d.gpa - 2.8) * 0.2 : 0) + (S.st.rep - 50) / 300 + (b.prov === S.me.bp ? 0.06 : 0), 0.08, 0.93); };
   SY.applyUnit = function (S, i) {
-    const b = SY.unitBoard(S)[i]; if (!b || b.done) return null;
+    const b = SY.unitBoard(S)[i]; if (!b || b.done || S.q.length) return null;
     b.done = 1; S.yr.app = (S.yr.app || 0) + 1;
     const u = UNIT[b.u];
     if (!chance(S, SY.unitOdds(S, b))) { S.st.joy = clamp(S.st.joy - 3); log(S, X('Bạn trượt kỳ tuyển dụng viên chức ở {n}.', 'You miss out in the recruitment round at {n}.', { n: b.n }), 'work'); return { ok: false, t: S.log[S.log.length - 1].i.slice(-1)[0].t }; }
@@ -171,14 +179,18 @@
     return { ok: true, t: S.log[S.log.length - 1].i.slice(-1)[0].t };
   };
   /* bảng hệ số của viên chức theo hạng: hạng III = A1, hạng II = A2, hạng I = A3 */
-  const HANG = { 3: A1, 2: A21, 1: A31 };
+  const HANG0 = { 3: A1, 2: A21, 1: A31 }, HANGT = { 3: A1, 2: A22, 1: A21 };   // giáo viên phổ thông: hạng II A2.2, hạng I A2.1
+  const hangOf = j => ['gv_th', 'gv_cs', 'gv_pt'].includes(j.u) ? HANGT : HANG0;
+  SY.hangOf = hangOf;
   SY.hsOf = function (j) {
     if (j.k === 'civil') { const p = j.post && POST[j.post]; if (p && p.hs) return p.hs[Math.min(p.hs.length - 1, j.nk || 0)]; if (p && p.hsBig && SY.D.prov[j.prov].big) return p.hsBig[Math.min(1, j.nk || 0)]; return NG[j.ng].c[j.bac - 1]; }
-    if (j.k === 'unit') return HANG[j.hang][j.bac - 1];
+    if (j.k === 'unit') return hangOf(j)[j.hang][j.bac - 1];
     return SQ[j.r][2];
   };
 
   /* ---------- pay by coefficient ---------- */
+  /* Phụ cấp công vụ: cấp xã 55% từ 1/7/2026; 25% ở nơi HĐND tỉnh đã chi thu nhập tăng thêm (giả định: Hà Nội và TP.HCM); tỉnh và trung ương 25% */
+  SY.dutyRate = (lv, big) => lv === 'x' && !big ? 0.55 : 0.25;
   SY.statePay = function (S) {
     const j = S.job, B = LAW.ref, z = SY.prov(S).zone, hs = SY.hsOf(j), big = !!SY.prov(S).big, deps = SY.deps0(S);
     const last = (j.rate || [])[j.rate ? j.rate.length - 1 : 0], bf = last === 4 ? 1.7 : last === 2 ? 0.5 : last === 1 ? 0 : 1;
@@ -186,14 +198,14 @@
       const p = j.post && POST[j.post], own = p && (p.hs || (p.hsBig && big));
       const pc = p && !own ? p.pc[big ? 0 : 1] : 0;
       const si = Math.round((hs * (1 + (j.vk || 0) / 100) + pc) * B);
-      const cv = own ? 0 : Math.round(si * 0.25), tal = j.tal > 0 ? Math.round(hs * B * 1.5) : 0;
-      return { p: { si, extra: cv + tal, free: 0, zone: z, deps, bhtn: false }, parts: { hs, pc, vk: j.vk || 0, cv, tal }, bonus: Math.round(si * 12 * 0.10 * bf + si * 0.8) };
+      const cvr = SY.dutyRate(j.lv, big), cv = Math.round(si * cvr), tal = j.tal > 0 ? Math.round(hs * B * 1.5) : 0;
+      return { p: { si, extra: cv + tal, free: 0, zone: z, deps, bhtn: false }, parts: { hs, pc, vk: j.vk || 0, cv, cvr, tal }, bonus: Math.round(si * 12 * 0.10 * bf + si * 0.8) };
     }
     if (j.k === 'unit') {
-      const u = UNIT[j.u], tn = ['gv_th', 'gv_cs', 'gv_pt', 'gvdh'].includes(j.u) && j.y >= 5 ? j.y : 0;
-      const si = Math.round(hs * (1 + (j.vk || 0) / 100) * (1 + tn / 100) * B), ud = Math.round(hs * B * u.pc);
+      const u = UNIT[j.u];
+      const si = Math.round(hs * (1 + (j.vk || 0) / 100) * B), ud = Math.round(hs * B * u.pc);
       const add = u.add ? Math.round(hs * B * (u.add[0] + (u.add[1] - u.add[0]) * Math.min(1, (S.xp[u.occ] || 0) / 15) * (big ? 1.25 : 0.8))) : 0;
-      return { p: { si, extra: add, free: ud, zone: z, deps }, parts: { hs, ud, tn, add }, bonus: Math.round(si * 12 * 0.10 * bf + si * 0.8) };
+      return { p: { si, extra: add, free: ud, zone: z, deps }, parts: { hs, ud, udr: u.pc, vk: j.vk || 0, add }, bonus: Math.round(si * 12 * 0.10 * bf + si * 0.8) };
     }
     /* sĩ quan: phụ cấp thâm niên 5% khi đủ 5 năm, mỗi năm thêm 1% */
     const tn = j.y >= 5 ? j.y : 0, si = Math.round(hs * (1 + tn / 100) * B), cv = Math.round(si * 0.25);
@@ -216,7 +228,7 @@
     j.rate = (j.rate || []).concat(r).slice(-5);
     if (j.k === 'army' || j.k === 'police') return armsYear(S, g, r);
     j.by++;
-    const tbl = j.k === 'civil' ? NG[j.ng].c : HANG[j.hang], stepY = r === 1 ? 99 : 3;
+    const tbl = j.k === 'civil' ? NG[j.ng].c : hangOf(j)[j.hang], stepY = r === 1 ? 99 : 3;
     if (j.disc) { j.disc--; }
     if (j.k === 'unit') { const o = UNIT[j.u].occ; S.xp[o] = (S.xp[o] || 0) + 1; } else S.xp['_civ'] = (S.xp['_civ'] || 0) + 1;
     if (j.tal > 0) j.tal--;
@@ -237,11 +249,12 @@
     if (j.k === 'unit' && j.hang > 1 && !j.disc) {
       const need = j.hang === 3 ? 9 : 6;
       if ((j.hy = (j.hy || 0) + 1) >= need && r >= 3 && (j.hang === 3 || SY.hasDeg(S, 'ths')) && chance(S, 0.28)) {
-        const old = HANG[j.hang][j.bac - 1]; j.hang--; j.hy = 0; j.bac = HANG[j.hang].findIndex(c => c >= old) + 1 || HANG[j.hang].length; j.by = 0; j.vk = 0;
-        log(S, X('Bạn được thăng hạng chức danh nghề nghiệp lên hạng {h}, hệ số {c}.', 'You are promoted to professional grade {h}, coefficient {c}.', { h: ['III', 'II', 'I'][3 - j.hang], c: num(HANG[j.hang][j.bac - 1], 2) }), 'work'); g.fx({ joy: 6, rep: 3 }); S.d = null;
+        const T = hangOf(j), old = T[j.hang][j.bac - 1]; j.hang--; j.hy = 0; j.bac = T[j.hang].findIndex(c => c >= old) + 1 || T[j.hang].length; j.by = 0; j.vk = 0;
+        log(S, X('Bạn được thăng hạng chức danh nghề nghiệp lên hạng {h}, hệ số {c}.', 'You are promoted to professional grade {h}, coefficient {c}.', { h: ['III', 'II', 'I'][3 - j.hang], c: num(T[j.hang][j.bac - 1], 2) }), 'work'); g.fx({ joy: 6, rep: 3 }); S.d = null;
       }
     }
-    if (j.k === 'civil') SY.civilCareer(S, g);
+    if (j.k === 'unit' && j.u === 'bs' && !S.fl.lic) S.fl.prac = (S.fl.prac || 0) + 1;
+    if (j.k === 'civil') { SY.civilCareer(S, g); SY.termReview(S, g); }
     if (S.job && S.age >= LAW.retire[S.me.sex]) SY.retireCheck(S);
   };
 
@@ -261,8 +274,11 @@
     const j = S.job, p = POST[k], c = [], yrs = S.xp['_civ'] || 0, lim = LAW.retire[S.me.sex];
     const add = (ok, t) => c.push({ ok: !!ok, t });
     add(SY.hasDeg(S, 'dh'), ['Tốt nghiệp đại học trở lên', "Bachelor's degree or higher"]);
-    if (p.from.length && j.post) add(p.from.includes(j.post) && (j.py || 0) >= 1, ['Giữ chức vụ liền dưới ít nhất 12 tháng', 'At least 12 months in the post below']);
+    /* Nghị định 334/2025: giữ chức vụ liền dưới HOẶC đủ số năm công tác trong lĩnh vực */
+    const below = !!j.post && p.from.includes(j.post) && (j.py || 0) >= 1;
+    if (p.from.length && p.yrs) add(below || yrs >= p.yrs, X('Giữ chức vụ liền dưới ít nhất 12 tháng, hoặc có ít nhất {n} năm công tác trong lĩnh vực', 'At least 12 months in the post below, or at least {n} years of work in the field', { n: p.yrs }));
     else if (p.yrs) add(yrs >= p.yrs, X('Ít nhất {n} năm công tác trong lĩnh vực', 'At least {n} years of work in the field', { n: p.yrs }));
+    else if (j.post) add(below, ['Giữ chức vụ liền dưới ít nhất 12 tháng', 'At least 12 months in the post below']);
     else add(false, X('Từng giữ chức {t}', 'Has served as {t}', { t: POST[p.from[0]].t }));
     add(S.pol >= p.pol, X('Lý luận chính trị {l} trở lên', 'Political theory: {l} level or higher', { l: POL[p.pol] }));
     const last = (j.rate || []).slice(-3);
@@ -274,16 +290,18 @@
     if (j.disc) add(false, ['Không trong thời hạn kỷ luật', 'Not under discipline']);
     return c;
   };
+  /* Đủ điều kiện chưa phải là được bổ nhiệm: còn phải có chỗ trống và được chọn. Khả năng mỗi năm là thông số trò chơi */
+  const VAC = { pho_tp_xa: 0.2, tp_xa: 0.16, pct_xa: 0.12, ct_xa: 0.1, pho_tp_so: 0.16, tp_so: 0.13, pgd_so: 0.06, gd_so: 0.05, pct_tinh: 0.02, ct_tinh: 0.03, pho_tp_bo: 0.14, tp_bo: 0.12, pvt: 0.05, vt: 0.05, thu_truong: 0.018, bo_truong: 0.012, pho_tt: 0.02, thu_tuong: 0.02 };
+  SY.postChance = (S, k) => clamp(VAC[k] * clamp(1 + (S.st.rep - 55) / 45 + ((S.job.perf || 55) - 55) / 60, 0.25, 2.4), 0.005, 0.5);
   SY.civilCareer = function (S, g) {
     const j = S.job;
     /* bố trí vào vị trí việc làm ngạch cao hơn */
-    const up = { cv: ['cvc', 9], cvc: ['cvcc', 6] }[j.ng];
+    const up = { cv: ['cvc', PACE.cvc], cvc: ['cvcc', PACE.cvcc] }[j.ng];
     if (up && !j.disc && (j.ny = (j.ny || 0) + 1) >= up[1] && (j.rate || []).slice(-1)[0] >= 3 && chance(S, 0.26 + (S.st.rep - 50) / 200)) setRank(S, up[0], 1);
     /* cơ hội bổ nhiệm */
     const open = SY.nextPosts(S).filter(n => n.c.every(x => x.ok));
     for (const n of open) {
-      const p = clamp(0.36 + (S.st.rep - 52) / 110 + (j.perf - 55) / 160 - n.p.o * 0.04, 0.03, 0.7);
-      if (chance(S, p)) { SY.enqueue(S, 'm_bonhiem', { k: n.k }); break; }
+      if (chance(S, SY.postChance(S, n.k))) { SY.enqueue(S, 'm_bonhiem', { k: n.k }); break; }
     }
   };
   function setRank(S, ng, say) {
@@ -293,7 +311,7 @@
     if (say) log(S, X('Bạn được bố trí vào vị trí việc làm xếp ngạch {n}, bậc {k}, hệ số {h}.', 'You are placed in a position ranked {n}: step {k}, coefficient {h}.', { n: [NG[ng].t[0].toLowerCase(), NG[ng].t[1]], k: b, h: num(c[b - 1], 2) }), 'gov');
   }
   SY.appoint = function (S, k) {
-    const j = S.job, p = POST[k], g = SY.G(S), old = j.post;
+    const j = S.job, p = POST[k], g = SY.G(S);
     if (p.lv !== j.lv) {
       const D = SY.D;
       if (p.lv === 'p') j.n = pick(S, D.state.dep.filter(m => !m[2]).map(m => m));
@@ -308,7 +326,33 @@
     const s = law.payslip(SY.statePay(S).p);
     log(S, X('Bạn giữ chức {t}, {n}. {b}.', 'You become {t}, {n}. {b}.', { t: p.t, n: ['pct_tinh', 'ct_tinh'].includes(k) ? [SY.D.prov[j.prov].vi, SY.D.prov[j.prov].en] : ['pho_tt', 'thu_tuong'].includes(k) ? ['Chính phủ', 'the Government'] : j.n, b: p.by }), 'gov', { k: 'post', post: k, n: j.n, s, a: S.me.n });
     g.ach('lanhdao'); if (['bo_truong', 'pho_tt', 'thu_tuong', 'ct_tinh', 'thu_truong'].includes(k)) g.ach('caocap');
-    void old;
+  };
+  /* Thôi giữ chức: giữ nguyên ngạch, bậc và số năm công tác; người từng là sĩ quan không mất dữ liệu quân hàm */
+  SY.stepDown = function (S, t) {
+    const j = S.job; if (!j || !j.post) return;
+    const p = POST[j.post];
+    j.was = j.post; j.post = null; j.py = 0; j.nk = 0; j.plan = Math.max(0, p.o - 1); j.term = null;
+    log(S, t || X('Bạn thôi giữ chức {t} và trở lại làm chuyên môn.', 'You leave the post of {t} and return to specialist work.', { t: p.t }), 'gov');
+  };
+  /* Bổ nhiệm có thời hạn 5 năm; còn dưới 24 tháng tới tuổi nghỉ hưu thì được kéo dài */
+  SY.termReview = function (S, g) {
+    const j = S.job; if (!j || !j.post || j.term === undefined || S.age - j.term < 5) return;
+    const p = POST[j.post], lim = LAW.retire[S.me.sex];
+    j.term = S.age;
+    if (S.age + 2 >= lim) { log(S, X('Hết nhiệm kỳ, bạn được kéo dài chức vụ {t} tới khi nghỉ hưu.', 'Your term ends and is extended until retirement as {t}.', { t: p.t }), 'gov'); return; }
+    const ok = (j.rate || []).slice(-3).every(x => x >= 3) && !j.disc && chance(S, (p.elect || p.o >= 6 ? 0.72 : 0.9) + (S.st.rep - 60) / 250);
+    if (ok) log(S, X('Hết nhiệm kỳ 5 năm, bạn được {b} lại chức {t}.', 'Five years on, you are {b} again as {t}.', { b: p.elect ? ['bầu', 'elected'] : ['bổ nhiệm', 'appointed'], t: p.t }), 'gov');
+    else { SY.stepDown(S, X('Hết nhiệm kỳ, bạn không được giữ lại chức {t}.', 'Your term as {t} ends and is not renewed.', { t: p.t })); g.fx({ joy: -9, rep: -3 }); S.d = null; }
+  };
+  /* Kỷ luật công chức, viên chức: khiển trách, cảnh cáo, cách chức (chỉ với lãnh đạo), buộc thôi việc */
+  const DISC = { 1: ['khiển trách', 'a reprimand'], 2: ['cảnh cáo', 'a formal warning'], 3: ['cách chức', 'removal from post'], 4: ['buộc thôi việc', 'dismissal'] };
+  SY.discipline = function (S, n) {
+    const j = S.job, g = SY.G(S); if (!j || !g.state()) return;
+    if (n === 3 && !j.post) n = 2;
+    log(S, X('Bạn bị kỷ luật {d}.', 'You are given {d}.', { d: DISC[n] }), 'gov');
+    g.fx({ joy: -6 * n, rep: -4 * n });
+    if (n === 3) SY.stepDown(S);
+    if (n === 4) { S.fl.dismissed = S.age; SY.leaveJob(S, 'fired'); } else { j.disc = 1; g.perf(-12); }
   };
   SY.politics = function (S, lv) { S.pol = Math.max(S.pol, lv); };
 
@@ -350,14 +394,14 @@
       log(S, X('Bạn được thăng quân hàm {r}, hệ số {h}.', 'You are promoted to {r}, coefficient {h}.', { r: [SQ[j.r][0], SQ[j.r][1].toLowerCase()], h: num(SQ[j.r][2], 2) }), 'gov');
       if (j.r >= 8) g.ach('tuong');
     }
-    if (S.age >= SQAGE[j.k][j.r]) SY.enqueue(S, 'm_nghihuu', { arms: 1 });
+    if (S.age >= SQAGE[j.k][S.me.sex][j.r]) SY.enqueue(S, 'm_nghihuu', { arms: 1 });
   }
 
   /* ---------- elections: every five years, 2026, 2031, 2036... ---------- */
   SY.electionYear = S => (S.year - 2026) % 5 === 0 && S.year > 2026;
   SY.runFor = function (S, what, self) {
     const g = SY.G(S);
-    const base = { x: -0.2, p: -1.5, q: -2.7 }[what] + (S.st.rep - 58) / 9 + (S.party && S.party.st === 'ct' ? 0.7 : 0) + (S.job && S.job.k === 'civil' && S.job.post ? 1.1 : 0) + (SY.hasDeg(S, 'ths') ? 0.4 : 0) - (self ? 1.9 : 0) - (S.fl.record ? 4 : 0);
+    const base = { x: -0.2, p: -1.5, q: -3 }[what] - (self && what === 'q' ? 3.2 : self && what === 'p' ? 1.4 : 0) + (S.st.rep - 58) / 9 + (S.party && S.party.st === 'ct' ? 0.7 : 0) + (S.job && S.job.k === 'civil' && S.job.post ? 1.1 : 0) + (SY.hasDeg(S, 'ths') ? 0.4 : 0) - (self ? 1.9 : 0) - (S.fl.record ? 4 : 0);
     const p1 = 1 / (1 + Math.exp(-(base + 0.9))), p2 = 1 / (1 + Math.exp(-(base + 0.5)));
     const nm = { x: ['HĐND cấp xã', "the commune People's Council"], p: ['HĐND cấp tỉnh', "the provincial People's Council"], q: ['Quốc hội', 'the National Assembly'] }[what];
     if (!chance(S, p1)) { g.fx({ joy: -3 }); S.d = null; return X('Bạn {s} vào {n} nhưng dừng lại ở vòng hiệp thương.', 'You {s} for {n} but are dropped during the consultative conferences.', { s: self ? ['tự ứng cử', 'nominate yourself'] : ['được giới thiệu ứng cử', 'are nominated'], n: nm }); }
