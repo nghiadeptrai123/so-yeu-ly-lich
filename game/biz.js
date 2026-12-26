@@ -106,6 +106,9 @@
   SY.bizYears = function (S, g) {
     if (S.age === SY.BIZAGE && S.biz) { if (S.fl.succ !== undefined && S.rel.some(r => r.id === S.fl.succ && r.alive)) SY.leaveBiz(S); else log(S, X('Bạn {a} tuổi, từ nay thuê quản lý trông {b}.', 'At {a} you hire a manager to run the {b}.', { a: S.age, b: low(SY.bizName(S.biz)) }), 'work'); }
     for (const b of SY.allBiz(S)) bizYear(S, g, b); if (S.biz && !S.ret) SY.retireCheck(S); };
+  /* CRISIS: hệ số khả năng gặp biến cố; tỷ lệ đóng cửa chung thấp hơn cách tính cũ một chút vì chủ kịp cứu. HIT: chuyện gì đã xảy ra */
+  SY.CRISIS = 3.2;
+  const HIT = [['Khách hàng lớn nhất bỏ sang chỗ khác, mang theo cả thói quen trả tiền đúng hạn.', 'Your biggest customer leaves, and takes the habit of paying on time with it.'], ['Đối thủ mới mở ngay đối diện, giảm giá nửa năm liền.', 'A rival opens right across the road and cuts prices for six months.'], ['Giá đầu vào tăng vọt, khách thì không chịu tăng theo.', 'Costs shoot up, and customers refuse to go up with them.'], ['Một lô hàng lỗi phải thu hồi, tiền đền nhiều hơn tiền lãi.', 'A faulty batch has to be recalled, and the refunds outrun the profits.']];
   function bizYear(S, g, b) {
     const t = T(b), co = isCo(b), nm = SY.bizName(b);
     const lead = b === S.biz && !S.job && !S.abroad && !S.jail && S.age < SY.BIZAGE;     // chủ tự đứng ra; nếu không thì phải thuê quản lý
@@ -114,8 +117,12 @@
     /* càng lớn càng khó lớn thêm */
     const kf = b.kf || 1; if (SY.firmAge) SY.firmAge(S, b);
     b.g = clamp(b.g * (1 + (b.ex ? rn(S) * 0.07 : 0) + (b.q - 47) / 230 + rn(S) * 0.08 + [0.025, 0, -0.03][b.pr] + [0, 0.025, 0.05][b.mk] + (b.last && b.last.kept > 0 ? [0, 0.05, 0.11][b.kp] : 0) - 0.11 * Math.log(Math.max(1, b.g / kf))), 0.35, (co ? 60 : 4.5 + 2 * b.br) * Math.max(1, kf));
-    const rev = Math.round(b.cap * t.turn * b.g * (0.8 + b.q / 250) / 1e6) * 1e6;
-    const mar = t.mar * (0.35 + b.q / 77) * [0.84, 1, 1.14][b.pr] * [1.08, 1, 0.88][b.st] * [1, 0.9, 0.76][b.mk] * (lead ? 1 : b.ceo ? 0.94 : 0.82) * (1 + 0.035 * (b.tech || 0) + (b.tm ? 0.03 : 0)) - (b.y === 1 ? 0.06 : 0);
+    /* biến cố: cơ sở yếu, nợ nhiều thì dễ gặp hơn. Đang có biến cố thì doanh thu giảm và năm đó lỗ; mỗi năm sau có thể gượng dậy */
+    if (b.cr) { if (chance(S, clamp(0.25 + b.q / 220 + (b.aid || 0), 0.1, 0.92))) { delete b.cr; log(S, X('{t} qua được giai đoạn khó khăn.', 'The {t} comes through its rough patch.', { t: [nm[0], low(nm)[1]] }), 'work'); } else b.cr++; }
+    else if (chance(S, SY.CRISIS * t.fail * (b.q < 38 ? 2.6 : b.q < 50 ? 1.1 : 0.3) * (b.ls ? 0.4 : 1) * (1 + 0.8 * (b.debt || 0) / Math.max(b.eq, b.cap)) / (1 + b.y * 0.12))) { b.cr = 1; log(S, SY.pick(S, HIT), 'work'); }
+    delete b.aid; const hit = b.cr ? 0.05 + rnd(S) * 0.09 : 0;
+    const rev = Math.round(b.cap * t.turn * b.g * (0.8 + b.q / 250) * (b.cr ? 0.7 : 1) / 1e6) * 1e6;
+    const mar = hit ? -hit : t.mar * (0.35 + b.q / 77) * [0.84, 1, 1.14][b.pr] * [1.08, 1, 0.88][b.st] * [1, 0.9, 0.76][b.mk] * (lead ? 1 : b.ceo ? 0.94 : 0.82) * (1 + 0.035 * (b.tech || 0) + (b.tm ? 0.03 : 0)) - (b.y === 1 ? 0.06 : 0);
     const sct = SY.sctTax(rev, t.sct), hire = SY.ownLic(S, t) && lead ? 0 : t.lic ? t.lic.c : 0, ceo = b.ceo ? SY.CEOPAY : 0, int = b.debt ? Math.round(b.debt * SY.rateOf('firm')) : 0;
     const profit = Math.round(rev * mar) - sct - hire - ceo - int;
     const tax = co ? SY.citTax(rev, profit) : SY.hkdTax(rev, profit, t).total;
@@ -127,21 +134,24 @@
     const pr = b.debt && net > 0 ? Math.min(b.debt, Math.round(net / 2), Math.max(20e6, Math.round(b.debt * 0.2))) : 0; if (pr) { b.debt -= pr; if (b.debt < 1) delete b.debt; }
     const kept = net > 0 ? Math.round((net - pr) * [0, 0.3, 0.7][b.kp]) : 0;
     /* có người cùng góp vốn thì chia theo tỷ lệ; cổ tức nộp 5% */
-    let mine = net > 0 ? Math.round((net - pr - kept) * b.own) : b.ls ? 0 : net, dt = 0;
+    /* công ty lỗ thì trừ vào vốn công ty; hộ kinh doanh lỗ thì chủ bù bằng tiền túi */
+    let mine = net > 0 ? Math.round((net - pr - kept) * b.own) : co ? 0 : net, dt = 0;
     if (b.by !== undefined && mine > 0) mine = Math.round(mine / 2);
     if (b.own < 1 && mine > 0) { dt = Math.round(mine * 0.05); mine -= dt; }
     S.cash += mine; S.tot.gross += Math.max(0, Math.round(profit * b.own)); S.tot.tax += Math.round((tax + sct) * b.own) + dt; S.tot.ins += si;
-    b.eq += kept + pr + (b.ls && net < 0 ? net : 0); b.acc += net; b.np = b.np.concat(profit - tax).slice(-2);
+    b.eq += kept + pr + (co && net < 0 ? net : 0); b.neg = profit < 0 ? (b.neg || 0) + 1 : 0; b.acc += net; b.np = b.np.concat(profit - tax).slice(-2);
     b.last = { rev, profit, tax, si, net, sct, hire, kept, mine, dt }; if (int) b.last.int = int; if (pr) b.last.pr = pr; if (ceo) b.last.ceo = ceo;
     if (b.ls) price(S, b); else b.val = Math.round(Math.max(b.cap * 0.25, (b.eq - b.cap) * 0.25, (profit + int) * 2.6 - (b.debt || 0)) * b.own);
     S.xp._biz = (S.xp._biz || 0) + (lead ? 1 : 0);
-    log(S, X('{t}: doanh thu {r}, lãi {p}, thuế {x}.', '{t}: revenue {r}, profit {p}, tax {x}.', { t: nm, r: M(rev), p: M(profit), x: M(tax + sct) }), 'work', { k: 'biz', b: b.last, h: co ? 'cty' : 'hkd', t: b.i });
-    if (chance(S, t.fail * (b.q < 38 ? 2.6 : b.q < 50 ? 1.1 : 0.3) * (b.ls ? 0.4 : 1) * (1 + 0.8 * (b.debt || 0) / Math.max(b.eq, b.cap)) / (1 + b.y * 0.12))) {
+    log(S, X(profit < 0 ? '{t}: doanh thu {r}, lỗ {p}.' : '{t}: doanh thu {r}, lãi {p}, thuế {x}.', profit < 0 ? '{t}: revenue {r}, loss {p}.' : '{t}: revenue {r}, profit {p}, tax {x}.', { t: nm, r: M(rev), p: M(Math.abs(profit)), x: M(tax + sct) }), 'work', { k: 'biz', b: b.last, h: co ? 'cty' : 'hkd', t: b.i });
+    /* chỉ đóng cửa khi lỗ từ hai năm liền, hoặc lỗ hết vốn. Năm lỗ đầu tiên chủ được hỏi cách xử lý */
+    if (b.neg >= 3 || (b.neg === 2 && chance(S, 0.7)) || (b.neg && b.eq <= 0)) {
       const back = Math.round((b.ls ? b.val * 0.05 : Math.max(0, Math.max(b.cap, b.eq) * (0.08 + rnd(S) * 0.2) - (b.debt || 0)) * b.own)); S.cash += back; SY.closeBiz(S, b);
       log(S, b.ls ? X('{t} mất khả năng trả nợ và bị hủy niêm yết. Cổ phần của bạn chỉ còn {b}.', '{t} cannot pay its debts and is delisted. Your stake is worth only {b}.', { t: nm, b: M(back) })
-        : X('{t} thua lỗ kéo dài, bạn đóng cửa và chỉ thu lại được {b}.', 'After months of losses you close the {t} and recover only {b}.', { t: [nm[0], low(nm)[1]], b: M(back) }), 'work');
+        : X('{t} lỗ {n} năm liền, bạn đóng cửa và chỉ thu lại được {b}.', 'After {n} losing years in a row you close the {t} and recover only {b}.', { t: [nm[0], low(nm)[1]], n: b.neg, b: M(back) }), 'work');
       g.fx({ joy: -16, rep: -2 }); S.d = null; return;
     }
+    if (b.neg && !b.off && !S.mil && !S.abroad && !S.jail) SY.enqueue(S, 'b_lo', { h: b.h, n: low(nm), v: M(-profit), raw: -profit, y: b.neg });
     if (co && rev > 30e9) g.ach('doanhnhan');
   }
   SY.bizName = b => b.up ? [T(b).t[0] + ' (công ty)', T(b).t[1] + ' (company)'] : [T(b).t[0], T(b).t[1]];

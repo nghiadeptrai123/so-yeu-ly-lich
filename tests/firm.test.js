@@ -34,3 +34,23 @@ test('every project works once a year, charges what it says and leaves sane numb
 test('a listed company can issue shares; the owner keeps between 20% and 80%', () => {
   const [S, b] = co({ eq: 4e10, np: [5e9, 5e9], acc: 1e10, val: 6e10, last: { profit: 6e9, tax: 1e9 } }); assert.ok(SY.ipo(S, b, 0.2)); assert.ok(SY.capLim(S, b, 'in').off); S.year++; const o = b.own; assert.ok(SY.doBiz(S, b, 'iss')); assert.ok(b.own < o && b.own >= 0.2); SY.capMove(S, b, 'in', 1e12); assert.ok(b.own <= 0.8); assert.ok(SY.capLim(S, b, 'out').off);
 });
+test('a business never closes in a profitable year, and the first losing year gives the owner a choice', () => {
+  let closed = 0, asked = 0;
+  for (let i = 1; i <= 240; i++) {
+    const S = SY.create({ seed: i * 7 }); S.age = 28; S.year += 28; S.q = []; S.edu.lv = 'done'; S.cash = 2e10; S.log = [{ a: 28, y: S.year, i: [] }];
+    const b = SY.openBiz(S, i % 2 ? 'cty' : 'hkd', i % 8); b.q = 45;
+    for (let y = 0; y < 15 && S.biz; y++) {
+      S.age++; S.year++; S.yr = {}; S.log.push({ a: S.age, y: S.year, i: [] }); const c = S.cash; SY.bizYears(S, SY.G(S)); const own = b.k === 'hkd' && !b.up;
+      if (!S.biz) { closed++; assert.ok(b.last.profit < 0 && (b.neg >= 2 || b.eq <= 0), 'closed while in profit, seed ' + i); }
+      else if (b.last.profit < 0) { asked++; eq(SY.view(S).id, 'b_lo'); if (!own) assert.ok(S.cash >= c, 'a company absorbs its own loss'); SY.choose(S, y % 2 ? 0 : 3); }
+      S.q = [];
+    }
+  }
+  assert.ok(closed > 20 && asked > closed, closed + ' ' + asked);
+});
+test('each answer to a losing year does what it says', () => {
+  for (const k of [0, 1, 2, 3]) {
+    const [S, b] = co({ neg: 1, last: { profit: -5e8, tax: 0, net: -5e8, rev: 5e9 } }), c = S.cash, e = b.eq, g = b.g; SY.enqueue(S, 'b_lo', { h: b.h, n: ['a', 'a'], v: SY.M(5e8), raw: 5e8, y: 1 }); const v = SY.view(S); eq(v.choices ? v.choices.length : 4, 4); SY.choose(S, k);
+    if (k === 0) { eq(c - S.cash, 3e8); eq(b.eq - e, 3e8); assert.ok(b.aid > 0.2); } if (k === 1) assert.ok(b.g < g && S.cash === c); if (k === 2) { eq(S.biz, null); assert.ok(S.cash > c); } if (k === 3) { eq(S.cash, c); eq(b.aid, undefined); }
+  }
+});

@@ -3,7 +3,7 @@
   'use strict';
   const { E, c, bet, free } = SY.kit, M = SY.M, low = t => SY.low(t);
   const cars = S => S.assets.filter(a => a.k === 'car'), lux = S => cars(S).filter(a => a.v > 1.5e9), props = S => S.assets.filter(a => SY.isProp(a) && a.p !== undefined && !a.noxh);
-  const name = a => ({ nm: low(a.n), k: a.k }), get = (S, p) => S.assets.find(a => a.k === p.k && low(a.n)[0] === p.nm[0]);
+  const name = a => ({ nm: low(a.n), k: a.k }), get = (S, p) => S.assets.find(a => a.k === p.k && low(a.n)[0].toLowerCase() === p.nm[0].toLowerCase());
   const worth = r => (S, g, p) => { const a = get(S, p); if (a) a.v = Math.round(a.v * r); };
   E('v_muonxe', 'soc', [20, 75], ['Mượn xe ăn cưới', 'Borrowing the car'], ['Anh họ gọi: cuối tuần đi ăn cưới, muốn mượn {nm}. Anh nói sẽ đổ đầy bình.', 'A cousin rings: there is a wedding this weekend and he would like to borrow your {nm}. He promises to fill the tank.'], [
     bet(['Cho mượn', 'Lend it'], 0.65, [{ rep: 3, joy: 2 }, ['Xe về sạch hơn lúc đi, trên ghế có túi bánh cưới.', 'It comes back cleaner than it left, with wedding sweets on the seat.']], [{ rep: 1, joy: -5, pay: 9e6 }, ['Xe về với một vết móp. Anh họ nói nó có từ trước.', 'It comes back with a dent. He says it was there before.']]),

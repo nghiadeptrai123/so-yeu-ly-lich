@@ -3,7 +3,7 @@
   'use strict';
   const { clamp, X, M, log, chance, pick, wpick, ri, law, LAW } = SY;
   const E = o => { o.milestone = true; SY.EV[o.id] = o; };
-  const low = t => [t[0].toLowerCase(), t[1].toLowerCase()];
+  const lw = s => s.split(' ').map(w => w.length > 1 && w === w.toUpperCase() ? w : w.toLowerCase()).join(' '), low = t => [lw(t[0]), lw(t[1])];     // giữ nguyên chữ viết tắt như SUV
   SY.low = low;
   const STEM = ['it', 'electronics', 'engineering', 'science', 'construction', 'agri'];
 
