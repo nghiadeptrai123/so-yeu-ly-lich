@@ -56,3 +56,27 @@ test('every new event runs every choice, and refusing builds a clean name', () =
 test('an honest official meets offers too, and none of it touches the honest', () => {
   let offers = 0; for (let i = 1; i <= 30; i++) { const S = civil(life(38, { seed: i }), 'tp_so'); for (let y = 0; y < 20; y++) { S.age++; SY.sinYear(S); while (S.q.length) { const v = SY.view(S); if (!v) break; if (SY.EV[v.id].br) offers++; SY.choose(S, 0); } } assert.ok(!S.jail && !S.sin && !S.fl.con); } assert.ok(offers / 30 > 2 && offers / 30 < 8, offers / 30);
 });
+const DR = ['d_dung', 'd_giu', 'd_chuyen', 'd_ban', 'd_tochuc', 'd_sanxuat'], TH = ['t_sieuthi', 't_moctui', 't_xe', 't_nha', 't_dogian'], FOUR = ['hp', 'joy', 'iq', 'rep'];
+test('banned drugs: one tap, always arrested, never a gain', () => {
+  const list = SY.acts(life(30)).filter(a => a.cat === 'drug'); assert.deepEqual(list.map(a => a.id), DR); assert.ok(list.every(a => !a.opts));
+  let lives = 0; const seen = {};
+  for (const id of DR) for (let s = 1; s <= 120; s++) {
+    const S = civil(life(35, { seed: s }), 'tp_so'), b = Object.assign({}, S.st), c = S.cash, r = SY.doAct(S, id); clean(r.t); assert.ok(S.cash < c, id); eq(S.job, null); eq(S.sin ? S.sin.l.length : 0, 0); eq(S.q.length, 0, 'no way out offered');
+    for (const k of FOUR) assert.ok(S.st[k] < b[k], id + ' ' + k);
+    if (id === 'd_dung') { assert.ok(!S.jail && S.fl.qlmt === 36 && !S.fl.con); S.yr = {}; S.age++; clean(SY.doAct(S, id).t); assert.ok(S.jail && S.jail.tot >= 2 && S.jail.tot <= 3); }
+    else { assert.ok(S.jail && S.jail.tot >= 3 && S.fl.con, id); if (S.jail.life) lives++; seen[id + (S.jail.tot > 7)] = 1; }
+  }
+  assert.ok(lives > 5); eq(Object.keys(seen).length, 10);
+  const Q = life(30); SY.doAct(Q, 'd_dung'); Q.age = 32; SY.sinYear(Q); eq(Q.fl.qlmt, undefined); Q.yr = {}; SY.doAct(Q, 'd_dung'); assert.ok(!Q.jail, 'a clean year resets it');
+  for (const k of ['duse', 'dhold', 'dmove', 'dsell', 'dhost', 'dmake']) SY.CRIME[k].b.forEach((x, i) => { const l = SY.sinLaw(k, i + 1); clean(l); assert.ok(!/từ \d|đồng|undefined/.test(l[0])); });
+  assert.match(SY.sinLaw('dsell', 4)[0], /Điều 237.*20 năm tù hoặc chung thân/); assert.match(SY.sinLaw('dhold', 1)[0], /3 đến 5 năm/);
+});
+test('theft can go unpunished, but every stat drops either way', () => {
+  for (const id of TH) { let free = 0; for (let s = 1; s <= 150; s++) {
+    const S = life(30, { seed: s }), b = Object.assign({}, S.st), c = S.cash, r = SY.doAct(S, id); clean(r.t); for (const k of FOUR) assert.ok(S.st[k] < b[k], id + ' ' + k);
+    if (S.q.length) { eq(SY.view(S).id, 'x_moi'); eq(S.cash, c); clean(SY.view(S).text); } else { free++; assert.ok(S.cash > c && SY.sinRisk(S) > 0); } } assert.ok(free > 80 && free < 138, id + ' ' + free); }
+});
+test('petty theft is a fine the first time and a crime the second', () => {
+  const S = life(30); SY.sin(S, 'steal', 1 * T); clean(SY.trial(S, ['steal'], 'confess')); assert.ok(!S.fl.con && !S.jail && S.fl.xptc === 30); SY.sin(S, 'steal', 1 * T); clean(SY.trial(S, ['steal'], 'confess')); eq(S.fl.con, 30);
+  eq(SY.sinTier('steal', 5 * T, 1), 0); eq(SY.sinTier('steal', 1e9, 1), 3); eq(SY.sinTier('fence', 1 * T, 1), 0); assert.match(SY.sinLaw('steal', 5 * T)[0], /Điều 156.*tù 6 tháng đến 3 năm/);
+});

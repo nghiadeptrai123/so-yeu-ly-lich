@@ -110,8 +110,10 @@
     S.d = {};
     if (v.cost && !(a.fam && kid(S))) g.pay(v.cost);
     const t = a.f(S, g, opt), d = S.d; S.d = null;
-    if (t) log(S, t, { hp: 'life', edu: 'edu', soc: 'life', fun: 'life', pap: 'gov', sin: 'life' }[a.cat]);
-    return { t, d };
+    if (t) log(S, t, { hp: 'life', edu: 'edu', soc: 'life', fun: 'life', pap: 'gov', sin: 'life', theft: 'life', drug: 'gov' }[a.cat]);
+    /* bị bắt, tự thú: hiện thành một trang kết quả riêng */
+    const big = a.cat === 'drug' ? ['Bị bắt quả tang', 'Caught in the act'] : id === 'x_tuthu' ? ['Trước tòa', 'In court'] : null;
+    return big ? { t, d, big } : { t, d };
   };
 
   /* ---------- shopping ---------- */

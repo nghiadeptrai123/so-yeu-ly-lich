@@ -171,5 +171,5 @@
     const x = SY.acts(S).find(a => a.id === id); if (!x || x.off) { UI.pan = { id: 'act' }; return P.act(S); }
     return sheet(head(t(x.l), 1) + `<div class="in">${x.s ? `<p class="mut">${t(x.s)}</p>` : ''}${x.opts.map(o => `<button type="button" class="opt row" ${at('do', id + ',' + o.v)}${o.c && S.cash + S.inv.dep < o.c ? ' disabled' : ''}><span>${t(o.l)}</span>${o.c ? `<span class="r">${m(o.c)}</span>` : ''}</button>`).join('')}</div>`);
   };
-  on.do = v => { const [id, o] = v.split(','), r = SY.doAct(UI.S, id, o); if (UI.pan && UI.pan.id === 'actopt') UI.pan = { id: 'act' }; UI.did(r && r.t ? r : r && !UI.S.q.length ? { t: lastLog() } : null); };
+  on.do = v => { const [id, o] = v.split(','), r = SY.doAct(UI.S, id, o); if (r && r.big) { UI.pan = null; UI.res = { title: r.big, text: r.t, delta: r.d }; UI.save(); UI.draw(); return; } if (UI.pan && UI.pan.id === 'actopt') UI.pan = { id: 'act' }; UI.did(r && r.t ? r : r && !UI.S.q.length ? { t: lastLog() } : null); };
 })(globalThis.SY = globalThis.SY || {});
