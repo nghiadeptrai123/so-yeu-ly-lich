@@ -218,8 +218,8 @@
     const j = S.job, B = LAW.ref, z = SY.prov(S).zone, hs = SY.hsOf(j), big = !!SY.prov(S).big, deps = SY.deps0(S);
     const last = (j.rate || [])[j.rate ? j.rate.length - 1 : 0], bf = last === 4 ? 1.7 : last === 2 ? 0.5 : last === 1 ? 0 : 1;
     if (j.k === 'civil') {
-      const p = j.post && POST[j.post], own = p && (p.hs || (p.hsBig && big));
-      const pc = p && !own ? p.pc[big ? 0 : 1] : 0;
+      const p = j.post && POST[j.post], at = !!(SY.D.prov[j.prov] || SY.prov(S)).big, own = p && (p.hs || (p.hsBig && at));   // tính theo nơi làm việc, không theo nơi ở
+      const pc = p && !own ? p.pc[at ? 0 : 1] : 0;
       /* lương chức vụ lãnh đạo xếp riêng không có phụ cấp vượt khung */
       const vk = own ? 0 : j.vk || 0, si = Math.round((hs * (1 + vk / 100) + pc) * B);
       const lx = SY.locPay(j, pc), cvr = SY.dutyRate(j.lv, lx.v > 0), cv = Math.round(si * cvr), tal = j.tal > 0 ? Math.round(hs * B * 1.5) : 0, pl = Math.round(hs * B * SY.lawPay(j));
