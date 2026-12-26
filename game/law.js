@@ -15,7 +15,7 @@
     pit: [[10e6, 0.05], [30e6, 0.10], [60e6, 0.20], [100e6, 0.30], [Infinity, 0.35]],
     prizeFree: 20e6, prizeRate: 0.10,   // trúng thưởng, thừa kế, quà tặng
     landRate: 0.02, stockRate: 0.001, goldRate: 0,  // thuế vàng miếng 0,1% chưa có ngưỡng và ngày áp dụng
-    houseReg: 0.005, carReg: 0.10, carRegHN: 0.12, motoReg: 0.02, usedCarReg: 0.02, usedMotoReg: 0.01,
+    houseReg: 0.005, carReg: 0.10, carRegHN: 0.12, pickupK: 0.6, motoReg: 0.02, usedCarReg: 0.02, usedMotoReg: 0.01,
     noxhSingle: 25e6, noxhParent: 35e6, noxhCouple: 50e6, noxhHold: 5,
     studyHI: 683100, voluntaryAid: 0.20, voluntaryMin: 1500000,
     freelance: 0.10,                    // khấu trừ tại nguồn khi không có hợp đồng lao động

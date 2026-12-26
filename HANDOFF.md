@@ -42,6 +42,8 @@ Working title: *Sơ Yếu Lý Lịch* (the CV form every Vietnamese job seeker f
 | `firm.js` | Money in and out of a business (`SY.capLim`, `SY.capMove`: in, loan, pay, out) and the owner's projects (`SY.firmActs`, `SY.FIRM`). Optional fields on a business: `kf` size its capital can carry, `debt`, `tech`, `tm`, `esop`, `ex`, `fr`, `ceo` |
 | `officer.js` | Officer careers: command posts 0 to 8 with rank ceilings (`SY.CMD.CAP`), appointment conditions, time at the ministry (`job.ctr`), courses, yearly actions. Senior lieutenant general and above only in ministry posts. Job fields: `cp` post, `cy` years in it, `cc` course, `ctr`/`cty` ministry; `SY.armsFix` fills them for old saves |
 | `events/arms.js` | Officer events; the four `m_` ones are queued by `officer.js` |
+| `goods.js` | Tables of vehicles (`SY.GOODS`) and property (`SY.PROPS`) with segment `g` 1 to 4, plus upkeep and rent. An area's kind is `prov.z[i][7]`: c, n, v, o, b beach, t hills, i industrial, r countryside. Saves store the area by index, so only append areas |
+| `events/goods.js` | Events for people who own cars, land and resort homes |
 | Property in `acts.js` | `SY.shop(S, p)` and `SY.buy(S, id, how, p)` take a province. Assets have `p`, `z`, `u` (id a loan points to with `as`), `let` (1 let, 0 not, unset = automatic), `farm`. `SY.liveHome` is the home that saves rent. At most `SY.PROPMAX` properties |
 | to write | `index.js`, `events/*.js`, `acts.js`, `ui.js`, `index.html` |
 

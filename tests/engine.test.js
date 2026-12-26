@@ -121,7 +121,7 @@ test('the same seed gives the same life', () => {
 });
 
 test('property: centre costs more, prices follow the district table, land is taxed like a home', () => {
-  for (const P of SY.D.prov) { assert.ok(P.z.length >= 2); for (let i = 1; i < P.z.length; i++) { assert.ok(P.z[i][3] < P.z[i - 1][3], P.vi); assert.ok(P.z[i][4] < P.z[i - 1][4], P.vi); } }
+  for (const P of SY.D.prov) { const Z = P.z.filter(z => 'cnvo'.includes(z[7])), last = P.z[P.z.length - 1]; assert.ok(Z.length >= 2); for (let i = 1; i < Z.length; i++) { assert.ok(Z[i][3] < Z[i - 1][3], P.vi); assert.ok(Z[i][4] < Z[i - 1][4], P.vi); } assert.ok(P.z.every(z => z === last || z[4] > last[4]), P.vi + ': countryside is cheapest'); }
   const S = life({ prov: HN }, 35), by = id => SY.shop(S).find(x => x.id === id);
   eq(SY.D.prov[HN].z[0][4], 393e6); eq(by('ngo@0').v, 40 * 393e6); eq(by('ch70@2').v, 70 * 60e6); eq(by('dat@3').v, Math.round(80 * 62e6 * 0.8 / 1e5) * 1e5); assert.ok(!by('dat@0'));
   S.cash = 20e9; const r = SY.buy(S, 'dat@3', 'cash'); assert.ok(r.ok); eq(S.assets[S.assets.length - 1].k, 'land'); assert.ok(!SY.ownHome(S)); assert.match(r.t[1], /an 80 m²/);

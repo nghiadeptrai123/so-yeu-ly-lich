@@ -83,6 +83,7 @@
 
   const lic = (id, k, l, c, base, okT, noT) => add({ id, cat: 'pap', a: [18, 75], if: S => !S.fl[k] && !(S.fl.licBan > S.age), l, cost: c, s: ['Chi phí ước tính', 'Estimated cost'], f: (S, g) => { if (g.chance(clamp(base + (S.st.iq - 55) / 200, 0.3, 0.96))) { S.fl[k] = S.age; g.fx({ joy: 3 }); return okT; } g.fx({ joy: -3 }); return noT; } });
   lic('bangA', 'licA', ['Thi bằng lái xe máy A1', 'Take the A1 motorbike test'], 900e3, 0.82, ['Bạn đi hết vòng số 8 mà không chống chân. Có bằng A1.', 'You ride the figure eight without putting a foot down. A1 licence earned.'], ['Bạn chống chân đúng ở vạch cuối của vòng số 8. Hẹn thi lại.', 'You put a foot down on the last line of the figure eight. Try again.']);
+  lic('bangAA', 'licM', ['Thi bằng lái mô tô hạng A', 'Take the class A motorcycle test'], 2.5e6, 0.7, ['Bạn đi trọn bài thi trên chiếc xe nặng gấp ba mình. Có bằng hạng A, lái được xe trên 125 phân khối.', 'You ride the whole course on a machine three times your weight. Class A earned: you may ride over 125cc.'], ['Chiếc mô tô nằm xuống nghỉ giữa vòng số 8. Hẹn thi lại.', 'The motorcycle lies down for a rest in the figure eight. Try again another day.']);
   lic('bangB', 'licB', ['Thi bằng lái ô tô hạng B', 'Take the class B car test'], 20e6, 0.62, ['Bạn đỗ bằng B, chết máy đúng một lần trên dốc.', 'You pass class B, stalling only once on the slope.'], ['Bạn trượt bài ghép xe dọc. Cọc tiêu vô tội nằm xuống.', 'You fail reverse parking. An innocent cone goes down.']);
   add({ id: 'bhxhtn', cat: 'pap', a: [18, 60], free: 1, if: S => !S.job && !S.biz && !S.ret && !S.mil, l: S => S.fl.vsi ? ['Ngừng BHXH tự nguyện', 'Stop voluntary social insurance'] : ['Đóng BHXH tự nguyện', 'Pay voluntary social insurance'], s: ['22% mức thu nhập tự chọn. Trò chơi dùng mức 3 triệu: khoảng 594.000 đ một tháng sau hỗ trợ', '22% of an income level you choose. The game uses 3m: about 594,000 a month after state support'], f: S => { if (S.fl.vsi) { S.fl.vsi = 0; return ['Bạn ngừng đóng bảo hiểm xã hội tự nguyện.', 'You stop paying voluntary social insurance.']; } S.fl.vsi = 3e6; return ['Bạn đăng ký bảo hiểm xã hội tự nguyện. Bạn của năm 60 tuổi gửi lời cảm ơn.', 'You sign up for voluntary social insurance. Sixty-year-old you says thanks.']; } });
   add({ id: 'nhapngu', cat: 'pap', a: [18, 25], if: S => !S.mil && !S.edu.uni && !S.edu.voc && !S.fl.vet && !S.abroad && S.st.hp > 50 && !(S.job && ['army', 'police'].includes(S.job.k)), l: ['Viết đơn tình nguyện nhập ngũ', 'Volunteer for military service'], s: ['24 tháng, được cộng 2,5 điểm ưu tiên khi thi công chức', '24 months; adds 2.5 priority points in civil service exams'], f: S => { SY.enlist(S); return null; } });
@@ -114,29 +115,9 @@
   };
 
   /* ---------- shopping ---------- */
-  /* Giá Honda Vision và giá nhà theo khu vực ở Hà Nội, TP.HCM có nguồn (xem research/extra.json, mục property). Giá xe khác, nhà nơi khác và nhà ở xã hội là ước tính */
-  const SHOP = [
-    { id: 'xso', k: 'moto', t: ['Xe số cũ', 'Used motorbike'], v: 9e6, used: 1, e: 1 }, { id: 'vision', k: 'moto', t: ['Honda Vision mới', 'New Honda Vision'], v: 31.89e6 }, { id: 'xemaydien', k: 'moto', t: ['Xe máy điện', 'Electric motorbike'], v: 24e6, e: 1 }, { id: 'tayga', k: 'moto', t: ['Xe tay ga cao cấp', 'Premium scooter'], v: 85e6, e: 1 },
-    { id: 'otocu', k: 'car', t: ['Ô tô cũ cỡ nhỏ', 'Small used car'], v: 260e6, used: 1, e: 1 }, { id: 'otodien', k: 'car', t: ['Ô tô điện cỡ nhỏ', 'Small electric car'], v: 300e6, e: 1 }, { id: 'sedan', k: 'car', t: ['Sedan phổ thông', 'Everyday sedan'], v: 520e6, e: 1 }, { id: 'suv', k: 'car', t: ['SUV 7 chỗ', 'Seven-seat SUV'], v: 1050e6, e: 1 },
-    { id: 'noxh', k: 'home', t: ['Nhà ở xã hội 55 m²', '55 m² social housing flat'], m: 55, noxh: 1, e: 1 }
-  ];
-  /* Nhà đất theo khu vực. w: 1 = giá căn hộ, 2 = giá nhà. f: hệ số so với giá nhà bình quân (mặt phố có nguồn ở TP.HCM, còn lại là ước tính)
-     in: khu bán được: 'far' chỉ khu xa nhất, 'out' mọi khu trừ trung tâm. y: tiền thuê một năm trên giá trị. farm: đất nông nghiệp, không được xây nhà, không tính là nhà đất ở */
-  const PROP = [
-    { id: 'ch45', k: 'home', t: ['Căn hộ 45 m²', '45 m² flat'], m: 45, w: 1 }, { id: 'ch70', k: 'home', t: ['Căn hộ 70 m²', '70 m² flat'], m: 70, w: 1 }, { id: 'ch110', k: 'home', t: ['Căn hộ 110 m²', '110 m² flat'], m: 110, w: 1 },
-    { id: 'ngo', k: 'home', t: ['Nhà trong ngõ, đất 40 m²', 'Alley house on 40 m² of land'], m: 40, w: 2, f: 1 }, { id: 'pho', k: 'home', t: ['Nhà mặt phố, đất 60 m²', 'Street-front house on 60 m² of land'], m: 60, w: 2, f: 1.7, e: 1 },
-    { id: 'dat', k: 'land', t: ['Đất ở 80 m²', '80 m² residential plot'], m: 80, w: 2, f: 0.8, e: 1, in: 'far', y: 0.012 },
-    { id: 'ch30', k: 'home', t: ['Căn hộ nhỏ 30 m²', '30 m² studio flat'], m: 30, w: 1, f: 1.05, e: 1, y: 0.042 }, { id: 'pent', k: 'home', t: ['Căn hộ thông tầng 200 m²', '200 m² penthouse'], m: 200, w: 1, f: 1.5, e: 1, y: 0.025 },
-    { id: 'cap4', k: 'home', t: ['Nhà cấp 4, đất 80 m²', 'Single-storey house on 80 m² of land'], m: 80, w: 2, f: 0.85, e: 1, in: 'far', y: 0.02 }, { id: 'lienke', k: 'home', t: ['Nhà liền kề khu đô thị, đất 90 m²', 'New-town row house on 90 m² of land'], m: 90, w: 2, f: 1.25, e: 1, in: 'out', y: 0.022 },
-    { id: 'shop', k: 'home', t: ['Nhà phố thương mại, đất 100 m²', 'Shophouse on 100 m² of land'], m: 100, w: 2, f: 1.9, e: 1, y: 0.04 }, { id: 'bietthu', k: 'home', t: ['Biệt thự, đất 250 m²', 'Villa on 250 m² of land'], m: 250, w: 2, f: 1.3, e: 1, in: 'out', y: 0.018 },
-    { id: 'vuon', k: 'home', t: ['Nhà vườn, đất 400 m²', 'Garden house on 400 m² of land'], m: 400, w: 2, f: 0.5, e: 1, in: 'far', y: 0.02 }, { id: 'tro', k: 'home', t: ['Dãy trọ 10 phòng, đất 120 m²', 'Ten-room boarding house on 120 m² of land'], m: 120, w: 2, f: 1, e: 1, in: 'out', y: 0.055 },
-    { id: 'duan', k: 'land', t: ['Đất nền dự án 100 m²', '100 m² serviced plot'], m: 100, w: 2, f: 0.95, e: 1, in: 'out', y: 0.01 }, { id: 'nong', k: 'land', t: ['Đất nông nghiệp 1.000 m²', '1,000 m² of farmland'], m: 1000, w: 2, f: 0.02, e: 1, in: 'far', y: 0.02, farm: 1 }
-  ];
-  const PT = Object.fromEntries(PROP.map(x => [x.id, x])), RENT = { home: 0.03, land: 0.01 };
   SY.PROPMAX = 10;
-  SY.rentYield = a => { const x = PT[String(a.id || '').split('@')[0]]; return x && x.y || RENT[a.k] || 0; };
   /* mã hàng của nhà đất có kèm khu vực, ví dụ "ngo@0" là nhà trong ngõ ở trung tâm */
-  const propOf = P => P.z.flatMap((z, i) => PROP.filter(x => !x.in || (x.in === 'far' ? i === P.z.length - 1 : i > 0)).map(x => Object.assign({}, x, { id: x.id + '@' + i, z: i, v: x.m * (x.w === 1 ? z[3] : z[4]) * (x.f || 1), e: x.e || z[x.w === 1 ? 5 : 6] })));
+  const propOf = P => P.z.flatMap((z, i) => SY.PROPS.filter(x => SY.zoneSells(P, z, x)).map(x => Object.assign({}, x, { id: x.id + '@' + i, z: i, v: x.m * (x.w === 1 ? z[3] : z[4]) * (x.f || 1), e: x.e || z[x.w === 1 ? 5 : 6] })));
   SY.isProp = a => a.k === 'home' || a.k === 'land';
   const isRes = a => SY.isProp(a) && !a.farm;
   SY.zoneName = (p, z) => { const q = SY.D.prov[p].z[z]; return [q[0], q[1]]; };
@@ -148,13 +129,13 @@
   /* p: tỉnh muốn mua, mặc định là nơi đang sống. Nhà ở xã hội chỉ bán ở nơi mình sống */
   SY.shop = function (S, p) {
     const here = p === undefined || p === S.me.p, P = here ? SY.prov(S) : SY.D.prov[p], g = SY.G(S), hn = P.vi === 'Hà Nội';
-    return SHOP.filter(x => here || !x.noxh).concat(propOf(P)).map(x => {
+    return SY.GOODS.filter(x => here || !x.noxh).concat(propOf(P)).map(x => {
       const prop = SY.isProp(x), v = Math.round((x.noxh ? x.m * NOXHM(P) : x.v) / 1e5) * 1e5;
-      const reg = Math.round(v * (prop ? LAW.houseReg : x.k === 'moto' ? (x.used ? LAW.usedMotoReg : LAW.motoReg) : x.used ? LAW.usedCarReg : hn ? LAW.carRegHN : LAW.carReg));
+      const reg = Math.round(v * (prop ? LAW.houseReg : x.k === 'moto' ? (x.used ? LAW.usedMotoReg : LAW.motoReg) : x.used ? LAW.usedCarReg : (hn ? LAW.carRegHN : LAW.carReg) * (x.pick ? LAW.pickupK : 1)));
       const share = x.k === 'moto' ? 0 : x.noxh ? 0.8 : x.farm ? 0.5 : prop ? 0.7 : 0.6, yrs = x.noxh ? 25 : prop ? 20 : 6, lk = x.noxh ? 'noxh' : prop ? 'home' : 'car';
       const why = [], inc = SY.hhNet(S);
       if (S.age < 18) why.push(['Cần đủ 18 tuổi', 'You must be 18']);
-      if (x.k === 'moto' && !S.fl.licA) why.push(['Cần bằng lái A1', 'Needs an A1 licence']);
+      if (x.k === 'moto' && x.big && !S.fl.licM) why.push(['Xe trên 125 phân khối: cần bằng lái hạng A', 'Over 125cc: needs a class A licence']); else if (x.k === 'moto' && !S.fl.licA && !S.fl.licM) why.push(['Cần bằng lái A1', 'Needs an A1 licence']);
       if (x.k === 'car' && !S.fl.licB) why.push(['Cần bằng lái hạng B', 'Needs a class B licence']);
       if (prop && S.assets.filter(SY.isProp).length >= SY.PROPMAX) why.push(X('Trò chơi cho giữ tối đa {n} nhà, đất', 'The game allows {n} properties at most', { n: SY.PROPMAX }));
       if (x.noxh) {
@@ -165,7 +146,7 @@
       }
       const loan = Math.round(v * share / 1e6) * 1e6, rate = share ? SY.rateOf(lk) : 0, py = share ? law.annuity(loan, rate, yrs) : 0;
       const canCash = S.cash + S.inv.dep >= v + reg, canLoan = !!share && S.cash + S.inv.dep >= v + reg - loan && inc * 12 * 0.5 >= py + loanPay(S) && S.age + yrs <= 75;
-      return { id: x.id, k: x.k, t: x.t, v, reg, est: !!x.e, z: x.z, loan, yrs, rate, month: Math.round(py / 12), why, cash: !why.length && canCash, credit: !why.length && canLoan, lk, m: x.m, noxh: x.noxh, farm: x.farm, y: prop && !x.noxh ? SY.rentYield(x) : 0 };
+      return { id: x.id, k: x.k, t: x.t, v, reg, est: !!x.e, z: x.z, loan, yrs, rate, month: Math.round(py / 12), why, cash: !why.length && canCash, credit: !why.length && canLoan, lk, w: x.w, m: x.m, noxh: x.noxh, farm: x.farm, g: x.g, up: prop ? 0 : SY.upkeep(x), y: prop && !x.noxh ? SY.rentYield(Object.assign({ p: here ? S.me.p : p }, x)) : 0 };
     });
   };
   SY.buy = function (S, id, how, pv) {
@@ -182,12 +163,17 @@
     if (how === 'loan') { SY.borrow(S, x.lk, x.loan, x.yrs); S.loans[S.loans.length - 1].as = u; }
     S.tot.tax += x.reg;
     const as = { k: x.k, id: x.id, u, n: x.t, v: x.v, c: x.v, y: 0, p: SY.isProp(x) ? at : undefined, z: x.z, noxh: x.noxh }; if (x.farm) as.farm = 1; S.assets.push(as);
-    g.fx({ joy: x.k === 'home' ? 12 : x.k === 'car' ? 7 : x.k === 'land' ? 5 : 4, rep: x.k === 'home' ? 3 : 1 }); S.d = null;
+    g.fx({ joy: x.k === 'home' ? 12 : x.k === 'car' ? 7 : x.k === 'land' ? 5 : 4, rep: x.k === 'home' ? 3 : 1 }); showOff(S, g, x); S.d = null;
     if (x.k === 'home') { if (at === S.me.p) S.fl.moved = 1; g.ach('nha'); }
     const zn = x.z === undefined ? null : SY.zoneName(at, x.z), pr = SY.D.prov[at], art = /^([aeiou]|8)/i.test(x.t[1]) ? 'an ' : 'a ';
     const t = X('Bạn mua {n}{z} giá {v}, lệ phí trước bạ {r}{l}.', 'You buy {a}{n}{z} for {v}, plus a {r} registration fee{l}.', { a: art, z: zn ? [' ở khu ' + zn[0].toLowerCase() + ', ' + pr.vi, ' in the ' + zn[1].toLowerCase() + ' of ' + pr.en] : '', n: SY.low(x.t), v: M(x.v), r: M(x.reg), l: how === 'loan' ? X(', vay {b} trong {y} năm', ', borrowing {b} over {y} years', { b: M(x.loan), y: x.yrs }) : ['', ''] });
     log(S, t, 'money'); return { t, ok: true };
   };
+  /* xe hay nhà ở phân khúc cao hơn mọi thứ từng có thì được chú ý, mỗi bậc chỉ một lần */
+  function showOff(S, g, x) {
+    if (x.k === 'land' || !x.g) return; const t = S.fl.top = S.fl.top || {}, was = t[x.k] || 0; if (x.g <= was) return; t[x.k] = x.g;
+    if (x.g > 2) g.fx({ joy: (x.g - 2) * 3, rep: (x.g - 2) * 2 });
+  }
   /* các khoản vay phải trả khi bán a. Khoản vay cũ không gắn món nào thì tất toán khi bán nhà đất hoặc ô tô cuối cùng */
   SY.debtOn = function (S, a) {
     const last = SY.isProp(a) ? S.assets.filter(SY.isProp).length === 1 : a.k === 'car' && S.assets.filter(x => x.k === 'car').length === 1, ks = SY.isProp(a) ? ['home', 'noxh'] : ['car'];
@@ -201,8 +187,9 @@
     log(S, t, 'money'); return { t };
   };
   /* xây trên đất ở: suất xây dựng là ước tính, nhà xong tính theo giá đất cộng 95% chi phí xây */
-  SY.BUILD = [{ id: 'cap4', t: ['Nhà cấp 4', 'Single-storey house'], a: 70, c: 6e6 }, { id: 'ba', t: ['Nhà 3 tầng', 'Three-storey house'], a: 180, c: 8e6 }, { id: 'tro', t: ['Dãy trọ 10 phòng', 'Ten-room boarding house'], a: 220, c: 6.5e6 }];
-  SY.buildList = (S, i) => { const a = S.assets[i]; return a && a.k === 'land' && !a.farm ? SY.BUILD.map(b => { const c = Math.round(b.a * b.c * (0.7 + 0.3 * SY.costK(a.p === undefined ? S.me.p : a.p)) / 1e6) * 1e6; return { id: b.id, t: b.t, a: b.a, c, off: S.cash + S.inv.dep < c }; }) : []; };
+  SY.BUILD = [{ id: 'cap4', t: ['Nhà cấp 4', 'Single-storey house'], a: 70, c: 6e6 }, { id: 'ba', t: ['Nhà 3 tầng', 'Three-storey house'], a: 180, c: 8e6 }, { id: 'tro', t: ['Dãy trọ 10 phòng', 'Ten-room boarding house'], a: 220, c: 6.5e6 },
+    { id: 'toa', t: ['Tòa nhà cho thuê 7 tầng', 'Seven-storey rental building'], a: 560, c: 9e6 }, { id: 'bietthu', t: ['Biệt thự', 'Villa'], a: 320, c: 13e6, m: 150 }];
+  SY.buildList = (S, i) => { const a = S.assets[i]; return a && a.k === 'land' && !a.farm ? SY.BUILD.filter(b => !b.m || ((SY.propType(a) || {}).m || 0) >= b.m).map(b => { const c = Math.round(b.a * b.c * (0.7 + 0.3 * SY.costK(a.p === undefined ? S.me.p : a.p)) / 1e6) * 1e6; return { id: b.id, t: b.t, a: b.a, c, off: S.cash + S.inv.dep < c }; }) : []; };
   SY.buildHouse = function (S, i, id) {
     const b = SY.buildList(S, i).find(x => x.id === id), a = S.assets[i], g = SY.G(S); if (!b || b.off || S.q.length) return null;
     g.pay(b.c); S.d = null; const land = a.n; Object.assign(a, { k: 'home', id: id === 'ba' ? 'ngo@' + (a.z || 0) : id + '@' + (a.z || 0), n: X('{b} trên {l}', '{b} on the {l}', { b: b.t, l: SY.low(land) }), v: Math.round(a.v + b.c * 0.95), c: a.c + b.c }); delete a.let;

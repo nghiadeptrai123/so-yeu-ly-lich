@@ -192,7 +192,7 @@
     for (const c of g.kids) if (c.age < 22 && !c.indep) kids += (c.age < 6 ? 2.6e6 : c.age < 18 ? 3.1e6 : 5.2e6) * [0.7, 1, 1.9][S.life - 1] * k * 12;
     o.kids = Math.round(kids);
     o.sup = S.fl.support && g.parent() ? S.fl.support * 12 : 0;
-    o.veh = S.assets.reduce((s, a) => s + (a.k === 'car' ? 30e6 : a.k === 'moto' ? 6e6 : 0), 0);
+    o.veh = S.assets.reduce((s, a) => s + SY.upkeep(a), 0);
     o.total = o.live + o.rent + o.kids + o.sup + o.veh;
     return o;
   }
@@ -216,7 +216,7 @@
     if (lets) { const t = Math.max(0, lets - 1e9) * 0.05; S.cash += Math.round(lets - t); S.tot.tax += Math.round(t); led.inc += lets; }
     if (S.inv.gold > 0) S.inv.gold = Math.round(S.inv.gold * (1 + rg));
     for (const a of S.assets) {
-      if (SY.isProp(a)) a.v = Math.round(a.v * (1 + 0.018 + 0.06 * rn(S)));
+      if (SY.isProp(a)) a.v = Math.round(a.v * (1 + 0.018 + SY.zoneVol(a) * rn(S)));
       else a.v = Math.round(a.v * (a.k === 'car' ? 0.87 : 0.88));
       a.y = (a.y || 0) + 1;
     }
