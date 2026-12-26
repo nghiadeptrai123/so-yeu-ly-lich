@@ -3,7 +3,8 @@
 (function (SY) {
   'use strict';
   const { clamp, rnd, chance, X, M, log, LAW } = SY, T = 1e6;
-  const isLec = SY.isLec = S => !!S.job && S.job.k === 'unit' && S.job.u === 'gvdh';
+  const isLec = SY.isLec = S => !!S.job && S.job.k === 'unit' && (S.job.u === 'gvdh' || S.job.u === 'gvtu');
+  const priv = j => !!j && j.u === 'gvtu';
   /* q1, q2, q3: tạp chí quốc tế theo hạng; in: quốc tế uy tín khác; d: tạp chí trong nước loại 1. Thứ tự từ cao xuống thấp */
   const KD = ['q1', 'q2', 'q3', 'in', 'd'], KT = { q1: ['Q1', 'Q1'], q2: ['Q2', 'Q2'], q3: ['Q3', 'Q3'], in: ['quốc tế uy tín khác', 'other indexed international'], d: ['trong nước loại 1', 'domestic category 1'] };
   const zero = () => ({ q1: 0, q2: 0, q3: 0, in: 0, d: 0, ths: 0, ts: 0, book: 0, prog: 0, lab: 0, pat: 0, teach: 0 });
@@ -119,7 +120,7 @@
     const add = (id, gr, n, l, s, why) => a.push({ id, g: gr, n, l, s, off: why || (n > left ? n > 1 ? X('Cần {n} đợt việc, năm nay còn {k}', 'Needs {n} work slots; {k} left this year', { n, k: left }) : ['Năm nay hết thời gian', 'No time left this year'] : null) });
     for (const k of KD) add('p_' + k, 'res', 1, X(k === 'd' ? 'Gửi bài tạp chí trong nước loại 1' : k === 'in' ? 'Gửi bài tạp chí quốc tế uy tín khác' : 'Gửi bài tạp chí {k}', k === 'd' ? 'Submit to a domestic category 1 journal' : k === 'in' ? 'Submit to another indexed international journal' : 'Submit to a {k} journal', { k: KT[k] }), X('{o}. Thưởng khoảng {v}', '{o}. Award of about {v}', { o: odds(SY.paperOdds(S, k)), v: M(AW[k]) }));
     for (const k in PRJ) { const q = PRJ[k], on = h.prj.some(x => x.k === k); add('g_' + k, 'res', 1, X('Xin {t}', 'Apply for a {t}', { t: [SY.low(q.t)[0], SY.low(q.t)[1]] }), X('{o}. {y} năm, thù lao khoảng {v} một năm{n}', '{o}. {y} years, about {v} a year for you{n}', { o: odds(prjP(S, k)), y: q.y, v: M(q.pay), n: q.need ? X(', phải có {n} công bố quốc tế mới nghiệm thu được', '; it closes only with {n} international papers', { n: q.need }) : ['', ''] }), on ? ['Đang làm một đề tài cấp này', 'One is already running'] : h.gban > S.age ? X('Đề tài trước không nghiệm thu được, {n} năm nữa mới được xin', 'Your last grant failed; you can apply again in {n} years', { n: h.gban - S.age }) : h.prj.length >= 2 ? ['Đang có hai đề tài', 'Two grants are already running'] : q.ok(S)); }
-    add('cons', 'inc', 1, ['Nhận hợp đồng tư vấn', 'Take a consulting contract'], X('{b}. Viên chức được ký hợp đồng với nơi khác nếu không xung đột lợi ích', '{b}. Public employees may sign with outside bodies if there is no conflict of interest', { b: band(CONS[lvl(S)], kF(S)) }), yrs(S) < 2 ? ['Cần 2 năm giảng dạy', 'Needs 2 years of teaching'] : (y.cons || 0) >= 2 ? ['Tối đa hai hợp đồng một năm', 'Two contracts a year at most'] : null);
+    add('cons', 'inc', 1, ['Nhận hợp đồng tư vấn', 'Take a consulting contract'], X(priv(j) ? '{b}. Báo với trường trước khi ký' : '{b}. Viên chức được ký hợp đồng với nơi khác nếu không xung đột lợi ích', priv(j) ? '{b}. Tell your university before signing' : '{b}. Public employees may sign with outside bodies if there is no conflict of interest', { b: band(CONS[lvl(S)], kF(S)) }), yrs(S) < 2 ? ['Cần 2 năm giảng dạy', 'Needs 2 years of teaching'] : (y.cons || 0) >= 2 ? ['Tối đa hai hợp đồng một năm', 'Two contracts a year at most'] : null);
     add('guest', 'inc', 1, ['Dạy thỉnh giảng trường khác', 'Teach at another university'], X('{b}. Hơi mệt', '{b}. A little tiring', { b: band(GUEST[lvl(S)], 1) }), (y.guest || 0) >= 2 ? ['Tối đa hai nơi một năm', 'Two places a year at most'] : null);
     if (h.n.pat > h.sold) add('ip', 'inc', 1, ['Chuyển giao sáng chế cho doanh nghiệp', 'License a patent to a company'], X('{o}. Tác giả được ít nhất 30% lợi nhuận sau thuế', '{o}. The inventor gets at least 30% of the after-tax profit', { o: odds(ipP(S)) }));
     add('book', 'dev', 2, ['Mở học phần mới, chủ biên giáo trình', 'Open a new course and edit its textbook'], ['Nhuận bút 15 đến 45 triệu (ước tính). Tính vào hồ sơ xét chức danh', 'Pays 15 to 45m (estimate). Counts towards a title'], y.book ? ['Mỗi năm một cuốn', 'One book a year'] : null);
@@ -169,12 +170,12 @@
     const l = SY.schChecks(S); if (!l.length || S.yr.xet || S.q.length || !l.every(c => c.ok)) return null;
     S.yr.xet = 1; SY.enqueue(S, 'm_hoidong', { n: target(S) }); return { t: X('Bạn nộp hồ sơ xét bổ nhiệm {t}.', 'You apply for appointment as {t}.', { t: SY.low(TT[target(S)]) }) };
   }
-  const place = (S, hang) => { const j = S.job, A = SY.hangOf(j), old = A[j.hang][j.bac - 1]; if (j.hang === hang) return; j.hang = hang; j.bac = A[hang].findIndex(c => c >= old) + 1 || A[hang].length; j.by = 0; j.vk = 0; j.hy = 0; };
+  const place = (S, hang) => { const j = S.job; if (priv(j)) return; const A = SY.hangOf(j), old = A[j.hang][j.bac - 1]; if (j.hang === hang) return; j.hang = hang; j.bac = A[hang].findIndex(c => c >= old) + 1 || A[hang].length; j.by = 0; j.vk = 0; j.hy = 0; };
   SY.setTitle = function (S, n) {
     const j = S.job, h = get(S), g = SY.G(S), k = h.was && h.was.ti === n && back(S) ? h.was.y : 0; j.ti = n; j.ty = k; h.c = zero(); h.top = Math.max(h.top || 0, n); delete h.was;
     /* chức danh gắn với vị trí giảng viên cao cấp: xếp hạng I */
     place(S, 1); S.posts.push({ k: 'ti', a: S.age, t: TT[n] }); g.fx({ joy: 14, rep: n === 2 ? 12 : 8 }); g.ach(n === 2 ? 'gs' : 'pgs');
-    const t = X('Trường bổ nhiệm bạn làm {t}, gắn với vị trí giảng viên cao cấp, hệ số {h}.', 'The university appoints you {t}, a senior lecturer post at coefficient {h}.', { t: SY.low(TT[n]), h: SY.num(SY.hsOf(j), 2) }), d = S.d; S.d = null;
+    j.pl = 1 + n; const q = { t: SY.low(TT[n]), h: SY.num(SY.hsOf(j), 2), v: M(SY.grossMonth(S)) }, t = priv(j) ? X('Trường bổ nhiệm bạn làm {t}. Lương mới {v} một tháng trước thuế.', 'The university appoints you {t}. Your pay is now {v} a month before tax.', q) : X('Trường bổ nhiệm bạn làm {t}, gắn với vị trí giảng viên cao cấp, hệ số {h}. Thu nhập mới {v} một tháng trước thuế.', 'The university appoints you {t}, a senior lecturer post at coefficient {h}. You now make {v} a month before tax.', q), d = S.d; S.d = null;
     log(S, t, 'work', { k: 'pay', s: SY.law.payslip(SY.statePay(S).p), n: j.n, civ: 1 }); S.d = d; return t;
   };
   SY.council = function (S, g, n, mod) {
@@ -205,6 +206,7 @@
   /* ---------- one year ---------- */
   SY.schYear = function (S, g) {
     if (!isLec(S)) return; const h = get(S), j = S.job, off = h.sab === S.age - 1; if (!off) addTo(S, 'teach'); if (j.ti) j.ty = (j.ty || 0) + 1;
+    const pl = lvlOf(S); if (j.pl !== undefined && pl > j.pl) log(S, X('Có bằng tiến sĩ, bạn được trường xếp lại lương: {v} một tháng trước thuế.', 'With your doctorate, the university moves you to a new pay level: {v} a month before tax.', { v: M(SY.grossMonth(S)) }), 'work'); j.pl = pl;
     if (h.act !== S.age - 1 && chance(S, 0.1)) { addTo(S, 'd'); log(S, ['Một bài viết chung với đồng nghiệp được đăng ở tạp chí trong nước. Bạn đứng tên đầu vì vần A.', 'A paper written with a colleague appears in a domestic journal, with your name first.'], 'work'); }
     /* học trò */
     const out = { ths: 0, ts: 0 };
@@ -236,7 +238,33 @@
   /* rời trường: chức danh hết hiệu lực cùng vị trí (Điều 10), nhưng trường mới có thể xét lại nhanh trong một năm (Điều 23) */
   SY.schLeave = function (S, why) { if (!isLec(S) || !S.sch) return; const j = S.job; if (j.ti) S.sch.was = { ti: j.ti, y: j.ty || 0, a: S.age }; if (why === 'retire') S.sch.em = j.ti || 0; S.sch.prj = []; S.sch.st = []; };
   /* Điều 27 Luật Nhà giáo: tiến sĩ được làm thêm tối đa 5 năm, PGS 7 năm, GS 10 năm */
-  SY.schExt = S => isLec(S) && !S.fl.ext && phd(S) !== null ? LAW.retire[S.me.sex] + [5, 7, 10][S.job.ti || 0] : 0;
+  SY.schExt = S => isLec(S) && !priv(S.job) && !S.fl.ext && phd(S) !== null ? LAW.retire[S.me.sex] + [5, 7, 10][S.job.ti || 0] : 0;
+  /* ---------- pay by degree and title ---------- */
+  /* thu nhập bình quân một tháng, triệu đồng, đã gồm thưởng: [mới vào, đủ năm] cho thạc sĩ, tiến sĩ, phó giáo sư, giáo sư. e: các cột (0 đến 3) là ước tính.
+     Số lấy từ công bố của trường và báo chí 2025, 2026 (research/extra.json, lecturer_income_*). Trường không có số riêng thì dùng mức chung ở cuối, là ước tính */
+  const PAY = SY.LECPAY = {
+    KSA: { v: [[20, 35], [35, 38.3], [45, 65], [50, 70]], e: [] }, QSB: { v: [[18, 26], [35, 45], [65, 85], [75, 85]], e: [0] }, QSK: { v: [[18, 30], [35, 55], [55, 75], [65, 80]], e: [] },
+    QSC: { v: [[16, 24], [35, 45], [50, 55], [58, 65]], e: [0, 3] }, QSQ: { v: [[15, 22], [30, 34], [43, 47], [48, 52]], e: [0] }, KHA: { v: [[22, 28], [30, 38], [47, 52], [54, 60]], e: [] },
+    SPK: { v: [[16, 22], [28, 35], [55, 65], [62, 72]], e: [0, 3] }, BKA: { v: [[18, 26], [40, 55], [60, 80], [75, 95]], e: [0, 2, 3] }, BVH: { v: [[16.7, 20.8], [25, 33], [42, 50], [45, 50]], e: [0, 1, 2, 3] },
+    DHK: { v: [[11.7, 16.5], [18, 20.5], [25.4, 29.8], [32, 36]], e: [3] }, DDQ: { v: [[18, 26], [32, 40], [45, 52], [50, 58]], e: [0, 2, 3] }, QSA: { v: [[12, 15], [16, 22], [26, 30], [30, 34]], e: [0, 1, 2, 3] },
+    TYS: { v: [[12, 16], [16, 22], [24, 28], [28, 34]], e: [0, 1, 2] }, QST: { v: [[14, 20], [30, 36], [42, 48], [47, 53]], e: [0, 1, 2, 3] }, QSX: { v: [[13, 18], [26, 34], [37, 45], [40, 48]], e: [0, 1, 2, 3] }, IUH: { v: [[13, 19], [25, 32], [34, 42], [40, 48]], e: [0, 2, 3] },
+    DVL: { v: [[15, 22], [27.5, 45], [47.5, 60], [52.5, 68]], e: [0, 3] }
+  };
+  const ALL = [0, 1, 2, 3], GEN = { big: { v: [[12, 18], [20, 28], [32, 40], [38, 46]], e: ALL }, far: { v: [[11, 16], [17, 21], [25, 30], [31, 36]], e: ALL }, tu: { v: [[14, 21], [25, 38], [42, 52], [48, 60]], e: ALL }, tufar: { v: [[11, 17], [20, 30], [34, 43], [40, 50]], e: ALL }, intl: { v: [[40, 55], [60, 85], [90, 100], [105, 120]], e: ALL } };
+  const INTL = ['RMU', 'VIN', 'FUV', 'BUV'], uniOf = j => SY.D.uni.find(u => u.id === j.un) || SY.D.uni.find(u => u.vi === (j.n || [])[0]);
+  const payRow = j => { const u = uniOf(j), id = u && u.id, big = !!SY.D.prov[j.prov].big; return PAY[id] || (priv(j) ? INTL.includes(id) ? GEN.intl : big ? GEN.tu : GEN.tufar : big ? GEN.big : GEN.far); };
+  const lvlOf = SY.lecLvl = S => S.job && S.job.ti ? 1 + S.job.ti : phd(S) !== null ? 1 : 0;
+  SY.LECLV = [['thạc sĩ', "master's"], ['tiến sĩ', 'doctorate'], ['phó giáo sư', 'associate professor'], ['giáo sư', 'professor']];
+  /* hệ số tiêu biểu theo học vị, để tách phần lương nhà nước ra khỏi thu nhập bình quân: quy ước của trò chơi */
+  const REF = [[2.34, 3.33], [2.67, 3.66], [6.2, 6.56], [6.56, 6.92]], mid = (r, x) => r[0] + (r[1] - r[0]) * x;
+  SY.lecPay = function (S) {
+    const j = S.job, l = lvlOf(S), n = l > 1 ? (j.ty || 0) / 5 : l ? Math.min(yrs(S), phdYrs(S)) / 5 : yrs(S) / 6, x = clamp(n, 0, 1), row = payRow(j), all = mid(row.v[l], x) * T;
+    /* trường công: trừ phần lương hệ số, phụ cấp 25% và thưởng, còn lại là lương vị trí việc làm */
+    return { l, est: row.e.includes(l), all, vt: Math.max(0.5 * T, all - mid(REF[l], x) * LAW.ref * (1.25 + 1 / 6)) };
+  };
+  /* nơi trả cao thì khó vào; trường quốc tế cần tiếng Anh tốt */
+  SY.lecHard = function (S, b) { const j = { u: b.u, un: b.un, n: b.n, prov: b.prov }, l = phd(S) !== null ? 1 : 0, v = payRow(j).v[l][0]; return (l ? 0 : 0.12) + clamp((v - (l ? 22 : 13)) / 80, 0, 0.4); };
+  SY.lecOff = (S, b) => b.u === 'gvtu' && INTL.includes(b.un) && (S.fl.ielts || 0) < 7 ? ['Cần IELTS 7.0 (thông số trò chơi)', 'Needs IELTS 7.0 (game setting)'] : null;
   /* phụ cấp trách nhiệm trưởng lab, hệ số: ước tính */
   SY.labPC = j => j.lab ? 0.4 : 0;
   Object.assign(SY, { KDT: KT, KDL: KD });

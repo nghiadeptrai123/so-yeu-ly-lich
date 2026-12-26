@@ -135,6 +135,7 @@
     gv_cs: { t: ['Giáo viên THCS', 'Lower secondary teacher'], f: ['education', 'science', 'language', 'it'], at: ['Trường THCS công lập', 'Public lower secondary school'], c: A1, s: 1, pc: 0.40, occ: 'teacher' },
     gv_pt: { t: ['Giáo viên THPT', 'Upper secondary teacher'], f: ['education', 'science', 'language', 'it'], at: ['Trường THPT công lập', 'Public upper secondary school'], c: A1, s: 1, pc: 0.40, occ: 'teacher' },
     gvdh: { t: ['Giảng viên đại học', 'University lecturer'], f: null, need: 'ths', at: null, c: A1, s: 1, pc: 0.25, occ: 'lecturer' },
+    gvtu: { t: ['Giảng viên trường tư', 'Private university lecturer'], f: null, need: 'ths', at: null, c: A1, s: 1, pc: 0, occ: 'lecturer', tu: 1 },
     bs: { t: ['Bác sĩ', 'Doctor'], f: ['medicine'], at: ['Bệnh viện đa khoa tỉnh', 'Provincial general hospital'], c: A1, s: 2, pc: 0.40, occ: 'doctor', add: [0.35, 1.4] },
     ds: { t: ['Dược sĩ', 'Pharmacist'], f: ['pharmacy'], at: ['Bệnh viện đa khoa tỉnh', 'Provincial general hospital'], c: A1, s: 2, pc: 0.40, occ: 'pharmacist', add: [0.2, 0.8] },
     dd: { t: ['Điều dưỡng', 'Nurse'], f: ['nursing'], at: ['Bệnh viện đa khoa tỉnh', 'Provincial general hospital'], c: A1, s: 1, pc: 0.40, occ: 'nurse', add: [0.2, 0.7] },
@@ -154,28 +155,31 @@
       const provs = [S.me.p, S.me.bp].filter((x, i, a) => a.indexOf(x) === i);
       for (const p of provs.slice(0, 2)) {
         let nm;
-        if (k === 'gvdh') { const us = D.uni.filter(x => x.prov === p && x.ty === 'public'); if (!us.length) continue; const x = pick(S, us); nm = [x.vi, x.en]; }
-        else if (k === 'gv_pt' && (D.high || []).some(h => h.p === p)) { const h = pick(S, D.high.filter(h => h.p === p)); nm = [h.n, h.n]; }
+        /* giảng viên: tối đa hai trường mỗi loại ở mỗi tỉnh */
+        if (k === 'gvdh' || k === 'gvtu') { const us = D.uni.filter(x => x.prov === p && x.ty === (u.tu ? 'private' : 'public')); for (let i = 0; i < 2 && us.length; i++) { const x = us.splice(Math.floor(SY.rnd(S) * us.length), 1)[0]; l.push({ u: k, n: [x.vi, x.en], prov: p, un: x.id }); } continue; }
+        if (k === 'gv_pt' && (D.high || []).some(h => h.p === p)) { const h = pick(S, D.high.filter(h => h.p === p)); nm = [h.n, h.n]; }
         else if (['bs', 'ds', 'dd'].includes(k)) { const hs = D.emp.filter(e => e.k === 'unit' && e.prov === p && /viện/i.test(e.n) && /bệnh viện|viện/i.test(e.sec || e.n)); nm = hs.length && chance(S, 0.6) ? (e => [e.n, e.en])(pick(S, hs)) : [u.at[0] + ' ' + D.prov[p].vi, D.prov[p].en + ' General Hospital']; }
         else nm = [u.at[0] + ' ở ' + D.prov[p].vi, u.at[1] + ' in ' + D.prov[p].en];
         l.push({ u: k, n: nm, prov: p });
       }
     }
-    S.uboard = { y: S.age, l: l.slice(0, 7) };
+    S.uboard = { y: S.age, l: l.slice(0, 12) };
     return S.uboard.l;
   };
-  SY.unitOdds = (S, b) => { const d = SY.topDeg(S); return clamp(0.46 + (S.st.iq - 60) / 120 + (d && d.gpa ? (d.gpa - 2.8) * 0.2 : 0) + (S.st.rep - 50) / 300 + (b.prov === S.me.bp ? 0.06 : 0), 0.08, 0.93); };
+  SY.unitOdds = (S, b) => { const d = SY.topDeg(S); return clamp(0.46 + (S.st.iq - 60) / 120 + (d && d.gpa ? (d.gpa - 2.8) * 0.2 : 0) + (S.st.rep - 50) / 300 + (b.prov === S.me.bp ? 0.06 : 0) - (b.un ? SY.lecHard(S, b) : 0), 0.08, 0.93); };
+  /* lương nếu trúng tuyển, tính bằng bằng cấp hiện có */
+  SY.unitPrev = function (S, b) { const o = S.job; S.job = { k: 'unit', u: b.u, n: b.n, un: b.un, prov: b.prov, hs: 1, bac: UNIT[b.u].s, by: 0, vk: 0, hang: 3, y: 0, perf: 58, rate: [] }; const v = SY.grossMonth(S), q = SY.payOf(S).parts || {}; S.job = o; return { v, est: !!(q.est || (q.add && q.by === undefined)) }; };
   SY.applyUnit = function (S, i) {
-    const b = SY.unitBoard(S)[i]; if (!b || b.done || S.q.length) return null;
+    const b = SY.unitBoard(S)[i]; if (!b || b.done || S.q.length || (b.un && SY.lecOff(S, b))) return null;
     b.done = 1; S.yr.app = (S.yr.app || 0) + 1;
     const u = UNIT[b.u];
-    if (!chance(S, SY.unitOdds(S, b))) { S.st.joy = clamp(S.st.joy - 3); log(S, X('Bạn trượt kỳ tuyển dụng viên chức ở {n}.', 'You miss out in the recruitment round at {n}.', { n: b.n }), 'work'); return { ok: false, t: S.log[S.log.length - 1].i.slice(-1)[0].t }; }
+    if (!chance(S, SY.unitOdds(S, b))) { S.st.joy = clamp(S.st.joy - 3); log(S, X(u.tu ? 'Bạn trượt vòng tuyển giảng viên ở {n}.' : 'Bạn trượt kỳ tuyển dụng viên chức ở {n}.', 'You miss out in the recruitment round at {n}.', { n: b.n }), 'work'); return { ok: false, t: S.log[S.log.length - 1].i.slice(-1)[0].t }; }
     if (S.job) SY.leaveJob(S, 'switch');
-    S.job = { k: 'unit', u: b.u, n: b.n, prov: b.prov, hs: 1, bac: u.s, by: 0, vk: 0, hang: 3, y: 0, perf: 58, rate: [] };
+    S.job = { k: 'unit', u: b.u, n: b.n, prov: b.prov, hs: 1, bac: u.s, by: 0, vk: 0, hang: 3, y: 0, perf: 58, rate: [] }; if (b.un) S.job.un = b.un;
     S.me.p = b.prov; if (S.me.p !== S.me.bp) S.fl.moved = 1;
     S.hist.push({ k: 'unit', u: b.u, n: b.n, a: S.age, z: null });
     S.st.joy = clamp(S.st.joy + 8);
-    log(S, X('Bạn trúng tuyển viên chức, làm {t} ở {n}.', 'You are hired as a public {t} at {n}.', { t: [u.t[0].toLowerCase(), u.t[1].toLowerCase()], n: b.n }), 'work', { k: 'pay', s: law.payslip(SY.statePay(S).p), n: b.n, civ: 1 });
+    log(S, X(u.tu ? 'Bạn được nhận làm {t}, {n}.' : 'Bạn trúng tuyển viên chức, làm {t} ở {n}.', u.tu ? 'You are hired: {t}, {n}.' : 'You are hired as a public {t} at {n}.', { t: [u.t[0].toLowerCase(), u.t[1].toLowerCase()], n: b.n }), 'work', { k: 'pay', s: law.payslip(SY.statePay(S).p), n: b.n, civ: 1 });
     return { ok: true, t: S.log[S.log.length - 1].i.slice(-1)[0].t };
   };
   /* bảng hệ số của viên chức theo hạng: hạng III = A1, hạng II = A2, hạng I = A3 */
@@ -202,10 +206,12 @@
       return { p: { si, extra: cv + tal, free: 0, zone: z, deps, bhtn: false }, parts: { hs, pc, vk: j.vk || 0, cv, cvr, tal }, bonus: Math.round(si * 12 * 0.10 * bf + si * 0.8) };
     }
     if (j.k === 'unit') {
-      const u = UNIT[j.u];
+      const u = UNIT[j.u], lp = u.occ === 'lecturer' ? SY.lecPay(S) : null;
+      /* trường tư: lương theo hợp đồng, theo học vị; một tháng thưởng nằm trong thu nhập bình quân */
+      if (u.tu) { const si = Math.round(lp.all * 12 / 13 / 1e5) * 1e5 + Math.round(SY.labPC(j) * B); return { p: { si, extra: 0, free: 0, zone: z, deps }, parts: { by: lp.l, est: lp.est }, bonus: Math.round(si * (0.6 + (j.perf || 55) / 140)) }; }
       const lab = SY.labPC(j), si = Math.round((hs * (1 + (j.vk || 0) / 100) + lab) * B), ud = Math.round(hs * B * u.pc);
-      const add = u.add ? Math.round(hs * B * (u.add[0] + (u.add[1] - u.add[0]) * Math.min(1, (S.xp[u.occ] || 0) / 15) * (big ? 1.25 : 0.8))) : 0;
-      return { p: { si, extra: add, free: ud, zone: z, deps }, parts: { hs, ud, udr: u.pc, vk: j.vk || 0, add, pc: lab }, bonus: Math.round(si * 12 * 0.10 * bf + si * 0.8) };
+      const add = u.add ? Math.round(hs * B * (u.add[0] + (u.add[1] - u.add[0]) * Math.min(1, (S.xp[u.occ] || 0) / 15) * (big ? 1.25 : 0.8))) : lp ? Math.round(lp.vt * ({ 4: 1.1, 2: 0.8, 1: 0.5 }[last] || 1) / 1e5) * 1e5 : 0;
+      return { p: { si, extra: add, free: ud, zone: z, deps }, parts: Object.assign({ hs, ud, udr: u.pc, vk: j.vk || 0, add, pc: lab }, lp ? { by: lp.l, est: lp.est } : {}), bonus: Math.round(si * 12 * 0.10 * bf + si * 0.8) };
     }
     /* sĩ quan: phụ cấp thâm niên 5% khi đủ 5 năm, mỗi năm thêm 1% */
     const tn = j.y >= 5 ? j.y : 0, pc = SY.armsPC(j), si = Math.round((hs + pc) * (1 + tn / 100) * B), cv = Math.round(si * 0.25);
@@ -234,7 +240,8 @@
     if (j.tal > 0) j.tal--;
     if (j.post) { j.py = (j.py || 0) + 1; const p = POST[j.post]; if ((p.hs || p.hsBig) && j.py % 5 === 0) j.nk = 1; }
     const early = r === 4 && j.rate.slice(-2).every(x => x === 4) && j.by >= 2 && chance(S, 0.35);
-    if ((j.by >= stepY || early) && !j.disc) {
+    const tu = j.k === 'unit' && UNIT[j.u].tu;
+    if ((j.by >= stepY || early) && !j.disc && !tu) {
       if (j.bac < tbl.length) {
         j.bac++; j.by = 0;
         log(S, X('{e} Bạn lên bậc {k}, hệ số {h}.', '{e} You move to step {k}, coefficient {h}.', { e: early ? ['Có thành tích xuất sắc nên được nâng lương trước hạn.', 'Early raise for outstanding work.'] : ['Đủ 3 năm giữ bậc.', 'Three years on the step.'], k: j.bac, h: num(tbl[j.bac - 1], 2) }), 'gov');
@@ -246,7 +253,7 @@
       if (j.rate.slice(-2).filter(x => x === 1).length === 2) { log(S, ['Hai năm liền không hoàn thành nhiệm vụ, bạn bị cho thôi việc.', 'After two unsatisfactory years in a row you are dismissed.'], 'gov'); SY.leaveJob(S, 'fired'); g.fx({ joy: -14, rep: -5 }); S.d = null; return; }
     }
     /* viên chức: thăng hạng */
-    if (j.k === 'unit' && j.hang > 1 && !j.disc) {
+    if (j.k === 'unit' && j.hang > 1 && !j.disc && !tu) {
       const need = j.hang === 3 ? 9 : 6;
       if ((j.hy = (j.hy || 0) + 1) >= need && r >= 3 && (j.hang === 3 || SY.hasDeg(S, 'ths')) && chance(S, 0.28)) {
         const T = hangOf(j), old = T[j.hang][j.bac - 1]; j.hang--; j.hy = 0; j.bac = T[j.hang].findIndex(c => c >= old) + 1 || T[j.hang].length; j.by = 0; j.vk = 0;
@@ -254,7 +261,7 @@
       }
     }
     if (j.k === 'unit' && j.u === 'bs' && !S.fl.lic) S.fl.prac = (S.fl.prac || 0) + 1;
-    if (j.k === 'unit' && j.u === 'gvdh') SY.schYear(S, g);
+    if (SY.isLec(S)) SY.schYear(S, g);
     if (j.k === 'civil') { SY.civilCareer(S, g); SY.termReview(S, g); }
     if (S.job && S.age >= LAW.retire[S.me.sex]) SY.retireCheck(S);
   };

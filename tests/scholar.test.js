@@ -50,3 +50,21 @@ test('late retirement: 5, 7 and 10 years, without a management post', () => {
 test('an old save of a lecturer without a record gets a modest one', () => {
   const S = lec(6, 'it'); delete S.sch; SY.ageUp(S); assert.ok(S.sch.n.d >= 3 && S.sch.n.q1 === 0); JSON.parse(JSON.stringify(S.sch));
 });
+const at = (un, lv, y, ti) => {
+  const S = lec(9, 'it'), u = SY.D.uni.find(x => x.id === un), tu = u.ty === 'private'; S.job = Object.assign(S.job, { u: tu ? 'gvtu' : 'gvdh', un, n: [u.vi, u.en], prov: u.prov, bac: [2, 2, 1, 2][ti ? 1 + ti : lv === 'ts' ? 1 : 0], hang: ti ? 1 : 3, ti: ti || 0, ty: y }); S.xp.lecturer = y;
+  S.edu.deg = [{ lv: 'ths', f: 'it', a: 25 }].concat(lv === 'ts' ? [{ lv: 'ts', f: 'it', a: 40 - y }] : []); const P = SY.payOf(S), Y = SY.law.payYear(P.p, P.bonus); return Y.gross / 12 / 1e6;
+};
+const near = (v, a, b, w) => assert.ok(v >= a * 0.88 && v <= b * 1.12, `${w}: ${v.toFixed(1)} against ${a} to ${b}`);
+test('lecturer income follows the published figures by degree and title', () => {
+  near(at('KSA', 'ths', 1), 20, 25, 'UEH master'); near(at('KSA', 'ts', 1), 35, 38.3, 'UEH doctor'); near(at('KSA', 'ts', 5, 1), 45, 65, 'UEH PGS'); near(at('KSA', 'ts', 5, 2), 50, 70, 'UEH GS');
+  near(at('QSB', 'ts', 1), 35, 38, 'HCMUT new doctor'); near(at('QSB', 'ts', 5), 45, 45, 'HCMUT doctor'); near(at('QSB', 'ts', 5, 1), 85, 85, 'HCMUT PGS'); near(at('QSK', 'ts', 5), 55, 55, 'UEL doctor');
+  near(at('DHK', 'ths', 3), 11.7, 16.5, 'Hue master'); near(at('DHK', 'ts', 3), 18, 20.5, 'Hue doctor'); near(at('DHK', 'ts', 3, 1), 25.4, 29.8, 'Hue PGS'); near(at('DVL', 'ts', 0), 25, 30, 'Van Lang doctor'); near(at('DVL', 'ts', 0, 1), 45, 50, 'Van Lang PGS');
+});
+test('a higher degree or title always pays more, public or private, and every university has a level', () => {
+  for (const u of SY.D.uni.filter(u => u.ty !== 'armed')) { const v = [at(u.id, 'ths', 2), at(u.id, 'ts', 2), at(u.id, 'ts', 2, 1), at(u.id, 'ts', 2, 2)]; for (let i = 1; i < 4; i++) assert.ok(v[i] > v[i - 1], u.id + ' ' + v.map(x => x.toFixed(1))); }
+});
+test('private lecturers have a contract, no pay steps, and can still earn a title', () => {
+  const S = lec(3, 'it'), u = SY.D.uni.find(x => x.id === 'DVL'); Object.assign(S.job, { u: 'gvtu', un: 'DVL', n: [u.vi, u.en], prov: u.prov, by: 5 }); const P = SY.payOf(S); assert.equal(P.parts.hs, undefined); assert.equal(P.p.extra, 0);
+  SY.stateYear(S, SY.G(S)); assert.equal(S.job.bac, 4); const b = SY.grossMonth(S); assert.ok(SY.schActs(S).length > 5); SY.setTitle(S, 1); assert.equal(S.job.hang, 3); assert.ok(SY.grossMonth(S) > b); assert.equal(SY.schExt(S), 0, 'Article 27 is for public universities');
+  assert.ok(SY.lecOff(S, { u: 'gvtu', un: 'RMU' })); S.fl.ielts = 7.5; assert.equal(SY.lecOff(S, { u: 'gvtu', un: 'RMU' }), null);
+});

@@ -38,7 +38,7 @@
   };
   /* cấp độ quyền hạn, từ 0 (nhân viên) tới 5 (lãnh đạo bộ), quyết định quy mô lời mời */
   const RK = { x: [1, 1, 2, 2], p: [1, 2, 3, 3, 4, 4], c: [2, 3, 4, 4, 5, 5, 5, 5] };
-  SY.power = S => { const j = S.job; if (!j) return -1; if (j.k === 'civil') { const p = j.post && SY.POST[j.post]; return p ? RK[p.lv][p.o - 1] || 5 : 0; } if (j.k === 'army' || j.k === 'police') return [0, 0, 1, 1, 2, 3, 4, 5][j.cp || 0] || (j.cp > 7 ? 5 : 0); return j.k === 'unit' ? 0 : -1; };
+  SY.power = S => { const j = S.job; if (!j) return -1; if (j.k === 'civil') { const p = j.post && SY.POST[j.post]; return p ? RK[p.lv][p.o - 1] || 5 : 0; } if (j.k === 'army' || j.k === 'police') return [0, 0, 1, 1, 2, 3, 4, 5][j.cp || 0] || (j.cp > 7 ? 5 : 0); return j.k === 'unit' && j.u !== 'gvtu' ? 0 : -1; };
   const AMT = [[6, 30], [30, 150], [100, 400], [300, 1200], [1000, 4000], [3000, 12000]];
   SY.briefcase = (S, g, k) => { const r = AMT[Math.max(0, SY.power(S))], v = (r[0] + (r[1] - r[0]) * Math.pow(SY.rnd(S), 1.6)) * (k || 1); return Math.max(5, Math.round(v / (v > 200 ? 10 : 1)) * (v > 200 ? 10 : 1)) * T; };
 

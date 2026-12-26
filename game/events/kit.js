@@ -24,7 +24,7 @@
     /* gamble: prob number or function; win and lose are [fx, text] */
     bet: (l, prob, win, lose, o) => { o = o || {}; return Object.assign(ch(l, o), { f: (S, g, p) => { const ok = g.chance(typeof prob === 'function' ? prob(S, g, p) : prob), z = ok ? win : lose; apply(S, g, z[0], p); const x = z[2] ? z[2](S, g, p) : undefined; return x === undefined ? fill(z[1], S, g, p) : x; } }); },
     /* who */
-    pupil: S => S.edu.grade > 0, uni: S => !!S.edu.uni, corp: S => !!S.job && ['private', 'fdi', 'soe'].includes(S.job.k), civ: S => !!S.job && S.job.k === 'civil', unit: S => !!S.job && S.job.k === 'unit',
+    pupil: S => S.edu.grade > 0, uni: S => !!S.edu.uni, corp: S => !!S.job && ['private', 'fdi', 'soe'].includes(S.job.k), civ: S => !!S.job && S.job.k === 'civil', unit: S => !!S.job && S.job.k === 'unit' && S.job.u !== 'gvtu',
     teach: S => !!S.job && S.job.k === 'unit' && /^gv/.test(S.job.u), med: S => !!S.job && S.job.k === 'unit' && ['bs', 'dd', 'ds'].includes(S.job.u), free: S => !S.mil && !S.abroad && !S.jail
   };
 })(globalThis.SY = globalThis.SY || {});
