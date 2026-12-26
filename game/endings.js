@@ -51,7 +51,7 @@
   SY.jobTitle = function (j) {
     if (j.k === 'civil') return j.post ? SY.POST[j.post].t : SY.NG[j.ng].t;
     if (j.k === 'unit') return SY.UNIT[j.u].t;
-    if (j.k === 'army' || j.k === 'police') return [SY.SQ[j.r][0], SY.SQ[j.r][1]];
+    if (j.k === 'army' || j.k === 'police') { const q = j.cp ? SY.armsTitle(j) : null; return [SY.SQ[j.r][0] + (q ? ', ' + q[0] : ''), SY.SQ[j.r][1] + (q ? ', ' + q[1] : '')]; }
     const o = SY.D.occ[j.o]; return j.k === 'gig' || !j.lv ? [o.vi, o.en] : [o.vi + ', ' + SY.lvName(o, j.lv)[0].toLowerCase(), o.en + ', ' + SY.lvName(o, j.lv)[1].toLowerCase()];
   };
   SY.jobPlace = j => j.n || cap(SY.empName(j));

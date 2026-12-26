@@ -45,7 +45,7 @@ function play(seed, mode, opt) {
       let i = live[pickI(live.length)];
       /* outside random mode, illegal or plainly unwise choices are mostly avoided */
       if (mode !== 'random' && v._c[i].x && R() < 0.93) { const l = live.filter(j => !v._c[j].x); if (l.length) i = l[pickI(l.length)]; }
-      if (mode !== 'random') { if (['m_nghihuu', 'm_bonhiem', 'm_ungcu', 'm_nghiavu', 'm_lydi'].includes(v.id)) i = live[0]; if (v.id === 'm_lop10') i = live[R() < 0.9 ? Math.min(live.length - 1, v.choices.length > 4 && S.st.iq > 70 ? 0 : live.length > 4 && S.st.iq > 58 ? 1 : 0) : pickI(live.length)]; if (v.id === 'm_ratruong' || v.id === 'm_truotdh') i = live[R() < 0.7 ? (v.id === 'm_ratruong' ? 0 : pickI(3)) : pickI(live.length)]; if (v.id === 'm_thieutien') i = live[pickI(2)]; }
+      if (mode !== 'random') { if (['m_nghihuu', 'm_bonhiem', 'm_chihuy', 'm_vebo', 'm_lopchihuy', 'm_ungcu', 'm_nghiavu', 'm_lydi'].includes(v.id)) i = live[0]; if (v.id === 'm_lop10') i = live[R() < 0.9 ? Math.min(live.length - 1, v.choices.length > 4 && S.st.iq > 70 ? 0 : live.length > 4 && S.st.iq > 58 ? 1 : 0) : pickI(live.length)]; if (v.id === 'm_ratruong' || v.id === 'm_truotdh') i = live[R() < 0.7 ? (v.id === 'm_ratruong' ? 0 : pickI(3)) : pickI(live.length)]; if (v.id === 'm_thieutien') i = live[pickI(2)]; }
       const r = SY.choose(S, i); if (!r) throw new Error('choice failed in ' + v.id + ' #' + i); checkText(r.text, v.id + '.r' + i);
       stat.ch[v.id + '#' + v.choices[i].label[1]] = 1;
     }
@@ -55,6 +55,10 @@ function play(seed, mode, opt) {
     SY.ageUp(S); drain(); if (!S.alive) break;
     const g = SY.G(S);
     /* the owner opens a business as soon as there is money for one */
+    if (S.job && SY.isArms(S)) { stat.arms = 1; const a = SY.armsActs(S); a.forEach(x => { checkText(x.l, x.id); checkText(x.s, x.id); }); SY.armsChecks(S).forEach(x => checkText(x.t, 'arms')); const o = a.filter(x => !x.off); if (o.length && R() < 0.4) checkText((SY.doArms(S, o[pickI(o.length)].id) || {}).t, 'doArms'); stat.top = Math.max(stat.top || 0, S.job.r || 0); }
+    if (S.ret && !S.biz && S.age < 72 && R() < 0.06) { const l = ['hkd', 'cty'].flatMap(k => SY.bizList(S, k).filter(x => !x.why.length).map(x => [k, x.i])); if (l.length) { const o = l[pickI(l.length)]; SY.openBiz(S, o[0], o[1]); stat.retbiz = 1; } }
+    S.assets.forEach((a, i) => { if (SY.isProp(a) && R() < 0.08) checkText((SY.setLet(S, i, !SY.isLet(S, a)) || {}).t, 'let'); });
+    { const i = S.assets.findIndex(a => a.k === 'land'); if (i >= 0 && R() < 0.3) { const b = SY.buildList(S, i).filter(x => !x.off); if (b.length) checkText((SY.buildHouse(S, i, b[pickI(b.length)].id) || {}).t, 'build'); } }
     if (mode === 'owner' && !S.biz && !S.ret && !S.jail && S.age >= 20 && S.age < 58) { const l = ['hkd', 'cty'].flatMap(k => SY.bizList(S, k).filter(x => !x.why.length).map(x => [k, x.i])); if (l.length && R() < 0.5) { const o = l[pickI(l.length)]; SY.openBiz(S, o[0], o[1]); } }
     /* looking for work */
     if (!S.job && !S.biz && !S.ret && SY.canWork(S) && S.age >= 18 && S.age < 62) {
@@ -81,7 +85,7 @@ function play(seed, mode, opt) {
       if (ac.length && R() < 0.3) { const a = ac[pickI(ac.length)]; if (a.id !== 'baby') { const t = SY.doRel(S, r, a.id); if (t) checkText(t.t, a.id); drain(); } } }
     /* money */
     if (S.age >= 18 && S.cash > 60e6) {
-      if (R() < 0.5) { const l = SY.shop(S).filter(x => x.cash || x.credit); if (l.length && !(S.assets.length > 2)) { const x = l[pickI(l.length)]; if (!S.assets.some(a => a.k === x.k)) checkText((SY.buy(S, x.id, x.credit ? 'loan' : 'cash') || {}).t, 'buy'); } }
+      if (R() < 0.5) { const pv = R() < 0.3 ? pickI(SY.D.prov.length) : S.me.p, l = SY.shop(S, pv).filter(x => x.cash || x.credit); if (l.length && !(S.assets.length > 2)) { const x = l[pickI(l.length)]; if (!S.assets.some(a => a.k === x.k)) checkText((SY.buy(S, x.id, x.credit ? 'loan' : 'cash', pv) || {}).t, 'buy'); } }
       const k = ['dep', 'dep', 'stock', 'gold'][pickI(4)]; SY.invest(S, k, Math.max(0, S.cash - 40e6));
     }
     if (S.age >= 18 && S.cash > 30e6 && R() < 0.35) { const id = SY.STK[pickI(12)].id, r = SY.trade(S, id, SY.canBuy(S, id, 0.1 + R() * 0.4)); if (r) { checkText(r.t, 'trade'); stat.tr = (stat.tr || 0) + 1; } }

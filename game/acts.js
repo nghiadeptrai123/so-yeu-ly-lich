@@ -120,32 +120,43 @@
     { id: 'otocu', k: 'car', t: ['Ô tô cũ cỡ nhỏ', 'Small used car'], v: 260e6, used: 1, e: 1 }, { id: 'otodien', k: 'car', t: ['Ô tô điện cỡ nhỏ', 'Small electric car'], v: 300e6, e: 1 }, { id: 'sedan', k: 'car', t: ['Sedan phổ thông', 'Everyday sedan'], v: 520e6, e: 1 }, { id: 'suv', k: 'car', t: ['SUV 7 chỗ', 'Seven-seat SUV'], v: 1050e6, e: 1 },
     { id: 'noxh', k: 'home', t: ['Nhà ở xã hội 55 m²', '55 m² social housing flat'], m: 55, noxh: 1, e: 1 }
   ];
-  /* Nhà đất theo khu vực. w: 1 = giá căn hộ, 2 = giá nhà. f: hệ số so với giá nhà bình quân (mặt phố có nguồn ở TP.HCM, đất nền là ước tính) */
+  /* Nhà đất theo khu vực. w: 1 = giá căn hộ, 2 = giá nhà. f: hệ số so với giá nhà bình quân (mặt phố có nguồn ở TP.HCM, còn lại là ước tính)
+     in: khu bán được: 'far' chỉ khu xa nhất, 'out' mọi khu trừ trung tâm. y: tiền thuê một năm trên giá trị. farm: đất nông nghiệp, không được xây nhà, không tính là nhà đất ở */
   const PROP = [
     { id: 'ch45', k: 'home', t: ['Căn hộ 45 m²', '45 m² flat'], m: 45, w: 1 }, { id: 'ch70', k: 'home', t: ['Căn hộ 70 m²', '70 m² flat'], m: 70, w: 1 }, { id: 'ch110', k: 'home', t: ['Căn hộ 110 m²', '110 m² flat'], m: 110, w: 1 },
     { id: 'ngo', k: 'home', t: ['Nhà trong ngõ, đất 40 m²', 'Alley house on 40 m² of land'], m: 40, w: 2, f: 1 }, { id: 'pho', k: 'home', t: ['Nhà mặt phố, đất 60 m²', 'Street-front house on 60 m² of land'], m: 60, w: 2, f: 1.7, e: 1 },
-    { id: 'dat', k: 'land', t: ['Đất ở 80 m²', '80 m² residential plot'], m: 80, w: 2, f: 0.8, e: 1, far: 1 }
+    { id: 'dat', k: 'land', t: ['Đất ở 80 m²', '80 m² residential plot'], m: 80, w: 2, f: 0.8, e: 1, in: 'far', y: 0.012 },
+    { id: 'ch30', k: 'home', t: ['Căn hộ nhỏ 30 m²', '30 m² studio flat'], m: 30, w: 1, f: 1.05, e: 1, y: 0.042 }, { id: 'pent', k: 'home', t: ['Căn hộ thông tầng 200 m²', '200 m² penthouse'], m: 200, w: 1, f: 1.5, e: 1, y: 0.025 },
+    { id: 'cap4', k: 'home', t: ['Nhà cấp 4, đất 80 m²', 'Single-storey house on 80 m² of land'], m: 80, w: 2, f: 0.85, e: 1, in: 'far', y: 0.02 }, { id: 'lienke', k: 'home', t: ['Nhà liền kề khu đô thị, đất 90 m²', 'New-town row house on 90 m² of land'], m: 90, w: 2, f: 1.25, e: 1, in: 'out', y: 0.022 },
+    { id: 'shop', k: 'home', t: ['Nhà phố thương mại, đất 100 m²', 'Shophouse on 100 m² of land'], m: 100, w: 2, f: 1.9, e: 1, y: 0.04 }, { id: 'bietthu', k: 'home', t: ['Biệt thự, đất 250 m²', 'Villa on 250 m² of land'], m: 250, w: 2, f: 1.3, e: 1, in: 'out', y: 0.018 },
+    { id: 'vuon', k: 'home', t: ['Nhà vườn, đất 400 m²', 'Garden house on 400 m² of land'], m: 400, w: 2, f: 0.5, e: 1, in: 'far', y: 0.02 }, { id: 'tro', k: 'home', t: ['Dãy trọ 10 phòng, đất 120 m²', 'Ten-room boarding house on 120 m² of land'], m: 120, w: 2, f: 1, e: 1, in: 'out', y: 0.055 },
+    { id: 'duan', k: 'land', t: ['Đất nền dự án 100 m²', '100 m² serviced plot'], m: 100, w: 2, f: 0.95, e: 1, in: 'out', y: 0.01 }, { id: 'nong', k: 'land', t: ['Đất nông nghiệp 1.000 m²', '1,000 m² of farmland'], m: 1000, w: 2, f: 0.02, e: 1, in: 'far', y: 0.02, farm: 1 }
   ];
+  const PT = Object.fromEntries(PROP.map(x => [x.id, x])), RENT = { home: 0.03, land: 0.01 };
+  SY.PROPMAX = 10;
+  SY.rentYield = a => { const x = PT[String(a.id || '').split('@')[0]]; return x && x.y || RENT[a.k] || 0; };
   /* mã hàng của nhà đất có kèm khu vực, ví dụ "ngo@0" là nhà trong ngõ ở trung tâm */
-  const propOf = P => P.z.flatMap((z, i) => PROP.filter(x => !x.far || i === P.z.length - 1).map(x => Object.assign({}, x, { id: x.id + '@' + i, z: i, v: x.m * (x.w === 1 ? z[3] : z[4] * x.f), e: x.e || z[x.w === 1 ? 5 : 6] })));
+  const propOf = P => P.z.flatMap((z, i) => PROP.filter(x => !x.in || (x.in === 'far' ? i === P.z.length - 1 : i > 0)).map(x => Object.assign({}, x, { id: x.id + '@' + i, z: i, v: x.m * (x.w === 1 ? z[3] : z[4]) * (x.f || 1), e: x.e || z[x.w === 1 ? 5 : 6] })));
   SY.isProp = a => a.k === 'home' || a.k === 'land';
+  const isRes = a => SY.isProp(a) && !a.farm;
   SY.zoneName = (p, z) => { const q = SY.D.prov[p].z[z]; return [q[0], q[1]]; };
   const NOXHM = P => P.big ? 25e6 : P.city ? 20e6 : 16e6;
-  const netMonth = S => { const j = S.job; if (!j) return S.ret ? S.ret.pen : S.biz && S.biz.last ? Math.max(0, S.biz.last.net / 12) : 0; return law.payslip(SY.payOf(S).p).net; };
+  const netMonth = S => { const j = S.job; if (!j) return (S.ret ? S.ret.pen : 0) + (S.biz && S.biz.last ? Math.max(0, S.biz.last.mine / 12) : 0); return law.payslip(SY.payOf(S).p).net; };
   SY.netMonth = netMonth;
   SY.hhNet = S => { const sp = SY.G(S).spouse; return netMonth(S) + (sp && sp.net ? sp.net / 12 : 0); };
   const loanPay = S => S.loans.reduce((s, l) => s + law.annuity(l.bal, l.rate, Math.max(1, l.yrs)), 0);
-  SY.shop = function (S) {
-    const P = SY.prov(S), g = SY.G(S), hn = P.vi === 'Hà Nội';
-    return SHOP.concat(propOf(P)).map(x => {
+  /* p: tỉnh muốn mua, mặc định là nơi đang sống. Nhà ở xã hội chỉ bán ở nơi mình sống */
+  SY.shop = function (S, p) {
+    const here = p === undefined || p === S.me.p, P = here ? SY.prov(S) : SY.D.prov[p], g = SY.G(S), hn = P.vi === 'Hà Nội';
+    return SHOP.filter(x => here || !x.noxh).concat(propOf(P)).map(x => {
       const prop = SY.isProp(x), v = Math.round((x.noxh ? x.m * NOXHM(P) : x.v) / 1e5) * 1e5;
       const reg = Math.round(v * (prop ? LAW.houseReg : x.k === 'moto' ? (x.used ? LAW.usedMotoReg : LAW.motoReg) : x.used ? LAW.usedCarReg : hn ? LAW.carRegHN : LAW.carReg));
-      const share = x.k === 'moto' ? 0 : x.noxh ? 0.8 : prop ? 0.7 : 0.6, yrs = x.noxh ? 25 : prop ? 20 : 6, lk = x.noxh ? 'noxh' : prop ? 'home' : 'car';
+      const share = x.k === 'moto' ? 0 : x.noxh ? 0.8 : x.farm ? 0.5 : prop ? 0.7 : 0.6, yrs = x.noxh ? 25 : prop ? 20 : 6, lk = x.noxh ? 'noxh' : prop ? 'home' : 'car';
       const why = [], inc = SY.hhNet(S);
       if (S.age < 18) why.push(['Cần đủ 18 tuổi', 'You must be 18']);
       if (x.k === 'moto' && !S.fl.licA) why.push(['Cần bằng lái A1', 'Needs an A1 licence']);
       if (x.k === 'car' && !S.fl.licB) why.push(['Cần bằng lái hạng B', 'Needs a class B licence']);
-      if (prop && S.assets.filter(SY.isProp).length >= 3) why.push(['Bạn đã có 3 nhà, đất', 'You already own 3 properties']);
+      if (prop && S.assets.filter(SY.isProp).length >= SY.PROPMAX) why.push(X('Trò chơi cho giữ tối đa {n} nhà, đất', 'The game allows {n} properties at most', { n: SY.PROPMAX }));
       if (x.noxh) {
         const lim = g.spouse && g.spouse.reg !== false ? LAW.noxhCouple : g.kids.some(k => k.age < 18) ? LAW.noxhParent : LAW.noxhSingle;
         if (SY.ownHome(S)) why.push(['Chỉ dành cho người chưa có nhà', 'Only for people without a home']);
@@ -154,11 +165,11 @@
       }
       const loan = Math.round(v * share / 1e6) * 1e6, rate = share ? SY.rateOf(lk) : 0, py = share ? law.annuity(loan, rate, yrs) : 0;
       const canCash = S.cash + S.inv.dep >= v + reg, canLoan = !!share && S.cash + S.inv.dep >= v + reg - loan && inc * 12 * 0.5 >= py + loanPay(S) && S.age + yrs <= 75;
-      return { id: x.id, k: x.k, t: x.t, v, reg, est: !!x.e, z: x.z, loan, yrs, rate, month: Math.round(py / 12), why, cash: !why.length && canCash, credit: !why.length && canLoan, lk, m: x.m, noxh: x.noxh };
+      return { id: x.id, k: x.k, t: x.t, v, reg, est: !!x.e, z: x.z, loan, yrs, rate, month: Math.round(py / 12), why, cash: !why.length && canCash, credit: !why.length && canLoan, lk, m: x.m, noxh: x.noxh, farm: x.farm, y: prop && !x.noxh ? SY.rentYield(x) : 0 };
     });
   };
-  SY.buy = function (S, id, how) {
-    const x = SY.shop(S).find(i => i.id === id), g = SY.G(S); if (!x || !(how === 'loan' ? x.credit : x.cash) || S.q.length) return null;
+  SY.buy = function (S, id, how, pv) {
+    const at = pv === undefined ? S.me.p : pv, x = SY.shop(S, at).find(i => i.id === id), g = SY.G(S); if (!x || !(how === 'loan' ? x.credit : x.cash) || S.q.length) return null;
     if (x.noxh) { /* suất có hạn: phải bốc thăm. Tỷ lệ là thông số trò chơi, có hai con được ưu tiên */
       if (S.yr.noxh) return { t: ['Năm nay bạn đã nộp hồ sơ rồi.', 'You have already applied this year.'] };
       S.yr.noxh = 1;
@@ -166,28 +177,50 @@
       S.fl.noxh = S.age;
     }
     g.pay(x.v + x.reg - (how === 'loan' ? x.loan : 0)); S.d = null;
-    if (how === 'loan') SY.borrow(S, x.lk, x.loan, x.yrs);
+    /* mỗi khoản vay gắn với đúng món đã mua, bán món đó thì tất toán khoản đó */
+    const u = S.fl.au = (S.fl.au || 0) + 1;
+    if (how === 'loan') { SY.borrow(S, x.lk, x.loan, x.yrs); S.loans[S.loans.length - 1].as = u; }
     S.tot.tax += x.reg;
-    S.assets.push({ k: x.k, id: x.id, n: x.t, v: x.v, c: x.v, y: 0, p: SY.isProp(x) ? S.me.p : undefined, z: x.z, noxh: x.noxh });
+    const as = { k: x.k, id: x.id, u, n: x.t, v: x.v, c: x.v, y: 0, p: SY.isProp(x) ? at : undefined, z: x.z, noxh: x.noxh }; if (x.farm) as.farm = 1; S.assets.push(as);
     g.fx({ joy: x.k === 'home' ? 12 : x.k === 'car' ? 7 : x.k === 'land' ? 5 : 4, rep: x.k === 'home' ? 3 : 1 }); S.d = null;
-    if (x.k === 'home') { S.fl.moved = 1; g.ach('nha'); }
-    const zn = x.z === undefined ? null : SY.zoneName(S.me.p, x.z), art = /^([aeiou]|8)/i.test(x.t[1]) ? 'an ' : 'a ';
-    const t = X('Bạn mua {n}{z} giá {v}, lệ phí trước bạ {r}{l}.', 'You buy {a}{n}{z} for {v}, plus a {r} registration fee{l}.', { a: art, z: zn ? [' ở khu ' + zn[0].toLowerCase(), ' in the ' + zn[1].toLowerCase()] : '', n: SY.low(x.t), v: M(x.v), r: M(x.reg), l: how === 'loan' ? X(', vay {b} trong {y} năm', ', borrowing {b} over {y} years', { b: M(x.loan), y: x.yrs }) : ['', ''] });
+    if (x.k === 'home') { if (at === S.me.p) S.fl.moved = 1; g.ach('nha'); }
+    const zn = x.z === undefined ? null : SY.zoneName(at, x.z), pr = SY.D.prov[at], art = /^([aeiou]|8)/i.test(x.t[1]) ? 'an ' : 'a ';
+    const t = X('Bạn mua {n}{z} giá {v}, lệ phí trước bạ {r}{l}.', 'You buy {a}{n}{z} for {v}, plus a {r} registration fee{l}.', { a: art, z: zn ? [' ở khu ' + zn[0].toLowerCase() + ', ' + pr.vi, ' in the ' + zn[1].toLowerCase() + ' of ' + pr.en] : '', n: SY.low(x.t), v: M(x.v), r: M(x.reg), l: how === 'loan' ? X(', vay {b} trong {y} năm', ', borrowing {b} over {y} years', { b: M(x.loan), y: x.yrs }) : ['', ''] });
     log(S, t, 'money'); return { t, ok: true };
+  };
+  /* các khoản vay phải trả khi bán a. Khoản vay cũ không gắn món nào thì tất toán khi bán nhà đất hoặc ô tô cuối cùng */
+  SY.debtOn = function (S, a) {
+    const last = SY.isProp(a) ? S.assets.filter(SY.isProp).length === 1 : a.k === 'car' && S.assets.filter(x => x.k === 'car').length === 1, ks = SY.isProp(a) ? ['home', 'noxh'] : ['car'];
+    return S.loans.filter(l => l.as !== undefined ? l.as === a.u : last && ks.includes(l.k));
+  };
+  /* cho thuê hoặc lấy lại */
+  SY.setLet = function (S, i, on) {
+    const a = S.assets[i]; if (!a || !SY.isProp(a) || a.noxh) return null; const live = a === SY.liveHome(S); a.let = on ? 1 : 0;
+    const t = on ? X('Bạn cho thuê {n}, dự kiến {v} một năm.', 'You let your {n} for about {v} a year.', { n: SY.low(a.n), v: M(a.v * SY.rentYield(a)) }) : X('Bạn lấy lại {n}, không cho thuê nữa.', 'You take back your {n} and stop letting it.', { n: SY.low(a.n) });
+    if (on && live && !SY.liveHome(S)) { t[0] += ' Bạn sẽ phải thuê chỗ khác để ở.'; t[1] += ' You will have to rent somewhere else to live.'; }
+    log(S, t, 'money'); return { t };
+  };
+  /* xây trên đất ở: suất xây dựng là ước tính, nhà xong tính theo giá đất cộng 95% chi phí xây */
+  SY.BUILD = [{ id: 'cap4', t: ['Nhà cấp 4', 'Single-storey house'], a: 70, c: 6e6 }, { id: 'ba', t: ['Nhà 3 tầng', 'Three-storey house'], a: 180, c: 8e6 }, { id: 'tro', t: ['Dãy trọ 10 phòng', 'Ten-room boarding house'], a: 220, c: 6.5e6 }];
+  SY.buildList = (S, i) => { const a = S.assets[i]; return a && a.k === 'land' && !a.farm ? SY.BUILD.map(b => { const c = Math.round(b.a * b.c * (0.7 + 0.3 * SY.costK(a.p === undefined ? S.me.p : a.p)) / 1e6) * 1e6; return { id: b.id, t: b.t, a: b.a, c, off: S.cash + S.inv.dep < c }; }) : []; };
+  SY.buildHouse = function (S, i, id) {
+    const b = SY.buildList(S, i).find(x => x.id === id), a = S.assets[i], g = SY.G(S); if (!b || b.off || S.q.length) return null;
+    g.pay(b.c); S.d = null; const land = a.n; Object.assign(a, { k: 'home', id: id === 'ba' ? 'ngo@' + (a.z || 0) : id + '@' + (a.z || 0), n: X('{b} trên {l}', '{b} on the {l}', { b: b.t, l: SY.low(land) }), v: Math.round(a.v + b.c * 0.95), c: a.c + b.c }); delete a.let;
+    g.fx({ joy: 10, rep: 2 }); S.d = null; g.ach('nha'); if (a.p === S.me.p) S.fl.moved = 1;
+    const t = X('Bạn xây xong {b} hết {v}. Thợ khen móng chắc, hàng xóm khen cổng.', 'You finish building a {b} for {v}. The builders praise the foundations, the neighbours praise the gate.', { b: SY.low(b.t), v: M(b.c) });
+    log(S, t, 'money'); return { t };
   };
   SY.saleOf = function (S, i) {
     const a = S.assets[i]; if (!a) return null;
     if (a.noxh && a.y < LAW.noxhHold) return { off: X('Nhà ở xã hội chỉ được bán lại sau {n} năm', 'Social housing can be resold only after {n} years', { n: LAW.noxhHold }) };
-    const prop = SY.isProp(a), homes = S.assets.filter(SY.isProp).length, v = Math.round(a.v * (prop ? 0.98 : 0.9));   // nhà và đất ở đều tính vào diện duy nhất
-    const tax = prop && !(homes === 1 && a.y >= 1) ? Math.round(v * LAW.landRate) : 0;
-    /* khoản vay nhà được tất toán khi bán căn nhà cuối cùng; vay xe khi bán ô tô cuối cùng */
-    const lk = prop ? (homes === 1 ? ['home', 'noxh'] : []) : a.k === 'car' && S.assets.filter(x => x.k === 'car').length === 1 ? ['car'] : [];
-    const debt = S.loans.filter(l => lk.includes(l.k)).reduce((s, l) => s + l.bal, 0);
-    return { v, tax, debt, lk, free: prop && !tax };
+    const prop = SY.isProp(a), homes = S.assets.filter(isRes).length, v = Math.round(a.v * (prop ? 0.98 : 0.9));   // nhà và đất ở đều tính vào diện duy nhất
+    const tax = prop && !(homes === 1 && isRes(a) && a.y >= 1) ? Math.round(v * LAW.landRate) : 0;
+    const debt = SY.debtOn(S, a).reduce((s, l) => s + l.bal, 0);
+    return { v, tax, debt, free: prop && !tax };
   };
   SY.sell = function (S, i) {
     const a = S.assets[i], s = SY.saleOf(S, i); if (!s || s.off) return null;
-    S.assets.splice(i, 1); S.loans = S.loans.filter(l => !s.lk.includes(l.k)); S.cash += s.v - s.tax - s.debt; S.tot.tax += s.tax;
+    const dl = SY.debtOn(S, a); S.assets.splice(i, 1); S.loans = S.loans.filter(l => !dl.includes(l)); S.cash += s.v - s.tax - s.debt; S.tot.tax += s.tax;
     const t = X('Bạn bán {n} được {v}{t}{d}.', 'You sell your {n} for {v}{t}{d}.', { n: SY.low(a.n), v: M(s.v), t: s.tax ? X(', nộp thuế {x}', ', paying {x} in tax', { x: M(s.tax) }) : s.free ? [', được miễn thuế vì là nhà, đất duy nhất', ', tax free because it is your only home'] : ['', ''], d: s.debt ? X(', tất toán khoản vay {x}', ', clearing a {x} loan', { x: M(s.debt) }) : ['', ''] });
     log(S, t, 'money'); return { t };
   };

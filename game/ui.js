@@ -122,7 +122,7 @@
   function fresh() { const v = evs(), old = {}; v.n++; for (const id in v.e) if (v.n - v.e[id] <= 3) old[id] = v.n - v.e[id]; store.set('ev', v); return old; }
   const begin = o => UI.start(SY.create(Object.assign({ old: fresh() }, o)));
   UI.fresh = fresh;
-  UI.start = S => { UI.S = S; UI.wl = null; UI.pan = UI.res = null; UI.allYears = false; UI.scr = {}; UI.w = null; lastMain = ''; UI.save(); UI.draw(); };
+  UI.start = S => { UI.S = S; UI.pv = UI.zn = undefined; UI.wl = null; UI.pan = UI.res = null; UI.allYears = false; UI.scr = {}; UI.w = null; lastMain = ''; UI.save(); UI.draw(); };
   const settle = () => { const S = UI.S; if (S) noted(S); if (S && !S.alive) { bury(S); UI.pan = null; } UI.save(); UI.draw(); if (S && S.alive) { const l = document.querySelector('.feed .yr:last-child'); if (l) { const y = l.getBoundingClientRect().top + window.scrollY - document.querySelector('.top').offsetHeight - 4; window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } } };
   Object.assign(on, {
     rand: () => begin({}), cont: () => { UI.S = store.get('save'); if (UI.S) SY.kinFix(UI.S); UI.draw(); },

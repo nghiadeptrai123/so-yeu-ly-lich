@@ -234,6 +234,8 @@
   /* thôi việc và trợ cấp thất nghiệp */
   SY.leaveJob = function (S, why) {
     const j = S.job; if (!j) return;
+    /* từng giữ chức lãnh đạo: Thông tư 80/2021/TT-BQP đặt 12 tháng cho sĩ quan từ cấp lữ đoàn; trò chơi dùng cùng mức cho công an và công chức lãnh đạo (giả định) */
+    if (j.post || ((j.k === 'army' || j.k === 'police') && j.cp >= 4)) S.fl.postEnd = S.age;
     const h = S.hist[S.hist.length - 1]; if (h && h.z === null) h.z = S.age;
     S.job = null; S.lastJob = { k: j.k, o: j.o, a: S.age };
     if ((why === 'laid' || why === 'fired' || why === 'quit') && S.si.un >= 12 && !['civil', 'army', 'police'].includes(j.k)) {

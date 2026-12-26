@@ -208,8 +208,8 @@
       return { p: { si, extra: add, free: ud, zone: z, deps }, parts: { hs, ud, udr: u.pc, vk: j.vk || 0, add }, bonus: Math.round(si * 12 * 0.10 * bf + si * 0.8) };
     }
     /* sĩ quan: phụ cấp thâm niên 5% khi đủ 5 năm, mỗi năm thêm 1% */
-    const tn = j.y >= 5 ? j.y : 0, si = Math.round(hs * (1 + tn / 100) * B), cv = Math.round(si * 0.25);
-    return { p: { si, extra: 0, free: cv, zone: z, deps, bhtn: false }, parts: { hs, tn, cv }, bonus: Math.round(si * 1.6) };
+    const tn = j.y >= 5 ? j.y : 0, pc = SY.armsPC(j), si = Math.round((hs + pc) * (1 + tn / 100) * B), cv = Math.round(si * 0.25);
+    return { p: { si, extra: 0, free: cv, zone: z, deps, bhtn: false }, parts: { hs, pc, tn, tnb: hs + pc, cv }, bonus: Math.round(si * 1.6) };
   };
   SY.deps0 = function (S) {
     const g = SY.G(S), sp = g.spouse; let n = 0;
@@ -226,7 +226,7 @@
     const j = S.job;
     const r = j.perf >= 66 && chance(S, 0.55) ? 4 : j.perf >= 46 ? 3 : j.perf >= 27 ? 2 : 1;
     j.rate = (j.rate || []).concat(r).slice(-5);
-    if (j.k === 'army' || j.k === 'police') return armsYear(S, g, r);
+    if (j.k === 'army' || j.k === 'police') return SY.armsYear(S, g, r);
     j.by++;
     const tbl = j.k === 'civil' ? NG[j.ng].c : hangOf(j)[j.hang], stepY = r === 1 ? 99 : 3;
     if (j.disc) { j.disc--; }
@@ -380,23 +380,11 @@
   SY.joinArms = function (S, k) {
     if (S.job) SY.leaveJob(S, 'switch');
     const d = S.edu.deg.slice(-1)[0], r = d && d.gpa >= 3.2 ? 1 : 0;
-    S.job = { k, r, ry: 0, y: 0, perf: 60, prov: S.me.p, rate: [], n: k === 'army' ? ['Quân đội nhân dân Việt Nam', "Vietnam People's Army"] : ['Công an nhân dân Việt Nam', "Vietnam People's Public Security"] };
+    S.job = { k, r, ry: 0, y: 0, perf: 60, prov: S.me.p, rate: [], cp: 0, cy: 0, cc: 0, n: k === 'army' ? ['Quân đội nhân dân Việt Nam', "Vietnam People's Army"] : ['Công an nhân dân Việt Nam', "Vietnam People's Public Security"] };
     S.hist.push({ k, a: S.age, z: null, n: S.job.n });
     S.pol = Math.max(S.pol, 2);
     log(S, X('Tốt nghiệp học viện, bạn được phong quân hàm {r}.', 'You leave the academy with the rank of {r}.', { r: k === 'army' ? [SQ[r][0], SQ[r][1].toLowerCase()] : [SQ[r][0], SQ[r][1].toLowerCase()] }), 'gov', { k: 'pay', s: law.payslip(SY.statePay(S).p), n: S.job.n, civ: 1 });
   };
-  function armsYear(S, g, r) {
-    const j = S.job; j.ry++;
-    S.xp['_arms'] = (S.xp['_arms'] || 0) + 1;
-    const need = SQ[j.r][3], gen = j.r >= 7;
-    if (j.ry >= need && r >= 3 && j.r < 11 && chance(S, gen ? Math.max(0.003, 0.012 + (S.st.rep - 60) / 900) : j.r >= 5 ? 0.6 : 0.88)) {
-      j.r++; j.ry = 0; g.fx({ joy: 6, rep: 3 }); S.d = null;
-      log(S, X('Bạn được thăng quân hàm {r}, hệ số {h}.', 'You are promoted to {r}, coefficient {h}.', { r: [SQ[j.r][0], SQ[j.r][1].toLowerCase()], h: num(SQ[j.r][2], 2) }), 'gov');
-      if (j.r >= 8) g.ach('tuong');
-    }
-    if (S.age >= SQAGE[j.k][S.me.sex][j.r]) SY.enqueue(S, 'm_nghihuu', { arms: 1 });
-  }
-
   /* ---------- elections: every five years, 2026, 2031, 2036... ---------- */
   SY.electionYear = S => (S.year - 2026) % 5 === 0 && S.year > 2026;
   SY.runFor = function (S, what, self) {

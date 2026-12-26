@@ -75,9 +75,12 @@
   };
 
   /* ---------- opening ---------- */
+  /* từ tuổi này chủ không tự đứng ra được nữa, phải thuê quản lý: thông số trò chơi */
+  SY.BIZAGE = 80;
   SY.bizList = function (S, kind) {
     const L = kind === 'hkd' ? BIZ : CO, k = SY.costK(S.me.p), why = [], mine = SY.allBiz(S);
-    if (S.age < 18) why.push(['Cần đủ 18 tuổi', 'You must be 18']);
+    if (S.age < 18) why.push(['Cần đủ 18 tuổi', 'You must be 18']); if (S.age >= SY.BIZAGE) why.push(X('Trò chơi cho mở cơ sở mới tới trước {n} tuổi', 'The game lets you open a business until {n}', { n: SY.BIZAGE }));
+    if (kind === 'cty' && S.fl.postEnd === S.age) why.push(['Người vừa thôi chức vụ lãnh đạo phải chờ 12 tháng mới được lập công ty. Hộ kinh doanh thì không phải chờ', 'After leaving a leadership post you must wait 12 months to set up a company. A household business needs no wait']);
     if (mine.length >= SY.BIZMAX) why.push(['Trò chơi cho giữ tối đa ba cơ sở', 'The game allows three businesses at most']);
     if (mine.length && mine.some(b => !b.y)) why.push(['Hãy chạy cơ sở hiện có ít nhất một năm đã', 'Run the one you have for at least a year first']);
     if (kind === 'hkd' && mine.some(b => !isCo(b))) why.push(['Mỗi người chỉ được đăng ký một hộ kinh doanh trên cả nước', 'Each person may register only one household business nationwide']);
@@ -100,10 +103,12 @@
   };
 
   /* ---------- one year ---------- */
-  SY.bizYears = function (S, g) { for (const b of SY.allBiz(S)) bizYear(S, g, b); if (S.biz && !S.ret) SY.retireCheck(S); };
+  SY.bizYears = function (S, g) {
+    if (S.age === SY.BIZAGE && S.biz) { if (S.fl.succ !== undefined && S.rel.some(r => r.id === S.fl.succ && r.alive)) SY.leaveBiz(S); else log(S, X('Bạn {a} tuổi, từ nay thuê quản lý trông {b}.', 'At {a} you hire a manager to run the {b}.', { a: S.age, b: low(SY.bizName(S.biz)) }), 'work'); }
+    for (const b of SY.allBiz(S)) bizYear(S, g, b); if (S.biz && !S.ret) SY.retireCheck(S); };
   function bizYear(S, g, b) {
     const t = T(b), co = isCo(b), nm = SY.bizName(b);
-    const lead = b === S.biz && !S.job && !S.abroad && !S.jail && !S.ret;     // chủ tự đứng ra; nếu không thì phải thuê quản lý
+    const lead = b === S.biz && !S.job && !S.abroad && !S.jail && S.age < SY.BIZAGE;     // chủ tự đứng ra; nếu không thì phải thuê quản lý
     b.y++;
     b.q = clamp(b.q + rn(S) * 7 + (lead ? [-5, 0, 3][S.eff] : 0) + (S.st.rep - 50) * 0.04 + [-2.2, 0, 2][b.st] + [0.6, 0, -1][b.pr] - (b.q > 70 ? (b.q - 70) * 0.12 : 0));
     /* càng lớn càng khó lớn thêm */
@@ -114,7 +119,7 @@
     const profit = Math.round(rev * mar) - sct - hire;
     const tax = co ? SY.citTax(rev, profit) : SY.hkdTax(rev, profit, t).total;
     /* chủ hộ có đăng ký kinh doanh và chủ công ty đóng BHXH bắt buộc theo mức tự chọn; chỉ tính cho cơ sở chính */
-    const base = Math.min(LAW.ref * 20, Math.max(LAW.ref, co ? 10e6 : 6e6)), si = lead && profit > 40e6 ? Math.round(base * (0.25 + 0.045) * 12) : 0;
+    const base = Math.min(LAW.ref * 20, Math.max(LAW.ref, co ? 10e6 : 6e6)), si = lead && !S.ret && profit > 40e6 ? Math.round(base * (0.25 + 0.045) * 12) : 0;
     if (si) SY.siAdd(S, base, 1, 0);
     const net = profit - tax - si, kept = net > 0 ? Math.round(net * [0, 0.3, 0.7][b.kp]) : 0;
     /* có người cùng góp vốn thì chia theo tỷ lệ; cổ tức nộp 5% */
@@ -142,7 +147,7 @@
     b = b || S.biz; if (!b) return;
     const h = b.h !== undefined ? S.hist[b.h] : S.hist.slice().reverse().find(x => x.k === b.k && x.b === b.i && x.z === null); if (h && h.z === null) h.z = S.age;
     S.more = (S.more || []).filter(x => x !== b);
-    if (S.biz === b) { S.biz = null; const i = S.ret ? -1 : S.more.findIndex(x => !x.off); if (i >= 0) S.biz = S.more.splice(i, 1)[0]; }
+    if (S.biz === b) { S.biz = null; const i = S.more.findIndex(x => !x.off); if (i >= 0) S.biz = S.more.splice(i, 1)[0]; }
   };
   /* chuyển nhượng: công ty nộp 20% phần lãi vốn; công ty niêm yết bán thỏa thuận thấp hơn giá sàn 10% (ước tính), nộp 0,1% */
   SY.saleBiz = function (b, f) {

@@ -176,6 +176,9 @@
     return (fam ? p.rent2 : p.rent1) * [0.75, 1, 1.5][S.life - 1];
   }
   SY.ownHome = S => S.assets.find(a => a.k === 'home');
+  /* nhà đang ở: căn đầu tiên ở đúng tỉnh mình sống mà không cho thuê. Các căn còn lại mặc định cho thuê, đất thì phải tự chọn */
+  SY.liveHome = S => S.assets.find(a => a.k === 'home' && a.let !== 1 && (a.let === 0 || !String(a.id).startsWith('tro@')) && (a.p === undefined || a.p === S.me.p));
+  SY.isLet = (S, a) => SY.isProp(a) && !a.noxh && (a.let === 1 || (a.let === undefined && a.k === 'home' && a !== SY.liveHome(S)));
   SY.withParents = S => !S.fl.moved && !!G(S).parent() && S.me.p === S.me.bp && !G(S).spouse;
 
   /* chi phí một năm của người trưởng thành tự lập, chưa tính trả nợ */
@@ -184,7 +187,7 @@
     const adults = sp ? 1.72 : 1;
     const o = {};
     o.live = Math.round(ECO.live[S.life - 1] * k * adults * (wp ? 0.62 : 1) * 12);
-    o.rent = wp || SY.ownHome(S) || S.job && (S.job.k === 'army') ? 0 : Math.round(rentMonth(S) * 12);
+    o.rent = wp || SY.liveHome(S) || S.job && (S.job.k === 'army') ? 0 : Math.round(rentMonth(S) * 12);
     let kids = 0;
     for (const c of g.kids) if (c.age < 22 && !c.indep) kids += (c.age < 6 ? 2.6e6 : c.age < 18 ? 3.1e6 : 5.2e6) * [0.7, 1, 1.9][S.life - 1] * k * 12;
     o.kids = Math.round(kids);
@@ -206,8 +209,10 @@
       S.inv.stock = Math.round(S.inv.stock * (1 + rs));
       if (S.inv.stock > 2e7 && Math.abs(rs) > 0.3) log(S, rs > 0 ? X('Chứng khoán thăng hoa: danh mục của bạn tăng {p}% trong một năm.', 'A roaring market: your portfolio is up {p}% in a year.', { p: Math.round(rs * 100) }) : X('Chứng khoán lao dốc: danh mục của bạn mất {p}%.', 'The market tanks: your portfolio loses {p}%.', { p: Math.round(-rs * 100) }), 'money');
     }
-    /* cho thuê căn nhà thứ hai trở đi: 3% giá trị mỗi năm (ước tính); tiền thuê tới 1 tỷ một năm không phải nộp thuế thu nhập */
-    const lets = S.assets.filter(a => a.k === 'home').slice(1).reduce((s, a) => s + a.v, 0) * 0.03;
+    /* cho thuê: tỷ lệ theo loại nhà đất (ước tính), mỗi năm có 12% khả năng trống khách nửa năm; tiền thuê tới 1 tỷ một năm không phải nộp thuế thu nhập */
+    let lets = 0; const empty = [];
+    for (const a of S.assets) if (SY.isLet(S, a)) { const v = a.v * SY.rentYield(a), e = chance(S, 0.12); if (e) empty.push(a); a.ry = Math.round(v * (e ? 0.5 : 1)); lets += a.ry; } else delete a.ry;
+    if (empty.length) log(S, X('{n} trống khách nửa năm, tiền thuê năm nay giảm một nửa.', 'Your {m} stands empty for half the year, so its rent is halved.', { n: empty[0].n[0], m: SY.low(empty[0].n)[1] }), 'money');
     if (lets) { const t = Math.max(0, lets - 1e9) * 0.05; S.cash += Math.round(lets - t); S.tot.tax += Math.round(t); led.inc += lets; }
     if (S.inv.gold > 0) S.inv.gold = Math.round(S.inv.gold * (1 + rg));
     for (const a of S.assets) {

@@ -39,6 +39,9 @@ Working title: *Sơ Yếu Lý Lịch* (the CV form every Vietnamese job seeker f
 | `events/turn.js` | Turning points: events with `turn: 1`, left out of the random pool and scheduled by `SY.turnYear` every 4 to 9 years. `SY.ACC` in `life.js` is the share of fatal traffic accidents that stay fatal |
 | `events/gifted.js` | `m_chuyen` (school, then class, from `schools.json` `gif[].c` or `SY.NINE`), class stored in `S.edu.cl`; `m_doituyen` for the national olympiad (a class student plays their own subject, others choose); `S.fl.hsg = { s, g, a }`; `SY.hsgOk` (3 years) and `SY.hsgFit(subject, uni, major)` decide direct entry: natural sciences and informatics open every university, social subjects and languages open economics, business and their own fields but not technology or medicine (set by the project owner) |
 | `state.js` | Civil service exam, ranks, leadership ladder with condition checklist, public teachers and doctors, officers, elections |
+| `officer.js` | Officer careers: command posts 0 to 8 with rank ceilings (`SY.CMD.CAP`), appointment conditions, time at the ministry (`job.ctr`), courses, yearly actions. Senior lieutenant general and above only in ministry posts. Job fields: `cp` post, `cy` years in it, `cc` course, `ctr`/`cty` ministry; `SY.armsFix` fills them for old saves |
+| `events/arms.js` | Officer events; the four `m_` ones are queued by `officer.js` |
+| Property in `acts.js` | `SY.shop(S, p)` and `SY.buy(S, id, how, p)` take a province. Assets have `p`, `z`, `u` (id a loan points to with `as`), `let` (1 let, 0 not, unset = automatic), `farm`. `SY.liveHome` is the home that saves rent. At most `SY.PROPMAX` properties |
 | to write | `index.js`, `events/*.js`, `acts.js`, `ui.js`, `index.html` |
 
 `SY.init(D)` must receive:
