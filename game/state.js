@@ -198,13 +198,17 @@
   /* Phụ cấp công vụ: cấp xã 55% từ 1/7/2026; 25% khi đã có thu nhập tăng thêm theo nghị quyết của HĐND; tỉnh và trung ương 25% */
   SY.dutyRate = (lv, loc) => lv === 'x' && !loc ? 0.55 : 0.25;
   /* Thu nhập tăng thêm theo nghị quyết HĐND, tính theo lần lương ngạch bậc và theo xếp loại 4, 3, 2, 1. u: mức riêng của viên chức; pc: tính cả phụ cấp chức vụ; vk: tính cả vượt khung.
-     Hà Nội 52/2026, Hải Phòng 29/2025, Đà Nẵng 134/2026 (từ 2027), TP.HCM 27/2025 và hệ số 1,5 của năm 2026 nhân tỷ lệ 100, 90, 80%.
-     Chỉ dành cho người của địa phương: công chức cấp tỉnh, cấp xã, giáo viên trường công. Cơ quan trung ương và viện nghiên cứu trung ương không có */
-  const LOX = { 'Hà Nội': { r: [0, 0.5, 0.8, 1] }, 'Hải Phòng': { r: [0, 0.6, 0.8, 0.8], u: [0, 0.4, 0.6, 0.6] }, 'Đà Nẵng': { r: [0, 0.3, 0.5, 0.7], pc: 1, vk: 1 }, 'TP. Hồ Chí Minh': { r: [0, 1.2, 1.35, 1.5], pc: 1 } };
+     Hà Nội 52/2026, Hải Phòng 29/2025, Đà Nẵng 134/2026 (từ 2027). TP.HCM để bằng Hà Nội: thiết kế của trò chơi, nằm trong trần 1,8 của nghị quyết 27/2025 (năm 2026 thành phố chi 1,5).
+     Chỉ dành cho người của địa phương: công chức cấp tỉnh, cấp xã, giáo viên trường công. Viện nghiên cứu trung ương không có.
+     CEN: cơ quan trung ương chi từ kinh phí tiết kiệm, trần 1,0 lần lương (nghị định 75/2026), mức theo xếp loại là ước tính */
+  const LOX = { 'Hà Nội': { r: [0, 0.5, 0.8, 1] }, 'Hải Phòng': { r: [0, 0.6, 0.8, 0.8], u: [0, 0.4, 0.6, 0.6] }, 'Đà Nẵng': { r: [0, 0.3, 0.5, 0.7], pc: 1, vk: 1 }, 'TP. Hồ Chí Minh': { r: [0, 0.5, 0.8, 1] } }, CEN = { r: [0, 0.5, 0.8, 1] };
+  /* hỗ trợ 100% lương hệ số cho người làm chính sách, xây dựng pháp luật (nghị quyết 197/2025), miễn thuế, không tính bảo hiểm, không áp dụng từ thứ trưởng trở lên.
+     Không phải ai ở bộ cũng được, nên trò chơi tính bình quân 30% (ước tính) */
+  SY.lawPay = j => { return j.k === 'civil' && j.lv === 'c' && !(j.post && POST[j.post].o > 4) ? 0.3 : 0; };
   const GVPT = SY.GVPT = ['gv_th', 'gv_cs', 'gv_pt'];
   SY.LOX = LOX;
   SY.locPay = function (j, pc) {
-    const own = j.k === 'civil' ? j.lv !== 'c' : j.k === 'unit' && GVPT.includes(j.u), x = own && LOX[(SY.D.prov[j.prov] || {}).vi]; if (!x) return { v: 0, r: 0 };
+    const cen = j.k === 'civil' && j.lv === 'c', own = j.k === 'civil' || (j.k === 'unit' && GVPT.includes(j.u)), x = cen ? CEN : own && LOX[(SY.D.prov[j.prov] || {}).vi]; if (!x) return { v: 0, r: 0 };
     const last = j.rate && j.rate.length ? j.rate[j.rate.length - 1] : 3, r = (j.k === 'unit' && x.u || x.r)[last - 1];
     return { r, v: Math.round(SY.hsOf(j) * (1 + (x.vk ? (j.vk || 0) / 100 : 0)) * LAW.ref * r + (x.pc ? (pc || 0) * LAW.ref * r : 0)) };
   };
@@ -216,9 +220,10 @@
     if (j.k === 'civil') {
       const p = j.post && POST[j.post], own = p && (p.hs || (p.hsBig && big));
       const pc = p && !own ? p.pc[big ? 0 : 1] : 0;
-      const si = Math.round((hs * (1 + (j.vk || 0) / 100) + pc) * B);
-      const lx = SY.locPay(j, pc), cvr = SY.dutyRate(j.lv, lx.v > 0), cv = Math.round(si * cvr), tal = j.tal > 0 ? Math.round(hs * B * 1.5) : 0;
-      return { p: { si, extra: cv + tal + lx.v, free: 0, zone: z, deps, bhtn: false }, parts: { hs, pc, vk: j.vk || 0, cv, cvr, tal, lx: lx.v, lxr: lx.r }, bonus: Math.round(si * 12 * 0.10 * bf + si * 0.8) };
+      /* lương chức vụ lãnh đạo xếp riêng không có phụ cấp vượt khung */
+      const vk = own ? 0 : j.vk || 0, si = Math.round((hs * (1 + vk / 100) + pc) * B);
+      const lx = SY.locPay(j, pc), cvr = SY.dutyRate(j.lv, lx.v > 0), cv = Math.round(si * cvr), tal = j.tal > 0 ? Math.round(hs * B * 1.5) : 0, pl = Math.round(hs * B * SY.lawPay(j));
+      return { p: { si, extra: cv + tal + lx.v, free: pl, zone: z, deps, bhtn: false }, parts: { hs, pc, vk, cv, cvr, tal, lx: lx.v, lxr: lx.r, cen: j.lv === 'c', pl }, bonus: Math.round(si * 12 * 0.10 * bf + si * 0.8) };
     }
     if (j.k === 'unit') {
       const u = UNIT[j.u], lp = u.occ === 'lecturer' ? SY.lecPay(S) : null;

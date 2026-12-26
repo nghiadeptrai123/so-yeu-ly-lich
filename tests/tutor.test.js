@@ -10,15 +10,22 @@ const near = (a, b) => assert.ok(Math.abs(a - b) <= 2, a + ' vs ' + b), base = 2
 
 test('council extra pay follows each resolution and the rating', () => {
   near(lx(civil(HN)), base * 0.8); near(lx(civil(HN, { rate: [4] })), base); near(lx(civil(HN, { rate: [2] })), base * 0.5); assert.equal(lx(civil(HN, { rate: [1] })), 0);
-  near(lx(civil(HCM, { rate: [4] })), base * 1.5); near(lx(civil(HP)), base * 0.8); near(lx(teach(1, HP)), base * 0.6); near(lx(civil(DN)), base * 0.5); assert.equal(lx(civil(far)), 0);
-  near(lx(civil(HCM, { post: 'tp_so', ng: 'cvc', rate: [4] })), (4.4 + 0.6) * 2530000 * 1.5); near(lx(civil(HN, { post: 'tp_so', ng: 'cvc', rate: [4] })), 4.4 * 2530000);
+  for (const r of [1, 2, 3, 4]) assert.equal(lx(civil(HCM, { rate: [r] })), lx(civil(HN, { rate: [r] })), 'both cities pay the same'); near(lx(civil(HP)), base * 0.8); near(lx(teach(1, HP)), base * 0.6); near(lx(civil(DN)), base * 0.5); assert.equal(lx(civil(far)), 0);
+  near(lx(civil(HN, { post: 'tp_so', ng: 'cvc', rate: [4] })), 4.4 * 2530000);
 });
-test('ministries, institutes and lecturers get none; the commune duty rate depends on it', () => {
-  assert.equal(lx(civil(HN, { lv: 'c' })), 0); assert.equal(lx(teach(1, HN, 'ncv')), 0); assert.equal(lx(teach(1, HN, 'gvdh')), 0);
+test('a ministry pays more than a department or a commune at the same rating and rank', () => {
+  const g = (p, o) => SY.grossMonth(civil(p, o)), ok = (a, b, m) => assert.ok(a > b, m + ': ' + a + ' vs ' + b);
+  for (const p of [HN, HCM, HP, DN, far]) for (const r of [2, 3, 4]) for (const bac of [1, 5]) for (const lv of ['p', 'x']) ok(g(HN, { lv: 'c', rate: [r], bac }), g(p, { lv, rate: [r], bac }), [p, r, bac, lv].join());
+  for (const [c, l] of [['pho_tp_bo', 'pho_tp_so'], ['tp_bo', 'tp_so'], ['pvt', 'pgd_so'], ['vt', 'gd_so'], ['thu_truong', 'pct_tinh'], ['pho_tt', 'ct_tinh']]) for (const p of [HN, HCM]) ok(g(HN, { lv: 'c', post: c, ng: 'cvcc' }), g(p, { post: l, ng: 'cvcc' }), c);
+  for (const l of [['pho_tp_bo', 'tp_bo', 'pvt', 'vt'], ['thu_truong', 'bo_truong', 'pho_tt', 'thu_tuong']]) { let last = 0; for (const c of l) { const v = g(HN, { lv: 'c', post: c, ng: 'cvcc' }); ok(v, last, c); last = v; } }
+  const S = civil(HN, { lv: 'c' }), q = SY.statePay(S); near(q.parts.pl, base * 0.3); assert.equal(g(HN, { lv: 'c', post: 'bo_truong' }), g(HN, { post: 'ct_tinh', vk: 13 }), 'same coefficient by law, no over-scale'); assert.equal(q.p.free, q.parts.pl); assert.equal(SY.lawPay({ k: 'civil', lv: 'c', post: 'thu_truong' }), 0); assert.equal(SY.lawPay({ k: 'civil', lv: 'p' }), 0);
+});
+test('institutes and lecturers get none; the commune duty rate depends on it', () => {
+  assert.equal(lx(teach(1, HN, 'ncv')), 0); assert.equal(lx(teach(1, HN, 'gvdh')), 0);
   assert.equal(SY.statePay(civil(HN, { lv: 'x' })).parts.cvr, 0.25); assert.equal(SY.statePay(civil(far, { lv: 'x' })).parts.cvr, 0.55); assert.equal(SY.statePay(civil(HN, { lv: 'x', rate: [1] })).parts.cvr, 0.55);
 });
-test('a new teacher in Ho Chi Minh City gets 16 to 17.5m, as reported', () => {
-  const g = r => SY.grossMonth(teach(1, HCM, 'gv_cs', { rate: [r] })); assert.ok(g(3) > 16e6 && g(4) < 17.5e6, g(3) + ' ' + g(4)); assert.ok(SY.grossMonth(teach(1, far, 'gv_cs')) < 8.5e6);
+test('a new teacher in Ho Chi Minh City gets the same as in Hanoi', () => {
+  const g = p => SY.grossMonth(teach(1, p, 'gv_cs')); assert.equal(g(HCM), g(HN)); assert.ok(g(HN) > 12.5e6 && g(HN) < 13.5e6); assert.ok(SY.grossMonth(teach(1, far, 'gv_cs')) < 8.5e6);
 });
 test('researchers are paid by degree', () => {
   const r = d => { const S = teach(1, HN, 'ncv'); S.edu.deg = [{ lv: d, f: 'science' }]; return SY.grossMonth(S); };
