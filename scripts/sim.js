@@ -66,6 +66,7 @@ function play(seed, mode, opt) {
       if (!S.job && R() < 0.3) { const l = SY.civilBoard(S); if (l.length) { SY.startCivil(S, pickI(l.length)); drain(); } }
       if (!S.job && R() < 0.6) for (let i = 0; i < SY.unitBoard(S).length && !S.job; i++) { const r = SY.applyUnit(S, i); if (r) checkText(r.t, 'unit'); drain(); }
       if (!S.job) { const t = SY.autoJob(S); checkText(t, 'autoJob'); }
+      if (SY.isTut(S) && R() < 0.25) { SY.setTut(S, mode === 'random' ? ['', 'tt', 'nha', 'lop'][pickI(4)] : 'tt', 1 + pickI(3)); if (mode === 'random') { const i = SY.BIZ.findIndex(b => b.id === 'daythem'); SY.tutSpOpen(S, 'hkd', i); } }
       if (!S.job && (mode === 'random' || R() < 0.12)) for (const k of ['hkd', 'cty']) { const l = SY.bizList(S, k).filter(x => !x.why.length); if (l.length && R() < 0.2 && !S.biz) SY.openBiz(S, k, l[pickI(l.length)].i); }
       if (!S.job && !S.biz && R() < 0.15) { const l = SY.abroadList(S).filter(x => !x.why.length); if (l.length) SY.applyAbroad(S, l[pickI(l.length)].c); }
     }

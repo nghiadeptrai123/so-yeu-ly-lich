@@ -169,6 +169,8 @@
   SY.unitOdds = (S, b) => { const d = SY.topDeg(S); return clamp(0.46 + (S.st.iq - 60) / 120 + (d && d.gpa ? (d.gpa - 2.8) * 0.2 : 0) + (S.st.rep - 50) / 300 + (b.prov === S.me.bp ? 0.06 : 0) - (b.un ? SY.lecHard(S, b) : 0), 0.08, 0.93); };
   /* lương nếu trúng tuyển, tính bằng bằng cấp hiện có */
   SY.unitPrev = function (S, b) { const o = S.job; S.job = { k: 'unit', u: b.u, n: b.n, un: b.un, prov: b.prov, hs: 1, bac: UNIT[b.u].s, by: 0, vk: 0, hang: 3, y: 0, perf: 58, rate: [] }; const v = SY.grossMonth(S), q = SY.payOf(S).parts || {}; S.job = o; return { v, est: !!(q.est || (q.add && q.by === undefined)) }; };
+  /* lương khởi điểm của chuyên viên mới, trước thuế */
+  SY.civilPrev = function (S, b) { const o = S.job; S.job = { k: 'civil', lv: b.lv, n: b.n, prov: b.prov, ng: 'cv', bac: 1, by: 0, vk: 0, post: null, y: 0, perf: 58, rate: [], tal: 0, plan: 0 }; const v = SY.grossMonth(S); S.job = o; return v; };
   SY.applyUnit = function (S, i) {
     const b = SY.unitBoard(S)[i]; if (!b || b.done || S.q.length || (b.un && SY.lecOff(S, b))) return null;
     b.done = 1; S.yr.app = (S.yr.app || 0) + 1;
@@ -193,8 +195,21 @@
   };
 
   /* ---------- pay by coefficient ---------- */
-  /* Phụ cấp công vụ: cấp xã 55% từ 1/7/2026; 25% ở nơi HĐND tỉnh đã chi thu nhập tăng thêm (giả định: Hà Nội và TP.HCM); tỉnh và trung ương 25% */
-  SY.dutyRate = (lv, big) => lv === 'x' && !big ? 0.55 : 0.25;
+  /* Phụ cấp công vụ: cấp xã 55% từ 1/7/2026; 25% khi đã có thu nhập tăng thêm theo nghị quyết của HĐND; tỉnh và trung ương 25% */
+  SY.dutyRate = (lv, loc) => lv === 'x' && !loc ? 0.55 : 0.25;
+  /* Thu nhập tăng thêm theo nghị quyết HĐND, tính theo lần lương ngạch bậc và theo xếp loại 4, 3, 2, 1. u: mức riêng của viên chức; pc: tính cả phụ cấp chức vụ; vk: tính cả vượt khung.
+     Hà Nội 52/2026, Hải Phòng 29/2025, Đà Nẵng 134/2026 (từ 2027), TP.HCM 27/2025 và hệ số 1,5 của năm 2026 nhân tỷ lệ 100, 90, 80%.
+     Chỉ dành cho người của địa phương: công chức cấp tỉnh, cấp xã, giáo viên trường công. Cơ quan trung ương và viện nghiên cứu trung ương không có */
+  const LOX = { 'Hà Nội': { r: [0, 0.5, 0.8, 1] }, 'Hải Phòng': { r: [0, 0.6, 0.8, 0.8], u: [0, 0.4, 0.6, 0.6] }, 'Đà Nẵng': { r: [0, 0.3, 0.5, 0.7], pc: 1, vk: 1 }, 'TP. Hồ Chí Minh': { r: [0, 1.2, 1.35, 1.5], pc: 1 } };
+  const GVPT = SY.GVPT = ['gv_th', 'gv_cs', 'gv_pt'];
+  SY.LOX = LOX;
+  SY.locPay = function (j, pc) {
+    const own = j.k === 'civil' ? j.lv !== 'c' : j.k === 'unit' && GVPT.includes(j.u), x = own && LOX[(SY.D.prov[j.prov] || {}).vi]; if (!x) return { v: 0, r: 0 };
+    const last = j.rate && j.rate.length ? j.rate[j.rate.length - 1] : 3, r = (j.k === 'unit' && x.u || x.r)[last - 1];
+    return { r, v: Math.round(SY.hsOf(j) * (1 + (x.vk ? (j.vk || 0) / 100 : 0)) * LAW.ref * r + (x.pc ? (pc || 0) * LAW.ref * r : 0)) };
+  };
+  /* tiền đề tài của nghiên cứu viên theo học vị, lần lương hệ số, từ người mới tới 15 năm trong nghề: ước tính */
+  const RSX = { dh: [0.15, 0.55], ths: [0.25, 0.85], ts: [0.7, 1.4] };
   SY.statePay = function (S) {
     const j = S.job, B = LAW.ref, z = SY.prov(S).zone, hs = SY.hsOf(j), big = !!SY.prov(S).big, deps = SY.deps0(S);
     const last = (j.rate || [])[j.rate ? j.rate.length - 1 : 0], bf = last === 4 ? 1.7 : last === 2 ? 0.5 : last === 1 ? 0 : 1;
@@ -202,16 +217,17 @@
       const p = j.post && POST[j.post], own = p && (p.hs || (p.hsBig && big));
       const pc = p && !own ? p.pc[big ? 0 : 1] : 0;
       const si = Math.round((hs * (1 + (j.vk || 0) / 100) + pc) * B);
-      const cvr = SY.dutyRate(j.lv, big), cv = Math.round(si * cvr), tal = j.tal > 0 ? Math.round(hs * B * 1.5) : 0;
-      return { p: { si, extra: cv + tal, free: 0, zone: z, deps, bhtn: false }, parts: { hs, pc, vk: j.vk || 0, cv, cvr, tal }, bonus: Math.round(si * 12 * 0.10 * bf + si * 0.8) };
+      const lx = SY.locPay(j, pc), cvr = SY.dutyRate(j.lv, lx.v > 0), cv = Math.round(si * cvr), tal = j.tal > 0 ? Math.round(hs * B * 1.5) : 0;
+      return { p: { si, extra: cv + tal + lx.v, free: 0, zone: z, deps, bhtn: false }, parts: { hs, pc, vk: j.vk || 0, cv, cvr, tal, lx: lx.v, lxr: lx.r }, bonus: Math.round(si * 12 * 0.10 * bf + si * 0.8) };
     }
     if (j.k === 'unit') {
       const u = UNIT[j.u], lp = u.occ === 'lecturer' ? SY.lecPay(S) : null;
       /* trường tư: lương theo hợp đồng, theo học vị; một tháng thưởng nằm trong thu nhập bình quân */
       if (u.tu) { const si = Math.round(lp.all * 12 / 13 / 1e5) * 1e5 + Math.round(SY.labPC(j) * B); return { p: { si, extra: 0, free: 0, zone: z, deps }, parts: { by: lp.l, est: lp.est }, bonus: Math.round(si * (0.6 + (j.perf || 55) / 140)) }; }
       const lab = SY.labPC(j), si = Math.round((hs * (1 + (j.vk || 0) / 100) + lab) * B), ud = Math.round(hs * B * u.pc);
-      const add = u.add ? Math.round(hs * B * (u.add[0] + (u.add[1] - u.add[0]) * Math.min(1, (S.xp[u.occ] || 0) / 15) * (big ? 1.25 : 0.8))) : lp ? Math.round(lp.vt * ({ 4: 1.1, 2: 0.8, 1: 0.5 }[last] || 1) / 1e5) * 1e5 : 0;
-      return { p: { si, extra: add, free: ud, zone: z, deps }, parts: Object.assign({ hs, ud, udr: u.pc, vk: j.vk || 0, add, pc: lab }, lp ? { by: lp.l, est: lp.est } : {}), bonus: Math.round(si * 12 * 0.10 * bf + si * 0.8) };
+      const lx = SY.locPay(j), ad = j.u === 'ncv' ? RSX[SY.hasDeg(S, 'ts') ? 'ts' : SY.hasDeg(S, 'ths') ? 'ths' : 'dh'] : u.add;
+      const add = ad ? Math.round(hs * B * (ad[0] + (ad[1] - ad[0]) * Math.min(1, (S.xp[u.occ] || 0) / 15) * (big ? 1.25 : 0.8))) : lp ? Math.round(lp.vt * ({ 4: 1.1, 2: 0.8, 1: 0.5 }[last] || 1) / 1e5) * 1e5 : 0;
+      return { p: { si, extra: add + lx.v, free: ud, zone: z, deps }, parts: Object.assign({ hs, ud, udr: u.pc, vk: j.vk || 0, add, pc: lab, lx: lx.v, lxr: lx.r, prj: j.u === 'ncv' }, lp ? { by: lp.l, est: lp.est } : {}), bonus: Math.round(si * 12 * 0.10 * bf + si * 0.8) };
     }
     /* sĩ quan: phụ cấp thâm niên 5% khi đủ 5 năm, mỗi năm thêm 1% */
     const tn = j.y >= 5 ? j.y : 0, pc = SY.armsPC(j), si = Math.round((hs + pc) * (1 + tn / 100) * B), cv = Math.round(si * 0.25);

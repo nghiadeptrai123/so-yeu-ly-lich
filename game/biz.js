@@ -19,7 +19,11 @@
     { id: 'karaoke', t: ['Quán karaoke', 'Karaoke bar'], cap: 1800e6, turn: 1.5, mar: 0.52, vat: 0.05, pit: 0.02, fail: 0.17, sct: 0.3,
       note: ['Cần giấy phép karaoke. Chịu thêm thuế tiêu thụ đặc biệt 30%.', 'Needs a karaoke licence. Also pays 30% excise tax.'] },
     { id: 'nhathuoc', t: ['Nhà thuốc', 'Pharmacy'], cap: 450e6, turn: 5.2, mar: 0.21, vat: 0.01, pit: 0.005, fail: 0.07, lic: { f: 'pharmacy', y: 2, u: 'ds', o: 'pharmacist', c: 180e6 },
-      note: ['Phải có dược sĩ đại học đã thực hành 2 năm phụ trách. Bạn không đủ thì thuê người, khoảng 180 triệu một năm.', 'A graduate pharmacist with 2 years of practice must be in charge. If that is not you, hiring one costs about 180m a year.'] }
+      note: ['Phải có dược sĩ đại học đã thực hành 2 năm phụ trách. Bạn không đủ thì thuê người, khoảng 180 triệu một năm.', 'A graduate pharmacist with 2 years of practice must be in charge. If that is not you, hiring one costs about 180m a year.'] },
+    { id: 'lopthem', t: ['Lớp dạy thêm', 'Tutoring class'], cap: 60e6, turn: 5.2, mar: 0.5, vat: 0, pit: 0.02, fail: 0.12, tut: 1,
+      note: ['Phải đăng ký kinh doanh, công khai môn học, học phí và danh sách người dạy. Không nhận học sinh tiểu học học thêm môn văn hóa.', 'Must be registered and publish its subjects, fees and teachers. No primary pupils for school subjects.'] },
+    { id: 'daythem', t: ['Trung tâm dạy thêm', 'Tutoring centre'], cap: 320e6, turn: 2.9, mar: 0.24, vat: 0, pit: 0.02, fail: 0.16, tut: 1,
+      note: ['Thuê phòng và thuê giáo viên. Giáo viên trường công được đứng lớp nhưng không được quản lý, điều hành.', 'Rents rooms and hires teachers. Public school teachers may teach here but may not manage or run it.'] }
   ];
   const CO = [
     { id: 'phanmem', t: ['Công ty phần mềm', 'Software company'], cap: 500e6, turn: 3.2, mar: 0.18, fail: 0.24, f: ['it', 'electronics'] },
@@ -33,7 +37,9 @@
     { id: 'nhahang', t: ['Chuỗi nhà hàng', 'Restaurant chain'], cap: 2500e6, turn: 2.8, mar: 0.13, fail: 0.2, f: ['tourism', 'business'] },
     { id: 'noithat', t: ['Xưởng đồ gỗ nội thất', 'Furniture workshop'], cap: 1200e6, turn: 2.8, mar: 0.12, fail: 0.14, f: ['architecture', 'engineering', 'arts'] },
     { id: 'phongkham', t: ['Phòng khám chuyên khoa', 'Specialist clinic'], cap: 2500e6, turn: 1.7, mar: 0.27, fail: 0.1, f: ['medicine'], lic: { f: 'medicine', y: 3, u: 'bs', o: 'doctor', c: 600e6 },
-      note: ['Phải có bác sĩ đã hành nghề 36 tháng phụ trách. Bạn không đủ thì thuê người, khoảng 600 triệu một năm.', 'A doctor with 36 months of practice must be in charge. If that is not you, hiring one costs about 600m a year.'] }
+      note: ['Phải có bác sĩ đã hành nghề 36 tháng phụ trách. Bạn không đủ thì thuê người, khoảng 600 triệu một năm.', 'A doctor with 36 months of practice must be in charge. If that is not you, hiring one costs about 600m a year.'] },
+    { id: 'luyenthi', t: ['Trung tâm luyện thi', 'Exam prep centre'], cap: 900e6, turn: 2.3, mar: 0.18, fail: 0.16, f: ['education', 'science', 'language'], tut: 1,
+      note: ['Dạy thêm lớp 9 và lớp 12 quy mô lớn. Giáo viên trường công được đứng lớp nhưng không được quản lý, điều hành.', 'Large classes for grades 9 and 12. Public school teachers may teach here but may not manage or run it.'] }
   ];
   Object.assign(SY, { BIZ, CO, BIZMAX: 3 });
   /* Thuế hộ kinh doanh từ 2026: tới 1 tỷ doanh thu/năm không phải nộp GTGT và TNCN.
@@ -83,7 +89,7 @@
   /* từ tuổi này chủ không tự đứng ra được nữa, phải thuê quản lý: thông số trò chơi */
   SY.BIZAGE = 80;
   SY.bizList = function (S, kind) {
-    const L = kind === 'hkd' ? BIZ : CO, k = SY.costK(S.me.p), why = [], mine = SY.allBiz(S);
+    const L = kind === 'hkd' ? BIZ : CO, k = SY.costK(S.me.p), why = [], mine = SY.allBiz(S).filter(b => b.sp === undefined);
     if (S.age < 18) why.push(['Cần đủ 18 tuổi', 'You must be 18']); if (S.age >= SY.BIZAGE) why.push(X('Trò chơi cho mở cơ sở mới tới trước {n} tuổi', 'The game lets you open a business until {n}', { n: SY.BIZAGE }));
     if (kind === 'cty' && S.fl.postEnd === S.age) why.push(['Người vừa thôi chức vụ lãnh đạo phải chờ 12 tháng mới được lập công ty. Hộ kinh doanh thì không phải chờ', 'After leaving a leadership post you must wait 12 months to set up a company. A household business needs no wait']);
     if (mine.length >= SY.BIZMAX) why.push(['Trò chơi cho giữ tối đa ba cơ sở', 'The game allows three businesses at most']);
@@ -93,13 +99,16 @@
     if (S.edu.uni || S.edu.voc || S.mil || S.abroad || S.jail || SY.wayOut(S) || (S.sin && S.sin.run !== undefined)) why.push(['Không làm được lúc này', 'Not possible right now']);
     return L.map((t, i) => { const cap = Math.round(t.cap * (0.7 + 0.3 * k) / 1e6) * 1e6, w = why.slice(); if (S.cash + S.inv.dep < cap * 0.4) w.push(X('Cần ít nhất {v} vốn tự có', 'Needs at least {v} of your own money', { v: M(cap * 0.4) })); return { i, t, cap, why: w }; });
   };
-  SY.openBiz = function (S, kind, i) {
+  /* o.sp: id của vợ hoặc chồng đứng tên và điều hành, người chơi vẫn giữ việc ở trường công */
+  SY.openBiz = function (S, kind, i, o) {
+    const sp = o && o.sp;
     const t = (kind === 'hkd' ? BIZ : CO)[i], g = SY.G(S), k = SY.costK(S.me.p), extra = !!S.biz;
     const cap = Math.round(t.cap * (0.7 + 0.3 * k) / 1e6) * 1e6;
     if (!g.can(cap)) { const lack = cap - S.cash - S.inv.dep; SY.borrow(S, 'biz', lack, 5); S.cash += lack; }
     g.pay(cap); S.d = null;
-    if (S.job) SY.leaveJob(S, 'switch');
-    const b = fix({ k: kind, i, cap, val: Math.round(cap * 0.8), y: 0, q: clamp(48 + rn(S) * 12 + (S.st.iq - 55) * 0.2 + (kind === 'cty' && S.edu.deg.some(d => t.f.includes(d.f)) ? 8 : 0)), g: 1, perf: 55 });
+    if (S.job && sp === undefined) SY.leaveJob(S, 'switch');
+    const b = fix({ k: kind, i, cap, val: Math.round(cap * 0.8), y: 0, q: clamp(48 + rn(S) * 12 + (S.st.iq - 55) * 0.2 + (kind === 'cty' && S.edu.deg.some(d => t.f.includes(d.f)) ? 8 : 0) + (t.tut ? SY.tutHead(S) : 0)), g: 1, perf: 55 });
+    if (sp !== undefined) { b.sp = sp; b.off = 1; (S.more = S.more || []).push(b); log(S, X('{n} đứng tên mở {t} với {c} vốn và tự điều hành. Bạn chỉ đứng lớp.', '{n} registers a {t} with {c} and runs it. You only teach.', { n: SY.short(S.rel.find(r => r.id === sp).n), t: low(t.t), c: M(cap) }), 'work'); g.fx({ joy: 4 }); S.d = null; return b; }
     S.hist.push({ k: kind, b: i, a: S.age, z: null }); b.h = S.hist.length - 1;
     if (extra) (S.more = S.more || []).push(b); else S.biz = b;
     log(S, X(kind === 'hkd' ? 'Bạn đăng ký hộ kinh doanh và mở {t} với {c} vốn.' : 'Bạn thành lập {t} với {c} vốn.', kind === 'hkd' ? 'You register a household business and open a {t} with {c}.' : 'You set up a {t} with {c}.', { t: low(t.t), c: M(cap) }), 'work');
@@ -109,6 +118,7 @@
 
   /* ---------- one year ---------- */
   SY.bizYears = function (S, g) {
+    SY.tutYear(S, g);
     if (S.age === SY.BIZAGE && S.biz) { if (S.fl.succ !== undefined && S.rel.some(r => r.id === S.fl.succ && r.alive)) SY.leaveBiz(S); else log(S, X('Bạn {a} tuổi, từ nay thuê quản lý trông {b}.', 'At {a} you hire a manager to run the {b}.', { a: S.age, b: low(SY.bizName(S.biz)) }), 'work'); }
     for (const b of SY.allBiz(S)) bizYear(S, g, b); if (S.biz && !S.ret) SY.retireCheck(S); };
   /* CRISIS: hệ số khả năng gặp biến cố; tỷ lệ đóng cửa chung thấp hơn cách tính cũ một chút vì chủ kịp cứu. HIT: chuyện gì đã xảy ra */
@@ -127,7 +137,7 @@
     else if (chance(S, SY.CRISIS * t.fail * (b.q < 38 ? 2.6 : b.q < 50 ? 1.1 : 0.3) * (b.ls ? 0.4 : 1) * (1 + 0.8 * (b.debt || 0) / Math.max(b.eq, b.cap)) / (1 + b.y * 0.12))) { b.cr = 1; log(S, SY.pick(S, HIT), 'work'); }
     delete b.aid; const hit = b.cr ? 0.05 + rnd(S) * 0.09 : 0;
     const rev = Math.round(b.cap * t.turn * b.g * (0.8 + b.q / 250) * (b.cr ? 0.7 : 1) / 1e6) * 1e6;
-    const mar = hit ? -hit : t.mar * (0.35 + b.q / 77) * [0.84, 1, 1.14][b.pr] * [1.08, 1, 0.88][b.st] * [1, 0.9, 0.76][b.mk] * (lead ? 1 : b.ceo ? 0.94 : 0.82) * (1 + 0.035 * (b.tech || 0) + (b.tm ? 0.03 : 0)) - (b.y === 1 ? 0.06 : 0);
+    const mar = hit ? -hit : t.mar * (0.35 + b.q / 77) * [0.84, 1, 1.14][b.pr] * [1.08, 1, 0.88][b.st] * [1, 0.9, 0.76][b.mk] * (lead ? 1 : b.ceo ? 0.94 : b.sp !== undefined ? 0.92 : 0.82) * (1 + 0.035 * (b.tech || 0) + (b.tm ? 0.03 : 0)) - (b.y === 1 ? 0.06 : 0);
     const sct = SY.sctTax(rev, t.sct), hire = SY.ownLic(S, t) && lead ? 0 : t.lic ? t.lic.c : 0, ceo = b.ceo ? SY.CEOPAY : 0, int = b.debt ? Math.round(b.debt * SY.rateOf('firm')) : 0;
     /* tiền nằm trong quỹ hưởng lãi tiền gửi; quỹ chỉ số của công ty lên xuống theo thị trường */
     const fin = b.fund ? Math.round(b.fund * SY.depRate()) : 0; let dsh = 0; if (b.sh) { dsh = Math.round(b.sh * (S.mk ? S.mk.stock : 0)); b.sh += dsh; b.eq += dsh; }
@@ -169,7 +179,7 @@
   /* ---------- leaving a business ---------- */
   SY.closeBiz = function (S, b) {
     b = b || S.biz; if (!b) return;
-    const h = b.h !== undefined ? S.hist[b.h] : S.hist.slice().reverse().find(x => x.k === b.k && x.b === b.i && x.z === null); if (h && h.z === null) h.z = S.age;
+    const h = b.sp !== undefined ? null : b.h !== undefined ? S.hist[b.h] : S.hist.slice().reverse().find(x => x.k === b.k && x.b === b.i && x.z === null); if (h && h.z === null) h.z = S.age;
     S.more = (S.more || []).filter(x => x !== b);
     if (S.biz === b) { S.biz = null; const i = S.more.findIndex(x => !x.off); if (i >= 0) S.biz = S.more.splice(i, 1)[0]; }
   };

@@ -5,7 +5,7 @@ const { LAW, law } = SY, eq = assert.equal;
 const life = (o, age) => { const S = SY.create(Object.assign({ seed: 5 }, o)); S.age = age || 30; S.log.push({ a: S.age, y: 2026 + S.age, i: [] }); return S; };
 const prov = vi => SY.D.prov.findIndex(p => p.vi === vi);
 const civil = (S, o) => { S.job = Object.assign({ k: 'civil', lv: 'x', n: ['UBND', 'UBND'], prov: S.me.p, ng: 'cv', bac: 1, by: 0, vk: 0, post: null, y: 0, perf: 58, rate: [], tal: 0, plan: 0 }, o); return S; };
-const small = SY.D.prov.findIndex(p => !p.big), HN = prov('Hà Nội');
+const small = SY.D.prov.findIndex(p => !p.big && !SY.LOX[p.vi]), HN = prov('Hà Nội');
 
 test('1. junior officer scale has ten steps', () => { eq(SY.NG.cs.c.length, 10); eq(SY.NG.cs.c[8], 4.58); eq(SY.NG.cs.c[9], 4.89); });
 test('2. commune specialist, step 1, outside the big cities: 55% duty allowance', () => {
@@ -16,7 +16,7 @@ test('2. commune specialist, step 1, outside the big cities: 55% duty allowance'
   eq(s.tax, 0); eq(s.net, 5920200 + 3256110 - 562419);
 });
 test('2. duty allowance is 25% in Hà Nội and at province or central level', () => {
-  eq(SY.statePay(civil(life({ prov: HN }))).p.extra, 1480050);
+  eq(SY.statePay(civil(life({ prov: HN }))).p.extra, 1480050 + 4736160);   // plus 0.8 times salary, Hà Nội resolution 52/2026
   eq(SY.statePay(civil(life({ prov: small }), { lv: 'p' })).p.extra, 1480050);
 });
 test('3 and 4. teachers and doctors: professional allowance, no seniority', () => {

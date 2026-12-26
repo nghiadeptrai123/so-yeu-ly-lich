@@ -219,8 +219,8 @@
     if (left) {
       N.tot.tax += row.tax;
       /* người lớn nhận cơ sở kinh doanh trước, rồi mới tới nhà đất. Phần của mình đủ từ 60% giá trị cơ sở lớn nhất thì vay thêm để trả phần cho những người thừa kế khác (thiết kế của trò chơi) */
-      if (a >= 18) for (const b of SY.allBiz(S).filter(b => !b.off || b.ls || b.by !== undefined).sort((x, y) => y.val - x.val)) if (b.val > 0 && (b.val <= left || !N.biz && !b.ls && b.val * 0.6 <= left)) {
-        left -= b.val; if (left < 0) { owe = Math.round(-left); SY.borrow(N, 'biz', owe, 12); left = 0; } const z = JSON.parse(JSON.stringify(b)); N.hist.push({ k: z.k, b: z.i, a, z: null }); z.h = N.hist.length - 1; z.y = Math.max(1, z.y); if (z.ls) z.off = z.off || 0; else { z.off = 0; delete z.by; } if (z.off) N.hist[z.h].z = a;
+      if (a >= 18) for (const b of SY.allBiz(S).filter(b => !b.off || b.ls || b.by !== undefined || b.sp !== undefined).sort((x, y) => y.val - x.val)) if (b.val > 0 && (b.val <= left || !N.biz && !b.ls && b.val * 0.6 <= left)) {
+        left -= b.val; if (left < 0) { owe = Math.round(-left); SY.borrow(N, 'biz', owe, 12); left = 0; } const z = JSON.parse(JSON.stringify(b)); N.hist.push({ k: z.k, b: z.i, a, z: null }); z.h = N.hist.length - 1; z.y = Math.max(1, z.y); if (z.ls) z.off = z.off || 0; else { z.off = 0; delete z.by; delete z.sp; } if (z.off) N.hist[z.h].z = a;
         if (N.biz || z.off && N.biz) (N.more = N.more || []).push(z); else N.biz = z; z.hr = 1; take.push(SY.low(SY.bizName(z)));
       }
       for (const b of S.assets.filter(SY.isProp).sort((x, y) => y.v - x.v)) if (b.v <= left) { left -= b.v; const c = JSON.parse(JSON.stringify(b)); delete c.u; delete c.let; delete c.ry; N.assets.push(c); take.push(b.n); }
