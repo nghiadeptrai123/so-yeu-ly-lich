@@ -110,30 +110,34 @@
     const t = T(b), co = isCo(b), nm = SY.bizName(b);
     const lead = b === S.biz && !S.job && !S.abroad && !S.jail && S.age < SY.BIZAGE;     // chủ tự đứng ra; nếu không thì phải thuê quản lý
     b.y++;
-    b.q = clamp(b.q + rn(S) * 7 + (lead ? [-5, 0, 3][S.eff] : 0) + (S.st.rep - 50) * 0.04 + [-2.2, 0, 2][b.st] + [0.6, 0, -1][b.pr] - (b.q > 70 ? (b.q - 70) * 0.12 : 0));
+    b.q = clamp(b.q + rn(S) * 7 + (lead ? [-5, 0, 3][S.eff] : 0) + (S.st.rep - 50) * 0.04 + [-2.2, 0, 2][b.st] + [0.6, 0, -1][b.pr] + (b.ceo ? 1.5 : 0) - (b.q > 70 ? (b.q - 70) * 0.12 : 0));
     /* càng lớn càng khó lớn thêm */
-    b.g = clamp(b.g * (1 + (b.q - 47) / 230 + rn(S) * 0.08 + [0.025, 0, -0.03][b.pr] + [0, 0.025, 0.05][b.mk] + (b.last && b.last.kept > 0 ? [0, 0.05, 0.11][b.kp] : 0) - 0.11 * Math.log(Math.max(1, b.g))), 0.35, co ? 60 : 4.5 + 2 * b.br);
+    const kf = b.kf || 1; if (SY.firmAge) SY.firmAge(S, b);
+    b.g = clamp(b.g * (1 + (b.ex ? rn(S) * 0.07 : 0) + (b.q - 47) / 230 + rn(S) * 0.08 + [0.025, 0, -0.03][b.pr] + [0, 0.025, 0.05][b.mk] + (b.last && b.last.kept > 0 ? [0, 0.05, 0.11][b.kp] : 0) - 0.11 * Math.log(Math.max(1, b.g / kf))), 0.35, (co ? 60 : 4.5 + 2 * b.br) * Math.max(1, kf));
     const rev = Math.round(b.cap * t.turn * b.g * (0.8 + b.q / 250) / 1e6) * 1e6;
-    const mar = t.mar * (0.35 + b.q / 77) * [0.84, 1, 1.14][b.pr] * [1.08, 1, 0.88][b.st] * [1, 0.9, 0.76][b.mk] * (lead ? 1 : 0.82) - (b.y === 1 ? 0.06 : 0);
-    const sct = SY.sctTax(rev, t.sct), hire = SY.ownLic(S, t) && lead ? 0 : t.lic ? t.lic.c : 0;
-    const profit = Math.round(rev * mar) - sct - hire;
+    const mar = t.mar * (0.35 + b.q / 77) * [0.84, 1, 1.14][b.pr] * [1.08, 1, 0.88][b.st] * [1, 0.9, 0.76][b.mk] * (lead ? 1 : b.ceo ? 0.94 : 0.82) * (1 + 0.035 * (b.tech || 0) + (b.tm ? 0.03 : 0)) - (b.y === 1 ? 0.06 : 0);
+    const sct = SY.sctTax(rev, t.sct), hire = SY.ownLic(S, t) && lead ? 0 : t.lic ? t.lic.c : 0, ceo = b.ceo ? SY.CEOPAY : 0, int = b.debt ? Math.round(b.debt * SY.rateOf('firm')) : 0;
+    const profit = Math.round(rev * mar) - sct - hire - ceo - int;
     const tax = co ? SY.citTax(rev, profit) : SY.hkdTax(rev, profit, t).total;
     /* chủ hộ có đăng ký kinh doanh và chủ công ty đóng BHXH bắt buộc theo mức tự chọn; chỉ tính cho cơ sở chính */
     const base = Math.min(LAW.ref * 20, Math.max(LAW.ref, co ? 10e6 : 6e6)), si = lead && !S.ret && profit > 40e6 ? Math.round(base * (0.25 + 0.045) * 12) : 0;
     if (si) SY.siAdd(S, base, 1, 0);
-    const net = profit - tax - si, kept = net > 0 ? Math.round(net * [0, 0.3, 0.7][b.kp]) : 0;
+    const net = profit - tax - si;
+    /* nợ ngân hàng của công ty: có lãi thì mỗi năm tự trả bớt khoảng một phần năm, không quá nửa phần lãi */
+    const pr = b.debt && net > 0 ? Math.min(b.debt, Math.round(net / 2), Math.max(20e6, Math.round(b.debt * 0.2))) : 0; if (pr) { b.debt -= pr; if (b.debt < 1) delete b.debt; }
+    const kept = net > 0 ? Math.round((net - pr) * [0, 0.3, 0.7][b.kp]) : 0;
     /* có người cùng góp vốn thì chia theo tỷ lệ; cổ tức nộp 5% */
-    let mine = net > 0 ? Math.round((net - kept) * b.own) : b.ls ? 0 : net, dt = 0;
+    let mine = net > 0 ? Math.round((net - pr - kept) * b.own) : b.ls ? 0 : net, dt = 0;
     if (b.by !== undefined && mine > 0) mine = Math.round(mine / 2);
     if (b.own < 1 && mine > 0) { dt = Math.round(mine * 0.05); mine -= dt; }
     S.cash += mine; S.tot.gross += Math.max(0, Math.round(profit * b.own)); S.tot.tax += Math.round((tax + sct) * b.own) + dt; S.tot.ins += si;
-    b.eq += kept + (b.ls && net < 0 ? net : 0); b.acc += net; b.np = b.np.concat(profit - tax).slice(-2);
-    b.last = { rev, profit, tax, si, net, sct, hire, kept, mine, dt };
-    if (b.ls) price(S, b); else b.val = Math.round(Math.max(b.cap * 0.25, profit * 2.6) * b.own);
+    b.eq += kept + pr + (b.ls && net < 0 ? net : 0); b.acc += net; b.np = b.np.concat(profit - tax).slice(-2);
+    b.last = { rev, profit, tax, si, net, sct, hire, kept, mine, dt }; if (int) b.last.int = int; if (pr) b.last.pr = pr; if (ceo) b.last.ceo = ceo;
+    if (b.ls) price(S, b); else b.val = Math.round(Math.max(b.cap * 0.25, (b.eq - b.cap) * 0.25, (profit + int) * 2.6 - (b.debt || 0)) * b.own);
     S.xp._biz = (S.xp._biz || 0) + (lead ? 1 : 0);
     log(S, X('{t}: doanh thu {r}, lãi {p}, thuế {x}.', '{t}: revenue {r}, profit {p}, tax {x}.', { t: nm, r: M(rev), p: M(profit), x: M(tax + sct) }), 'work', { k: 'biz', b: b.last, h: co ? 'cty' : 'hkd', t: b.i });
-    if (chance(S, t.fail * (b.q < 38 ? 2.6 : b.q < 50 ? 1.1 : 0.3) * (b.ls ? 0.4 : 1) / (1 + b.y * 0.12))) {
-      const back = Math.round((b.ls ? b.val * 0.05 : b.cap * (0.08 + rnd(S) * 0.2) * b.own)); S.cash += back; SY.closeBiz(S, b);
+    if (chance(S, t.fail * (b.q < 38 ? 2.6 : b.q < 50 ? 1.1 : 0.3) * (b.ls ? 0.4 : 1) * (1 + 0.8 * (b.debt || 0) / Math.max(b.eq, b.cap)) / (1 + b.y * 0.12))) {
+      const back = Math.round((b.ls ? b.val * 0.05 : Math.max(0, Math.max(b.cap, b.eq) * (0.08 + rnd(S) * 0.2) - (b.debt || 0)) * b.own)); S.cash += back; SY.closeBiz(S, b);
       log(S, b.ls ? X('{t} mất khả năng trả nợ và bị hủy niêm yết. Cổ phần của bạn chỉ còn {b}.', '{t} cannot pay its debts and is delisted. Your stake is worth only {b}.', { t: nm, b: M(back) })
         : X('{t} thua lỗ kéo dài, bạn đóng cửa và chỉ thu lại được {b}.', 'After months of losses you close the {t} and recover only {b}.', { t: [nm[0], low(nm)[1]], b: M(back) }), 'work');
       g.fx({ joy: -16, rep: -2 }); S.d = null; return;
@@ -175,27 +179,22 @@
   const brK = b => Math.max(1, b.g / 4);
   SY.bizActs = function (S, b) {
     fix(b); if (b.off) return [];
-    const A = [], add = (id, l, s, off) => A.push({ id, l, s, off: off || null }), can = v => S.cash + S.inv.dep >= v, lack = v => can(v) ? null : X('Cần {v}', 'Needs {v}', { v: M(v) });
+    const A = [], add = (id, l, s, off, gp) => A.push({ id, l, s, off: off || null, gp: gp || 'dev' }), can = v => S.cash + S.inv.dep >= v, lack = v => can(v) ? null : X('Cần {v}', 'Needs {v}', { v: M(v) });
     const c = Math.round(b.cap * 0.7 * brK(b) / 1e6) * 1e6, co = isCo(b), lim = co ? 12 : 4;
     add('br', X('Mở thêm chi nhánh, {v}', 'Open a branch, {v}', { v: M(c) }), X('Đang có {n}. Tăng quy mô, nhưng quản lý loãng ra.', 'You have {n}. It adds size but stretches management.', { n: b.br }),
       done(S, b, 'br') ? ['Mỗi năm một chi nhánh', 'One branch a year'] : b.br >= lim ? ['Đã đủ chi nhánh', 'No room for more branches'] : !b.y ? ['Hãy chạy một năm đã', 'Run it for a year first'] : b.q < 50 ? ['Sức khỏe cơ sở cần từ 50', 'Business health must be 50 or more'] : lack(c));
-    if (!co) add('up', ['Chuyển lên công ty, 20 triệu', 'Turn it into a company, 20m'], ['Nộp thuế thu nhập doanh nghiệp, được gọi vốn và lên sàn. Phí là ước tính.', 'Pays corporate tax, can raise money and go public. The fee is an estimate.'], !b.y ? ['Hãy chạy một năm đã', 'Run it for a year first'] : T(b).farm ? ['Trại nuôi trồng giữ dạng hộ', 'Farms stay as households'] : lack(20e6));
-    if (co && !b.ls) add('inv', ['Gọi vốn: bán 20% cho nhà đầu tư', 'Raise money: sell 20% to an investor'], X('Khả năng thành công {p}%. Tiền vào công ty, không vào túi bạn.', '{p}% chance. The money goes into the company, not your pocket.', { p: Math.round(raiseP(b) * 100) }),
-      done(S, b, 'inv') ? ['Đã gọi vốn năm nay', 'Already tried this year'] : b.y < 2 ? ['Cần hoạt động từ 2 năm', 'Needs 2 years of trading'] : b.own < 0.6 ? ['Bạn không nên bán thêm phần của mình', 'You have already sold enough of it'] : !b.last || b.last.profit <= 0 ? ['Công ty phải đang có lãi', 'The company must be making a profit'] : null);
+    if (!co) add('up', ['Chuyển lên công ty, 20 triệu', 'Turn it into a company, 20m'], ['Nộp thuế thu nhập doanh nghiệp, được gọi vốn và lên sàn. Phí là ước tính.', 'Pays corporate tax, can raise money and go public. The fee is an estimate.'], !b.y ? ['Hãy chạy một năm đã', 'Run it for a year first'] : T(b).farm ? ['Trại nuôi trồng giữ dạng hộ', 'Farms stay as households'] : lack(20e6), 'cap');
+    SY.firmActs(S, b, add, k => done(S, b, k), lack);
     return A;
   };
-  const raiseP = b => clamp((b.q - 35) / 55, 0.1, 0.85);
   SY.doBiz = function (S, b, id) {
     const a = SY.bizActs(S, b).find(x => x.id === id); if (!a || a.off || S.q.length) return null;
     const g = SY.G(S), nm = SY.bizName(b); let t; mark(S, b, id);
     if (id === 'br') {
-      const c = Math.round(b.cap * 0.7 * brK(b) / 1e6) * 1e6; g.pay(c); b.g = Math.min(isCo(b) ? 60 : 4.5 + 2 * (b.br + 1), b.g + 0.5 * brK(b)); b.br++; b.eq += c; b.q = clamp(b.q - 4);
+      const c = Math.round(b.cap * 0.7 * brK(b) / 1e6) * 1e6; g.pay(c); b.g = Math.min((isCo(b) ? 60 : 4.5 + 2 * (b.br + 1)) * Math.max(1, b.kf || 1), b.g + 0.5 * brK(b)); b.br++; b.eq += c; b.q = clamp(b.q - 4);
       t = X('{n} mở thêm chi nhánh, tổng cộng {k} chi nhánh.', '{n} opens a branch and now has {k}.', { n: nm, k: b.br }); if (b.br >= 5) g.ach('chuoi');
     } else if (id === 'up') { g.pay(20e6); b.up = 1; t = X('{n} chuyển từ hộ kinh doanh lên công ty.', '{n} turns from a household business into a company.', { n: T(b).t }); }
-    else {
-      if (!chance(S, raiseP(b))) t = ['Nhà đầu tư khen ý tưởng, ăn hết đĩa hoa quả rồi về.', 'The investors praise the idea, finish the fruit plate and leave.'];
-      else { const v = Math.round(b.val / b.own * 0.35 / 1e6) * 1e6; b.eq += v; b.g = Math.min(60, b.g * 1.22); b.own = Math.round(b.own * 80) / 100; b.val = Math.round(b.val * 0.8 * 1.3); t = X('{n} nhận {v} vốn mới. Bạn còn giữ {p}%.', '{n} takes in {v} of new money. You still hold {p}%.', { n: nm, v: M(v), p: Math.round(b.own * 100) }); }
-    }
+    else t = SY.FIRM[id](S, b, g);
     S.d = null; log(S, t, 'work'); return { t };
   };
 

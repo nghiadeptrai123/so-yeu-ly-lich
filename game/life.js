@@ -161,7 +161,7 @@
   }
 
   /* ---------- money ---------- */
-  SY.rateOf = k => ({ cons: real(ECO.consNom), home: real(ECO.homeNom), noxh: real(ECO.nhxhNom), stu: Math.max(0, real(ECO.stuNom)), stem: Math.max(0.005, real(ECO.stemNom)), biz: real(ECO.consNom - 0.05), policy: Math.max(0.005, real(0.066)), car: real(ECO.homeNom + 0.01) }[k] || 0.08);
+  SY.rateOf = k => ({ cons: real(ECO.consNom), home: real(ECO.homeNom), noxh: real(ECO.nhxhNom), stu: Math.max(0, real(ECO.stuNom)), stem: Math.max(0.005, real(ECO.stemNom)), biz: real(ECO.consNom - 0.05), firm: real(0.09), policy: Math.max(0.005, real(0.066)), car: real(ECO.homeNom + 0.01) }[k] || 0.08);
   SY.borrow = function (S, k, amt, yrs, why) {
     amt = Math.round(amt);
     if (amt <= 0) return;
