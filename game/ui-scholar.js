@@ -1,0 +1,34 @@
+/* Sơ Yếu Lý Lịch: the academic screen for university lecturers. */
+(function (SY) {
+  'use strict';
+  const UI = SY.ui, P = UI.panels, on = UI.on, { t, L, m, pc, at, btn, seg, sheet, head, kv, box, EST, check } = UI;
+  const act = a => `<button type="button" class="opt" ${at('dosch', a.id)}${a.off ? ' disabled' : ''}>${t(a.l)}<small>${t(a.s)}${a.off ? `<br><span class="bad">${t(a.off)}</span>` : ''}</small></button>`;
+  P.scholar = function (S, tab) {
+    if (!SY.isLec(S)) { UI.pan = { id: 'work' }; return P.work(S); }
+    tab = +tab || 0; const j = S.job, h = SY.sch(S), tabs = `<div style="margin-bottom:14px">${seg('stab', [[0, L('Năm nay', 'This year')], [1, L('PGS, GS', 'Titles')], [2, L('Hồ sơ', 'Record')]], tab, L('Mục', 'Section'))}</div>`;
+    return sheet(head(L('Học thuật', 'Academic life'), 1) + `<div class="in">${tabs}${[year, titles, record][tab](S, j, h)}</div>`, 1);
+  };
+  on.stab = v => { UI.pan.v = v; UI.draw(); };
+  on.dosch = v => UI.did(SY.doSch(UI.S, v));
+  function year(S, j, h) {
+    const A = SY.schActs(S), cap = SY.schCap(S), left = SY.schLeft(S), inc = h.inc && h.inc.a === S.age ? h.inc.l : {}, ks = Object.keys(inc), sum = ks.reduce((s, k) => s + inc[k], 0), g = (k, tt) => { const l = A.filter(a => a.g === k); return l.length ? `<p class="h3">${tt}</p>` + l.map(act).join('') : ''; };
+    return box(L('Thời gian ngoài giờ dạy', 'Time outside class'), `<p class="score num">${left}/${cap}</p><p class="sm mut">${L('đợt việc còn lại trong năm. Đợt làm thêm nhờ nỗ lực hết mình thì mệt; đợt có thêm nhờ chức danh hoặc lab thì không.', 'work slots left this year. The extra one from full effort wears you out; those from a title or a lab do not.')}</p>` + kv([...ks.map(k => [t(SY.SCHINC[k]), m(inc[k]), 'sub']), [L('Thu nhập thêm năm nay, sau thuế', 'Extra income this year, after tax'), m(sum), 'tot']]))
+      + g('res', L('Nghiên cứu và đề tài', 'Research and grants')) + g('inc', L('Tăng thu nhập', 'Earn more')) + g('dev', L('Đào tạo', 'Teaching and students')) + g('lab', L('Phòng thí nghiệm, sáng chế', 'Lab and patents'))
+      + `<p class="sm mut">${L('Mức thưởng Q1, Q2 lấy theo ĐHQGHN năm 2025; các mức tiền và khả năng khác là ước tính của trò chơi.', 'Q1 and Q2 awards follow Vietnam National University, Hanoi in 2025; other amounts and odds are game estimates.')}</p>` + btn('src', L('giáo sư', 'professor'), L('Xem căn cứ', 'See the legal basis'), 'alt s');
+  }
+  function titles(S, j, h) {
+    const n = SY.schNext(S), ck = SY.schChecks(S), ok = ck.length && ck.every(c => c.ok), left = ck.filter(c => !c.ok).length;
+    return box(j.ti ? t(SY.SCHT[j.ti]) : L('Chưa có chức danh', 'No title yet'), `<p>${t(SY.BLKT[SY.schBlock(S)])}</p>` + (j.ti ? kv([[L('Số năm giữ chức danh', 'Years in the title'), j.ty || 0]]) : '') + `<p class="sm mut">${L('Từ 1/2/2027 trường tự xét và bổ nhiệm. Chức danh gắn với vị trí giảng viên cao cấp ở trường: thôi việc thì hết hiệu lực.', 'From 1 February 2027 universities appoint professors themselves. The title belongs to a senior lecturer post there and ends when you leave.')}</p>`)
+      + (n > 2 ? `<p class="h3">${L('Bạn đã ở chức danh cao nhất.', 'You hold the highest title.')}</p>` : box(t(SY.SCHT[n]), `<ul class="check">${ck.map(check).join('')}</ul><p class="sm">${ok ? L('Đủ yêu cầu tối thiểu. Khả năng được chọn: khoảng ', 'Minimum met. Chance of being chosen: about ') + pc(SY.schOdds(S)) + L(' (thông số trò chơi).', ' (game setting).') : L(`Còn thiếu ${left} yêu cầu. Thiếu một là chưa được chấm.`, `${left} still missing. All must be met before you are scored.`)}</p>${btn('dosch', 'xet', S.yr.xet ? L('Năm nay đã nộp', 'Applied this year') : L('Nộp hồ sơ', 'Apply'), 'w', !ok || !!S.yr.xet)}`))
+      + box(L('Các bước xét', 'How it works'), `<ul class="check">${[L('Kiểm tra yêu cầu tối thiểu: đạt hoặc không đạt', 'Minimum requirements: pass or fail'), L('Chuyên gia phản biện kín danh tính', 'Anonymous expert review'), L('Giảng thử và trao đổi với hội đồng', 'Trial lecture and questions from the council'), L('Chấm điểm: giảng dạy, nghiên cứu, phát triển tập thể', 'Scoring: teaching, research, team building'), L('Xếp hạng, công khai, bổ nhiệm trong giới hạn số lượng', 'Ranking, publication, appointment within the quota')].map((x, i) => `<li><span class="mut num">${i + 1}</span><span>${x}</span></li>`).join('')}</ul>`)
+      + btn('src', '116/2026', L('Xem căn cứ', 'See the legal basis'), 'alt s');
+  }
+  function record(S, j, h) {
+    const n = h.n, now = j.ti ? h.c : h.p, tot = SY.KDL.reduce((s, k) => s + n[k], 0), st = h.st;
+    return box(L('Công bố, tác giả chính', 'Papers as main author'), kv([...SY.KDL.map(k => [k === 'in' ? L('Quốc tế uy tín khác', 'Other indexed international') : k === 'd' ? L('Trong nước loại 1', 'Domestic category 1') : k.toUpperCase(), n[k]]), [L('Cả đời', 'Lifetime'), tot, 'tot'], [j.ti ? L('Tính từ khi có chức danh, gồm quy đổi', 'Since your title, with credits') : L('Tính cho hồ sơ PGS, gồm quy đổi', 'For associate professor, with credits'), SY.schTotal(S, now)]]) + (h.dr ? '' : `<p class="sm warn">${L('Bài đăng trước khi có bằng tiến sĩ không tính vào hồ sơ xét chức danh.', 'Papers from before your doctorate do not count towards a title.')}</p>`))
+      + box(L('Học trò', 'Students'), kv([[L('Đã bảo vệ: tiến sĩ', 'Graduated: doctoral'), n.ts], [L('Đã bảo vệ: thạc sĩ', "Graduated: master's"), n.ths], [L('Đang hướng dẫn', 'Current students'), st.length ? `${st.filter(x => x.lv === 'ts').length} ${L('NCS', 'PhD')}, ${st.filter(x => x.lv === 'ths').length} ${L('thạc sĩ', "master's")}` : 0]]))
+      + box(L('Đề tài đang làm', 'Running grants'), h.prj.length ? kv(h.prj.map(p => [t(SY.SCHPRJ[p.k].t), L(`còn ${p.l} năm`, `${p.l} ${p.l > 1 ? 'years' : 'year'} left`)])) : `<p>${L('Chưa có đề tài nào.', 'None at the moment.')}</p>`)
+      + box(L('Phòng thí nghiệm', 'Lab'), j.lab ? kv([[L('Cỡ lab', 'Size'), j.lab.lv + '/3'], [L('Trưởng lab từ tuổi', 'Head since age'), j.lab.a], [L('Kinh phí', 'Funding'), j.lab.dry > 1 ? L('sắp cạn', 'running low') : L('đủ', 'fine')]]) + `<p class="sm mut">${L('Lab cần đề tài cấp bộ, tỉnh trở lên. Bốn năm không có thì đóng cửa (thông số trò chơi).', 'A lab lives on ministry, provincial or national grants. Four years without one and it closes (game setting).')}</p>` : `<p>${L('Bạn chưa phụ trách lab nào.', 'You do not run a lab yet.')}</p>`)
+      + box(L('Khác', 'Other'), kv([[L('Giáo trình', 'Textbooks'), n.book], [L('Chương trình đào tạo', 'Degree programmes'), n.prog], [L('Sáng chế', 'Patents'), n.pat], [L('Năm đứng lớp', 'Years of teaching'), n.teach], [L('Thu nhập thêm cả đời', 'Lifetime extra income'), m(h.sum), 'tot']]) + (h.ban > S.age ? `<p class="sm bad">${L(`Có kết luận vi phạm liêm chính, còn ${h.ban - S.age} năm mới được xét chức danh.`, `Misconduct ruling: ${h.ban - S.age} years before you can apply for a title.`)}</p>` : ''));
+  }
+})(globalThis.SY = globalThis.SY || {});

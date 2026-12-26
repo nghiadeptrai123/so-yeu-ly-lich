@@ -102,7 +102,7 @@
     const R = [
       [['Tuổi thọ', 'Years lived'], Math.min(100, S.age) * 2, 200],
       [['Tài sản', 'Wealth'], Math.min(200, Math.log10(1 + nw / 1e8) / Math.log10(601) * 200), 200],
-      [['Sự nghiệp', 'Career'], Math.min(40, work) * 2.5 + (has('caocap', 'tuong', 'lensan', 'doanhnhan') ? 100 : has('lanhdao', 'quanly', 'tiensi', 'daibieu') ? 60 : 0), 200],
+      [['Sự nghiệp', 'Career'], Math.min(40, work) * 2.5 + (has('caocap', 'tuong', 'lensan', 'doanhnhan', 'gs') ? 100 : has('lanhdao', 'quanly', 'tiensi', 'daibieu', 'pgs') ? 60 : 0), 200],
       [['Gia đình', 'Family'], (S.fl.weds ? 40 : 0) + Math.min(3, S.rel.filter(r => r.role === 'child').length) * 20 + (kin.length ? kin.reduce((s, r) => s + r.c, 0) / kin.length : 0), 200],
       [['Tinh thần, uy tín', 'Spirit and standing'], (S.st.joy + S.st.rep) / 2, 100],
       [['Dấu mốc', 'Milestones'], Math.min(100, S.ach.length * 12), 100]

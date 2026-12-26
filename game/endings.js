@@ -20,6 +20,7 @@
     ['chutich', ['Người đánh cồng', 'The one who rang the gong'], ['Đưa công ty lên sàn, vẫn ăn cơm bụi.', 'Took the company public and still ate at the street stall.'], S => ach(S, 'lensan')],
     ['doanhnhan', ['Chủ doanh nghiệp', 'Company founder'], ['Từng trả lương cho người khác trước khi trả cho mình.', 'Paid everyone else before paying yourself.'], S => ach(S, 'doanhnhan') || yrs(S, h => h.k === 'cty') >= 12],
     ['daibieu', ['Đại biểu của dân', "The people's deputy"], ['Vẫn giữ cuốn sổ ghi ý kiến cử tri, chữ nhỏ và dày.', 'Still keeps the notebook of voters\' complaints, in small dense writing.'], S => had(S, 'dep_q')],
+    ['giaosu', ['Giáo sư', 'Professor'], ['Học trò đứng kín hai dãy ghế, có người bay về từ nửa vòng trái đất.', 'Former students filled two rows, some flown in from the far side of the world.'], S => ach(S, 'gs')],
     ['tiensi', ['Tiến sĩ của xóm', 'The street\'s own doctor of something'], ['Hàng xóm vẫn hỏi về bệnh đau lưng.', 'Neighbours still ask about their bad backs.'], S => ach(S, 'tiensi')],
     ['thaythuoc', ['Người trực đêm', 'Night-shift healer'], ['Hàng nghìn ca trực, và không một cái Tết trọn vẹn.', 'Thousands of shifts and not one full Tết at home.'], S => yrs(S, h => ['bs', 'dd', 'ds'].includes(h.u) || (occ(h) && ['doctor', 'dentist', 'nurse', 'pharmacist'].includes(occ(h).id))) >= 15],
     ['nhagiao', ['Người đưa đò', 'The ferryman teacher'], ['Ngày 20 tháng 11 nhà lại đầy hoa.', 'Every 20 November the house fills with flowers.'], S => yrs(S, h => /^gv/.test(h.u || '') || (occ(h) && ['private_teacher', 'english_teacher'].includes(occ(h).id))) >= 15],
@@ -43,7 +44,7 @@
   SY.ending = S => { const e = E.find(x => x[3](S)); return { id: e[0], t: e[1], d: e[2] }; };
 
   SY.ACH = {
-    hsg: ['Giải học sinh giỏi quốc gia', 'National olympiad prize'], thukhoa: ['Tốt nghiệp loại xuất sắc', 'Graduated with highest honours'], tiensi: ['Bảo vệ luận án tiến sĩ', 'Earned a doctorate'], hocbong: ['Học bổng 100% học phí', 'A 100% tuition scholarship'],
+    hsg: ['Giải học sinh giỏi quốc gia', 'National olympiad prize'], thukhoa: ['Tốt nghiệp loại xuất sắc', 'Graduated with highest honours'], tiensi: ['Bảo vệ luận án tiến sĩ', 'Earned a doctorate'], pgs: ['Phó giáo sư', 'Associate professor'], gs: ['Giáo sư', 'Professor'], truonglab: ['Trưởng phòng thí nghiệm', 'Head of a laboratory'], hocbong: ['Học bổng 100% học phí', 'A 100% tuition scholarship'],
     xuatngu: ['Hoàn thành nghĩa vụ quân sự', 'Completed military service'], congchuc: ['Đỗ công chức', 'Passed the civil service exam'], lanhdao: ['Giữ chức vụ lãnh đạo', 'Held a leadership post'], caocap: ['Cán bộ cấp cao', 'Reached the top tier of government'],
     daibieu: ['Trúng cử đại biểu', 'Elected as a deputy'], tuong: ['Lên hàm tướng', 'Promoted to general'], quanly: ['Lên quản lý', 'Became a manager'], doanhnhan: ['Công ty vượt 30 tỷ doanh thu', 'Company revenue above 30bn'],
     noitiep: ['Nối tiếp một đời', 'Carried on the family'], nha: ['Mua được nhà', 'Bought a home'], docdac: ['Trúng giải đặc biệt', 'Won the lottery top prize'], ket_hon: ['Làm đám cưới', 'Held a wedding'], lambome: ['Lên chức bố mẹ', 'Became a parent'], ongba: ['Lên chức ông bà', 'Became a grandparent'], codong: ['Danh mục chứng khoán trên 10 tỷ', 'Share portfolio above 10bn'], chuoi: ['Mở năm chi nhánh', 'Opened five branches'], lensan: ['Đưa công ty lên sàn', 'Took a company public'], luonghuu: ['Cầm sổ hưu', 'Drew a pension']
@@ -54,7 +55,7 @@
   /* chức danh của một công việc đang làm */
   SY.jobTitle = function (j) {
     if (j.k === 'civil') return j.post ? SY.POST[j.post].t : SY.NG[j.ng].t;
-    if (j.k === 'unit') return SY.UNIT[j.u].t;
+    if (j.k === 'unit') { const u = SY.UNIT[j.u].t, a = j.ti ? SY.SCHT[j.ti] : u; return j.lab ? [a[0] + ', trưởng lab', a[1] + ', head of lab'] : a; }
     if (j.k === 'army' || j.k === 'police') { const q = j.cp ? SY.armsTitle(j) : null; return [SY.SQ[j.r][0] + (q ? ', ' + q[0] : ''), SY.SQ[j.r][1] + (q ? ', ' + q[1] : '')]; }
     const o = SY.D.occ[j.o]; return j.k === 'gig' || !j.lv ? [o.vi, o.en] : [o.vi + ', ' + SY.lvName(o, j.lv)[0].toLowerCase(), o.en + ', ' + SY.lvName(o, j.lv)[1].toLowerCase()];
   };

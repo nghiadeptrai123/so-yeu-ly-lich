@@ -234,7 +234,7 @@
 
   /* thôi việc và trợ cấp thất nghiệp */
   SY.leaveJob = function (S, why) {
-    const j = S.job; if (!j) return;
+    const j = S.job; if (!j) return; SY.schLeave(S, why);
     /* từng giữ chức lãnh đạo: Thông tư 80/2021/TT-BQP đặt 12 tháng cho sĩ quan từ cấp lữ đoàn; trò chơi dùng cùng mức cho công an và công chức lãnh đạo (giả định) */
     if (j.post || ((j.k === 'army' || j.k === 'police') && j.cp >= 4)) S.fl.postEnd = S.age;
     const h = S.hist[S.hist.length - 1]; if (h && h.z === null) h.z = S.age;
@@ -250,7 +250,7 @@
 
   /* ---------- retirement ---------- */
   SY.retireCheck = function (S) {
-    const lim = LAW.retire[S.me.sex];
+    const lim = S.fl.ext && SY.isLec(S) ? S.fl.ext : LAW.retire[S.me.sex];
     if (S.age >= lim && !S.ret && !(S.fl.workOn && S.age < S.fl.workOn + 3) && !S.q.some(q => q.id === 'm_nghihuu')) SY.enqueue(S, 'm_nghihuu');
   };
   SY.pensionCalc = function (S) {

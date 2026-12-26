@@ -203,9 +203,9 @@
     }
     if (j.k === 'unit') {
       const u = UNIT[j.u];
-      const si = Math.round(hs * (1 + (j.vk || 0) / 100) * B), ud = Math.round(hs * B * u.pc);
+      const lab = SY.labPC(j), si = Math.round((hs * (1 + (j.vk || 0) / 100) + lab) * B), ud = Math.round(hs * B * u.pc);
       const add = u.add ? Math.round(hs * B * (u.add[0] + (u.add[1] - u.add[0]) * Math.min(1, (S.xp[u.occ] || 0) / 15) * (big ? 1.25 : 0.8))) : 0;
-      return { p: { si, extra: add, free: ud, zone: z, deps }, parts: { hs, ud, udr: u.pc, vk: j.vk || 0, add }, bonus: Math.round(si * 12 * 0.10 * bf + si * 0.8) };
+      return { p: { si, extra: add, free: ud, zone: z, deps }, parts: { hs, ud, udr: u.pc, vk: j.vk || 0, add, pc: lab }, bonus: Math.round(si * 12 * 0.10 * bf + si * 0.8) };
     }
     /* sĩ quan: phụ cấp thâm niên 5% khi đủ 5 năm, mỗi năm thêm 1% */
     const tn = j.y >= 5 ? j.y : 0, pc = SY.armsPC(j), si = Math.round((hs + pc) * (1 + tn / 100) * B), cv = Math.round(si * 0.25);
@@ -254,6 +254,7 @@
       }
     }
     if (j.k === 'unit' && j.u === 'bs' && !S.fl.lic) S.fl.prac = (S.fl.prac || 0) + 1;
+    if (j.k === 'unit' && j.u === 'gvdh') SY.schYear(S, g);
     if (j.k === 'civil') { SY.civilCareer(S, g); SY.termReview(S, g); }
     if (S.job && S.age >= LAW.retire[S.me.sex]) SY.retireCheck(S);
   };
