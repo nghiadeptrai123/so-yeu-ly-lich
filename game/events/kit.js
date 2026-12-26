@@ -2,13 +2,13 @@
 (function (SY) {
   'use strict';
   const fill = (x, S, g, p) => { const v = typeof x === 'function' ? x(S, g, p) : x; return v ? SY.X(v[0], v[1], p) : null; };
-  /* fx: hp joy iq rep cash | pay (loans if short) | perf raise | bond {role: n} | fl {flag: value} | ach id
+  /* fx: hp joy iq rep cash | pay (loans if short) | bp cost of the business (company fund first, then the owner) | perf raise | bond {role: n} | fl {flag: value} | ach id
      it: closeness with the person the event is about (p.id), harder to gain the closer you already are | bz: health of the inherited business | go: [years or [from, to], event id, extra p], the same story comes back later */
   function apply(S, g, x, p) {
     if (!x) return; if (x.it) { const r = S.rel.find(r => r.id === p.id && r.alive); if (r) g.bond(r, x.it > 0 ? x.it * Math.min(1, Math.max(0.1, (105 - r.c) / 45)) : x.it); } if (x.bz) { const b = SY.heirBiz(S); if (b) b.q = SY.clamp(b.q + x.bz); }
     if (x.go) { const n = x.go[0]; g.later(Array.isArray(n) ? g.ri(n[0], n[1]) : n, x.go[1], Object.assign({}, p, x.go[2])); }
     const o = {}; for (const k of ['hp', 'joy', 'iq', 'rep', 'cash']) if (x[k]) o[k] = x[k]; if (o.cash < 0) { g.pay(-o.cash); delete o.cash; } g.fx(o);
-    if (x.pay) g.pay(x.pay); if (x.perf) g.perf(x.perf); if (x.raise) g.raise(x.raise); if (x.ach) g.ach(x.ach);
+    if (x.pay) g.pay(x.pay); if (x.bp) SY.firmPay(S, S.biz, x.bp, g); if (x.perf) g.perf(x.perf); if (x.raise) g.raise(x.raise); if (x.ach) g.ach(x.ach);
     for (const r in x.bond || {}) { if (r === 'parents') { g.bond('mother', x.bond[r]); g.bond('father', x.bond[r]); } else if (r === 'kids') g.kids.forEach(c => g.bond(c, x.bond[r])); else if (r === 'partner') { if (g.partner) g.bond(g.partner, x.bond[r]); } else g.bond(r, x.bond[r]); }
     Object.assign(S.fl, x.fl || {});
   }

@@ -96,7 +96,8 @@ function play(seed, mode, opt) {
       else if (R() < 0.3) { const k = ['pr', 'st', 'mk', 'kp'][pickI(4)]; SY.setLever(b, k, k === 'kp' && b.y > 2 ? 2 : pickI(3)); }
       for (const a of SY.bizActs(S, b)) { checkText(a.l, a.id); checkText(a.s, a.id); checkText(a.off, a.id); if (!a.off && R() < 0.3) { checkText((SY.doBiz(S, b, a.id) || {}).t, a.id); stat['z_' + a.id] = 1; } }
       if (!SY.allBiz(S).includes(b)) continue;
-      for (const k of ['in', 'loan', 'pay', 'out']) { const l = SY.capLim(S, b, k); checkText(l.off, k); if (!l.off && R() < 0.15) { const r = SY.capMove(S, b, k, l.max * (0.1 + R() * 0.9)); if (r) { checkText(r.t, k); stat['z_' + k] = 1; } } }
+      if (SY.isCo(b) && R() < 0.1) SY.setPayer(b, R() < 0.8 ? 1 : 0); if (mode === 'owner' && b.fund > 2e7) SY.capMove(S, b, 'exp', b.fund * 0.8);
+      for (const k of ['in', 'loan', 'exp', 'sb', 'ss', 'pay', 'out']) { const l = SY.capLim(S, b, k); checkText(l.off, k); if (!l.off && R() < 0.15) { const r = SY.capMove(S, b, k, l.max * (0.1 + R() * 0.9)); if (r) { checkText(r.t, k); stat['z_' + k] = 1; } } }
       const ck = SY.ipoChecks(b); ck.forEach(x => checkText(x.t, 'ipo')); if (!b.ls && ck.every(x => x.ok) && R() < 0.5) { const r = SY.ipo(S, b, R() < 0.5 ? 0.2 : 0.35); if (r) { checkText(r.t, 'ipo'); stat.ipo = S.age; } }
       if (b.ls && R() < 0.1) checkText((SY.stake(S, b, R() < 0.6 ? -1 : 1) || {}).t, 'stake');
       if (R() < 0.02) SY.sellBiz(S, b);

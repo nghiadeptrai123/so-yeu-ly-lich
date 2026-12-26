@@ -14,7 +14,7 @@
     live: [3.6e6, 6.2e6, 12.5e6]                // chi tiêu một người lớn/tháng: tằn tiện, vừa phải, thoải mái
   };
   SY.ECO = ECO;
-  const real = nom => (1 + nom) / (1 + ECO.infl) - 1;
+  const real = nom => (1 + nom) / (1 + ECO.infl) - 1; SY.depRate = () => real(ECO.depNom);
 
   SY.prov = S => SY.D.prov[S.me.p];
   /* hệ số giá sinh hoạt theo địa phương */
