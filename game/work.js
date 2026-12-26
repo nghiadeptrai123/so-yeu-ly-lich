@@ -41,7 +41,7 @@
   const NEAR = { it: ['electronics', 'science'], electronics: ['it', 'engineering'], finance: ['business'], business: ['finance', 'logistics'] };
 
   /* đang học toàn thời gian, tại ngũ hoặc ở nước ngoài thì không nhận việc trong nước */
-  SY.canWork = S => S.alive && S.age >= 15 && !S.edu.uni && !S.edu.voc && !S.mil && !S.abroad && !S.jail && !(S.edu.pg && S.edu.pg.ft) && S.edu.lv !== 'high' && S.edu.lv !== 'sec';
+  SY.canWork = S => S.alive && S.age >= 15 && !S.edu.uni && !S.edu.voc && !S.mil && !S.abroad && !S.jail && !(S.sin && S.sin.run !== undefined) && !(S.edu.pg && S.edu.pg.ft) && S.edu.lv !== 'high' && S.edu.lv !== 'sec';
   /* tin tuyển dụng thường ghi cao hơn lương thực trả: hệ số 0,85 là ước tính, chọn để lương trung vị gần với thống kê lao động */
   const PAYK = 0.78; SY.PAYK = PAYK;
   /* bậc lương lấy từ khảo sát người đi làm (o.sv) không phải mức ghi trên tin tuyển nên không nhân hệ số này */
@@ -313,7 +313,7 @@
     const g = SY.G(S); S.fl.record = S.age;
     if (S.job) SY.leaveJob(S, 'jail'); SY.leaveBiz(S, 0.6);
     if (S.edu.uni) { SY.stemBack(S); S.edu.uni = null; S.edu.lv = 'done'; } S.edu.pg = null; if (S.party) S.party = null; S.dep = null;
-    S.jail = { left: yrs }; g.fx({ joy: -30, rep: -25 });
+    S.jail = { left: yrs, tot: yrs }; S.fl.con = S.age; delete S.fl.recEnd; S.fl.recN = yrs; g.fx({ joy: -30, rep: -25 });
     for (const r of S.rel) if (r.alive && ['spouse', 'partner', 'friend'].includes(r.role)) r.c = clamp(r.c - 15);
     return X('Tòa tuyên phạt bạn {n} năm tù vì {w}.', 'The court sentences you to {n} years in prison for {w}.', { n: yrs, w: why });
   };

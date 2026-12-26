@@ -12,7 +12,7 @@ test('there are at least 220 random events, across all life stages', () => {
 test('every choice of every random event has a result, in both languages', () => {
   for (const e of Object.values(SY.EV)) {
     if (e.milestone || !Array.isArray(e.c)) continue;
-    assert.ok(e.c.length >= 2, e.id + ' needs a real choice'); pair(e.law || ['a', 'a'], e.id + '.law');
+    assert.ok(e.c.length >= 2, e.id + ' needs a real choice'); if (typeof e.law !== 'function') pair(e.law || ['a', 'a'], e.id + '.law');
     e.c.forEach((c, i) => { pair(c.l, e.id + '.l' + i); assert.equal(typeof c.f, 'function', e.id + ' choice ' + i); });
   }
 });

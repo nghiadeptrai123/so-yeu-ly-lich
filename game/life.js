@@ -321,6 +321,7 @@
     if (ev.max && (S.seen[ev.id] || 0) >= ev.max) return false;
     return !ev.when || !!ev.when(S, g);
   }
+  SY.eligible = eligible;
   /* câu chưa gặp được ưu tiên: đã gặp trong đời này thì hiếm khi quay lại, S.old ghi câu đó đã gặp cách đây mấy đời, càng gần càng ít khi gặp lại */
   const evw = (S, g, e) => (typeof e.w === 'function' ? e.w(S, g) : e.w || 1) * (S.seen[e.id] ? 0.04 : 1) * (S.old && S.old[e.id] ? [1, 0.04, 0.12, 0.35][S.old[e.id]] || 1 : 1);
   function randomEvents(S) {
@@ -365,6 +366,7 @@
     SY.workYear(S);
     if (S.age >= 18) moneyYear(S); else SY.pocket(S);
     SY.familyYear(S);
+    SY.sinYear(S);
     healthYear(S);
     mortality(S);
     if (!S.alive) return true;

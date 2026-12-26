@@ -11,7 +11,8 @@
     ['thutuong', ['Người từng điều hành Chính phủ', 'Once ran the Government'], ['Giờ ra chợ vẫn có người gọi bằng chức cũ.', 'People at the market still use the old title.'], S => had(S, 'thu_tuong')],
     ['caocap', ['Cán bộ cấp cao', 'Senior official'], ['Ảnh cũ trong tủ kính nhiều hơn ảnh gia đình.', 'More office photos in the cabinet than family ones.'], S => ach(S, 'caocap')],
     ['tuong', ['Vị tướng tưới cây', 'The general who waters plants'], ['Hàng cây trước nhà thẳng tắp, cây nào cũng đứng nghiêm.', 'Every plant on the porch stands to attention.'], S => ach(S, 'tuong')],
-    ['antich', ['Một lần vấp', 'One stumble'], ['Bản lý lịch có một dòng không xóa được, và nhiều dòng viết lại sau đó.', 'One line on the form could not be erased. Many more were written after it.'], S => !!S.fl.record],
+    ['antich', ['Một lần vấp', 'One stumble'], ['Bản lý lịch có một dòng không xóa được, và nhiều dòng viết lại sau đó.', 'One line on the form could not be erased. Many more were written after it.'], S => !!(S.fl.record || S.fl.con)],
+    ['bimat', ['Điều chưa kể', 'The untold part'], ['Có những việc chỉ bạn biết. Giờ thì không còn ai biết.', 'Some things only you knew. Now nobody does.'], S => !!S.sin && S.sin.l.length > 0],
     ['dangdo', ['Trang vở còn trắng', 'A notebook half blank'], ['Nét chữ đẹp, chỉ tiếc là ít trang.', 'Lovely handwriting, too few pages.'], S => S.age < 35],
     ['docdac', ['Người trúng độc đắc', 'Jackpot winner'], ['Một phần triệu. Người bán vé số vẫn kể lại.', 'One in a million. The ticket seller still tells the story.'], S => ach(S, 'docdac')],
     ['daigia', ['Đại gia kín tiếng', 'Quietly loaded'], ['Đi xe số, trả tiền mặt, không ai biết gì tới ngày chia tài sản.', 'Rode an old motorbike and paid in cash. Nobody knew until the will.'], S => SY.netWorth(S) > 60e9],
@@ -22,6 +23,7 @@
     ['thaythuoc', ['Người trực đêm', 'Night-shift healer'], ['Hàng nghìn ca trực, và không một cái Tết trọn vẹn.', 'Thousands of shifts and not one full Tết at home.'], S => yrs(S, h => ['bs', 'dd', 'ds'].includes(h.u) || (occ(h) && ['doctor', 'dentist', 'nurse', 'pharmacist'].includes(occ(h).id))) >= 15],
     ['nhagiao', ['Người đưa đò', 'The ferryman teacher'], ['Ngày 20 tháng 11 nhà lại đầy hoa.', 'Every 20 November the house fills with flowers.'], S => yrs(S, h => /^gv/.test(h.u || '') || (occ(h) && ['private_teacher', 'english_teacher'].includes(occ(h).id))) >= 15],
     ['luclung', ['Người lính già', 'Old soldier'], ['Vẫn dậy lúc 5 giờ, chăn vẫn gấp vuông.', 'Still up at five, blanket still square.'], S => yrs(S, h => h.k === 'army' || h.k === 'police') >= 15],
+    ['liemkhiet', ['Hai bàn tay sạch', 'Clean hands'], ['Trả lại nhiều phong bì tới mức người ta thôi gửi.', 'Returned so many envelopes that people stopped sending them.'], S => (S.fl.clean || 0) >= 8 && !S.fl.sins],
     ['congchuc', ['Công bộc', 'Civil servant for life'], ['Con dấu, chồng hồ sơ và phích nước, đủ một đời.', 'A stamp, a stack of files and a thermos: a whole life.'], S => yrs(S, h => h.k === 'civil') >= 18],
     ['xaque', ['Người đi xa', 'The one who went abroad'], ['Tiền gửi về xây được nhà. Nhà có tiếng cười vọng qua điện thoại.', 'The money built a house. The laughter in it came by phone.'], S => (S.fl.abroadYrs || 0) >= 5],
     ['chuquan', ['Chủ quán đầu ngõ', 'Shopkeeper on the corner'], ['Nhớ mặt từng khách, nhớ cả nợ của từng khách.', 'Knew every face on the street, and every tab.'], S => yrs(S, h => h.k === 'hkd') >= 12],
@@ -60,6 +62,7 @@
   SY.nowLine = function (S) {
     const e = S.edu;
     if (S.jail) return ['Đang chấp hành án phạt tù', 'Serving a prison sentence'];
+    if (S.sin && S.sin.run !== undefined) return ['Đang trốn truy nã', 'On the run'];
     if (S.mil) return ['Đang làm nghĩa vụ quân sự', 'Doing military service'];
     if (S.abroad) return X('Đang làm việc ở {n}', 'Working in {n}', { n: SY.ABROAD[S.abroad.c].t });
     if (S.job) { const a = SY.jobTitle(S.job), b = SY.jobPlace(S.job); return [a[0] + ' · ' + b[0], a[1] + ' · ' + b[1]]; }
@@ -102,7 +105,7 @@
     if (S.party && S.party.st === 'ct') add('Ngày vào Đảng', 'Joined the Party', X('năm {a} tuổi', 'at {a}', { a: S.party.a }));
     add('Tổng thu nhập cả đời', 'Lifetime earnings', M(S.tot.gross)); add('Tổng thuế đã nộp', 'Lifetime tax paid', M(S.tot.tax)); add('Tổng bảo hiểm đã đóng', 'Lifetime insurance paid', M(S.tot.ins)); if (S.tot.pens) add('Lương hưu, trợ cấp đã nhận', 'Pensions received', M(S.tot.pens));
     add('Tài sản để lại', 'Estate', M(SY.netWorth(S))); if (S.gen > 1) add('Đời thứ', 'Generation', [String(S.gen), String(S.gen)]);
-    add('Kỷ luật, án tích', 'Discipline, criminal record', S.fl.record ? ['Có', 'Yes'] : S.fl.dismissed ? ['Từng bị buộc thôi việc', 'Once dismissed'] : ['Không', 'None']);
+    add('Kỷ luật, án tích', 'Discipline, criminal record', S.fl.record ? ['Có', 'Yes'] : S.fl.con ? ['Đã được xóa án tích', 'Record cleared'] : S.fl.dismissed ? ['Từng bị buộc thôi việc', 'Once dismissed'] : ['Không', 'None']);
     if (S.cause) add('Lý do kết thúc hồ sơ', 'Reason file closed', cap(S.cause));
     return R;
   };

@@ -108,7 +108,7 @@
   /* ngày thi: tính điểm nền, rồi tới sơ tuyển (nếu chưa hỏi), phòng thi, bài thi của Bộ Công an, phiếu điểm */
   SY.examDay = function (S, again) {
     SY.sitExam(S); if (again) { S.edu.st = null; S.edu.ask = undefined; } S.edu.bca = null;
-    if (S.edu.ask === undefined && S.age <= 21 && !S.fl.record) SY.enqueue(S, 'm_sotuyen');
+    if (S.edu.ask === undefined && S.age <= 21 && !S.fl.record && !S.fl.con) SY.enqueue(S, 'm_sotuyen');
     SY.enqueue(S, 'm_phongthi'); if (S.edu.st && S.edu.st.k === 'police') SY.enqueue(S, 'm_cathi'); SY.enqueue(S, 'm_diemthi');
   };
 
@@ -129,7 +129,7 @@
     g.fx({ joy: 3 }); return k === 'police' ? ['Bạn đạt sơ tuyển công an. Ngoài kỳ thi tốt nghiệp, bạn còn phải thi bài đánh giá riêng của Bộ Công an.', "You pass the police screening. On top of the graduation exam you must sit the ministry's own test."] : ['Bạn đạt sơ tuyển quân sự, được đăng ký xét tuyển trường quân đội.', 'You pass the military screening and may apply to military schools.'];
   };
   const grade = S => last(S) < 6.5 ? ['Cần học lực khá cả ba năm', 'Needs "good" marks all three years'] : null;
-  E({ id: 'm_sotuyen', cat: 'gov', when: S => !S.fl.record && !S.edu.uni && !S.edu.voc && ['high', 'done12'].includes(S.edu.lv), t: ['Sơ tuyển công an, quân đội', 'Police and military screening'],
+  E({ id: 'm_sotuyen', cat: 'gov', when: S => !S.fl.record && !S.fl.con && !S.edu.uni && !S.edu.voc && ['high', 'done12'].includes(S.edu.lv), t: ['Sơ tuyển công an, quân đội', 'Police and military screening'],
     d: ['Muốn vào trường công an hoặc quân đội phải qua sơ tuyển trước: chiều cao, sức khỏe, học lực, lý lịch. Trúng tuyển thì không mất học phí, được nuôi ăn ở và có phụ cấp hằng tháng.', 'Police and military schools screen applicants first: height, health, marks, background. If admitted you pay no tuition, get food and lodging, and receive a monthly allowance.'],
     law: ['Trường công an năm 2026: nam cao từ 1m64, nữ từ 1m58, sức khỏe loại 1 hoặc 2. Điểm xét tuyển gồm 40% điểm thi tốt nghiệp và 60% bài thi đánh giá của Bộ Công an.', "Police schools in 2026: men from 1.64m, women from 1.58m, health class 1 or 2. The score is 40% graduation exam and 60% the ministry's own test."],
     c: [

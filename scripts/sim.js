@@ -72,7 +72,7 @@ function play(seed, mode, opt) {
     if (mode === 'civil' && S.job && S.job.k !== 'civil' && S.age < 32) for (let i = 0; i < SY.civilBoard(S).length && S.job.k !== 'civil'; i++) { SY.startCivil(S, i); drain(); }
     if (S.job && S.job.k === 'civil') for (const a of SY.civilActs(S)) if (!a.off && (mode === 'civil' || R() < 0.3)) SY.doCivil(S, a.id);
     /* activities */
-    const list = SY.acts(S).filter(a => !a.off && a.id !== 'nghiviec' && !(mode !== 'random' && ['nhapngu', 'caodang', 'thilai', 'hocthem', 'tiensi', 'thacsi'].includes(a.id) && R() < 0.93));
+    const list = SY.acts(S).filter(a => !a.off && a.id !== 'nghiviec' && (a.cat !== 'sin' || (mode === 'random' && seed % 4 === 0)) && !(mode !== 'random' && ['nhapngu', 'caodang', 'thilai', 'hocthem', 'tiensi', 'thacsi'].includes(a.id) && R() < 0.93));
     SY.acts(S).forEach(a => { checkText(a.l, a.id); checkText(a.s, a.id); });
     const want = mode === 'civil' ? ['camtinh', 'ketnap', 'tinhnguyen', 'onthicc', 'thacsi', 'sach'] : [];
     for (const w of want) if (list.some(a => a.id === w)) { SY.doAct(S, w); drain(); }
