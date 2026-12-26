@@ -32,6 +32,8 @@
     education: ['Sư phạm', 'Teaching'], language: ['Ngôn ngữ', 'Languages'], media: ['Báo chí, truyền thông', 'Media'], social: ['Xã hội, tâm lý', 'Social sciences'], publicadmin: ['Quản lý nhà nước', 'Public administration'], science: ['Khoa học cơ bản', 'Basic science'], agri: ['Nông, lâm, thủy sản', 'Agriculture'], tourism: ['Du lịch, khách sạn', 'Tourism'], arts: ['Mỹ thuật, thiết kế', 'Art and design'], diplomacy: ['Quan hệ quốc tế', 'International relations'], police: ['Công an', 'Public security'], military: ['Quân đội', 'Army']
   };
   Object.assign(SY, { SUBJ, COMBO, FIELD, DEFCB });
+  /* tên trường THPT công lập trong hai thứ tiếng */
+  SY.hsName = n => { const m = /^Trường (?:TH, THCS và |THCS - )?THPT (.+)$/.exec(n); return [n, m ? m[1] + ' High School' : n]; };
 
   /* Đợt xét tuyển: thông số quy chế, ghi đè từ dữ liệu */
   /* điểm cộng tối đa 3; điểm cộng cho giải thưởng bỏ hẳn từ 2028 nên chỉ còn chứng chỉ ngoại ngữ */

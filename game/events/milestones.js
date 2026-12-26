@@ -91,7 +91,7 @@
   };
   function pub(S, g, p, pre, b) {
     if (g.chance(SY.odds10(S, 'pub', b))) {
-      toHigh(S, 'public', p.h ? [p.h, p.h] : X('một trường THPT công lập ở {p}', 'a public high school in {p}', { p: [SY.D.prov[S.me.bp].vi, SY.D.prov[S.me.bp].en] }));
+      toHigh(S, 'public', p.h ? SY.hsName(p.h) : X('một trường THPT công lập ở {p}', 'a public high school in {p}', { p: [SY.D.prov[S.me.bp].vi, SY.D.prov[S.me.bp].en] }));
       g.fx({ joy: 5 }); return X('{x}Bạn đỗ {s}.', '{x}You get into {s}.', { x: pre, s: S.edu.hs });
     }
     g.fx({ joy: -9 });

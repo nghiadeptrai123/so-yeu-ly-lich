@@ -40,7 +40,9 @@
   const app = () => document.getElementById('app'), over = () => document.getElementById('over');
   let lastOver = '', lastMain = '';
   UI.head = (title, back) => `<div class="head${back ? ' back' : ''}">${back ? `<button type="button" class="icon" ${at('back')} aria-label="${L('Quay lại', 'Back')}">${ic('back')}</button>` : ''}<h2 tabindex="-1">${title}</h2><button type="button" class="icon" ${at('close')} aria-label="${L('Đóng', 'Close')}">${ic('close')}</button></div>`;
-  UI.sheet = (inner, tall) => `<div class="shade"><div class="sheet${tall ? ' tall' : ''}" role="dialog" aria-modal="true">${inner}</div></div>`;
+  /* nút đổi ngôn ngữ: có ở đầu trang và trên mọi tờ đang mở, vì tờ mở ra thì phần đầu trang bị khóa */
+  UI.langBtn = () => `<button type="button" class="icon lg" ${at('lang')} aria-label="${UI.k ? 'Chuyển sang tiếng Việt' : 'Switch to English'}">${UI.k ? 'VI' : 'EN'}</button>`;
+  UI.sheet = (inner, tall) => `<div class="shade"><div class="sheet${tall ? ' tall' : ''}" role="dialog" aria-modal="true">${inner.startsWith('<div class="head') ? inner.replace('</h2>', () => '</h2>' + UI.langBtn()) : UI.langBtn() + inner}</div></div>`;
   UI.draw = function (keep) {
     const S = UI.S, a = document.activeElement, fa = a && a.dataset && a.dataset.a ? [a.dataset.a, a.dataset.v] : null;
     document.documentElement.lang = UI.k ? 'en' : 'vi';
@@ -74,7 +76,7 @@
   /* ---------- start ---------- */
   const demo = () => SY.face({ sex: UI.demo % 2 ? 'F' : 'M', age: [7, 12, 24, 34, 66][UI.demo % 5], look: { skin: UI.demo % 4, hair: UI.demo % 5, face: UI.demo % 3, brow: 1, glass: UI.demo % 4 ? 99 : 5, nose: UI.demo % 2 }, out: ['white', 'scarf', 'gown', 'hat', 'old'][UI.demo % 5], joy: 80 });
   UI.demo = Math.floor(Math.random() * 60);   // only the cover picture, not part of a life
-  const tools = () => `<div class="bar2"><button type="button" class="icon" ${at('lang')} aria-label="${L('Switch to English', 'Chuyển sang tiếng Việt')}">${UI.k ? 'VI' : 'EN'}</button><button type="button" class="icon" ${at('theme')} aria-label="${L('Đổi nền sáng, tối', 'Switch light or dark')}">${ic('sun')}</button></div>`;
+  const tools = () => `<div class="bar2">${UI.langBtn()}<button type="button" class="icon" ${at('theme')} aria-label="${L('Đổi nền sáng, tối', 'Switch light or dark')}">${ic('sun')}</button></div>`;
   function startScreen() {
     const sv = store.get('save');
     return `<main class="start grid">${tools()}<div class="cover"><h1>Sơ Yếu Lý Lịch</h1><div class="photo">${demo()}</div><div class="seal" aria-hidden="true">${L('CHƯA', 'NOT')}<br>${L('KHAI', 'FILED')}</div>
@@ -104,7 +106,7 @@
   const wayBox = S => !S.way || S.jail || S.q.length ? '' : `<div class="idle"><p>${L('Bạn đang trên đường ', 'You are on the road of ')}${t(SY.WAY[S.way.k].t)}, ${L('năm thứ ' + (S.way.n + 1) + '. Càng lâu càng nguy hiểm và càng khó quay lại.', 'year ' + (S.way.n + 1) + '. The longer it lasts, the deadlier it gets and the harder it is to leave.')}</p>${S.yr.a_quaylai ? '' : btn('do', 'quaylai', L('Tìm đường quay lại', 'Find a way back'), 's')}</div>`;
   function lifeScreen(S) {
     const nw = S.cash, all = UI.allYears ? S.log : S.log.slice(-24);
-    return `<header class="top"><div class="wrap"><div class="id"><div class="photo">${SY.myFace(S)}</div><div><h1>${esc(S.me.n)}, ${S.age}${L('\u00a0tuổi', '')}</h1><p>${t(SY.nowLine(S))}</p>${S.way && !S.jail && !SY.wayOut(S) ? `<p class="bad">${L('Sa vào ', 'Caught in ')}${t(SY.WAY[S.way.k].t)}</p>` : ''}<div class="cash num ${nw < 0 ? 'bad' : ''}">${m(nw)}</div></div><button type="button" class="icon" ${at('open', 'menu')} aria-label="${L('Trình đơn', 'Menu')}">${ic('menu')}</button></div>
+    return `<header class="top"><div class="wrap"><div class="id"><div class="photo">${SY.myFace(S)}</div><div><h1>${esc(S.me.n)}, ${S.age}${L('\u00a0tuổi', '')}</h1><p>${t(SY.nowLine(S))}</p>${S.way && !S.jail && !SY.wayOut(S) ? `<p class="bad">${L('Sa vào ', 'Caught in ')}${t(SY.WAY[S.way.k].t)}</p>` : ''}<div class="cash num ${nw < 0 ? 'bad' : ''}">${m(nw)}</div></div><div class="tools">${UI.langBtn()}<button type="button" class="icon" ${at('open', 'menu')} aria-label="${L('Trình đơn', 'Menu')}">${ic('menu')}</button></div></div>
       <div class="stats">${['hp', 'joy', 'iq', 'rep'].map(k => `<div class="stat"><span>${t(ST[k])} <b>${Math.round(S.st[k])}</b></span><i class="bar" style="--c:var(--${k})"><i style="width:${Math.round(S.st[k])}%"></i></i></div>`).join('')}</div></div></header>
       <main class="wrap grid feed">${all.length < S.log.length ? `<div style="padding-top:14px">${btn('older', undefined, L('Xem những năm trước', 'Show earlier years'), 'alt s')}</div>` : ''}
       ${all.map(y => `<section class="yr"><h2><span class="hand">${y.a === 0 ? L('Mới sinh', 'Newborn') : L(y.a + ' tuổi', 'Age ' + y.a)}</span><small class="num">${y.y}</small></h2><ul>${y.i.map((i, n) => `<li class="k-${i.k}">${t(i.t)}${i.s && UI.big.logs[i.s.k] ? `<button type="button" class="see" ${at('log', y.a + ',' + n)}>${t(UI.big.logs[i.s.k])}</button>` : ''}</li>`).join('')}</ul></section>`).join('')}${wayBox(S)}${idle(S)}</main>
@@ -131,7 +133,10 @@
     rand: () => begin({}), cont: () => { UI.S = store.get('save'); if (UI.S) SY.kinFix(UI.S); UI.draw(); },
     fsex: v => { UI.form.sex = v; UI.draw(); },
     born: () => { const f = UI.form, nm = f.name.trim().replace(/\s+/g, ' '); begin({ custom: true, sex: f.sex, prov: f.prov, com: f.com || undefined, q: f.q, name: nm ? (nm.includes(' ') ? nm : 'Nguyễn ' + nm) : undefined }); },
-    lang: () => { UI.k = 1 - UI.k; store.set('set', { k: UI.k, th: UI.th }); UI.draw(); },
+    lang: () => {
+      const low = document.documentElement.scrollHeight - window.scrollY; UI.k = 1 - UI.k; store.set('set', { k: UI.k, th: UI.th }); UI.toast(''); UI.draw();
+      if (UI.S && UI.S.alive) window.scrollTo({ top: document.documentElement.scrollHeight - low, behavior: 'auto' });   // giữ đúng chỗ đang đọc, vì hai thứ tiếng dài ngắn khác nhau
+    },
     theme: () => { const dark = getComputedStyle(document.documentElement).colorScheme === 'dark'; UI.th = dark ? 'light' : 'dark'; document.documentElement.dataset.theme = UI.th; store.set('set', { k: UI.k, th: UI.th }); },
     open: v => { UI.toast(''); const [id, a] = v.split('|'); UI.open(id, a); },
     close: () => { UI.pan = null; UI.toast(''); UI.draw(); }, back: () => { const f = UI.pan && UI.pan.from; UI.pan = f || null; UI.draw(); },
@@ -153,6 +158,7 @@
       const raw = Object.fromEntries(await Promise.all(SY.FILES.map(async f => { const r = await fetch('data/' + f + '.json' + (ver ? '?v=' + ver : '')); if (!r.ok) throw new Error(f + ' ' + r.status); return [f, await r.json()]; })));
       SY.init(SY.build(raw));
     } catch (e) { app().innerHTML = `<main class="start grid"><div class="cover"><h1>Sơ Yếu Lý Lịch</h1><p>${L('Không tải được dữ liệu. Kiểm tra mạng rồi thử lại.', 'The data did not load. Check your connection and try again.')}</p>${btn('reload', undefined, L('Tải lại', 'Reload'))}</div></main>`; on.reload = () => location.reload(); return; }
+    if (saved && saved.k !== undefined) UI.k = saved.k ? 1 : 0;
     if (saved && saved.S && saved.S.v === 1) { UI.S = saved.S; SY.kinFix(UI.S); }
     UI.draw();
   };

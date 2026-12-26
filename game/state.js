@@ -157,7 +157,7 @@
         let nm;
         /* giảng viên: tối đa hai trường mỗi loại ở mỗi tỉnh */
         if (k === 'gvdh' || k === 'gvtu') { const us = D.uni.filter(x => x.prov === p && x.ty === (u.tu ? 'private' : 'public')); for (let i = 0; i < 2 && us.length; i++) { const x = us.splice(Math.floor(SY.rnd(S) * us.length), 1)[0]; l.push({ u: k, n: [x.vi, x.en], prov: p, un: x.id }); } continue; }
-        if (k === 'gv_pt' && (D.high || []).some(h => h.p === p)) { const h = pick(S, D.high.filter(h => h.p === p)); nm = [h.n, h.n]; }
+        if (k === 'gv_pt' && (D.high || []).some(h => h.p === p)) { const h = pick(S, D.high.filter(h => h.p === p)); nm = SY.hsName(h.n); }
         else if (['bs', 'ds', 'dd'].includes(k)) { const hs = D.emp.filter(e => e.k === 'unit' && e.prov === p && /viện/i.test(e.n) && /bệnh viện|viện/i.test(e.sec || e.n)); nm = hs.length && chance(S, 0.6) ? (e => [e.n, e.en])(pick(S, hs)) : [u.at[0] + ' ' + D.prov[p].vi, D.prov[p].en + ' General Hospital']; }
         else nm = [u.at[0] + ' ở ' + D.prov[p].vi, u.at[1] + ' in ' + D.prov[p].en];
         l.push({ u: k, n: nm, prov: p });

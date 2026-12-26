@@ -130,7 +130,7 @@
     if (a < 15) { e.lv = 'sec'; e.grade = a - 5; return; }
     if (a === 15) { e.lv = 'sec'; e.grade = 9; SY.enqueue(N, 'm_lop10'); return; }
     const P = SY.D.prov[N.me.bp], H = SY.D.high.filter(x => x.p === N.me.bp); e.ty = 'public';
-    if (H.length) { const h = pick(N, H).n; e.hs = [h, h]; } else e.hs = X('một trường THPT công lập ở {p}', 'a public high school in {p}', { p: [P.vi, P.en] });
+    if (H.length) { e.hs = SY.hsName(pick(N, H).n); } else e.hs = X('một trường THPT công lập ở {p}', 'a public high school in {p}', { p: [P.vi, P.en] });
     if (a < 18) { e.lv = 'high'; e.grade = a - 5; if (a === 17) SY.enqueue(N, 'm_monthi'); return; }
     e.subs = ['anh', 'su']; SY.sitExam(N); e.exam.y = N.year - (a - 18); e.exam.pass = true; e.exam.grad = Math.max(5, e.exam.grad); e.lv = 'done';
   }

@@ -71,7 +71,7 @@
 <script>
   (function () {
     var h = window.claude && window.claude.hot, start = function (d) { SY.ui.boot(d); };
-    if (h && h.snapshot) h.snapshot(function () { return { S: SY.ui.S }; });
+    if (h && h.snapshot) h.snapshot(function () { return { S: SY.ui.S, k: SY.ui.k }; });
     if (h && h.ready) h.ready(start); else start(h && h.data ? h.data : {});
   })();
 </script>

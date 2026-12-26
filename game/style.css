@@ -45,6 +45,8 @@ a { color: var(--ink); }
 .id .cash { font-weight: 700; font-size: 15px; margin-top: 3px; } .id .cash.bad { color: var(--bad); }
 .icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; color: var(--ink); } .icon svg { width: 24px; height: 24px; }
 .icon:hover { background: var(--soft); }
+.icon.lg { font: 700 14px/1 var(--body); } .tools { display: flex; } .tools .lg { width: 38px; }
+.sheet { position: relative; } .sheet > .lg { position: absolute; top: 10px; right: 10px; z-index: 1; border: 1px solid var(--edge); background: var(--card); } .sheet > .lg ~ .ask h2 { padding-right: 46px; }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px; }
 .stat span { display: flex; justify-content: space-between; font-size: 13px; line-height: 1.4; white-space: nowrap; } .stat b { font-variant-numeric: tabular-nums; font-weight: 600; }
 .bar { display: block; height: 6px; border-radius: 4px; background: var(--soft); overflow: hidden; margin-top: 2px; } .bar i { display: block; height: 100%; border-radius: 4px; background: var(--c, var(--ink)); }

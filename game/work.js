@@ -198,7 +198,7 @@
     const P = SY.payOf(S), y = law.payYear(P.p, P.bonus);
     S.cash += y.net; S.tot.gross += y.gross; S.tot.tax += y.tax; S.tot.ins += y.ins; S.lastPay = { y, a: S.age };
     if (!P.p.noSI) SY.siAdd(S, y.month.base || Math.min(P.p.si, LAW.ref * 20), 1, P.p.bhtn === false ? 0 : y.month.baseTN);
-    if (P.bonus > 0) log(S, X('Lương cả năm thực nhận {n}, trong đó thưởng Tết {b} trước thuế. Thuế thu nhập cá nhân: {t}.', 'Take-home for the year: {n}, including a {b} Tết bonus before tax. Personal income tax: {t}.', { n: M(y.net), b: M(P.bonus), t: M(y.tax) }), 'work');
+    if (P.bonus > 0) log(S, X('Lương cả năm thực nhận {n}, trong đó thưởng Tết {b} trước thuế. Thuế thu nhập cá nhân: {t}.', 'Take-home for the year: {n}, including {b} in Tết bonus before tax. Personal income tax: {t}.', { n: M(y.net), b: M(P.bonus), t: M(y.tax) }), 'work');
     else log(S, X('Thu nhập cả năm thực nhận {n}. Thuế thu nhập cá nhân: {t}.', 'Take-home for the year: {n}. Personal income tax: {t}.', { n: M(y.net), t: M(y.tax) }), 'work');
     j.y++;
     j.perf = clamp((j.perf === undefined ? 55 : j.perf) * 0.72 + (52 + (S.st.iq - 58) * 0.35 + [-16, 0, 13][S.eff] + (S.st.joy - 55) * 0.12) * 0.28 + rn(S) * 5);

@@ -182,7 +182,7 @@ for s in soc['exam2026']['subjects']:
 print(ex)
 state=dict(min=[[m['name_vi'],m['name_en']] for m in st['tables']['ministries']],dep=[[m['name_vi'],m['name_en']]+([1] if 'Quy hoạch' in m['name_vi'] else []) for m in st['tables']['departments'] if m['type']=='uniform' or 'Quy hoạch' in m['name_vi']])
 gif=[dict(n=g['name_vi'],en=g['name_en'],p=P(g['province']),**({'c':g['classes']} if g.get('classes') else {})) for g in sch['gifted']]
-high=[dict(n=g['name_vi'],p=P(g['province']),c=g['cutoff2026'] if g.get('scale') in(None,30) else None) for g in sch['public_high']]
+high=[dict(n=re.sub(r' \(khu vực \d+\)$','',g['name_vi']),p=P(g['province']),c=g['cutoff2026'] if g.get('scale') in(None,30) else None) for g in sch['public_high']]
 col=[]
 for c in sch['colleges']:
     pr=[]
