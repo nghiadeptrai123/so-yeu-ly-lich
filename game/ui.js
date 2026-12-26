@@ -28,10 +28,12 @@
   UI.store = store;
   UI.save = () => { if (UI.S) store.set('save', UI.S); };
   UI.gal = () => Object.assign({ e: {}, a: {}, l: [] }, store.get('gal') || {});
+  /* xếp hạng các đời đã chơi trên máy này; đời cũ chưa có điểm thì đứng ngoài */
+  UI.rank = g => g.l.filter(x => x.s !== undefined).sort((a, b) => b.s - a.s);
   function bury(S) {
     if (S.fl.filed) return; S.fl.filed = 1;
     const g = UI.gal(), e = SY.ending(S); g.e[e.id] = (g.e[e.id] || 0) + 1; for (const a of S.ach) g.a[a] = (g.a[a] || 0) + 1;
-    g.l.unshift({ n: S.me.n, a: S.age, e: e.id }); g.l = g.l.slice(0, 30); store.set('gal', g);
+    g.l.unshift({ n: S.me.n, a: S.age, e: e.id, s: SY.score(S).n }); const keep = UI.rank(g).slice(0, 10); g.l = g.l.filter((x, i) => i < 30 || keep.includes(x)); store.set('gal', g);
   }
 
   /* ---------- drawing ---------- */
@@ -79,7 +81,7 @@
       <p>${L('Sinh ra ở Việt Nam năm 2026. Phần còn lại bạn tự khai.', 'Born in Vietnam in 2026. You fill in the rest.')}</p>
       ${sv && sv.alive ? btn('cont', undefined, L('Chơi tiếp: ', 'Continue: ') + esc(sv.me.n) + L(', ' + sv.age + ' tuổi', ', aged ' + sv.age)) : ''}
       ${btn('rand', undefined, L('Cuộc đời ngẫu nhiên', 'Random life'), sv && sv.alive ? 'alt' : '')}${btn('open', 'custom', L('Tự khai lý lịch', 'Choose your own start'), 'alt')}
-      <div class="links"><button type="button" ${at('open', 'gallery')}>${L('Bộ sưu tập', 'Collection')}</button><button type="button" ${at('open', 'method')}>${L('Phương pháp', 'Method')}</button><button type="button" ${at('open', 'sources')}>${L('Nguồn số liệu', 'Sources')}</button></div></div>
+      <div class="links"><button type="button" ${at('open', 'gallery')}>${L('Xếp hạng, bộ sưu tập', 'Ranking, collection')}</button><button type="button" ${at('open', 'method')}>${L('Phương pháp', 'Method')}</button><button type="button" ${at('open', 'sources')}>${L('Nguồn số liệu', 'Sources')}</button></div></div>
       <p class="sm mut" style="text-align:center;padding-top:16px">${t(SY.FORMNOTE)}</p></main>`;
   }
   UI.form = null;
@@ -99,12 +101,13 @@
   /* ---------- life ---------- */
   /* a nudge, so that nobody drifts through life without noticing the job board */
   const idle = S => S.q.length || S.age < 18 || S.job || S.biz || S.ret || !SY.canWork(S) || S.age >= SY.LAW.retire[S.me.sex] ? '' : `<div class="idle"><p>${L('Bạn đang không có việc làm.', 'You have no job right now.')}</p>${btn('open', 'jobs|emp', L('Xem bảng tuyển dụng', 'See the job board'), 's')}</div>`;
+  const wayBox = S => !S.way || S.jail || S.q.length ? '' : `<div class="idle"><p>${L('Bạn đang trên đường ', 'You are on the road of ')}${t(SY.WAY[S.way.k].t)}, ${L('năm thứ ' + (S.way.n + 1) + '. Càng lâu càng nguy hiểm và càng khó quay lại.', 'year ' + (S.way.n + 1) + '. The longer it lasts, the deadlier it gets and the harder it is to leave.')}</p>${S.yr.a_quaylai ? '' : btn('do', 'quaylai', L('Tìm đường quay lại', 'Find a way back'), 's')}</div>`;
   function lifeScreen(S) {
     const nw = S.cash, all = UI.allYears ? S.log : S.log.slice(-24);
-    return `<header class="top"><div class="wrap"><div class="id"><div class="photo">${SY.myFace(S)}</div><div><h1>${esc(S.me.n)}, ${S.age}${L('\u00a0tuổi', '')}</h1><p>${t(SY.nowLine(S))}</p><div class="cash num ${nw < 0 ? 'bad' : ''}">${m(nw)}</div></div><button type="button" class="icon" ${at('open', 'menu')} aria-label="${L('Trình đơn', 'Menu')}">${ic('menu')}</button></div>
+    return `<header class="top"><div class="wrap"><div class="id"><div class="photo">${SY.myFace(S)}</div><div><h1>${esc(S.me.n)}, ${S.age}${L('\u00a0tuổi', '')}</h1><p>${t(SY.nowLine(S))}</p>${S.way && !S.jail && !SY.wayOut(S) ? `<p class="bad">${L('Sa vào ', 'Caught in ')}${t(SY.WAY[S.way.k].t)}</p>` : ''}<div class="cash num ${nw < 0 ? 'bad' : ''}">${m(nw)}</div></div><button type="button" class="icon" ${at('open', 'menu')} aria-label="${L('Trình đơn', 'Menu')}">${ic('menu')}</button></div>
       <div class="stats">${['hp', 'joy', 'iq', 'rep'].map(k => `<div class="stat"><span>${t(ST[k])} <b>${Math.round(S.st[k])}</b></span><i class="bar" style="--c:var(--${k})"><i style="width:${Math.round(S.st[k])}%"></i></i></div>`).join('')}</div></div></header>
       <main class="wrap grid feed">${all.length < S.log.length ? `<div style="padding-top:14px">${btn('older', undefined, L('Xem những năm trước', 'Show earlier years'), 'alt s')}</div>` : ''}
-      ${all.map(y => `<section class="yr"><h2><span class="hand">${y.a === 0 ? L('Mới sinh', 'Newborn') : L(y.a + ' tuổi', 'Age ' + y.a)}</span><small class="num">${y.y}</small></h2><ul>${y.i.map((i, n) => `<li class="k-${i.k}">${t(i.t)}${i.s && UI.big.logs[i.s.k] ? `<button type="button" class="see" ${at('log', y.a + ',' + n)}>${t(UI.big.logs[i.s.k])}</button>` : ''}</li>`).join('')}</ul></section>`).join('')}${idle(S)}</main>
+      ${all.map(y => `<section class="yr"><h2><span class="hand">${y.a === 0 ? L('Mới sinh', 'Newborn') : L(y.a + ' tuổi', 'Age ' + y.a)}</span><small class="num">${y.y}</small></h2><ul>${y.i.map((i, n) => `<li class="k-${i.k}">${t(i.t)}${i.s && UI.big.logs[i.s.k] ? `<button type="button" class="see" ${at('log', y.a + ',' + n)}>${t(UI.big.logs[i.s.k])}</button>` : ''}</li>`).join('')}</ul></section>`).join('')}${wayBox(S)}${idle(S)}</main>
       <button type="button" class="skip" ${at('skip')}>${ic('skip')}${L('Tua nhanh', 'Skip ahead')}</button>
       <nav class="nav"><div class="wrap">${[['work', 'work', L('Học và việc', 'School, work')], ['money', 'money', L('Tài sản', 'Assets')], 0, ['rel', 'rel', L('Quan hệ', 'People')], ['act', 'act', L('Hoạt động', 'Activities')]].map(x => x ? `<button type="button" class="tab" ${at('open', x[0])}>${ic(x[1])}${x[2]}</button>` : '<span></span>').join('')}
       <button type="button" class="stamp" ${at('age')}><b>+1</b><span>${L('tuổi', 'year')}</span></button></div></nav>`;

@@ -11,6 +11,7 @@
     ['thutuong', ['Người từng điều hành Chính phủ', 'Once ran the Government'], ['Giờ ra chợ vẫn có người gọi bằng chức cũ.', 'People at the market still use the old title.'], S => had(S, 'thu_tuong')],
     ['caocap', ['Cán bộ cấp cao', 'Senior official'], ['Ảnh cũ trong tủ kính nhiều hơn ảnh gia đình.', 'More office photos in the cabinet than family ones.'], S => ach(S, 'caocap')],
     ['tuong', ['Vị tướng tưới cây', 'The general who waters plants'], ['Hàng cây trước nhà thẳng tắp, cây nào cũng đứng nghiêm.', 'Every plant on the porch stands to attention.'], S => ach(S, 'tuong')],
+    ['duongcung', ['Đi hết con đường ấy', 'To the end of that road'], ['Lần nào cũng định mai sẽ dừng. Rồi không còn ngày mai.', 'Always meant to stop tomorrow. Then there was no tomorrow.'], S => !!S.way],
     ['antich', ['Một lần vấp', 'One stumble'], ['Bản lý lịch có một dòng không xóa được, và nhiều dòng viết lại sau đó.', 'One line on the form could not be erased. Many more were written after it.'], S => !!(S.fl.record || S.fl.con)],
     ['bimat', ['Điều chưa kể', 'The untold part'], ['Có những việc chỉ bạn biết. Giờ thì không còn ai biết.', 'Some things only you knew. Now nobody does.'], S => !!S.sin && S.sin.l.length > 0],
     ['dangdo', ['Trang vở còn trắng', 'A notebook half blank'], ['Nét chữ đẹp, chỉ tiếc là ít trang.', 'Lovely handwriting, too few pages.'], S => S.age < 35],
@@ -25,6 +26,7 @@
     ['luclung', ['Người lính già', 'Old soldier'], ['Vẫn dậy lúc 5 giờ, chăn vẫn gấp vuông.', 'Still up at five, blanket still square.'], S => yrs(S, h => h.k === 'army' || h.k === 'police') >= 15],
     ['liemkhiet', ['Hai bàn tay sạch', 'Clean hands'], ['Trả lại nhiều phong bì tới mức người ta thôi gửi.', 'Returned so many envelopes that people stopped sending them.'], S => (S.fl.clean || 0) >= 8 && !S.fl.sins],
     ['congchuc', ['Công bộc', 'Civil servant for life'], ['Con dấu, chồng hồ sơ và phích nước, đủ một đời.', 'A stamp, a stack of files and a thermos: a whole life.'], S => yrs(S, h => h.k === 'civil') >= 18],
+    ['quaydau', ['Người quay đầu', 'The one who turned back'], ['Từng rẽ sai, và tự đi bộ về.', 'Took a wrong turn, and walked all the way home.'], S => S.fl.wayout !== undefined && !S.fl.record && S.age >= 50],
     ['xaque', ['Người đi xa', 'The one who went abroad'], ['Tiền gửi về xây được nhà. Nhà có tiếng cười vọng qua điện thoại.', 'The money built a house. The laughter in it came by phone.'], S => (S.fl.abroadYrs || 0) >= 5],
     ['chuquan', ['Chủ quán đầu ngõ', 'Shopkeeper on the corner'], ['Nhớ mặt từng khách, nhớ cả nợ của từng khách.', 'Knew every face on the street, and every tab.'], S => yrs(S, h => h.k === 'hkd') >= 12],
     ['truongtho', ['Cụ cao tuổi nhất xóm', 'Oldest on the street'], ['Bí quyết: ngủ sớm, ăn ít mặn, không đọc bình luận.', 'The secret: early nights, less salt, no comment sections.'], S => S.age >= 95],
@@ -61,8 +63,10 @@
   /* một dòng về hiện tại, cho phần đầu trang */
   SY.nowLine = function (S) {
     const e = S.edu;
+    if (S.jail && S.jail.w) return S.jail.w === 'camp' ? ['Bị giữ ở khu lừa đảo nước ngoài', 'Held in a scam compound abroad'] : ['Đang cai nghiện', 'In rehab'];
     if (S.jail) return ['Đang chấp hành án phạt tù', 'Serving a prison sentence'];
     if (S.sin && S.sin.run !== undefined) return ['Đang trốn truy nã', 'On the run'];
+    if (SY.wayOut(S)) return ['Theo giang hồ', 'Running with a gang'];
     if (S.mil) return ['Đang làm nghĩa vụ quân sự', 'Doing military service'];
     if (S.abroad) return X('Đang làm việc ở {n}', 'Working in {n}', { n: SY.ABROAD[S.abroad.c].t });
     if (S.job) { const a = SY.jobTitle(S.job), b = SY.jobPlace(S.job); return [a[0] + ' · ' + b[0], a[1] + ' · ' + b[1]]; }
@@ -111,6 +115,6 @@
   };
   SY.FORMNOTE = ['Trò chơi mô phỏng, không phải giấy tờ thật', 'A simulation game, not a real document'];
   SY.formText = function (S, k) {
-    const e = SY.ending(S); return ['SƠ YẾU LÝ LỊCH', ...SY.formLines(S).map(l => l[0][k] + ': ' + l[1][k]), ['Danh hiệu: ', 'Title: '][k] + e.t[k] + '. ' + e.d[k], '', SY.FORMNOTE[k]].join('\n');
+    const e = SY.ending(S); return ['SƠ YẾU LÝ LỊCH', ...SY.formLines(S).map(l => l[0][k] + ': ' + l[1][k]), ['Danh hiệu: ', 'Title: '][k] + e.t[k] + '. ' + e.d[k], ['Điểm cuộc đời: ', 'Life score: '][k] + SY.score(S).n + '/1000', ...(SY.lesson(S) ? [SY.lesson(S)[k]] : []), '', SY.FORMNOTE[k]].join('\n');
   };
 })(globalThis.SY = globalThis.SY || {});

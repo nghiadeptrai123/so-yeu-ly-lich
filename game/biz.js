@@ -85,7 +85,7 @@
     if (mine.length && mine.some(b => !b.y)) why.push(['Hãy chạy cơ sở hiện có ít nhất một năm đã', 'Run the one you have for at least a year first']);
     if (kind === 'hkd' && mine.some(b => !isCo(b))) why.push(['Mỗi người chỉ được đăng ký một hộ kinh doanh trên cả nước', 'Each person may register only one household business nationwide']);
     if (S.job && ['civil', 'army', 'police'].includes(S.job.k)) why.push(['Công chức, sĩ quan không được thành lập, quản lý doanh nghiệp', 'Civil servants and officers may not set up or run a business']);
-    if (S.edu.uni || S.edu.voc || S.mil || S.abroad || S.jail || (S.sin && S.sin.run !== undefined)) why.push(['Không làm được lúc này', 'Not possible right now']);
+    if (S.edu.uni || S.edu.voc || S.mil || S.abroad || S.jail || SY.wayOut(S) || (S.sin && S.sin.run !== undefined)) why.push(['Không làm được lúc này', 'Not possible right now']);
     return L.map((t, i) => { const cap = Math.round(t.cap * (0.7 + 0.3 * k) / 1e6) * 1e6, w = why.slice(); if (S.cash + S.inv.dep < cap * 0.4) w.push(X('Cần ít nhất {v} vốn tự có', 'Needs at least {v} of your own money', { v: M(cap * 0.4) })); return { i, t, cap, why: w }; });
   };
   SY.openBiz = function (S, kind, i) {

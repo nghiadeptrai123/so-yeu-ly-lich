@@ -46,6 +46,7 @@ Working title: *Sơ Yếu Lý Lịch* (the CV form every Vietnamese job seeker f
 | `crime.js` | Offences (`SY.CRIME` brackets), traces in `S.sin.l`, yearly risk of exposure (`sinYear`), `SY.trial`, running away, records and their clearing, shady activities (category `sin`) |
 | `vice.js` | Banned drugs (category `drug`, always arrested on the spot through `SY.trial` mode `flag`) and theft (category `theft`, may go unpunished but always lowers all four stats) |
 | `events/crime.js` | Offers to officials scaled by `SY.power` (flag `br`), temptations for everyone, the summons, prison (flag `jl`) and life afterwards |
+| `path.js`, `events/path.js` | Wrong turns. `SY.goWay(S,k)` moves the life onto `S.way={k,a,n}` (gang, bet, drink, drug, camp) for years: yearly toll, own events (flag `wy`), extra death risk (`SY.wayDeath`), a way back (`SY.outP`, `SY.endWay`). `S.jail.w` = 'camp' or 'rehab' means held but not in prison. Class stream `S.edu.cg` 0 top, 1 regular, 2 bottom feeds `SY.lure`, which scales every event flagged `lu`. `SY.lesson` is the closing message, `SY.score` the life score used by the local ranking |
 | `events/goods.js` | Events for people who own cars, land and resort homes |
 | Property in `acts.js` | `SY.shop(S, p)` and `SY.buy(S, id, how, p)` take a province. Assets have `p`, `z`, `u` (id a loan points to with `as`), `let` (1 let, 0 not, unset = automatic), `farm`. `SY.liveHome` is the home that saves rent. At most `SY.PROPMAX` properties |
 | to write | `index.js`, `events/*.js`, `acts.js`, `ui.js`, `index.html` |

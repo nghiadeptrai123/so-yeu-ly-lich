@@ -20,7 +20,7 @@
   SY.drugUse = function (S, g) {
     /* đang trong năm bị quản lý, hoặc đã có án về tội này, mà dùng lại thì là tội phạm */
     if (S.fl.qlmt >= S.age || S.fl.duse) { const n = S.fl.duse = (S.fl.duse || 0) + 1; return nab(S, g, 'duse', n > 1 ? [0, 1] : [1], ['Công an ập vào khi bạn vừa dùng lại. Hồ sơ cũ vẫn nằm trên bàn.', 'The police walk in just as you use again. Your old file is still on the desk.']); }
-    shame(S, g, -14); g.fx({ joy: -22, rep: -25 }); g.pay(2 * T); S.fl.qlmt = S.age + 1; const j = !!S.job, p = !!S.party; if (j) SY.leaveJob(S, 'drug'); S.party = null;
+    shame(S, g, -14); g.fx({ joy: -22, rep: -25 }); g.pay(2 * T); S.fl.qlmt = S.age + 1; SY.goWay(S, 'drug'); const j = !!S.job, p = !!S.party; if (j) SY.leaveJob(S, 'drug'); S.party = null;
     return join(['Công an ập vào sau bốn mươi phút. Xét nghiệm dương tính, bạn bị phạt 2 triệu và chịu quản lý một năm tại nơi ở.', 'The police walk in forty minutes later. You test positive, pay a 2m fine and are placed under local supervision for a year.'],
       j ? p ? ['Bạn mất việc, bị khai trừ Đảng. Mẹ bạn nghe tin từ hàng xóm.', 'You lose your job and your Party membership. Your mother hears it from a neighbour.'] : ['Bạn mất việc trong tuần đó. Mẹ bạn nghe tin từ hàng xóm.', 'You lose your job that week. Your mother hears it from a neighbour.'] : ['Người nhà nghe tin từ hàng xóm.', 'Your family hears it from a neighbour.']);
   };

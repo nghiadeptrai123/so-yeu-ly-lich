@@ -109,6 +109,7 @@
 
   SY.sinYear = function (S) {
     const g = SY.G(S); if (SY.viceYear) SY.viceYear(S);
+    if (S.jail && S.jail.w) return;
     if (S.jail) { S.fl.recN = S.fl.recN || S.jail.tot || 5; if (!S.q.length && chance(S, 0.45)) { const l = Object.values(SY.EV).filter(e => e.jl && !(S.last[e.id] > S.age - 4) && (!e.when || e.when(S, g))), e = wpick(S, l, x => x.w || 1); if (e) SY.enqueue(S, e.id); } return; }
     if (S.fl.record !== undefined) {
       if (S.fl.recEnd === undefined) { const n = S.fl.recN || 5; S.fl.recEnd = S.age + (n <= 5 ? 2 : n <= 15 ? 3 : 5); }
@@ -139,7 +140,7 @@
   const s = (vi, en) => [vi + ' Hậu quả có thể tới sau nhiều năm', en + ' It may catch up with you years later'];
   const comp = S => S.biz || null, tr = v => Math.round(v / T) * T;
   add({ id: 'x_cobac', l: ['Đánh bạc ăn tiền', 'Gamble for money'], s: s('Từ 20 triệu là tội phạm.', 'A crime from 20m.'), opts: [10, 50, 200, 1000].map(v => ({ v: String(v), l: X('Đặt {v}', 'Stake {v}', { v: M(v * T) }), c: v * T })), f: (S, g, o) => {
-    const v = +o * T; SY.sin(S, 'gamble', v, 0); if (g.chance(0.43)) { g.fx({ cash: v, joy: 8 }); return X('Bạn thắng {v} và tin rằng mình có tay.', 'You win {v} and decide you have the touch.', { v: M(v) }); } g.pay(v); g.fx({ joy: -9 }); return X('Bạn thua {v}. Người thắng cũng không nhìn bạn.', 'You lose {v}. Even the winner avoids your eyes.', { v: M(v) }); } });
+    const v = +o * T; SY.sin(S, 'gamble', v, 0); if (!S.way && g.chance(0.2)) SY.goWay(S, 'bet'); if (g.chance(0.43)) { g.fx({ cash: v, joy: 8 }); return X('Bạn thắng {v} và tin rằng mình có tay.', 'You win {v} and decide you have the touch.', { v: M(v) }); } g.pay(v); g.fx({ joy: -9 }); return X('Bạn thua {v}. Người thắng cũng không nhìn bạn.', 'You lose {v}. Even the winner avoids your eyes.', { v: M(v) }); } });
   add({ id: 'x_song', cost: 30 * T, l: ['Mở sòng bạc trong nhà', 'Run a gambling den at home'], s: s('Tù từ 1 đến 10 năm.', '1 to 10 years in prison.'), f: (S, g) => { const v = tr(g.ri(60, 260) * T); SY.sin(S, 'den', v); g.fx({ cash: v, joy: -5, rep: -5 }); return X('Khách ra vào suốt đêm, bạn thu {v} tiền xâu. Hàng xóm bắt đầu đếm số dép ngoài cửa.', 'Players come and go all night and you take a {v} cut. The neighbours start counting the sandals at your door.', { v: M(v) }); } });
   add({ id: 'x_vaynong', l: ['Cho vay nặng lãi', 'Lend at crushing rates'], s: s('Lãi từ 100% một năm, thu lợi từ 30 triệu là tội phạm.', 'A crime at 100% a year with 30m in gains.'), opts: [50, 200, 1000].map(v => ({ v: String(v), l: X('Bỏ ra {v}', 'Put out {v}', { v: M(v * T) }), c: v * T })), f: (S, g, o) => {
     const v = +o * T; if (g.chance(0.22)) { g.pay(v); g.fx({ joy: -10 }); return X('Người vay bỏ xứ đi trong đêm. Bạn mất {v} và không thể kiện ai.', 'The borrower vanishes overnight. You lose {v} and can sue nobody.', { v: M(v) }); }

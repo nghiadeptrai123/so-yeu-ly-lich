@@ -271,7 +271,7 @@
   SY.expHp = expHp;
   function healthYear(S) {
     const f = S.fl;
-    const t = expHp(S.age) + (f.gym ? 6 : 0) - (f.smoke ? 9 : 0) - (f.drink ? 5 : 0) - (S.eff === 2 && (S.job || S.biz) ? 3 : 0) - (f.chronic ? (f.treat ? 3 : 9) : 0) + (S.life === 3 ? 1 : S.life === 1 ? -2 : 0);
+    const t = expHp(S.age) + (f.gym ? 6 : 0) - (f.smoke ? 9 : 0) - (f.drink ? 5 : 0) - SY.scar(S) - (S.eff === 2 && (S.job || S.biz) ? 3 : 0) - (f.chronic ? (f.treat ? 3 : 9) : 0) + (S.life === 3 ? 1 : S.life === 1 ? -2 : 0);
     S.st.hp = clamp(S.st.hp + (t - S.st.hp) * 0.22 + rn(S) * 2, 1);
     const g = G(S);
     const fam = S.rel.filter(r => r.alive && r.role !== 'friend');
@@ -323,18 +323,18 @@
   }
   SY.eligible = eligible;
   /* câu chưa gặp được ưu tiên: đã gặp trong đời này thì hiếm khi quay lại, S.old ghi câu đó đã gặp cách đây mấy đời, càng gần càng ít khi gặp lại */
-  const evw = (S, g, e) => (typeof e.w === 'function' ? e.w(S, g) : e.w || 1) * (S.seen[e.id] ? 0.04 : 1) * (S.old && S.old[e.id] ? [1, 0.04, 0.12, 0.35][S.old[e.id]] || 1 : 1);
+  const evw = (S, g, e) => (typeof e.w === 'function' ? e.w(S, g) : e.w || 1) * (e.lu ? SY.lure(S) : 1) * (S.seen[e.id] ? 0.04 : 1) * (S.old && S.old[e.id] ? [1, 0.04, 0.12, 0.35][S.old[e.id]] || 1 : 1);
   function randomEvents(S) {
     const g = G(S);
     /* sự kiện đã hẹn trước */
     if (S.fut && S.fut.length) {
       const due = S.fut.filter(f => f.a <= S.age); S.fut = S.fut.filter(f => f.a > S.age);
       /* đang ở tù, đi lính, ở nước ngoài thì chuyện nhà chờ sang năm; mỗi năm một chuyện hẹn trước */
-      const away = S.jail || S.mil || S.abroad; let told = 0;
+      const away = S.jail || S.mil || S.abroad || SY.wayOut(S); let told = 0;
       for (const f of due) { const ev = SY.EV[f.id]; if (!ev || (ev.a && S.age > ev.a[1])) continue; if (away || told) { S.fut.push(Object.assign(f, { a: S.age + 1 })); continue; } if (!ev.when || ev.when(S, g, f.p)) { enqueue(S, f.id, f.p); told = 1; } }
     }
     const room = 2 - S.q.length;
-    if (room <= 0 || S.jail) return;
+    if (room <= 0 || S.jail || SY.wayOut(S)) return;
     const pool = Object.values(SY.EV).filter(ev => eligible(S, ev, g));
     const act = pool.filter(e => e.c), pas = pool.filter(e => !e.c && e.f);
     let n = wpick(S, [[0, 14], [1, 62], [2, 24]], x => x[1])[0];
@@ -369,8 +369,9 @@
     SY.sinYear(S);
     healthYear(S);
     mortality(S);
-    if (!S.alive) return true;
+    if (!S.alive || SY.wayDeath(S)) return true;
     SY.milestones(S);
+    SY.wayYear(S);
     randomEvents(S);
     const cur = S.log[S.log.length - 1];
     if (!cur.i.length && !S.q.length) log(S, SY.quiet(S), 'life');
@@ -400,7 +401,7 @@
     [['Ngày nào cũng giống ngày nào, trừ ngày lĩnh lương.', 'Every day looks like the last, except payday.'], 22, 60],
     [['Bạn trồng thêm mấy chậu cây ngoài hiên.', 'You put a few more plants on the porch.'], 50, 200]
   ];
-  SY.quiet = S => pick(S, QUIET.filter(q => S.age >= q[1] && S.age <= q[2]))[0];
+  SY.quiet = S => S.way ? ['Một năm nữa trên con đường đó. Bạn thôi đếm những thứ đã mất.', 'Another year on that road. You stop counting what is gone.'] : pick(S, QUIET.filter(q => S.age >= q[1] && S.age <= q[2]))[0];
 
   /* tua nhanh tới khi có việc cần quyết định */
   SY.skip = function (S, max) {

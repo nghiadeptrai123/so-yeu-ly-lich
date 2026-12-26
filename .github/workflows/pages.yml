@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test tests/content.test.js tests/engine.test.js tests/payslip.test.js tests/market.test.js tests/family.test.js tests/clan.test.js tests/update.test.js tests/class.test.js tests/pay.test.js tests/study.test.js tests/exam.test.js tests/gifted.test.js tests/officer.test.js tests/firm.test.js tests/goods.test.js tests/crime.test.js
+      - run: node --test tests/content.test.js tests/engine.test.js tests/payslip.test.js tests/market.test.js tests/family.test.js tests/clan.test.js tests/update.test.js tests/class.test.js tests/pay.test.js tests/study.test.js tests/exam.test.js tests/gifted.test.js tests/officer.test.js tests/firm.test.js tests/goods.test.js tests/crime.test.js tests/path.test.js
       - run: node scripts/stamp.js game
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
