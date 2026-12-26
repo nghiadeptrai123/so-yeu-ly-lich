@@ -130,3 +130,7 @@ a { color: var(--ink); }
 .lesson { border-left: 4px solid var(--stamp); background: var(--paper); border-radius: 0 10px 10px 0; padding: 12px 14px; margin-top: 16px; font-weight: 600; }
 .tb { width: 100%; border-collapse: collapse; } .tb td { padding: 5px 0; border-bottom: 1px solid var(--edge); }
 .rank { list-style: none; counter-reset: r; } .rank > li { counter-increment: r; display: flex; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--edge); } .rank > li::before { content: counter(r); min-width: 22px; color: var(--mut); } .rank > li > b { min-width: 40px; font-size: 18px; } .rank > li > span { flex: 1; min-width: 0; }
+.rungs { list-style: none; margin: 0; padding: 0; } .rungs li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 8px 0; position: relative; color: var(--mut); }
+.rungs li:not(:last-child)::before { content: ''; position: absolute; left: 14px; top: 36px; bottom: -8px; width: 2px; background: var(--edge); }
+.rungs i { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--edge); display: grid; place-items: center; font: 700 13px/1 var(--body); font-style: normal; } .rungs i svg { width: 16px; height: 16px; }
+.rungs .on, .rungs .now { color: var(--text); } .rungs .on i { color: var(--ok); border-color: var(--ok); } .rungs .now i { background: var(--ink); border-color: var(--ink); color: var(--card); }

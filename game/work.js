@@ -5,12 +5,8 @@
   const ECO = SY.ECO;
 
   const LVS = ['fresher', 'junior', 'middle', 'senior', 'manager'];
-  const LVN = [['Nhân viên mới', 'Entry level'], ['Nhân viên', 'Associate'], ['Nhân viên kinh nghiệm', 'Experienced'], ['Trưởng nhóm', 'Senior, team lead'], ['Quản lý', 'Manager']];
-  const HAND = [['Học việc', 'Trainee'], ['Thợ', 'Worker'], ['Thợ lành nghề', 'Skilled worker'], ['Tổ trưởng', 'Crew leader'], ['Quản đốc', 'Foreman']];
   const KIND = { private: ['Doanh nghiệp tư nhân', 'Private company'], fdi: ['Doanh nghiệp nước ngoài', 'Foreign-invested company'], soe: ['Doanh nghiệp có vốn nhà nước', 'State-invested company'], unit: ['Đơn vị sự nghiệp công lập', 'Public service unit'], civil: ['Cơ quan nhà nước', 'Government agency'], army: ['Quân đội nhân dân', "People's Army"], police: ['Công an nhân dân', "People's Public Security"], gig: ['Lao động tự do', 'Self-employed'] };
-  Object.assign(SY, { LVS, LVN, KIND });
-  SY.lvName = (o, lv) => (['none', 'thpt', 'vocational'].includes(o.ed) ? HAND : LVN)[lv];
-
+  Object.assign(SY, { LVS, KIND });
   const lvOf = y => y < 1 ? 0 : y < 3 ? 1 : y < 7 ? 2 : y < 12 ? 3 : 4;
   SY.lvOf = lvOf;
 
@@ -33,11 +29,14 @@
   }
   SY.qualifies = qualifies;
 
-  function range(o, lv) {
+  /* bậc 5 đến 7 (giám đốc trở lên) ở career.js */
+  function range(o, lv, e) {
+    if (lv > 4) return { r: SY.exeRange(o, lv, e), lv };
     for (let k = lv; k >= 0; k--) if (o.pay[LVS[k]]) return { r: o.pay[LVS[k]], lv: k };
     for (let k = lv; k < 5; k++) if (o.pay[LVS[k]]) return { r: o.pay[LVS[k]], lv: k };
     return null;
   }
+  SY.payRange = range;
   const NEAR = { it: ['electronics', 'science'], electronics: ['it', 'engineering'], finance: ['business'], business: ['finance', 'logistics'] };
 
   /* đang học toàn thời gian, tại ngũ hoặc ở nước ngoài thì không nhận việc trong nước */
@@ -45,7 +44,7 @@
   /* tin tuyển dụng thường ghi cao hơn lương thực trả: hệ số 0,85 là ước tính, chọn để lương trung vị gần với thống kê lao động */
   const PAYK = 0.78; SY.PAYK = PAYK;
   /* bậc lương lấy từ khảo sát người đi làm (o.sv) không phải mức ghi trên tin tuyển nên không nhân hệ số này */
-  const adK = (o, lv) => (o.sv || []).includes(lv) ? 1 : PAYK; SY.adK = adK;
+  const adK = (o, lv) => lv > 4 || (o.sv || []).includes(lv) ? 1 : PAYK; SY.adK = adK;
   /* hệ số lương theo địa phương so với Hà Nội và TP.HCM, nơi lấy số liệu tuyển dụng (ước tính) */
   SY.payK = P => P.big ? 1 : P.city ? 0.82 : 0.7;
   /* một tin tuyển: nghề o ở doanh nghiệp e (null là cơ sở địa phương) */
@@ -53,10 +52,12 @@
     const D = SY.D, deg = SY.topDeg(S);
     const loc = e === null ? S.me.p : D.emp[e].prov;
     const P = D.prov[loc];
-    const lv = Math.min(lvOf(S.xp[o.id] || 0), (S.top || {})[o.id] === undefined ? 1 : S.top[o.id]), rg = range(o, lv); if (!rg) return null;
+    const was = (S.top || {})[o.id], lv0 = Math.min(lvOf(S.xp[o.id] || 0), was === undefined ? 1 : was);
+    /* từng làm giám đốc trở lên thì đôi khi được mời vào ghế tương đương, cao nhất là phó tổng */
+    const lv = lv0 === 4 && was > 4 && e !== null && chance(S, 0.35) ? Math.min(was, 6) : lv0, rg = range(o, lv, e); if (!rg) return null;
     const [lo, hi] = rg.r, k = e === null ? 0.95 : { fdi: 1.05, private: 1, soe: 0.97 }[D.emp[e].k] || 1;
     const pr = deg && deg.pr !== undefined && lv <= 1 ? 0.94 + deg.pr * 0.14 : 1;
-    const rp = e === null ? 1 : D.emp[e].rp || 1, est = (o.est || []).includes(rg.lv) || (e !== null && !!D.emp[e].gk) || rp !== 1 || SY.awPay(S, o, rg.lv) > 1;
+    const rp = e === null || lv > 4 ? 1 : D.emp[e].rp || 1, est = lv > 4 || (o.est || []).includes(rg.lv) || (e !== null && !!D.emp[e].gk) || rp !== 1 || SY.awPay(S, o, rg.lv) > 1;
     const aw = SY.awPay(S, o, rg.lv);                // giải thưởng: lương khởi điểm cao hơn (ước tính)
     let gross = (lo + (hi - lo) * (0.05 + rnd(S) * 0.55)) * adK(o, rg.lv) * k * pr * rp * aw * (SY.payK(P));
     gross = Math.max(LAW.minWage[P.zone - 1] * (['none', 'thpt'].includes(o.ed) ? 1.02 : 1.12), gross);
@@ -96,6 +97,7 @@
     if (deg && deg.pr !== undefined && b.lv < 2) p += (deg.pr - 0.5) * 0.22;
     if (b.k === 'fdi') p += S.fl.ielts ? 0.06 : -0.09;
     if (b.k === 'soe') p -= 0.1;
+    if (b.lv > 4) p -= 0.3;
     if (S.fl.intern && o.f.length) p += 0.08;
     if (S.fl.record) p -= 0.25;
     if (S.age > 45 && b.lv < 3) p -= 0.2;
@@ -137,7 +139,7 @@
   SY.takeJob = function (S, b) {
     if (S.job) SY.leaveJob(S, 'switch');
     const o = SY.D.occ[b.o];
-    S.job = { k: b.k, o: b.o, e: b.e, lv: b.lv, gross: b.gross, y: 0, perf: 55, prov: b.prov, bon: b.k === 'soe' ? 2.2 : b.k === 'fdi' ? 1.5 : 1.1 };
+    S.job = { k: b.k, o: b.o, e: b.e, lv: b.lv, ly: 0, gross: b.gross, y: 0, perf: 55, prov: b.prov, bon: b.k === 'soe' ? 2.2 : b.k === 'fdi' ? 1.5 : 1.1 };
     if (o.gig) { S.job.k = 'gig'; S.job.bon = 0; }
     if (b.prov !== S.me.p) { S.me.p = b.prov; }
     if (S.me.p !== S.me.bp) S.fl.moved = 1;
@@ -204,30 +206,18 @@
     j.perf = clamp((j.perf === undefined ? 55 : j.perf) * 0.72 + (52 + (S.st.iq - 58) * 0.35 + [-16, 0, 13][S.eff] + (S.st.joy - 55) * 0.12) * 0.28 + rn(S) * 5);
     if (['civil', 'army', 'police'].includes(j.k) || (j.k === 'unit' && j.hs !== undefined)) return SY.stateYear(S, g);
 
-    const o = SY.D.occ[j.o], before = lvOf(S.xp[o.id] || 0);
+    const o = SY.D.occ[j.o];
     S.xp[o.id] = (S.xp[o.id] || 0) + 1; (S.top = S.top || {})[o.id] = Math.max(S.top[o.id] || 0, j.lv);
-    const cap = lvOf(S.xp[o.id]);
     if (j.k === 'gig') { j.gross = Math.round(j.gross * (0.94 + rnd(S) * 0.13) / 1e5) * 1e5; return; }
     /* tăng lương thực tế */
     let r = -0.005 + (j.perf - 45) / 900 + rnd(S) * 0.02;
-    const top = range(o, j.lv).r[1] * 0.95;
+    const top = range(o, j.lv, j.e).r[1] * (j.lv > 4 ? SY.payK(SY.prov(S)) : 0.95);
     if (j.gross > top) r = Math.min(r, 0);
     j.gross = Math.round(j.gross * (1 + r) / 1e5) * 1e5;
-    /* thăng tiến */
-    if (cap > j.lv && o.pay[LVS[j.lv + 1]]) {
-      const need = [0, 42, 47, 53, 62][j.lv + 1];
-      if (j.perf >= need && chance(S, [0, 0.7, 0.3, 0.1, clamp(0.035 + (S.st.rep - 50) / 700 + (j.perf - 62) / 700, 0.01, 0.12)][j.lv + 1])) {
-        j.lv++; S.top[o.id] = Math.max(S.top[o.id], j.lv);
-        const rg = range(o, j.lv).r, P2 = SY.prov(S), want = (rg[0] + (rg[1] - rg[0]) * (0.1 + rnd(S) * 0.3)) * adK(o, j.lv) * SY.payK(P2);
-        j.gross = Math.round(Math.max(j.gross * 1.1, want) / 1e5) * 1e5;
-        g.fx({ joy: 7, rep: 3 });
-        log(S, X('Bạn được lên {l} {o} ở {e}. Lương mới: {g} một tháng.', 'You are promoted to {l} {o} at {e}. New salary: {g} a month.', { l: [SY.lvName(o, j.lv)[0].toLowerCase(), SY.lvName(o, j.lv)[1].toLowerCase()], o: [o.vi.toLowerCase(), o.en.toLowerCase()], e: SY.empName(j), g: M(j.gross) }), 'work', { k: 'pay', s: law.payslip(SY.payOf(S).p), o: j.o, e: j.e });
-        if (j.lv === 4) g.ach('quanly');
-      }
-    }
+    SY.climb(S);                                     // thăng tiến: career.js
     /* mất việc */
-    const risk = { private: 0.022, fdi: 0.018, soe: 0.005 }[j.k] || 0.02;
-    if (chance(S, risk + (j.perf < 28 ? 0.25 : 0) + (S.age > 50 ? 0.01 : 0))) {
+    const risk = ({ private: 0.022, fdi: 0.018, soe: 0.005 }[j.k] || 0.02) + (j.lv > 4 ? 0.015 : 0);   // ghế cao dễ bị thay hơn
+    if (chance(S, risk + (j.perf < 28 ? 0.25 : j.lv > 4 && j.perf < 45 ? 0.15 : 0) + (S.age > 50 ? 0.01 : 0))) {
       const fired = j.perf < 28;
       log(S, X(fired ? '{e} chấm dứt hợp đồng vì bạn không hoàn thành công việc.' : '{e} cắt giảm nhân sự và bạn có tên trong danh sách.', fired ? '{e} ends your contract for poor performance.' : '{e} cuts staff and your name is on the list.', { e: SY.empName(j) }), 'work');
       SY.leaveJob(S, fired ? 'fired' : 'laid');

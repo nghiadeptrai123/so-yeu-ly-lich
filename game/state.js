@@ -229,10 +229,10 @@
     if (j.k === 'unit') {
       const u = UNIT[j.u], lp = u.occ === 'lecturer' ? SY.lecPay(S) : null;
       /* trường tư: lương theo hợp đồng, theo học vị; một tháng thưởng nằm trong thu nhập bình quân */
-      if (u.tu) { const si = Math.round(lp.all * 12 / 13 / 1e5) * 1e5 + Math.round(SY.labPC(j) * B); return { p: { si, extra: 0, free: 0, zone: z, deps }, parts: { by: lp.l, est: lp.est }, bonus: Math.round(si * (0.6 + (j.perf || 55) / 140)) }; }
-      const lab = SY.labPC(j), si = Math.round((hs * (1 + (j.vk || 0) / 100) + lab) * B), ud = Math.round(hs * B * u.pc);
-      const lx = SY.locPay(j), ad = j.u === 'ncv' ? RSX[SY.hasDeg(S, 'ts') ? 'ts' : SY.hasDeg(S, 'ths') ? 'ths' : 'dh'] : u.add;
-      const add = ad ? Math.round(hs * B * (ad[0] + (ad[1] - ad[0]) * Math.min(1, (S.xp[u.occ] || 0) / 15) * (big ? 1.25 : 0.8))) : lp ? Math.round(lp.vt * ({ 4: 1.1, 2: 0.8, 1: 0.5 }[last] || 1) / 1e5) * 1e5 : 0;
+      if (u.tu) { const si = Math.round(lp.all * 12 / 13 / 1e5) * 1e5 + Math.round(SY.labPC(j) * B) + Math.round(lp.all * 12 / 13 * SY.chTu(j) / 1e5) * 1e5; return { p: { si, extra: 0, free: 0, zone: z, deps }, parts: { by: lp.l, est: lp.est || !!j.ch }, bonus: Math.round(si * (0.6 + (j.perf || 55) / 140)) }; }
+      const ch = SY.chPC(j), lab = SY.labPC(j) + ch, si = Math.round((hs * (1 + (j.vk || 0) / 100) + lab) * B), ud = Math.round((hs + ch) * B * u.pc);
+      const lx = SY.locPay(j, ch), ad = j.u === 'ncv' ? RSX[SY.hasDeg(S, 'ts') ? 'ts' : SY.hasDeg(S, 'ths') ? 'ths' : 'dh'] : u.add;
+      const add = ad ? Math.round(hs * B * (ad[0] + (ad[1] - ad[0]) * Math.min(1, (S.xp[u.occ] || 0) / 15) * (big ? 1.25 : 0.8) * (1 + 0.12 * (j.ch || 0)))) : lp ? Math.round(lp.vt * ({ 4: 1.1, 2: 0.8, 1: 0.5 }[last] || 1) / 1e5) * 1e5 : 0;
       return { p: { si, extra: add + lx.v, free: ud, zone: z, deps }, parts: Object.assign({ hs, ud, udr: u.pc, vk: j.vk || 0, add, pc: lab, lx: lx.v, lxr: lx.r, prj: j.u === 'ncv' }, lp ? { by: lp.l, est: lp.est } : {}), bonus: Math.round(si * 12 * 0.10 * bf + si * 0.8) };
     }
     /* sĩ quan: phụ cấp thâm niên 5% khi đủ 5 năm, mỗi năm thêm 1% */
@@ -284,6 +284,7 @@
     }
     if (j.k === 'unit' && j.u === 'bs' && !S.fl.lic) S.fl.prac = (S.fl.prac || 0) + 1;
     if (SY.isLec(S)) SY.schYear(S, g);
+    if (S.job === j && j.k === 'unit') SY.climb(S);
     if (j.k === 'civil') { SY.civilCareer(S, g); SY.termReview(S, g); }
     if (S.job && S.age >= LAW.retire[S.me.sex]) SY.retireCheck(S);
   };
