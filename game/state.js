@@ -203,8 +203,9 @@
      CEN: cơ quan trung ương chi từ kinh phí tiết kiệm, trần 1,0 lần lương (nghị định 75/2026), mức theo xếp loại là ước tính */
   const LOX = { 'Hà Nội': { r: [0, 0.5, 0.8, 1] }, 'Hải Phòng': { r: [0, 0.6, 0.8, 0.8], u: [0, 0.4, 0.6, 0.6] }, 'Đà Nẵng': { r: [0, 0.3, 0.5, 0.7], pc: 1, vk: 1 }, 'TP. Hồ Chí Minh': { r: [0, 0.5, 0.8, 1] } }, CEN = { r: [0, 0.5, 0.8, 1] };
   /* hỗ trợ 100% lương hệ số cho người làm chính sách, xây dựng pháp luật (nghị quyết 197/2025), miễn thuế, không tính bảo hiểm, không áp dụng từ thứ trưởng trở lên.
-     Không phải ai ở bộ cũng được, nên trò chơi tính bình quân 30% (ước tính) */
-  SY.lawPay = j => { return j.k === 'civil' && j.lv === 'c' && !(j.post && POST[j.post].o > 4) ? 0.3 : 0; };
+     Không phải ai ở bộ cũng được, nên trò chơi tính bình quân 30% (ước tính).
+     Từ thứ trưởng trở lên: thù lao chủ trì xây dựng chính sách, cũng 30%, là thiết kế của trò chơi để lên chức không bị giảm lương */
+  SY.lawPay = j => { return j.k === 'civil' && j.lv === 'c' ? 0.3 : 0; };
   const GVPT = SY.GVPT = ['gv_th', 'gv_cs', 'gv_pt'];
   SY.LOX = LOX;
   SY.locPay = function (j, pc) {
@@ -223,7 +224,7 @@
       /* lương chức vụ lãnh đạo xếp riêng không có phụ cấp vượt khung */
       const vk = own ? 0 : j.vk || 0, si = Math.round((hs * (1 + vk / 100) + pc) * B);
       const lx = SY.locPay(j, pc), cvr = SY.dutyRate(j.lv, lx.v > 0), cv = Math.round(si * cvr), tal = j.tal > 0 ? Math.round(hs * B * 1.5) : 0, pl = Math.round(hs * B * SY.lawPay(j));
-      return { p: { si, extra: cv + tal + lx.v, free: pl, zone: z, deps, bhtn: false }, parts: { hs, pc, vk, cv, cvr, tal, lx: lx.v, lxr: lx.r, cen: j.lv === 'c', pl }, bonus: Math.round(si * 12 * 0.10 * bf + si * 0.8) };
+      return { p: { si, extra: cv + tal + lx.v, free: pl, zone: z, deps, bhtn: false }, parts: { hs, pc, vk, cv, cvr, tal, lx: lx.v, lxr: lx.r, cen: j.lv === 'c', pl, top: !!(p && j.lv === 'c' && p.o > 4) }, bonus: Math.round(si * 12 * 0.10 * bf + si * 0.8) };
     }
     if (j.k === 'unit') {
       const u = UNIT[j.u], lp = u.occ === 'lecturer' ? SY.lecPay(S) : null;
