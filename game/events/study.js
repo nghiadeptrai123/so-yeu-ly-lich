@@ -22,7 +22,7 @@
   SY.fileScore = function (S) {
     const e = S.fl.ielts || SY.engBand(S) - 0.3, h = S.fl.hsg;
     return clamp((mark(S) - 8) * 12, -20, 22) + clamp((e - 6.5) * 10, -20, 20) + (S.fl.sat ? clamp((S.fl.sat - 1200) / 15, -5, 25) : 0)
-      + (h ? [0, 40, 34, 28][h.g] : S.fl.hsgp ? 8 : 0) + Math.min(4, S.fl.act || 0) * 3 + (S.edu.ty === 'gifted' ? 3 : 0);
+      + Math.max(SY.awFile(S), h ? [0, 40, 34, 28][h.g] : S.fl.hsgp ? 8 : 0) + Math.min(4, S.fl.act || 0) * 3 + (S.edu.ty === 'gifted' ? 3 : 0);
   };
   /* hồ sơ đã nộp trong năm nay ở trường này */
   SY.holApp = (S, u) => { const o = (S.edu.hol || {})[u.id]; return o && o.a === S.age ? o : null; };
@@ -130,16 +130,21 @@
     d: ['Học tiếp có nhiều đường: vừa làm vừa học, học toàn thời gian lấy học bổng, hoặc thử một nơi rất khó vào.', 'There are several ways: study alongside work, study full time on a scholarship, or try somewhere very hard to get into.'],
     c: [
       { l: ['Vừa học vừa làm', 'Study alongside work'], s: (S, g, p) => X('{y} năm, học phí khoảng {t} một năm', '{y} years, tuition about {t} a year', { y: p.lv === 'ts' ? ['3 đến 4', '3 to 4'] : '2', t: M(PG[p.lv].t) }), f: (S, g, p) => { start(S, p.lv, {}); return p.lv === 'ts' ? ['Bạn trở thành nghiên cứu sinh. Câu hỏi "bao giờ xong" bắt đầu từ hôm nay.', 'You become a doctoral candidate. "When will you finish?" starts today.'] : ['Bạn đăng ký học thạc sĩ buổi tối và cuối tuần.', "You enrol in an evening and weekend master's."]; } },
+      { l: ['Tuyển thẳng thạc sĩ nhờ giải thưởng', "Direct entry to a master's on your prize"], if: (S, g, p) => p.lv === 'ths' && SY.awDirect(S).has,
+        s: () => X('2 năm, vừa làm vừa học. Trường giảm 20% học phí, còn khoảng {t} một năm (ước tính)', '2 years alongside work. The school takes 20% off tuition, leaving about {t} a year (estimate)', { t: M(PG.ths.t * 0.8) }), off: S => SY.awDirect(S).fresh ? null : ['Bằng đại học đã quá 24 tháng', 'Your degree is more than 24 months old'],
+        f: (S, g, p) => { start(S, 'ths', { t: PG.ths.t * 0.8, dt: 1 }); g.fx({ joy: 6, rep: 2 }); return ['Bạn được tuyển thẳng thạc sĩ. Hội đồng xem giấy chứng nhận giải, gật đầu, rồi hỏi bạn có biết sửa máy chiếu không.', "You are admitted straight to the master's. The panel looks at your certificate, nods, and asks whether you can fix the projector."]; } },
+      { l: ['Nhóm nghiên cứu mời bạn, miễn học phí', 'A research group invites you, tuition paid'], if: (S, g, p) => p.lv === 'ts' && SY.awP(S) >= 2,
+        s: () => X('Toàn thời gian, miễn học phí, trợ cấp {v} một tháng, phải nghỉ làm (thông số trò chơi)', 'Full time, no tuition, {v} a month, and you leave your job (game setting)', { v: M(SY.AWTS) }), f: (S, g, p) => { start(S, 'ts', { ft: 1, t: 0, st: SY.AWTS, src: 'lab' }); g.fx({ joy: 8, rep: 3 }); return X('Một nhóm nghiên cứu nhận bạn làm nghiên cứu sinh vì giải thưởng của bạn, trả học phí và {v} một tháng. Bàn làm việc cạnh máy photocopy.', 'A research group takes you on for your prizes, paying tuition and {v} a month. Your desk is next to the photocopier.', { v: M(SY.AWTS) }); } },
       { l: ['Học toàn thời gian, nhận học bổng STEM', 'Study full time on the STEM scholarship'], if: (S, g, p) => !!stemPg(S, p.lv),
-        s: (S, g, p) => X('{v} một tháng, phải nghỉ làm và vẫn đóng học phí khoảng {t} một năm. Cần bằng đại học GPA từ 3,2 hoặc giải nghiên cứu khoa học (ước tính)', '{v} a month; you leave your job and still pay about {t} a year in tuition. Needs a 3.2 GPA degree or a research prize (estimate)', { v: M(stemPg(S, p.lv)), t: M(PG[p.lv].t) }),
-        off: S => (bach(S).gpa || 0) >= 3.2 || S.fl.nckh ? null : ['Chưa đủ điều kiện', 'You do not qualify'],
+        s: (S, g, p) => X('{v} một tháng, phải nghỉ làm và vẫn đóng học phí khoảng {t} một năm. Cần bằng đại học GPA từ 3,2, giải nghiên cứu khoa học, hoặc giải ba học sinh giỏi quốc gia, Olympic sinh viên, vòng khu vực ICPC trở lên (ước tính)', '{v} a month; you leave your job and still pay about {t} a year in tuition. Needs a 3.2 GPA degree, a research prize, or a third prize or better in a national or student olympiad or an ICPC regional medal (estimate)', { v: M(stemPg(S, p.lv)), t: M(PG[p.lv].t) }),
+        off: S => (bach(S).gpa || 0) >= 3.2 || S.fl.nckh || SY.awP(S) >= 1.5 ? null : ['Chưa đủ điều kiện', 'You do not qualify'],
         f: (S, g, p) => { start(S, p.lv, { ft: 1, st: stemPg(S, p.lv), src: 'stem' }); return X('Bạn học {k} toàn thời gian, nhận học bổng nhà nước {v} một tháng. Bữa trưa có thêm một món.', 'You study full time for a {k} degree on a state scholarship of {v} a month. Lunch gains a side dish.', { k: LVN[p.lv], v: M(S.edu.pg.st) }); } },
       { l: (S, g, p) => p.lv === 'ts' ? ['Nộp hồ sơ tiến sĩ VinUni', 'Apply for a VinUni doctorate'] : ['Nộp hồ sơ thạc sĩ VinUni', "Apply for a VinUni master's"], if: (S, g, p) => PG[p.lv].f.includes(base(S, p.lv).f) && !S.fl['v_' + p.lv],
         s: (S, g, p) => p.lv === 'ts' ? ['Miễn học phí, 25 đến 30 triệu một tháng, phải nghỉ làm. Xét rất kỹ, có phỏng vấn. Cần IELTS 6.5 (ước tính)', 'No tuition, 25m to 30m a month; you leave your job. Very selective, with an interview. Needs IELTS 6.5 (estimate)'] : ['Miễn học phí, 20 triệu một tháng, phải nghỉ làm. Xét rất kỹ, có phỏng vấn. Cần IELTS 6.5 (ước tính)', 'No tuition, 20m a month; you leave your job. Very selective, with an interview. Needs IELTS 6.5 (estimate)'],
         off: S => (S.fl.ielts || 0) >= 6.5 ? null : ['Cần IELTS 6.5', 'Needs IELTS 6.5'], f: (S, g, p) => { S.fl['v_' + p.lv] = S.age; ask(S, p.lv, VIN(), 0); return null; } },
       { l: ['Thôi, để sau', 'Not now'], f: () => ['Bạn gấp tờ thông báo tuyển sinh làm đôi, kẹp vào sổ.', 'You fold the admissions notice in half and keep it in your notebook.'] }
     ] });
-  SY.pgScore = (S, lv) => { const d = bach(S); return ((d.gpa || 2.6) - 3.2) * 40 + (S.st.iq - 75) * 0.8 + ((S.fl.ielts || 5) - 6.5) * 8 + (S.fl.nckh ? 8 : 0) + ((d.pr === undefined ? 0.5 : d.pr) - 0.5) * 20 + (lv === 'ts' && SY.hasDeg(S, 'ths') ? 6 : 0); };
+  SY.pgScore = (S, lv) => { const d = bach(S); return ((d.gpa || 2.6) - 3.2) * 40 + (S.st.iq - 75) * 0.8 + ((S.fl.ielts || 5) - 6.5) * 8 + SY.awPg(S) + ((d.pr === undefined ? 0.5 : d.pr) - 0.5) * 20 + (lv === 'ts' && SY.hasDeg(S, 'ths') ? 6 : 0); };
   function pgResult(S, p) {
     const g = SY.G(S), F = SY.pgScore(S, p.k) + (p.sc / 3 - 0.5) * 30 + rn(S) * 4, need = p.k === 'ts' ? 50 : 40;
     if (F < need) { g.fx({ joy: -7 }); SY.enqueue(S, 'm_sauhoc', { lv: p.k }); S.q.unshift(S.q.pop()); return ['Hội đồng VinUni đánh giá cao nhiệt huyết của bạn và chọn người khác.', 'The VinUni panel admires your enthusiasm and picks someone else.']; }

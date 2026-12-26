@@ -116,8 +116,9 @@
   SY.closeExam = function (S) {
     if (!S.q[0] || S.q[0].id !== 'm_diemthi') return;
     S.q.shift();
-    const e = S.edu.exam;
+    const e = S.edu.exam, free = SY.awExempt(S); if (free) e.pass = true;
     log(S, X('Thi tốt nghiệp THPT: {s}. Điểm xét tốt nghiệp {g}.', 'Graduation exam: {s}. Graduation score {g}.', { s: [0, 1].map(k => e.subs.map(s => SY.SUBJ[s][k] + ' ' + SY.num(e.sc[s], 2)[k]).join(', ')), g: SY.num(e.grad, 2) }), 'edu', { k: 'exam' });
+    if (free) log(S, ['Là thành viên đội tuyển Olympic, bạn được miễn thi tốt nghiệp. Trò chơi vẫn cho bạn thi để có điểm nộp vào các trường.', 'As an Olympic team member you are exempt from the graduation exam. The game still lets you sit it so you have marks to apply with.'], 'edu');
     SY.enqueue(S, e.pass ? 'm_nguyenvong' : 'm_truottn'); S.q.unshift(S.q.pop());
   };
   E({ id: 'm_nguyenvong', ui: 'wishes', cat: 'edu', t: ['Đăng ký nguyện vọng', 'University wishes'], d: ['Tối đa 15 nguyện vọng, trong đó tối đa 5 nguyện vọng ngành sư phạm. Bạn trúng tuyển nguyện vọng cao nhất mà bạn đủ điểm.', 'Up to 15 wishes, at most 5 of them teacher training. You get the highest one you qualify for.'] });

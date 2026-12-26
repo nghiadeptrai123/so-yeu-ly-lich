@@ -72,8 +72,8 @@
   SY.hsgEnd = function (S, g, s, b) {
     const P = clamp(SY.hsgP(S, s) + b, 0.01, 0.7), u = SY.rnd(S), n = SY.low(SY.sname(s));
     if (u < P) {
-      const k = wpick(S, [[1, 5], [2, 25], [3, 70]], x => x[1])[0]; S.fl.hsg = { s, g: k, a: S.age }; g.fx({ joy: 14, rep: 8 }).ach('hsg');
-      return X('Bạn đoạt giải {k} học sinh giỏi quốc gia môn {s}. Trong 3 năm tới, bạn được tuyển thẳng vào {n} ngành phù hợp, chỉ cần đỗ tốt nghiệp và đăng ký nguyện vọng.', 'You win {k} prize in the national olympiad in {s}. For the next 3 years you have direct entry to {n} matching majors. You only need to graduate and list them.', { k: SY.PRIZE[k], s: n, n: String(SY.directCount(S)) });
+      const k = wpick(S, [[1, 5], [2, 25], [3, 70]], x => x[1])[0]; S.fl.hsg = { s, g: k, a: S.age }; g.fx({ joy: 14, rep: 8, cash: SY.OLYS.qg[k - 1] * 1e6 }).ach('hsg'); SY.awCall(S, s, k);
+      return X('Bạn đoạt giải {k} học sinh giỏi quốc gia môn {s}, Nhà nước thưởng {v}. Trong 3 năm tới, bạn được tuyển thẳng vào {n} ngành phù hợp, chỉ cần đỗ tốt nghiệp và đăng ký nguyện vọng.', 'You win {k} prize in the national olympiad in {s} and {v} from the state. For the next 3 years you have direct entry to {n} matching majors. You only need to graduate and list them.', { k: SY.PRIZE[k], s: n, v: SY.M(SY.OLYS.qg[k - 1] * 1e6), n: String(SY.directCount(S)) });
     }
     if (u < P + 0.12) { S.fl.hsgp = 1; g.fx({ rep: 4, joy: 4 }); return X('Bạn đoạt giải khuyến khích quốc gia môn {s}. Giải này không được tuyển thẳng, nhưng cả trường vẫn treo băng rôn.', 'You win a national consolation prize in {s}. It gives no direct entry, but the school still hangs a banner.', { s: n }); }
     if (u < P + 0.12 + (1 - P) * 0.35) { S.fl.hsgp = 1; g.fx({ rep: 3 }); return X('Bạn không có giải quốc gia, nhưng có giải cấp tỉnh môn {s}.', 'No national prize, but you win a provincial one in {s}.', { s: n }); }
